@@ -1,5 +1,4 @@
 import os
-import random
 import openpyxl
 
 def generate_ecr(payload):

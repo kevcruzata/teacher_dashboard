@@ -1,3 +1,19 @@
+# Teacher Dashboard PH
+
+An **offline-first, privacy-first** dashboard for Philippine public school teachers to manage class rosters, enter grades, track attendance, view progress charts, and **fill official DepEd Excel templates** (E-Class Records, school forms) cleanly.
+
+- **No central database.** All learner data stays on the teacher's device.
+- **Works offline.** Entry, charts, and Excel export work without internet.
+- **User-owned backups.** Optional backup/restore to the teacher's own Google Drive.
+- **Template-faithful export.** Python + `openpyxl` fills existing `.xlsx` templates from a versioned JSON payload, preserving formulas and layout.
+- **Cross-platform.** Desktop browsers, Android, and iOS (PWA first, native wrappers later).
+
+**Stack:** Next.js · React · TypeScript · Tailwind CSS · IndexedDB (Dexie) · Recharts · Python/`openpyxl` (via Pyodide) · Google Drive API
+
+**Read the full Product Requirements Document: [docs/prd.md](docs/prd.md)**
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

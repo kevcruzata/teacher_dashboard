@@ -1,4 +1,4 @@
-# Teacher Dashboard PH
+# Teacher Dashboard
 
 An **offline-first, privacy-first** dashboard for Philippine public school teachers to manage class rosters, enter grades, track attendance, view progress charts, and **fill official DepEd Excel templates** (E-Class Records, school forms) cleanly.
 

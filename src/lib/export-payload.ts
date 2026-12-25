@@ -4,13 +4,14 @@ import type { ClassData } from "./metrics";
 import { gradeName, planFor, SUBJECTS, TERM_BLOCKS } from "./plan";
 import { OTHER_ELECTIVE, ratingSections, type TemplateMap } from "./template-map";
 import { plural } from "./format";
+import { monthlyDays } from "./monthly-days";
 
 /**
  * Builds the JSON that scripts/update_ecr.py reads, and lists everything the official file
  * still needs. The rules here mirror the script, so problems show up before exporting.
  */
 
-export type FixPlace = "class" | "details" | "learners" | "records" | "attendance" | "card";
+export type FixPlace = "class" | "details" | "learners" | "records" | "attendance" | "notes";
 export interface Check {
   place: FixPlace;
   title: string;
@@ -23,8 +24,8 @@ export interface Check {
 const trimEnd = (slots: Slots) => slots.slice(0, slots.findLastIndex((v) => v !== null) + 1);
 const text = (value?: string) => value?.trim() ?? "";
 
-/** Report card headings we can fill in from the class. The teacher can change any of them. */
-export function cardDefaults(cls: ClassRecord, firstLearner = ""): Record<string, string> {
+/** What the SF9 and PACE sheets show. The learner can be switched in Excel. */
+function cardFields(cls: ClassRecord, firstLearner: string): Record<string, string> {
   const d = cls.details;
   return {
     sf9Learner: firstLearner,
@@ -98,10 +99,12 @@ export function buildExport(data: ClassData, map: TemplateMap) {
   // School details
   const details = check("details", "School details");
   const meta: Record<string, string | number> = classMeta(cls);
-  const needed = [["region", "region"], ["division", "division"], ["schoolId", "school ID"], ["schoolName", "school name"]];
+  const place = [["municipality", "city or municipality"], ["district", "district"]];
+  // The Grade 1 report card has both in its heading.
+  const needed = [["region", "region"], ["division", "division"], ["schoolId", "school ID"], ["schoolName", "school name"], ...(isGrade1 ? place : [])];
   const missing = needed.filter(([key]) => !meta[key]).map(([, label]) => label);
   if (missing.length) details.problems.push(`Add the ${missing.join(", ")}.`);
-  const optional = [["schoolHead", "school head"], ["municipality", "city or municipality"], ["district", "district"]];
+  const optional = [["schoolHead", "school head"], ...(isGrade1 ? [] : place)];
   const blank = optional.filter(([key]) => key in meta && !meta[key]).map(([, label]) => label);
   if (blank.length) details.notes.push(`Left blank: ${blank.join(", ")}.`);
 
@@ -137,7 +140,8 @@ export function buildExport(data: ClassData, map: TemplateMap) {
   if (plan.kind === "scores") checks.push(packScores(data, sheets, keys));
 
   // Ratings, notes, days present and remarks
-  const entries = new Map(data.entries.map((row) => [row.id, row.values]));
+  const monthly = monthlyDays(data, map);
+  const entries = new Map(monthly.entries.map((row) => [row.id, row.values]));
   for (const grid of map.grids) {
     if (grid.kind === "scores") continue;
     const known = new Set(grid.columns?.map((c) => c.key));
@@ -164,40 +168,29 @@ export function buildExport(data: ClassData, map: TemplateMap) {
   }
 
   if (isGrade1) {
-    const card = check("card", "Report card (SF9 and PACE)");
-    const values = { ...cardDefaults(cls, students[0]?.name), ...cls.extras };
-    const labels: string[] = [];
-    for (const field of map.fields) {
-      if (field.id in meta) continue;
-      const value = values[field.id as keyof typeof values];
-      if (value !== undefined && value !== "") meta[field.id] = value;
-      else if (field.required) labels.push(field.label.replace(/^(SF9 heading|SF9|PACE): /, ""));
-    }
-    if (labels.length) card.problems.push(`Add: ${labels.join(", ")}.`);
-    for (const id of ["sf9Learner", "paceLearner"]) {
-      if (meta[id] && students.length && !students.some((s) => s.name === meta[id])) {
-        card.problems.push("Choose which learner to show on the report card.");
-        break;
-      }
-    }
+    Object.assign(meta, cardFields(cls, students[0]?.name ?? ""));
+    for (const { id, value } of monthly.classDays) meta[id] = value;
+
+    const written = check("notes", "Notes to parents");
     const summaries = map.grids.filter((g) => g.kind === "text");
     const notes = summaries.reduce((sum, g) => sum + filled(g.id, g.columns!.map((c) => c.key)), 0);
     const total = students.length * summaries.length * 2;
-    if (notes < total) card.notes.push(`${notes} of ${total} report card notes written.`);
-    checks.push(card);
+    if (notes < total) written.notes.push(`${notes} of ${total} notes written.`);
+    checks.push(written);
 
     const present = check("attendance", "Days present per month");
-    const months = map.grids.find((g) => g.kind === "daysPresent")!;
-    const limit = (cellRef?: string) => {
-      const field = map.fields.find((f) => f.cell === cellRef && f.prefilled !== undefined);
-      return Number(cls.extras?.[field?.id ?? ""] ?? field?.prefilled ?? 0);
-    };
-    for (const c of months.columns ?? []) {
-      const over = students.filter((s) => Number(entries.get(`${s.id}:${months.id}`)?.[c.key] ?? 0) > limit(c.classDaysCell));
+    const months = monthly.grid!;
+    for (const [i, c] of monthly.columns.entries()) {
+      const over = students.filter((s) => Number(monthly.values.get(s.id)?.[c.key] ?? 0) > monthly.classDays[i].value);
       if (over.length) present.problems.push(`${c.label}: ${plural(over.length, "learner has", "learners have")} more days present than class days.`);
     }
+    for (const c of monthly.counted) {
+      present.notes.push(
+        `${c.label}: counted from your daily marks.${c.marked < c.of ? ` Only ${c.marked} of ${c.of} class days are marked, and the others count as present.` : ""}`,
+      );
+    }
     const done = filled(months.id, months.columns!.map((c) => c.key));
-    if (done < students.length * 12) present.notes.push(`${done} of ${students.length * 12} monthly totals entered.`);
+    if (done < students.length * 12) present.notes.push(`${done} of ${students.length * 12} monthly totals filled in.`);
     checks.push(present);
   }
 

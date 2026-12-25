@@ -8,7 +8,7 @@ import { dateLabel, plural, schoolYearLabel } from "@/src/lib/format";
 import { columnName, columnShort, describe, hasColumn } from "@/src/lib/grading";
 import { gradeName } from "@/src/lib/plan";
 import { ratingName } from "@/src/lib/ratings";
-import { ratingSections, type EntryColumn, type TemplateMap } from "@/src/lib/template-map";
+import { ratingSections, type EntryColumn, type MapGrid, type TemplateMap } from "@/src/lib/template-map";
 import { Button, Heading, SelectField } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
 import type { TabProps } from "./workspace";
@@ -40,8 +40,12 @@ function sheetsFor({ data, metrics, map }: Props): Sheet[] {
           id: `term-${t}`, label: `Term ${t} ratings`, empty: ratedSections(data, map, t).length === 0,
           pages: () => ratingPages(data, map, t),
         }));
+  const notes = map.grids.filter((g) => g.kind === "text" && g.term && data.entries.some((e) => e.grid === g.id && Object.values(e.values).some(Boolean)));
   return [
     ...records,
+    ...(plan.kind === "ratings"
+      ? [{ id: "notes", label: "Notes to parents", empty: notes.length === 0, pages: () => notes.map((g) => ({ title: `Term ${g.term}`, body: <NotesSheet data={data} grid={g} /> })) }]
+      : []),
     { id: "attendance", label: "Attendance", empty: months.length === 0, pages: () => months.map((m) => ({ title: monthName(m), body: <MonthSheet data={data} month={m} /> })) },
     { id: "list", label: "Class list", pages: () => [{ body: <ClassList data={data} /> }] },
   ];
@@ -269,6 +273,17 @@ function MonthSheet({ data, month }: { data: Props["data"]; month: string }) {
       </table>
       <p className="print-note">P: present; L: late; A: absent. Late learners were in class.</p>
     </>
+  );
+}
+
+function NotesSheet({ data, grid }: { data: Props["data"]; grid: MapGrid }) {
+  const values = new Map(data.entries.filter((e) => e.grid === grid.id).map((e) => [e.studentId, e.values]));
+  const columns = grid.columns ?? [];
+  return (
+    <table>
+      <thead><tr><NameHead />{columns.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
+      <Rows students={data.students} columns={columns.length} cells={(s) => columns.map((c) => <td key={c.key} className="print-text">{values.get(s.id)?.[c.key]}</td>)} />
+    </table>
   );
 }
 

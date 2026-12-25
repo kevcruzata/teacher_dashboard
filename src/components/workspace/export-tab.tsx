@@ -10,6 +10,7 @@ import { gradeName } from "@/src/lib/plan";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Badge, Button, Field, Heading, SavedInput, SelectField } from "../ui";
 import { MapStatus } from "./map-status";
+import { notesHref } from "./notes";
 import { PrintSection } from "./print-sheets";
 import type { TabProps } from "./workspace";
 
@@ -32,7 +33,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
     learners: { label: "Open Learners", go: () => openTab("learners") },
     records: { label: scored ? "Open Gradebook" : "Open Ratings", go: () => openTab(scored ? "gradebook" : "ratings") },
     attendance: { label: "Open Attendance", go: () => openTab("attendance") },
-    card: { label: "Open Report card", go: () => openTab("card") },
+    notes: { label: "Open notes", go: () => window.history.replaceState(null, "", notesHref(cls.id)) },
   };
 
   async function exportOfficial() {
@@ -94,6 +95,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           ) : job?.ok ? (
             <>
               <p>Saved to your downloads. Open it in Excel to see the computed grades. Rows without a learner are hidden. If someone joins later, export again.</p>
+              {cls.gradeLevel === 1 && <p className="mt-1">For each learner’s SF9 or PACE, choose the name on that sheet, then print it from Excel.</p>}
               {job.warnings.map((w) => <p key={w} className="mt-1 text-sm text-muted">{w}</p>)}
             </>
           ) : job ? (

@@ -40,7 +40,7 @@ export interface ClassRecord {
   teacher: string; // the adviser for Kinder and Grade 1
   shs?: ShsSubject;
   details: SchoolDetails;
-  /** Grade 1 only: class days per month and report card headings, by field id in the template map. */
+  /** Grade 1 only: class days per month, by field id in the template map. */
   extras?: Record<string, string | number>;
   isDemo?: boolean;
   createdAt: string;

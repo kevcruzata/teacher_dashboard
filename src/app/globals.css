@@ -633,6 +633,12 @@ button, a.pressable {
   white-space: nowrap;
 }
 
+.print-sheet .print-text {
+  width: 40%;
+  text-align: left;
+  white-space: pre-line;
+}
+
 .print-sheet tbody th[scope="row"] {
   font-weight: 500;
 }

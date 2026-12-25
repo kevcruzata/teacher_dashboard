@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { memo, useRef, useState, type KeyboardEvent } from "react";
 import { setEntries, setEntry } from "@/src/lib/actions";
 import type { Student, Term } from "@/src/lib/db";
@@ -13,12 +14,15 @@ import { SEX_GROUPS, nameCell } from "./gradebook";
 import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
+import { Notes, notesHref } from "./notes";
 import { NoLearners, type TabProps } from "./workspace";
 
 const itemName = (c: EntryColumn) => `${c.item}${c.skill ? ` ${c.skill}` : ""}`;
 
 /** Item-by-item ratings for Kinder and Grade 1. Click to select, click again to step through, or type the first letter. */
-export function Ratings({ data, metrics, openTab }: TabProps) {
+export function Ratings(props: TabProps) {
+  const { data, metrics, openTab } = props;
+  const showNotes = useSearchParams().get("view") === "notes";
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
   const [term, setTerm] = useState<Term>(1);
   const [chosenArea, setArea] = useState<string | null>(null);
@@ -76,9 +80,19 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
     setUndo(null);
   };
 
+  // The Grade 1 file also asks for two notes per learner and term.
+  const view = map.grids.some((g) => g.kind === "text") && (
+    <Segmented
+      label="View" options={[{ value: "ratings", label: "Ratings" }, { value: "notes", label: "Notes to parents" }]} value={showNotes ? "notes" : "ratings"}
+      onChange={(v) => (v === "notes" ? window.history.replaceState(null, "", notesHref(data.cls.id)) : openTab("ratings"))}
+    />
+  );
+  if (view && showNotes) return <Notes {...props} map={map} view={view} term={term} onTerm={(t) => { setTerm(t); reset(); }} />;
+
   return (
     <div>
       <div className="mb-5 flex flex-wrap items-end gap-x-5 gap-y-4">
+        {view}
         <Segmented
           label="Term" options={metrics.plan.terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term}
           onChange={(t) => { setTerm(t); reset(); }}

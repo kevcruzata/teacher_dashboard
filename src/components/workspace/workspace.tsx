@@ -20,7 +20,6 @@ import { LearnerProfile } from "./learner-profile";
 import { Learners, useRoomForPanel } from "./learners";
 import { Overview } from "./overview";
 import { Ratings } from "./ratings";
-import { ReportCard } from "./report-card";
 import { Statistics } from "./statistics";
 
 const TAB_LABELS = {
@@ -28,10 +27,9 @@ const TAB_LABELS = {
   gradebook: "Gradebook",
   statistics: "Statistics",
   ratings: "Ratings",
-  card: "Report card",
   attendance: "Attendance",
   learners: "Learners",
-  export: "Export and print",
+  export: "Export and Print",
 };
 export type TabId = keyof typeof TAB_LABELS;
 export interface TabProps {
@@ -44,9 +42,7 @@ export interface TabProps {
 const tabsFor = (level: number): TabId[] =>
   level > 1
     ? ["overview", "gradebook", "statistics", "attendance", "learners", "export"]
-    : level === 1
-      ? ["overview", "ratings", "card", "attendance", "learners", "export"]
-      : ["overview", "ratings", "attendance", "learners", "export"];
+    : ["overview", "ratings", "attendance", "learners", "export"];
 
 export function Workspace() {
   const { id } = useParams<{ id: string }>();
@@ -168,7 +164,6 @@ export function Workspace() {
         {tab === "gradebook" && <Gradebook {...props} />}
         {tab === "statistics" && <Statistics {...props} />}
         {tab === "ratings" && <Ratings {...props} />}
-        {tab === "card" && <ReportCard {...props} />}
         {tab === "attendance" && <Attendance {...props} />}
         {learner && !beside && <LearnerProfile key={learner.student.id} summary={learner} {...props} />}
         {tab === "learners" && (beside || !learner) && <Learners {...props} summary={learner || undefined} />}

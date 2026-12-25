@@ -2,7 +2,9 @@
 
 Cell positions come from public/templates/maps/<template>.json; none are written here.
 Values are patched straight into the sheet XML, so logos, dropdowns and formulas stay
-exactly as they are in the template. Uses the standard library only.
+exactly as they are in the template. The only formatting changed is horizontal alignment:
+scores, ratings and attendance are centered, and Input Data entries are left-aligned.
+Uses the standard library only.
 
     python3 scripts/update_ecr.py payload.json output.xlsx
 
@@ -345,6 +347,75 @@ class Filler:
                     self.put(grid["sheet"], f"{columns[name]['col']}{row}", value)
 
 
+# --- Alignment ----------------------------------------------------------------
+
+
+def input_alignment(template_map):
+    """Return {sheet: {cell: 'left' or 'center'}} for every input cell, filled or not."""
+    alignment = {}
+    roster = template_map["roster"]
+    for field in template_map["fields"]:
+        if field["sheet"] == roster["sheet"]:
+            alignment.setdefault(field["sheet"], {})[field["cell"]] = "left"
+    for row in range(roster["rows"]["startRow"], roster["rows"]["endRow"] + 1):
+        for sex in ("male", "female"):
+            for column in roster[sex].values():
+                alignment[roster["sheet"]][f"{column}{row}"] = "left"
+
+    for grid in template_map["grids"]:
+        if grid["kind"] == "text":
+            continue
+        cells = alignment.setdefault(grid["sheet"], {})
+        for column in [c for part in grid.get("components", [grid]) for c in part["columns"]]:
+            if "hpsCell" in column:
+                cells[column["hpsCell"]] = "center"
+            for rows in grid["learnerRows"].values():
+                for row in range(rows["startRow"], rows["endRow"] + 1):
+                    cells[f"{column['col']}{row}"] = "center"
+    return alignment
+
+
+class Styles:
+    """Adds aligned copies of existing cell styles to styles.xml."""
+
+    def __init__(self, xml):
+        self.xml = xml
+        self.section = re.search(r"<cellXfs\b[^>]*>(.*?)</cellXfs>", xml, re.S)
+        self.formats = re.findall(r"<xf\b[^>]*?/>|<xf\b[^>]*>.*?</xf>", self.section[1], re.S)
+        self.copies = {}
+
+    def aligned(self, style, horizontal):
+        """Return the index of a style like 'style', but with this horizontal alignment."""
+        key = (style, horizontal)
+        if key not in self.copies:
+            new = self.align(self.formats[style], horizontal)
+            if new == self.formats[style]:
+                self.copies[key] = style
+            else:
+                self.copies[key] = len(self.formats)
+                self.formats.append(new)
+        return self.copies[key]
+
+    @staticmethod
+    def align(xf, horizontal):
+        old = re.search(r"<alignment\b([^>]*?)/>", xf)
+        attributes = old[1] if old else ""
+        if f'horizontal="{horizontal}"' in attributes:
+            return xf
+        attributes = re.sub(r'\s(?:horizontal|indent)="[^"]*"', "", attributes)
+        alignment = f'<alignment horizontal="{horizontal}"{attributes}/>'
+        opening = re.match(r"<xf\b[^>]*>", xf)[0]
+        body = "" if opening.endswith("/>") else xf[len(opening) : -len("</xf>")]
+        attributes = re.sub(r'\sapplyAlignment="[^"]*"', "", opening[3:].rstrip("/>"))
+        body = body.replace(old[0], alignment) if old else alignment + body
+        return f'<xf{attributes} applyAlignment="1">{body}</xf>'
+
+    def to_xml(self):
+        start, end = self.section.span()
+        section = f'<cellXfs count="{len(self.formats)}">{"".join(self.formats)}</cellXfs>'
+        return self.xml[:start] + section + self.xml[end:]
+
+
 # --- Cells to workbook --------------------------------------------------------
 
 
@@ -356,30 +427,39 @@ def column_number(cell):
 
 
 def cell_xml(cell, value, style):
+    if value is None:
+        return f'<c r="{cell}"{style}/>'
     if isinstance(value, (int, float)):
         return f'<c r="{cell}"{style}><v>{value}</v></c>'
     text = escape(CONTROL_CHARS.sub("", str(value)))
     return f'<c r="{cell}"{style} t="inlineStr"><is><t xml:space="preserve">{text}</t></is></c>'
 
 
-def patch_sheet(xml, values, sheet):
-    """Write values into a sheet's XML, keeping each cell's style."""
+def patch_sheet(xml, values, alignment, styles, sheet):
+    """Write values into a sheet's XML and align its input cells. Other formatting is kept."""
     by_row = {}
-    for cell, value in values.items():
-        by_row.setdefault(int(re.search(r"\d+", cell)[0]), {})[cell] = value
+    for cell in {**alignment, **values}:
+        by_row.setdefault(int(re.search(r"\d+", cell)[0]), []).append(cell)
 
     def patch_row(match):
         row_xml = match[0]
-        row_values = by_row.pop(int(re.search(r'\br="(\d+)"', row_xml)[1]), None)
-        if not row_values:
+        row_cells = by_row.pop(int(re.search(r'\br="(\d+)"', row_xml)[1]), None)
+        if not row_cells:
             return row_xml
         cells = {re.search(r'\br="([A-Z]+\d+)"', c)[1]: c for c in CELL.findall(row_xml)}
-        for cell, value in row_values.items():
-            old = cells.get(cell, "<c>")
+        for cell in row_cells:
+            old = cells.get(cell, "<c/>")
             if "<f" in old:
                 raise RuntimeError(f"{sheet}!{cell} holds a formula. The template map is wrong.")
-            style = re.search(r'\ss="\d+"', old.split(">")[0])
-            cells[cell] = cell_xml(cell, value, style[0] if style else "")
+            style = re.search(r'\ss="(\d+)"', old.split(">")[0])
+            style = int(style[1]) if style else 0
+            if cell in alignment:
+                style = styles.aligned(style, alignment[cell])
+            if cell in values or not re.search(r"<v>|<is>", old):
+                cells[cell] = cell_xml(cell, values.get(cell), f' s="{style}"')
+            else:  # keep what the template already has here
+                opening = re.sub(r'\ss="\d+"', "", old.split(">")[0])
+                cells[cell] = f'{opening} s="{style}">' + old.split(">", 1)[1]
         opening = re.match(r"<row\b[^>]*>", row_xml)[0]
         if opening.endswith("/>"):
             opening = opening[:-2] + ">"
@@ -418,16 +498,21 @@ def fill(template_bytes, template_map, payload):
     """Return (xlsx bytes, report). Raises PayloadError if anything in the payload is wrong."""
     filler = Filler(template_map, payload)
     cells = filler.run()
+    alignment = input_alignment(template_map)
     output = io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(template_bytes)) as source, zipfile.ZipFile(output, "w") as target:
         sheets = {path: name for name, path in sheet_paths(source).items()}
+        styles = Styles(source.read("xl/styles.xml").decode("utf-8"))
+        patched = {}
+        for path, name in sheets.items():
+            if name in cells or name in alignment:
+                xml = source.read(path).decode("utf-8")
+                patched[path] = patch_sheet(xml, cells.get(name, {}), alignment.get(name, {}), styles, name)
+        patched["xl/styles.xml"] = styles.to_xml()
+        patched["xl/workbook.xml"] = recalculate_on_open(source.read("xl/workbook.xml").decode("utf-8"))
         for item in source.infolist():
-            data = source.read(item.filename)
-            name = sheets.get(item.filename)
-            if name in cells:
-                data = patch_sheet(data.decode("utf-8"), cells[name], name).encode("utf-8")
-            elif item.filename == "xl/workbook.xml":
-                data = recalculate_on_open(data.decode("utf-8")).encode("utf-8")
+            xml = patched.get(item.filename)
+            data = source.read(item.filename) if xml is None else xml.encode("utf-8")
             target.writestr(item, data, zipfile.ZIP_DEFLATED)
     canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
     report = {

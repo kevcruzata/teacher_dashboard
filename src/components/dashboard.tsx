@@ -19,7 +19,7 @@ import { ClassFormDialog } from "./class-form-dialog";
 import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
 import { InfoTip } from "./info-tip";
-import { Badge, Button, IconButton, Loading, trashTone } from "./ui";
+import { Badge, Button, Count, IconButton, Loading, trashTone } from "./ui";
 import { Legend, ratingItems, swatch } from "./workspace/key";
 
 /** One grid for the header and every row. The last column holds the row's buttons. */
@@ -38,12 +38,6 @@ export function Dashboard() {
   const [trashed, setTrashed] = useState<{ ids: string[]; text: string } | null>(null);
   const [moved, setMoved] = useState("");
   const [sample, setSample] = useState<"idle" | "loading" | "failed">("idle");
-
-  const handleProps = useDragOrder(shown.map((c) => c.cls.id), async (from, to) => {
-    const { cls } = shown[from];
-    await moveClass(cls.id, to < from ? "before" : "after", shown[to].cls.id);
-    setMoved(`${cls.subject}, ${cls.section} is now number ${to + 1} of ${shown.length}.`);
-  });
 
   async function toTrash(list: ClassRecord[]) {
     const ids = list.map((c) => c.id);
@@ -100,7 +94,7 @@ export function Dashboard() {
             <div className="flex items-center gap-1">
               <h1 className="text-3xl font-extrabold">{levelName ? `${levelName} classes` : "Your classes"}</h1>
               <InfoTip about="Your classes">
-                Choose a class to open it. Drag the dots to change the order. A class you move to the trash can be restored.
+                Choose a class to open it. Drag the dots to change the order within a school level. A class you move to the trash can be restored.
               </InfoTip>
             </div>
             {addButton}
@@ -110,40 +104,13 @@ export function Dashboard() {
               No {levelName?.toLowerCase()} classes yet. Add one, or choose another school level to see the rest.
             </p>
           )}
-          <div className={shown.length ? "overflow-hidden rounded-lg border border-line bg-surface shadow-card" : "hidden"}>
-          <div
-            aria-hidden
-            className="hidden bg-shade font-semibold xl:flex"
-          >
-            <div className={`grid flex-1 px-5 py-2.5 ${COLUMNS}`}>
-              <span>Class</span><span>Grades so far</span><span>Average</span><span>Attendance</span><span>Needs attention</span>
-            </div>
-            <span className="w-38 py-2.5 text-center">Manage</span>
-          </div>
-          <ul className="divide-y divide-line">
-            {shown.map(({ cls, metrics }, i) => {
-              const name = `${cls.subject}, ${cls.section}`;
-              return (
-                <li key={cls.id} data-row className="drag-row trace-row bg-surface xl:flex">
-                  <ClassRow cls={cls} metrics={metrics} />
-                  <div className="flex shrink-0 gap-1 px-2 pb-3 xl:w-38 xl:items-center xl:justify-center xl:gap-0 xl:border-l xl:border-line xl:px-0 xl:py-2">
-                    <IconButton
-                      label={`Move ${name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder"
-                      className="cursor-grab! touch-none active:cursor-grabbing!" {...handleProps(i, cls.id)}
-                    >
-                      <GripVertical aria-hidden className="size-5" />
-                    </IconButton>
-                    <IconButton label={`Edit ${name}`} text="Edit" onClick={() => setDialog(cls)}>
-                      <Pencil aria-hidden className="size-4" />
-                    </IconButton>
-                    <IconButton label={`Move ${name} to trash`} text="Move to trash" className={trashTone} onClick={() => toTrash([cls])}>
-                      <Trash2 aria-hidden className="size-4" />
-                    </IconButton>
-                  </div>
-                </li>
+          <div className="space-y-6">
+            {SCHOOL_LEVELS.map((l) => {
+              const rows = shown.filter((c) => levelOf(c.cls.gradeLevel).id === l.id);
+              return rows.length > 0 && (
+                <LevelGroup key={l.id} label={l.label} classes={rows} onEdit={setDialog} onTrash={(cls) => toTrash([cls])} onMoved={setMoved} />
               );
             })}
-          </ul>
           </div>
           <Legend
             id="classes" className="mt-4"
@@ -216,6 +183,59 @@ export function Dashboard() {
   );
 }
 
+/** The classes of one school level. They are put in order among themselves. */
+function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
+  label: string;
+  classes: { cls: ClassRecord; metrics: ClassMetrics }[];
+  onEdit: (cls: ClassRecord) => void;
+  onTrash: (cls: ClassRecord) => void;
+  onMoved: (text: string) => void;
+}) {
+  const handleProps = useDragOrder(classes.map((c) => c.cls.id), async (from, to) => {
+    const { cls } = classes[from];
+    await moveClass(cls.id, to < from ? "before" : "after", classes[to].cls.id);
+    onMoved(`${cls.subject}, ${cls.section} is now number ${to + 1} of ${classes.length} in ${label}.`);
+  });
+
+  return (
+    <section aria-label={label} className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
+      <div className="bg-shade font-semibold xl:flex">
+        <div className={`px-4 py-2.5 xl:grid xl:flex-1 xl:items-center xl:px-5 ${COLUMNS}`}>
+          <h2 className="flex items-center gap-2.5 text-lg font-bold">
+            {label} <Count n={classes.length} /><span className="sr-only">{classes.length === 1 ? "class" : "classes"}</span>
+          </h2>
+          {["Grades so far", "Average", "Attendance", "Needs attention"].map((name) => <span key={name} aria-hidden className="hidden xl:block">{name}</span>)}
+        </div>
+        <span aria-hidden className="hidden w-38 self-center text-center xl:block">Manage</span>
+      </div>
+      <ul className="divide-y divide-line">
+        {classes.map(({ cls, metrics }, i) => {
+          const name = `${cls.subject}, ${cls.section}`;
+          return (
+            <li key={cls.id} data-row className="drag-row trace-row bg-surface xl:flex">
+              <ClassRow cls={cls} metrics={metrics} />
+              <div className="flex shrink-0 gap-1 px-2 pb-3 xl:w-38 xl:items-center xl:justify-center xl:gap-0 xl:border-l xl:border-line xl:px-0 xl:py-2">
+                <IconButton
+                  label={`Move ${name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder"
+                  className="cursor-grab! touch-none active:cursor-grabbing!" {...handleProps(i, cls.id)}
+                >
+                  <GripVertical aria-hidden className="size-5" />
+                </IconButton>
+                <IconButton label={`Edit ${name}`} text="Edit" onClick={() => onEdit(cls)}>
+                  <Pencil aria-hidden className="size-4" />
+                </IconButton>
+                <IconButton label={`Move ${name} to trash`} text="Move to trash" className={trashTone} onClick={() => onTrash(cls)}>
+                  <Trash2 aria-hidden className="size-4" />
+                </IconButton>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics }) {
   const flagged = metrics.needsAttention.length;
   const rated = metrics.plan.kind === "ratings";
@@ -225,10 +245,10 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
       className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 xl:px-5 ${COLUMNS}`}
     >
       <div className="col-span-2 min-w-0 xl:col-span-1">
-        <h2 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">
+        <h3 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">
           <span className="min-w-0 break-words">{cls.subject}</span>
           {cls.isDemo && <Badge tone="neutral">Demo</Badge>}
-        </h2>
+        </h3>
         <p className="mt-0.5 text-muted">
           {gradeName(cls.gradeLevel)}, {cls.section}
           <span className="block text-sm">

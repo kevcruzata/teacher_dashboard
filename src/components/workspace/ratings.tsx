@@ -7,10 +7,10 @@ import { plural } from "@/src/lib/format";
 import { ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Button, Heading, Segmented, SelectField } from "../ui";
+import { Button, Count, Heading, Segmented, SelectField } from "../ui";
 import { useCross } from "./cross";
 import { SEX_GROUPS, nameCell } from "./gradebook";
-import { RatingKey } from "./key";
+import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
 import { NoLearners, type TabProps } from "./workspace";
@@ -135,12 +135,11 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
         </div>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+      <div className="mb-4">
         <Heading
           flush title={`${done} of ${all} rated here`}
           note={`Click a cell to select it, then click again to step through ${section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.`}
         />
-        <RatingKey options={section.options} />
       </div>
 
       <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
@@ -173,7 +172,7 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
               const rows = data.students.map((student, row) => ({ student, row })).filter(({ student }) => student.sex === sex);
               return rows.length === 0 ? null : [
                 <tr key={sex}>
-                  <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>{label} ({rows.length})</th>
+                  <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>{label} <Count n={rows.length} /></th>
                   <td colSpan={columns.length} className={`border-b border-rule ${tone}`} />
                 </tr>,
                 ...rows.map(({ student, row }) => (
@@ -188,6 +187,7 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
           </tbody>
         </table>
       </div>
+      <Legend id="ratings" className="mt-4" items={ratingItems(section.options)} />
     </div>
   );
 }

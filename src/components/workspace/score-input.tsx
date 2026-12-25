@@ -40,7 +40,8 @@ export function ScoreInput({
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
-  const arriving = useRef(false);
+  /** Just clicked or reached: the whole cell is highlighted, and typing replaces what is in it. */
+  const [fresh, setFresh] = useState(false);
   const before = useRef(value);
   const id = useId();
 
@@ -71,20 +72,28 @@ export function ScoreInput({
         onFocus={(event) => {
           before.current = value;
           setFocused(true);
+          setFresh(true);
           event.target.select();
         }}
-        onBlur={() => setFocused(false)}
-        onPointerDown={(event) => {
-          arriving.current = document.activeElement !== event.currentTarget;
+        onBlur={() => {
+          setFocused(false);
+          setFresh(false);
         }}
         onClick={(event) => {
-          // Letting go of the mouse drops the selection made on focus. A second click places the cursor.
-          if (arriving.current) event.currentTarget.select();
+          // The browser moves the cursor after this event, which would drop the mark. The left and right keys place the cursor.
+          const input = event.currentTarget;
+          setFresh(true);
+          setTimeout(() => document.activeElement === input && input.select());
         }}
-        onKeyDown={moveInColumn}
+        onKeyDown={(event) => {
+          if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) setFresh(false);
+          moveInColumn(event);
+        }}
+        data-fresh={fresh || undefined}
         onChange={(event) => {
           const text = event.target.value;
           setDraft(text);
+          setFresh(false);
           onSave(warn(text) ? before.current : parse(text));
         }}
         className={`block h-11 w-full min-w-14 scroll-mb-20 scroll-ml-40 bg-transparent text-center text-base tabular-nums sm:scroll-mx-64 focus-visible:outline-none disabled:cursor-not-allowed ${

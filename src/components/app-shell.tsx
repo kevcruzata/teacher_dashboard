@@ -3,24 +3,26 @@
 import { PanelLeftClose, Plus } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { addClass } from "@/src/lib/actions";
 import { gradeName, levelOf } from "@/src/lib/plan";
 import { useClassList } from "@/src/lib/use-class-data";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
+import { HoverLabel } from "./hover-label";
 import { HoverTrace } from "./hover-trace";
 import { LevelSelect } from "./level-select";
 import { APP_NAME, LogoMark } from "./logo";
 import { LiquidMark } from "./liquid";
 import { Ripple } from "./ripple";
 import { SettingsDialog } from "./settings-dialog";
-import { boardButton, showSidebar, Toolbar } from "./toolbar";
+import { boardButton, showSidebar, SidebarTools, Toolbar, type NoteState } from "./toolbar";
 
-/** The chalkboard sidebar is for wide screens and can be hidden. The toolbar is always there. */
+/** The chalkboard sidebar is for wide screens. When it is hidden, or there is no room for it, the toolbar has the same controls. */
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [dialog, setDialog] = useState<"settings" | "add" | null>(null);
+  const noteState: NoteState = useState<NoteState[0]>(null);
   const add = () => setDialog("add");
 
   return (
@@ -31,29 +33,31 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <aside aria-label="Sidebar" className="on-board sticky top-0 hidden h-dvh flex-col bg-board text-board-ink board:flex">
+      <aside aria-label="Sidebar" className="shell-board on-board sticky top-0 z-30 hidden h-dvh flex-col bg-board text-board-ink board:flex">
         <div className="flex h-20 shrink-0 items-center justify-between pl-5 pr-2">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
             <LogoMark />
             <span translate="no" className="whitespace-nowrap text-xl font-extrabold tracking-tight">{APP_NAME}</span>
             <span className="sr-only">, all classes</span>
           </Link>
-          <button id="hide-sidebar" type="button" aria-label="Hide sidebar" title="Hide sidebar" onClick={() => showSidebar(false)} className={boardButton}>
+          <button id="hide-sidebar" type="button" aria-label="Hide sidebar" data-label="Hide sidebar" onClick={() => showSidebar(false)} className={boardButton}>
             <PanelLeftClose aria-hidden className="size-5" />
           </button>
         </div>
         <Suspense>
           <ClassNav onAdd={add} />
+          <SidebarTools onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
       </aside>
-      <div className="min-w-0">
-        <Suspense fallback={<div className="h-28 bg-board lg:h-16" />}>
-          <Toolbar onAdd={add} onSettings={() => setDialog("settings")} />
+      <div className="shell-page min-w-0">
+        <Suspense fallback={<div className="h-28 bg-board lg:h-16 board:hidden" />}>
+          <Toolbar onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
         <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] lg:max-w-[110rem] board:max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 board:pt-8">
           {children}
         </main>
       </div>
+      <HoverLabel />
       <HoverTrace />
       <Ripple />
       {dialog === "settings" && <SettingsDialog onClose={() => setDialog(null)} />}
@@ -75,6 +79,17 @@ function ClassNav({ onAdd }: { onAdd: () => void }) {
   const pathname = usePathname();
   const [level] = useSchoolLevel();
   const classes = useClassList()?.filter((c) => !level || levelOf(c.gradeLevel).id === level);
+  // Keep the open class in view when the list is longer than the sidebar.
+  const list = useRef<HTMLUListElement>(null);
+  const ready = !!classes;
+  useEffect(() => {
+    const box = list.current;
+    const open = box?.querySelector<HTMLElement>("[aria-current=page]");
+    if (!box || !open) return;
+    const [outer, inner] = [box.getBoundingClientRect(), open.getBoundingClientRect()];
+    if (inner.top < outer.top) box.scrollTop -= outer.top - inner.top + 8;
+    else if (inner.bottom > outer.bottom) box.scrollTop += inner.bottom - outer.bottom + 8;
+  }, [pathname, ready]);
   const link = (active: boolean) =>
     `block rounded-md px-3 py-2 transition-colors duration-150 ${active ? "bg-board-raised text-board-ink" : "text-board-muted hover:bg-board-raised hover:text-board-ink"}`;
 
@@ -93,7 +108,7 @@ function ClassNav({ onAdd }: { onAdd: () => void }) {
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${link(pathname === "/")} flex min-h-11 items-center font-semibold`}>
         All classes
       </Link>
-      <ul className="relative mt-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain border-t border-board-line p-0.5 pt-2">
+      <ul ref={list} className="relative mt-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain border-t border-board-line p-0.5 pt-2">
         <LiquidMark as="li" active="[aria-current=page]" watch={`${pathname}:${classes?.map((c) => c.id)}`} className="rounded-md bg-board-raised" />
         {classes?.map((c) => {
           const active = pathname === `/class/${c.id}`;

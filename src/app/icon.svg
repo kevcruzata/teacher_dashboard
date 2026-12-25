@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
   <title>Track N Teach</title>
-  <rect width="32" height="32" rx="8" fill="#fff"/>
-  <path d="M8 8.8h16" stroke="#0038A8" stroke-width="4.8"/>
-  <path d="M7.4 16.4h5M7.4 23.4h5" stroke="#FCD116" stroke-width="3.4"/>
-  <path d="m17 20 3.2 3.4 5-7" stroke="#CE1126" stroke-width="3.9"/>
+  <style>
+    .b { stroke: #0038a8 } .r { stroke: #ce1126 } .w { stroke: #355e3b } .y { stroke: #e0a100 }
+    @media (prefers-color-scheme: dark) { .b { stroke: #8ab4ff } .r { stroke: #ff8a80 } .w { stroke: #fff } .y { stroke: #fcd116 } }
+  </style>
+  <path class="b" stroke-width="3.2" d="M3.2 14.2a13 13 0 0 1 25.6 0"/>
+  <path class="r" stroke-width="3.2" d="M28.8 17.8a13 13 0 0 1-25.6 0"/>
+  <path class="w" d="M10.2 12h11.6M10.2 18.6h3.2"/>
+  <path class="y" d="m16.4 18.8 2.6 2.8 4.4-5.2"/>
 </svg>

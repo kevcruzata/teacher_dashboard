@@ -126,8 +126,8 @@
 
 @theme inline {
   --color-flag-white: #ffffff;
-  --color-flag-blue: #0038a8;
-  --color-flag-red: #ce1126;
+  --color-mark-blue: #8ab4ff;
+  --color-mark-red: #ff8a80;
   --color-flag-yellow: #fcd116;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -270,6 +270,18 @@
     font-weight: 700;
   }
 
+  /* A cell that was just clicked: all of it is marked, like in a spreadsheet, until typing starts. */
+  [data-cross] :is(tbody, thead) input[data-fresh]:focus {
+    background-color: var(--accent) !important;
+    color: var(--on-accent) !important;
+    caret-color: var(--on-accent);
+  }
+
+  [data-cross] input[data-fresh]::selection {
+    background-color: var(--on-accent);
+    color: var(--accent);
+  }
+
   /* The row under the mouse, and in grading tables the column too. A layer over the cell's own color, so column colors stay readable. */
   @media (hover: hover) {
     tbody tr:hover > :is(td, th[scope="row"]),
@@ -299,9 +311,13 @@
   }
 }
 
-/* The page tucks under the green frame with a rounded corner, which stays put while it scrolls. */
-.board-corner {
-  background: radial-gradient(circle at 100% 100%, transparent 1.21875rem, var(--board) 1.25rem);
+/* The page's shadow on the tabs, so they look tucked under it. */
+.tab-shadow {
+  position: absolute;
+  inset: auto 0 2px;
+  height: 0.625rem;
+  background: linear-gradient(to top, var(--shade-far), var(--shade-near) 45%, transparent);
+  pointer-events: none;
 }
 
 /* Liquid motion. The shapes are in src/lib/liquid.ts. */
@@ -397,7 +413,7 @@ button, a.pressable {
   background: var(--line-strong);
 }
 
-.info-tip {
+.info-tip, .hover-label:popover-open {
   animation: dialog-in 160ms ease-out;
 }
 
@@ -437,6 +453,35 @@ button, a.pressable {
   &::view-transition-old(root), &::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
+  }
+}
+
+/* The sidebar: its liquid edge is drawn by 'slideSidebar', and the page moves along with it. */
+[data-siding] {
+  & .shell-board { view-transition-name: board; }
+  & .shell-page { view-transition-name: page; }
+  & .shell-bar { view-transition-name: bar; }
+
+  &::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.333, 0, 0.667, 1); /* the same curve as the edge */
+  }
+
+  &::view-transition-old(*), &::view-transition-new(*) {
+    animation-duration: 260ms;
+    width: auto;
+    height: auto;
+  }
+
+  &::view-transition-old(root), &::view-transition-new(root),
+  &::view-transition-old(board), &::view-transition-new(board),
+  &::view-transition-old(page), &::view-transition-new(page) {
+    animation: none;
+  }
+
+  /* Only the new layout moves. Fading between the two would show every word twice. */
+  &::view-transition-old(page) {
+    display: none;
   }
 }
 

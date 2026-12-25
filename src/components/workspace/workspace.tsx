@@ -17,7 +17,7 @@ import { Attendance } from "./attendance";
 import { ExportTab } from "./export-tab";
 import { Gradebook } from "./gradebook";
 import { LearnerProfile } from "./learner-profile";
-import { Learners } from "./learners";
+import { Learners, useRoomForPanel } from "./learners";
 import { Overview } from "./overview";
 import { Ratings } from "./ratings";
 import { ReportCard } from "./report-card";
@@ -54,6 +54,7 @@ export function Workspace() {
   const params = useSearchParams();
   const requested = params.get("tab");
   const { data, metrics } = useClassData(id);
+  const beside = useRoomForPanel();
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
 
   const title = data ? `${data.cls.subject}, ${data.cls.section} | ${APP_NAME}` : null;
@@ -123,40 +124,43 @@ export function Workspace() {
           </p>
         </div>
         <div className="flex">
-          <IconButton label="Edit class" onClick={() => setDialog("edit")}>
+          <IconButton label="Edit class" text="Edit class" onClick={() => setDialog("edit")}>
             <Pencil aria-hidden className="size-5" />
           </IconButton>
-          <IconButton label="Move class to trash" className={trashTone} onClick={() => setDialog("delete")}>
+          <IconButton label="Move class to trash" text="Move to trash" className={trashTone} onClick={() => setDialog("delete")}>
             <Trash2 aria-hidden className="size-5" />
           </IconButton>
         </div>
       </div>
 
-      <div
-        ref={tabStrip}
-        role="tablist"
-        aria-label="Class sections"
-        onKeyDown={onTabKey}
-        className="relative -mx-4 mb-8 mt-5 flex overflow-x-auto border-b-2 border-accent px-4 sm:mx-0 sm:gap-1 sm:px-0"
-      >
-        <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
-        {tabs.map((t) => (
-          <button
-            key={t}
-            id={`tab-${t}`}
-            type="button"
-            role="tab"
-            aria-selected={t === tab}
-            aria-controls="tab-panel"
-            tabIndex={t === tab ? 0 : -1}
-            onClick={() => openTab(t)}
-            className={`relative min-h-12 whitespace-nowrap px-4 font-semibold focus-visible:-outline-offset-2 ${
-              t === tab ? "rounded-t-md text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
-            }`}
-          >
-            {TAB_LABELS[t]}
-          </button>
-        ))}
+      <div className="relative -mx-4 mb-8 mt-5 sm:mx-0">
+        <div
+          ref={tabStrip}
+          role="tablist"
+          aria-label="Class sections"
+          onKeyDown={onTabKey}
+          className="relative flex overflow-x-auto border-b-2 border-accent px-4 sm:gap-1 sm:px-0"
+        >
+          <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
+          {tabs.map((t) => (
+            <button
+              key={t}
+              id={`tab-${t}`}
+              type="button"
+              role="tab"
+              aria-selected={t === tab}
+              aria-controls="tab-panel"
+              tabIndex={t === tab ? 0 : -1}
+              onClick={() => openTab(t)}
+              className={`relative min-h-12 whitespace-nowrap px-4 font-semibold focus-visible:-outline-offset-2 ${
+                t === tab ? "rounded-t-md text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
+              }`}
+            >
+              {TAB_LABELS[t]}
+            </button>
+          ))}
+        </div>
+        <span aria-hidden className="tab-shadow" />
       </div>
 
       <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
@@ -166,8 +170,8 @@ export function Workspace() {
         {tab === "ratings" && <Ratings {...props} />}
         {tab === "card" && <ReportCard {...props} />}
         {tab === "attendance" && <Attendance {...props} />}
-        {learner && <LearnerProfile key={learner.student.id} summary={learner} {...props} />}
-        {tab === "learners" && !learner && <Learners data={data} plan={metrics.plan} />}
+        {learner && !beside && <LearnerProfile key={learner.student.id} summary={learner} {...props} />}
+        {tab === "learners" && (beside || !learner) && <Learners {...props} summary={learner || undefined} />}
         {tab === "export" && <ExportTab {...props} />}
       </div>
 

@@ -4,13 +4,13 @@ import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 import type { Term } from "@/src/lib/db";
 import { plural } from "@/src/lib/format";
-import { ABSENCE_LIMIT } from "@/src/lib/metrics";
+import { ABSENCE_LIMIT, priorityOf, type StudentSummary } from "@/src/lib/metrics";
 import { describeCommon, ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { GradeLine } from "../grade-line";
-import { Badge, Card, Empty, Heading, Kpi, Segmented } from "../ui";
-import { RatingKey } from "./key";
+import { Badge, Button, Card, Count, Empty, Heading, Kpi, Segmented } from "../ui";
+import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
 import { NoLearners, type TabProps } from "./workspace";
@@ -45,6 +45,8 @@ export function Overview(props: TabProps) {
         {facts.map((f, i) => <Kpi key={f.label} main={i === 0} {...f} />)}
       </dl>
 
+      <Attention list={needsAttention} scored={scored} />
+
       {scored ? (
         <Card>
           <Heading title="Where every learner stands" note="One dot per learner, by average grade so far. Choose a level to see names." />
@@ -58,26 +60,7 @@ export function Overview(props: TabProps) {
         <RatingSummary {...props} />
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <Card>
-          <Heading title="Needs attention" note={`${scored ? "A grade below 75, or " : ""}${ABSENCE_LIMIT} or more absences`} />
-          {needsAttention.length === 0 ? (
-            <Empty>No learners are flagged right now.</Empty>
-          ) : (
-            <ul className="divide-y divide-line border-t border-line">
-              {needsAttention.map((s) => (
-                <li key={s.student.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                  <LearnerLink student={s.student} className="font-semibold" />
-                  <span className="flex flex-wrap gap-1.5">
-                    {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
-                    {s.isOftenAbsent && <Badge tone="amber">{plural(s.absences, "absence")}</Badge>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-
+      <div className={`grid gap-6 ${scored ? "xl:grid-cols-2" : ""}`}>
         <Card>
           <Heading title="Attendance by day" note={trend.length > 20 ? "Last 20 recorded days" : "Learners on each recorded day"} />
           {trend.length === 0 ? (
@@ -88,25 +71,79 @@ export function Overview(props: TabProps) {
             </Chart>
           )}
         </Card>
-      </div>
 
-      {scored && (
-        <Card>
-          <Heading title="Which part is harder" note="Average percentage score for each component, by term" />
-          {componentAverages.every((c) => c.terms.every((t) => t === null)) ? (
-            <Empty>Enter scores to compare the components.</Empty>
-          ) : (
-            <Chart
-              summary={componentAverages
-                .map((c) => `${c.label}: ${c.terms.map((t, i) => (t === null ? "" : `term ${i + 1} ${t.toFixed(0)}%`)).filter(Boolean).join(", ")}`)
-                .join("; ")}
-            >
-              <ComponentChart data={componentAverages} />
-            </Chart>
-          )}
-        </Card>
-      )}
+        {scored && (
+          <Card>
+            <Heading title="Which part is harder" note="Average percentage score for each component, by term" />
+            {componentAverages.every((c) => c.terms.every((t) => t === null)) ? (
+              <Empty>Enter scores to compare the components.</Empty>
+            ) : (
+              <Chart
+                summary={componentAverages
+                  .map((c) => `${c.label}: ${c.terms.map((t, i) => (t === null ? "" : `term ${i + 1} ${t.toFixed(0)}%`)).filter(Boolean).join(", ")}`)
+                  .join("; ")}
+              >
+                <ComponentChart data={componentAverages} />
+              </Chart>
+            )}
+          </Card>
+        )}
+      </div>
     </div>
+  );
+}
+
+const PRIORITIES = [
+  { level: 1, name: "Urgent", why: `Below 75 and ${ABSENCE_LIMIT}+ absences`, tone: "bg-solid-coral text-on-coral" },
+  { level: 2, name: "High priority", why: "Below 75", tone: "bg-solid-amber text-on-amber" },
+  { level: 3, name: "Watch", why: `${ABSENCE_LIMIT}+ absences`, tone: "bg-shade text-ink" },
+];
+const FIRST = 5;
+
+/** The learners to help first, most urgent on the left and at the top. */
+function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }) {
+  const [all, setAll] = useState(false);
+  const groups = PRIORITIES.map((p) => ({ ...p, rows: list.filter((s) => priorityOf(s) === p.level) })).filter((g) => g.rows.length > 0);
+  const longest = Math.max(0, ...groups.map((g) => g.rows.length));
+  return (
+    <Card>
+      <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
+        <Heading
+          flush title="Who needs attention first"
+          note={scored
+            ? `Learners below 75 who also have ${ABSENCE_LIMIT} or more absences come first, then the other grades below 75, then absences alone. The lowest grade is at the top.`
+            : `Learners with ${ABSENCE_LIMIT} or more absences. The most absences are at the top.`}
+        />
+        {longest > FIRST && <Button aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${list.length}`}</Button>}
+      </div>
+      {groups.length === 0 ? (
+        <Empty>No learners are flagged right now.</Empty>
+      ) : (
+        <div className={`grid items-start gap-4 ${["", "", "lg:grid-cols-2", "lg:grid-cols-3"][groups.length]}`}>
+          {groups.map((g) => (
+            <section key={g.level} aria-label={g.name} className="min-w-0 overflow-hidden rounded-md border border-rule">
+              <h3 className={`flex items-center gap-2 px-4 py-2.5 ${g.tone}`}>
+                <span className="font-bold">{g.name}</span>
+                <span className="min-w-0 flex-1 text-sm">{g.why}</span>
+                <Count n={g.rows.length} />
+              </h3>
+              <ol className="divide-y divide-line">
+                {(all ? g.rows : g.rows.slice(0, FIRST)).map((s) => (
+                  <li key={s.student.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2.5">
+                    <LearnerLink student={s.student} className="font-semibold" />
+                    <span className="flex flex-wrap gap-1.5">
+                      {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
+                      {s.isOftenAbsent && <Badge tone="amber">{plural(s.absences, "absence")}</Badge>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {!all && g.rows.length > FIRST && <p className="border-t border-line px-4 py-2 text-sm text-muted">{g.rows.length - FIRST} more</p>}
+            </section>
+          ))}
+        </div>
+      )}
+    </Card>
   );
 }
 
@@ -148,17 +185,17 @@ function RatingSummary({ data, metrics }: TabProps) {
           );
         })}
       </ul>
-      <div className="mt-4"><RatingKey options={options} /></div>
+      <Legend id="ratings" items={ratingItems(options)} />
     </Card>
   );
 }
 
-/** The chart in words for screen readers, and the drawing for everyone else. */
+/** The chart in words for screen readers. The drawing hides itself from them. */
 function Chart({ summary, children }: { summary: string; children: ReactNode }) {
   return (
     <>
       <p className="sr-only">{summary}</p>
-      <div aria-hidden="true">{children}</div>
+      {children}
     </>
   );
 }

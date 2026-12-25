@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 import { setEntry } from "@/src/lib/actions";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
-import { Heading, inputClass, SavedInput } from "../ui";
+import { Count, Heading, inputClass, SavedInput } from "../ui";
 import { nameCell, SEX_GROUPS } from "./gradebook";
 import { LearnerLink } from "./learner-link";
 import { SOLID } from "./tones";
@@ -41,7 +41,7 @@ export function FinalGrades({ data, metrics }: TabProps) {
               return rows.length === 0 ? null : (
                 <Fragment key={sex}>
                   <tr>
-                    <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>{label} ({rows.length})</th>
+                    <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>{label} <Count n={rows.length} /></th>
                     <td colSpan={plan.terms.length + (hasRemarks ? 3 : 2)} className={`border-b border-rule ${tone}`} />
                   </tr>
                   {rows.map((s) => (

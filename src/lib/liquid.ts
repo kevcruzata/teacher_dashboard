@@ -37,3 +37,33 @@ export function spreadFrom(origin: Element, change: () => void) {
     .catch(() => {}); // Skipped by the browser, for example in a background tab. The theme has changed.
   transition.finished.finally(() => delete root.dataset.spreading);
 }
+
+const SLIDE = 420; // The same time is in globals.css, under 'data-siding'.
+
+/** The sidebar flows in or out: its edge bulges over the page while the page makes room. 'change' shows or hides it. */
+export function slideSidebar(show: boolean, change: () => void) {
+  if (!document.startViewTransition || lessMotion()) return change();
+  const root = document.documentElement;
+  const size = () => document.querySelector(".shell-board")!.getBoundingClientRect();
+  let box = size();
+  root.dataset.siding = "";
+  const transition = document.startViewTransition(() => {
+    change();
+    if (show) box = size();
+  });
+  transition.ready
+    .then(() => {
+      const edge = frames((time) => {
+        const t = show ? time : 1 - time;
+        const x = box.width * t * t * (3 - 2 * t);
+        const bulge = 56 * Math.sin(Math.PI * t);
+        const side = Array.from({ length: 41 }, (_, i): [number, number] => [
+          Math.min(box.width, x + bulge * Math.sin((Math.PI * i) / 40)), (box.height * i) / 40,
+        ]);
+        return [[0, 0], ...side, [0, box.height]];
+      });
+      root.animate(edge, { duration: SLIDE, easing: "linear", fill: "both", pseudoElement: `::view-transition-${show ? "new" : "old"}(board)` });
+    })
+    .catch(() => {}); // Skipped by the browser. The sidebar has changed.
+  transition.finished.finally(() => delete root.dataset.siding);
+}

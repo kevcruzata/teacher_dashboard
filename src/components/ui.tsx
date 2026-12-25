@@ -27,12 +27,13 @@ export function Button({
   );
 }
 
-export function IconButton({ label, className = "", ...props }: ComponentProps<"button"> & { label: string }) {
+/** 'text' is the short word shown on hover. Without it, the whole label shows. */
+export function IconButton({ label, text = label, className = "", ...props }: ComponentProps<"button"> & { label: string; text?: string }) {
   return (
     <button
       type="button"
       aria-label={label}
-      title={label}
+      data-label={text}
       className={`inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-150 enabled:hover:bg-shade enabled:hover:text-ink disabled:cursor-not-allowed disabled:text-line-strong ${className}`}
       {...props}
     />
@@ -109,7 +110,7 @@ export function Dialog({
         <h2 id={id} className="text-xl font-bold">
           {title}
         </h2>
-        <IconButton label="Close" onClick={onClose}>
+        <IconButton label="Close" text="Close" onClick={onClose}>
           <X aria-hidden className="size-5" />
         </IconButton>
       </div>
@@ -158,6 +159,11 @@ export function Badge({ tone, children }: { tone: keyof typeof TONES; children: 
     </span>
   );
 }
+
+/** How many, in a circle. 'shade' is for plain backgrounds. */
+export const Count = ({ n, tone = "surface" }: { n: number; tone?: "surface" | "shade" }) => (
+  <span className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-1.5 align-middle text-sm font-bold tabular-nums leading-none text-ink ${tone === "shade" ? "bg-shade" : "bg-surface"}`}>{n}</span>
+);
 
 /** A native dropdown. Keeps an unknown saved value visible as 'Choose…' so it is not lost silently. */
 export function SelectField({

@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, PanelLeftClose } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 import { dateLabel, isoDate } from "@/src/lib/format";
 import { Button, IconButton } from "../ui";
+import { Legend, swatch } from "./key";
 
 const toDate = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -91,9 +92,7 @@ export function Calendar({ selected, today, recorded, onSelect, onHide }: {
         })}
       </div>
       <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-t border-line pl-2 pt-3">
-        <p className="flex items-center gap-2 text-sm text-muted">
-          <span aria-hidden className="size-1.5 rounded-full bg-accent" /> Attendance recorded
-        </p>
+        <Legend id="calendar" className="" items={[swatch("var(--accent)", "Attendance recorded", "dot")]} />
         <Button disabled={selected === today} onClick={() => onSelect(today)}>Today</Button>
       </div>
     </section>

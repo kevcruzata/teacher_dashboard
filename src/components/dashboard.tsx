@@ -7,6 +7,7 @@ import { useState } from "react";
 import { addClass, editClass, moveClass, restoreClasses, trashClasses } from "@/src/lib/actions";
 import type { ClassRecord } from "@/src/lib/db";
 import { plural, schoolYearLabel } from "@/src/lib/format";
+import { DESCRIPTORS } from "@/src/lib/grading";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { describeCommon, ratingColor, ratingName, type RatingMix } from "@/src/lib/ratings";
@@ -19,9 +20,10 @@ import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
 import { InfoTip } from "./info-tip";
 import { Badge, Button, IconButton, Loading, trashTone } from "./ui";
+import { Legend, ratingItems, swatch } from "./workspace/key";
 
 /** One grid for the header and every row. The last column holds the row's buttons. */
-const COLUMNS = "xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_9rem]";
+const COLUMNS = "xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1.5fr)_minmax(6rem,0.75fr)_minmax(6rem,0.75fr)_minmax(8rem,1fr)] xl:gap-x-8";
 
 const textButton =
   "min-h-11 text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink";
@@ -113,7 +115,7 @@ export function Dashboard() {
             aria-hidden
             className="hidden bg-shade font-semibold xl:flex"
           >
-            <div className={`grid flex-1 gap-6 px-4 py-2.5 ${COLUMNS}`}>
+            <div className={`grid flex-1 px-5 py-2.5 ${COLUMNS}`}>
               <span>Class</span><span>Grades so far</span><span>Average</span><span>Attendance</span><span>Needs attention</span>
             </div>
             <span className="w-38 py-2.5 text-center">Manage</span>
@@ -126,15 +128,15 @@ export function Dashboard() {
                   <ClassRow cls={cls} metrics={metrics} />
                   <div className="flex shrink-0 gap-1 px-2 pb-3 xl:w-38 xl:items-center xl:justify-center xl:gap-0 xl:border-l xl:border-line xl:px-0 xl:py-2">
                     <IconButton
-                      label={`Reorder ${name}. Drag, or press the up and down arrow keys.`} title="Drag to reorder"
+                      label={`Move ${name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder"
                       className="cursor-grab! touch-none active:cursor-grabbing!" {...handleProps(i, cls.id)}
                     >
                       <GripVertical aria-hidden className="size-5" />
                     </IconButton>
-                    <IconButton label={`Edit ${name}`} title="Edit" onClick={() => setDialog(cls)}>
+                    <IconButton label={`Edit ${name}`} text="Edit" onClick={() => setDialog(cls)}>
                       <Pencil aria-hidden className="size-4" />
                     </IconButton>
-                    <IconButton label={`Move ${name} to trash`} title="Move to trash" className={trashTone} onClick={() => toTrash([cls])}>
+                    <IconButton label={`Move ${name} to trash`} text="Move to trash" className={trashTone} onClick={() => toTrash([cls])}>
                       <Trash2 aria-hidden className="size-4" />
                     </IconButton>
                   </div>
@@ -143,6 +145,16 @@ export function Dashboard() {
             })}
           </ul>
           </div>
+          <Legend
+            id="classes" className="mt-4"
+            items={[
+              ...(shown.some((c) => c.metrics.gradedCount > 0)
+                ? [...DESCRIPTORS.map((d, i) => swatch(`var(--chart-${i + 1})`, `${d.name}, ${d.range.toLowerCase()}`, "dot")), swatch("var(--ink)", "75, passing", "line")]
+                : []),
+              ...[...new Map(shown.flatMap((c) => (c.metrics.ratings?.total ? [[c.metrics.ratings.options.join(), c.metrics.ratings.options] as const] : []))).values()]
+                .flatMap(ratingItems),
+            ]}
+          />
           <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
             {demos > 0 && <span>Classes marked Demo use made-up learners.</span>}
             {demos < SAMPLE_COUNT && (
@@ -196,7 +208,7 @@ export function Dashboard() {
             >
               Undo
             </Button>
-            <IconButton label="Dismiss" className="text-canvas! enabled:hover:text-ink!" onClick={() => setTrashed(null)}><X aria-hidden className="size-5" /></IconButton>
+            <IconButton label="Dismiss" text="Dismiss" className="text-canvas! enabled:hover:text-ink!" onClick={() => setTrashed(null)}><X aria-hidden className="size-5" /></IconButton>
           </div>
         )}
       </div>
@@ -210,7 +222,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
   return (
     <Link
       href={`/class/${cls.id}`}
-      className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 ${COLUMNS}`}
+      className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 xl:px-5 ${COLUMNS}`}
     >
       <div className="col-span-2 min-w-0 xl:col-span-1">
         <h2 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">

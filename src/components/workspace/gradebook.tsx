@@ -7,10 +7,10 @@ import { emptySlots, type Student, type Term } from "@/src/lib/db";
 import {
   columnName, columnShort, describe, hasColumn, PASSING_GRADE, type ComponentDef, type SheetGrade, type SlotSet,
 } from "@/src/lib/grading";
-import { Heading, Segmented } from "../ui";
+import { Count, Heading, Segmented } from "../ui";
 import { useCross } from "./cross";
 import { FinalGrades } from "./final-grades";
-import { ScoreKey } from "./key";
+import { Legend, scoreItems, swatch, WEIGHTED } from "./key";
 import { LearnerLink } from "./learner-link";
 import { ScoreInput } from "./score-input";
 import { SOLID, TINT } from "./tones";
@@ -59,14 +59,17 @@ export function Gradebook(props: TabProps) {
         <FinalGrades {...props} />
       ) : (
         <>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <div className="mb-4">
             <Heading
               flush title={`Term ${sheet.term} scores`}
               note="Type the highest possible score to open a column. Scores save as you type. Yellow cells are blank and count as zero, the same as in the DepEd file."
             />
-            <ScoreKey parts={plan.components} weighted />
           </div>
           <ScoreTable key={sheet.id} {...props} sheet={sheet.id} name={`Term ${sheet.term}${sheet.area ? `, ${sheet.area}` : ""}`} classId={cls.id} />
+          <Legend
+            id="scores" className="mt-4"
+            items={[...scoreItems(plan.components), WEIGHTED, swatch("var(--solid-amber)", "Blank, counts as zero")]}
+          />
         </>
       )}
     </div>
@@ -179,7 +182,7 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
                 <Fragment key={sex}>
                   <tr>
                     <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>
-                      {label} ({rows.length})
+                      {label} <Count n={rows.length} />
                     </th>
                     <td colSpan={totalColumns - 1} className={`border-b border-rule ${tone}`} />
                   </tr>

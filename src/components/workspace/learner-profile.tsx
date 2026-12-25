@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pencil, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Mark, Term } from "@/src/lib/db";
@@ -12,10 +12,10 @@ import { describeCommon, ratingColor, ratingMix, ratingName } from "@/src/lib/ra
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Badge, Button, Card, Empty, Heading, IconButton, Kpi, Segmented, SelectField } from "../ui";
-import { RatingKey, ScoreKey } from "./key";
+import { Legend, ratingItems, scoreItems, swatch } from "./key";
 import { learnerHref } from "./learner-link";
 import { MapStatus } from "./map-status";
-import { SOLID, TINT } from "./tones";
+import { COLOR, SOLID, TINT } from "./tones";
 import type { TabProps } from "./workspace";
 
 const loading = () => <div className="h-72" />;
@@ -23,15 +23,16 @@ const GradeTrend = dynamic(() => import("./charts").then((m) => m.GradeTrend), {
 const ScoreTrend = dynamic(() => import("./charts").then((m) => m.ScoreTrend), { ssr: false, loading });
 const ComponentChart = dynamic(() => import("./charts").then((m) => m.ComponentChart), { ssr: false, loading });
 
-const MARKS: Record<Mark, { label: string; className: string }> = {
-  P: { label: "Present", className: "bg-accent text-on-accent" },
-  L: { label: "Late", className: "bg-solid-amber text-on-amber" },
-  A: { label: "Absent", className: "bg-solid-coral text-on-coral" },
+/** The colors of the attendance graph on the overview. */
+const MARKS: Record<Mark, { label: string; color: string }> = {
+  P: { label: "Present", color: "var(--chart-1)" },
+  L: { label: "Late", color: "var(--chart-4)" },
+  A: { label: "Absent", color: "var(--chart-5)" },
 };
 const open = (href: string) => window.history.replaceState(null, "", href);
 
-/** One learner from attendance to grades, with how they changed over the year. */
-export function LearnerProfile({ summary, ...props }: TabProps & { summary: StudentSummary }) {
+/** One learner from attendance to grades, with how they changed over the year. A page of its own, or a 'panel' beside the list. */
+export function LearnerProfile({ summary, panel, ...props }: TabProps & { summary: StudentSummary; panel?: { close: () => void; edit: () => void } }) {
   const { data, metrics, openTab } = props;
   const { student } = summary;
   const scored = metrics.plan.kind === "scores";
@@ -48,8 +49,8 @@ export function LearnerProfile({ summary, ...props }: TabProps & { summary: Stud
   const change = last && previous ? summary.termGrades[last - 1]! - summary.termGrades[previous - 1]! : null;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className={`@container ${panel ? "space-y-4" : "space-y-6"}`}>
+      {!panel && <div className="flex flex-wrap items-end justify-between gap-4">
         <Button onClick={() => openTab("learners")}>All learners</Button>
         <div className="flex items-end gap-1 max-sm:w-full">
           <IconButton label="Previous learner" disabled={at === 0} onClick={() => go(-1)}><ChevronLeft aria-hidden className="size-5" /></IconButton>
@@ -60,9 +61,10 @@ export function LearnerProfile({ summary, ...props }: TabProps & { summary: Stud
           />
           <IconButton label="Next learner" disabled={at === metrics.students.length - 1} onClick={() => go(1)}><ChevronRight aria-hidden className="size-5" /></IconButton>
         </div>
-      </div>
+      </div>}
 
-      <div>
+      <div className={panel && "flex items-start justify-between gap-3 pl-1"}>
+        <div>
         <h2 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-2xl font-extrabold">
           {student.name}
           {summary.isFailing && <Badge tone="coral">Below 75</Badge>}
@@ -71,9 +73,16 @@ export function LearnerProfile({ summary, ...props }: TabProps & { summary: Stud
         <p className="mt-1 text-muted">
           {student.sex === "M" ? "Male" : "Female"}{student.lrn && <>, LRN <span className="tabular-nums">{student.lrn}</span></>}
         </p>
+        </div>
+        {panel && (
+          <div className="flex shrink-0">
+            <IconButton label={`Edit ${student.name}`} text="Edit" className="text-ink! enabled:hover:bg-shade-hover!" onClick={panel.edit}><Pencil aria-hidden className="size-4" /></IconButton>
+            <IconButton label="Close progress" text="Close" className="text-ink! enabled:hover:bg-shade-hover!" onClick={panel.close}><X aria-hidden className="size-5" /></IconButton>
+          </div>
+        )}
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 @2xl:grid-cols-4">
         {scored && (
           <>
             <Kpi
@@ -95,22 +104,51 @@ export function LearnerProfile({ summary, ...props }: TabProps & { summary: Stud
       {scored ? <Progress {...props} summary={summary} /> : <RatingProgress {...props} summary={summary} />}
 
       <Card>
-        <Heading title="Attendance" note="Every recorded day, oldest first">{days.length === 0 && "No days recorded yet"}</Heading>
+        <Heading title="Attendance" note="A dot marks each recorded day. Hover over a day to see its mark.">{days.length === 0 && "No days recorded yet"}</Heading>
         {days.length > 0 && (
           <>
-            <ul className="flex flex-wrap gap-1.5">
-              {days.map((d) => (
-                <li key={d.date} className={`w-16 rounded py-1.5 text-center text-sm ${MARKS[d.mark].className}`} title={`${dateLabel(d.date, "long")}: ${MARKS[d.mark].label}`}>
-                  <span className="block font-bold">{MARKS[d.mark].label.slice(0, 1)}<span className="sr-only">{MARKS[d.mark].label.slice(1)}</span></span>
-                  {dateLabel(d.date)}
-                </li>
+            <div className="grid gap-x-8 gap-y-6 @xl:grid-cols-2 @4xl:grid-cols-3">
+              {[...new Set(days.map((d) => d.date.slice(0, 7)))].map((month) => (
+                <MarkedMonth key={month} month={month} marks={new Map(days.map((d) => [d.date, d.mark]))} />
               ))}
-            </ul>
-            <p className="mt-4 text-sm text-muted">P is present, L is late, A is absent.</p>
+            </div>
+            <Legend id="marks" items={Object.values(MARKS).map((m) => swatch(m.color, m.label, "dot"))} />
           </>
         )}
       </Card>
     </div>
+  );
+}
+
+/** One month to look at, not to edit. Days without a record have no dot. */
+function MarkedMonth({ month, marks }: { month: string; marks: Map<string, Mark> }) {
+  const [year, m] = month.split("-").map(Number);
+  const first = new Date(year, m - 1, 1);
+  const length = new Date(year, m, 0).getDate();
+  return (
+    <section className="max-w-sm">
+      <h3 className="mb-2 font-bold">{first.toLocaleDateString("en-PH", { month: "long", year: "numeric" })}</h3>
+      <div aria-hidden className="grid grid-cols-7 text-center text-sm font-semibold text-muted">
+        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span key={d} className="py-1">{d}</span>)}
+      </div>
+      <ol className="grid grid-cols-7 text-center tabular-nums">
+        {Array.from({ length }, (_, i) => {
+          const date = `${month}-${String(i + 1).padStart(2, "0")}`;
+          const mark = marks.get(date);
+          return (
+            <li
+              key={date} data-label={mark && `${dateLabel(date)}: ${MARKS[mark].label}`}
+              style={i === 0 ? { gridColumnStart: first.getDay() + 1 } : undefined}
+              className={`flex h-11 flex-col items-center justify-center gap-1 rounded leading-none ${mark ? "font-semibold hover:bg-shade" : "text-muted"}`}
+            >
+              {i + 1}
+              {mark && <span className="sr-only">, {MARKS[mark].label}</span>}
+              <span aria-hidden className="size-2.5 rounded-full" style={{ background: mark && MARKS[mark].color }} />
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
@@ -157,16 +195,16 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
         {blanks > 0 && <> {plural(blanks, "score")} still blank.</>}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-4 @3xl:grid-cols-2 @3xl:gap-6">
         <Card>
           <Heading title="Grade by term" note={`Compared with the class average. ${PASSING_GRADE} is passing.`} />
           <p className="sr-only">{terms.map((t) => `${t.name}: ${t.learner ?? "no grade"}, class ${t.class ?? "no grade"}`).join("; ")}</p>
-          <div aria-hidden="true"><GradeTrend data={terms} /></div>
+          <GradeTrend data={terms} />
         </Card>
         <Card>
           <Heading title="Each part by term" note="Average percentage score" />
           <p className="sr-only">{parts.map((c) => `${c.label}: ${c.terms.map((t, i) => (t === null ? "" : `term ${i + 1} ${Math.round(t)}%`)).filter(Boolean).join(", ")}`).join("; ")}</p>
-          <div aria-hidden="true"><ComponentChart data={parts} /></div>
+          <ComponentChart data={parts} />
         </Card>
       </div>
 
@@ -180,7 +218,6 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
         ) : (
           <>
             <p className="sr-only">{line.map((h) => `Term ${h.term} ${h.area ?? ""} ${h.name}: ${h.percent === null ? "blank" : `${Math.round(h.percent)}%`}`).join("; ")}</p>
-            <div aria-hidden="true">
               <ScoreTrend
                 tone={part.tone}
                 data={line.map((h) => ({
@@ -188,8 +225,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
                   learner: h.percent === null ? null : Math.round(h.percent), class: h.classPercent === null ? null : Math.round(h.classPercent),
                 }))}
               />
-            </div>
-            <div className="mt-3 text-muted"><ScoreKey parts={[part]} /></div>
+              <Legend id="score-trend" items={[swatch(COLOR[part.tone], "This learner", "line"), swatch("var(--muted)", "Class average", "dashed"), ...scoreItems([part])]} />
           </>
         )}
       </Card>
@@ -275,7 +311,7 @@ function RatingProgress({ data, metrics, summary }: TabProps & { summary: Studen
           </li>
         ))}
       </ul>
-      <div className="mt-4"><RatingKey options={options} /></div>
+      <Legend id="ratings" items={ratingItems(options)} />
     </Card>
   );
 }

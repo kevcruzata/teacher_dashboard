@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Term } from "@/src/lib/db";
 import { columnName, columnShort, hasColumn, PASSING_GRADE, type ComponentDef } from "@/src/lib/grading";
 import { describeNumbers, one, reportQuiz, type QuizReport } from "@/src/lib/stats";
-import { Badge, Card, Heading, Segmented } from "../ui";
+import { Badge, Card, Count, Heading, Segmented } from "../ui";
 import { LearnerLink } from "./learner-link";
 import { SOLID, TINT } from "./tones";
 import { NoLearners, type TabProps } from "./workspace";
@@ -45,32 +45,37 @@ export function Statistics(props: TabProps) {
           {sheet.area && (
             <Segmented label="Sheet" options={areas.map((s) => ({ value: s.area!, label: s.area! }))} value={sheet.area} onChange={setArea} />
           )}
-          {quiz && (
             <div role="group" aria-label="Quiz, task or exam" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {/* Every column of the class record. The ones without scores stay visible but cannot be chosen. */}
               {plan.components.map((part) => {
-                const mine = quizzes.filter((q) => q.part.key === part.key);
-                return mine.length === 0 ? null : (
+                const slots = Array.from({ length: Math.max(part.shares?.length ?? part.columns, hps[part.key]?.length ?? 0) }, (_, i) => i)
+                  .filter((slot) => hasColumn(part, slot));
+                return (
                   <div key={part.key} className="flex flex-wrap items-center gap-1">
                     <span className="mr-1 text-sm font-semibold text-muted">{part.label}</span>
-                    {mine.map((q) => (
-                      <button
-                        key={q.id}
-                        type="button"
-                        aria-pressed={q.id === quiz.id}
-                        title={columnName(part, q.slot)}
-                        onClick={() => setQuiz(q.id)}
-                        className={`min-h-11 min-w-12 rounded-md px-2.5 font-semibold ${
-                          q.id === quiz.id ? "bg-accent text-on-accent shadow-raised" : "bg-shade text-ink hover:bg-shade-hover"
-                        }`}
-                      >
-                        {columnShort(part, q.slot)}
-                      </button>
-                    ))}
+                    {slots.map((slot) => {
+                      const id = `${part.key}${slot}`;
+                      const used = quizzes.some((q) => q.id === id);
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          disabled={!used}
+                          aria-pressed={id === quiz?.id}
+                          title={`${columnName(part, slot)}${used ? "" : ": no scores yet"}`}
+                          onClick={() => setQuiz(id)}
+                          className={`min-h-11 min-w-12 rounded-md px-2.5 font-semibold disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled ${
+                            id === quiz?.id ? "bg-accent text-on-accent shadow-raised" : "bg-shade text-ink enabled:hover:bg-shade-hover"
+                          }`}
+                        >
+                          {columnShort(part, slot)}
+                        </button>
+                      );
+                    })}
                   </div>
                 );
               })}
             </div>
-          )}
         </div>
         {!quiz ? (
           <div className="max-w-lg py-4">
@@ -193,7 +198,7 @@ function QuizDetail({ part, slot, report: r }: { part: ComponentDef; slot: numbe
 
         <div className="space-y-4">
           <div>
-            <h3 className="font-bold">Below passing{r.below.length > 0 && ` (${r.below.length})`}</h3>
+            <h3 className="font-bold">Below passing{r.below.length > 0 && <> <Count n={r.below.length} tone="shade" /></>}</h3>
             {r.below.length === 0 ? (
               <p className="mt-1 text-muted">Everyone with a score passed.</p>
             ) : (
@@ -209,7 +214,7 @@ function QuizDetail({ part, slot, report: r }: { part: ComponentDef; slot: numbe
           </div>
           {r.missing.length > 0 && (
             <div>
-              <h3 className="font-bold">No score yet ({r.missing.length})</h3>
+              <h3 className="font-bold">No score yet <Count n={r.missing.length} tone="shade" /></h3>
               <p className="mt-1 text-sm text-muted">{r.missing.map((s) => s.student.name).join("; ")}</p>
             </div>
           )}

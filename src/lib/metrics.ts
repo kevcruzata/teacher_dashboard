@@ -32,6 +32,13 @@ export interface StudentSummary {
   isOftenAbsent: boolean;
 }
 
+/** Who needs help first: 1 = low grade and often absent, 2 = low grade, 3 = often absent. */
+export const priorityOf = (s: StudentSummary) => (s.isFailing ? (s.isOftenAbsent ? 1 : 2) : 3);
+
+/** Within a priority: the lowest grade first, then the most absences. */
+const byUrgency = (a: StudentSummary, b: StudentSummary) =>
+  priorityOf(a) - priorityOf(b) || (a.isFailing ? a.grade! - b.grade! : 0) || b.absences - a.absences;
+
 export const sortStudents = (students: Student[]) =>
   [...students].sort((a, b) => (a.sex === b.sex ? a.name.localeCompare(b.name, "fil") : a.sex === "M" ? -1 : 1));
 
@@ -89,7 +96,8 @@ export function summarize(data: ClassData, plan: Plan = planFor(data.cls)) {
     passingRate: grades.length ? (grades.filter((g) => g >= PASSING_GRADE).length / grades.length) * 100 : null,
     /** Late learners still attended. Unmarked learners are left out. */
     attendanceRate: marked ? (trend.reduce((sum, d) => sum + d.attended, 0) / marked) * 100 : null,
-    needsAttention: summaries.filter((s) => s.isFailing || s.isOftenAbsent),
+    /** The most urgent first. */
+    needsAttention: summaries.filter((s) => s.isFailing || s.isOftenAbsent).sort(byUrgency),
     distribution: DESCRIPTORS.map((d) => ({
       ...d,
       learners: summaries.filter((s) => s.grade !== null && describe(s.grade) === d.name),

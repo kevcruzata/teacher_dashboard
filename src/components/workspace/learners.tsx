@@ -1,15 +1,17 @@
 "use client";
 
 import { ClipboardPaste, Pencil, Plus, Trash2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { addStudents, removeStudent, updateStudent, type StudentInput } from "@/src/lib/actions";
 import type { Sex, Student } from "@/src/lib/db";
 import { plural } from "@/src/lib/format";
-import type { ClassData } from "@/src/lib/metrics";
+import type { StudentSummary } from "@/src/lib/metrics";
 import type { Plan } from "@/src/lib/plan";
-import { Badge, Button, ConfirmDialog, Dialog, Field, Heading, IconButton, inputClass, Segmented } from "../ui";
+import { Badge, Button, ConfirmDialog, Count, Dialog, Field, Heading, IconButton, inputClass, Segmented } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
-import { LearnerLink } from "./learner-link";
+import { learnerHref } from "./learner-link";
+import { LearnerProfile } from "./learner-profile";
+import type { TabProps } from "./workspace";
 
 const SEXES: { value: Sex; label: string }[] = [
   { value: "M", label: "Male" },
@@ -23,10 +25,29 @@ const birthLabel = (iso: string) => {
   return new Date(y, m - 1, d).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" });
 };
 
-export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
+/** Room for a learner's progress beside the list. On smaller screens it takes the whole page. */
+const WIDE = "(min-width: 80rem)";
+const watchWidth = (listener: () => void) => {
+  const query = matchMedia(WIDE);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+};
+
+export const useRoomForPanel = () => useSyncExternalStore(watchWidth, () => matchMedia(WIDE).matches, () => true);
+
+/** 'summary' is the learner whose progress is open beside the list. */
+export function Learners({ summary, ...props }: TabProps & { summary?: StudentSummary }) {
+  const { data, metrics, openTab } = props;
+  const { plan } = metrics;
   const { cls, students } = data;
   const [open, setOpen] = useState<Open | null>(null);
   const close = () => setOpen(null);
+  const chosen = summary?.student.id;
+  const table = useRef<HTMLTableElement>(null);
+  function closePanel() {
+    table.current?.querySelector<HTMLElement>(`[data-learner="${chosen}"]`)?.focus();
+    openTab("learners");
+  }
   const males = students.filter((s) => s.sex === "M").length;
   const missing = (value: string | undefined, required: boolean, label: string) =>
     value || (required ? <Badge tone="amber">Add {label}</Badge> : <span className="text-muted">None</span>);
@@ -37,7 +58,7 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
         <div>
           <Heading
             flush title={plural(students.length, "learner")}
-            note={`Choose a name to see that learner’s progress. The official file holds ${plan.capacityPerSex} male and ${plan.capacityPerSex} female learners.`}
+            note={`Click a row to see how that learner is doing. The official file holds ${plan.capacityPerSex} male and ${plan.capacityPerSex} female learners.`}
           >
             {males} male, {students.length - males} female
           </Heading>
@@ -57,13 +78,20 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
           Paste your class list to add everyone at once{plan.needsBirthdate ? ", with LRNs and birthdates on the same lines" : plan.needsLrn ? ", with LRNs on the same lines" : ""}.
         </p>
       ) : (
+        <div
+          data-panel={summary ? "" : undefined}
+          className={`group/list grid items-start gap-5 ${summary ? "grid-cols-[21rem_minmax(0,1fr)]" : "max-w-[56rem]"}`}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && summary && !open) closePanel();
+          }}
+        >
         <div className="overflow-hidden rounded-lg border border-rule shadow-card bg-surface">
-          <table className="ruled w-full text-left">
+          <table ref={table} className="ruled w-full text-left">
             <thead className="bg-shade">
               <tr>
                 <th scope="col" className="px-4 py-2.5">Full name</th>
-                <th scope="col" className="hidden px-4 py-2.5 md:table-cell"><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></th>
-                {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell">Birthdate</th>}
+                <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></th>
+                {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden">Birthdate</th>}
                 <th scope="col" className="px-2 py-2.5"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -71,23 +99,39 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
               const rows = students.filter((s) => s.sex === sex);
               return rows.length === 0 ? null : (
                 <tbody key={sex}>
-                  <tr><th scope="colgroup" colSpan={4} className={`px-4 py-2 ${tone}`}>{label} ({rows.length})</th></tr>
+                  <tr><th scope="colgroup" colSpan={4} className={`px-4 py-2 ${tone}`}>{label} <Count n={rows.length} /></th></tr>
                   {rows.map((s) => {
                     const lrn = missing(s.lrn, plan.needsLrn, "LRN");
                     const born = plan.needsBirthdate && missing(s.birthdate && birthLabel(s.birthdate), true, "birthdate");
                     return (
-                      <tr key={s.id} className="border-t border-line">
+                      <tr
+                        key={s.id} data-open={s.id === chosen || undefined}
+                        className="cursor-pointer border-t border-line data-open:bg-accent-soft"
+                        onClick={(event) => {
+                          // Not for the buttons at the end, or while copying an LRN.
+                          if ((event.target as HTMLElement).closest("[data-actions]") || getSelection()?.toString()) return;
+                          event.currentTarget.querySelector<HTMLElement>("[data-learner]")?.focus({ preventScroll: true });
+                          if (s.id === chosen) openTab("learners");
+                          else window.history.replaceState(null, "", learnerHref(s));
+                        }}
+                      >
                         <th scope="row" className="px-4 py-1.5 font-semibold">
-                          <LearnerLink student={s} />
-                          <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal tabular-nums text-muted md:hidden">{lrn}{born && <span>{born}</span>}</span>
+                          {/* The click goes up to the row. */}
+                          <button
+                            type="button" data-learner={s.id} aria-expanded={s.id === chosen} aria-controls={s.id === chosen ? "learner-panel" : undefined}
+                            className="min-h-11 text-left font-semibold"
+                          >
+                            {s.name}
+                          </button>
+                          <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
                         </th>
-                        <td className="hidden px-4 py-1.5 tabular-nums md:table-cell">{lrn}</td>
-                        {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell">{born}</td>}
-                        <td className="whitespace-nowrap py-1.5 pr-2 text-right">
-                          <IconButton label={`Edit ${s.name}`} onClick={() => setOpen({ kind: "edit", student: s })}>
+                        <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{lrn}</td>
+                        {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{born}</td>}
+                        <td data-actions className="cursor-default whitespace-nowrap py-1.5 pr-2 text-right">
+                          <IconButton label={`Edit ${s.name}`} text="Edit" onClick={() => setOpen({ kind: "edit", student: s })}>
                             <Pencil aria-hidden className="size-4" />
                           </IconButton>
-                          <IconButton label={`Remove ${s.name}`} onClick={() => setOpen({ kind: "remove", student: s })}>
+                          <IconButton label={`Remove ${s.name}`} text="Remove" onClick={() => setOpen({ kind: "remove", student: s })}>
                             <Trash2 aria-hidden className="size-4" />
                           </IconButton>
                         </td>
@@ -98,6 +142,15 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
               );
             })}
           </table>
+        </div>
+        {summary && (
+          <aside
+            id="learner-panel" key={chosen} aria-label={`Progress of ${summary.student.name}`}
+            className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-lg bg-shade p-4 board:top-6 board:max-h-[calc(100dvh-3rem)]"
+          >
+            <LearnerProfile {...props} summary={summary} panel={{ close: closePanel, edit: () => setOpen({ kind: "edit", student: summary.student }) }} />
+          </aside>
+        )}
         </div>
       )}
 

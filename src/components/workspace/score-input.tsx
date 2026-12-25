@@ -79,9 +79,9 @@ export function ScoreInput({
           setDraft(text);
           onSave(warn(text) ? before.current : parse(text));
         }}
-        className={`h-11 w-14 scroll-mb-20 scroll-ml-40 sm:scroll-mx-64 rounded-md border text-center text-base tabular-nums transition-colors focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-transparent ${
+        className={`block h-11 w-full min-w-14 scroll-mb-20 scroll-ml-40 bg-transparent text-center text-base tabular-nums sm:scroll-mx-64 focus-visible:outline-none disabled:cursor-not-allowed ${
           strong ? "font-bold" : ""
-        } ${warning ? "border-coral bg-coral-soft text-coral outline-coral!" : value === null && draft === null && !strong ? "border-dashed border-line-strong bg-transparent hover:border-ink" : "border-line bg-canvas hover:border-line-strong"}`}
+        } ${warning ? "bg-coral-soft! text-coral" : disabled ? "bg-sunken" : value === null && draft === null ? (strong ? "bg-surface" : "bg-amber-soft hover:bg-shade") : "hover:bg-shade"}`}
       />
       {warning && (
         <p

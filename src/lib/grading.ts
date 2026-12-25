@@ -34,7 +34,9 @@ export const EXAMS = [
   { short: "TE", label: "Term Exam" },
 ];
 
-export const columnName = (c: ComponentDef, slot: number) => (c.shares ? EXAMS[slot].label : `${c.short}${slot + 1}`);
+/** In full, with the code from the class record: 'Written work 2 (WW2)'. */
+export const columnName = (c: ComponentDef, slot: number) =>
+  `${c.shares ? EXAMS[slot].label : `${c.label.replace(/s$/, "")} ${slot + 1}`} (${columnShort(c, slot)})`;
 export const columnShort = (c: ComponentDef, slot: number) => (c.shares ? EXAMS[slot].short : `${c.short}${slot + 1}`);
 export const hasColumn = (c: ComponentDef, slot: number) => !c.shares || c.shares[slot] > 0;
 

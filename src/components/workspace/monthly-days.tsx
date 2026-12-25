@@ -4,7 +4,9 @@ import { useState } from "react";
 import { setEntries, setEntry, setExtra } from "@/src/lib/actions";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Button } from "../ui";
+import { useCross } from "./cross";
 import { nameCell } from "./gradebook";
+import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
 import { ScoreInput } from "./score-input";
 import type { TabProps } from "./workspace";
@@ -22,6 +24,7 @@ function columnFor(date: string, keys: string[]) {
 /** Days present per month, for the Grade 1 file's attendance summary. */
 export function MonthlyDays({ data, metrics }: TabProps) {
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
+  const { crossProps, crossStyle } = useCross("months");
   const [message, setMessage] = useState("");
   if (!map) return <MapStatus failed={failed} retry={retry} />;
   const { cls, students, days } = data;
@@ -57,13 +60,14 @@ export function MonthlyDays({ data, metrics }: TabProps) {
         <Button disabled={days.length === 0} onClick={fillFromDaily}>Fill from daily marks</Button>
       </div>
       <p role="status" className={message ? "mb-4 rounded-md bg-tint-g px-4 py-3" : ""}>{message}</p>
-      <div tabIndex={0} role="region" aria-label="Days present per month" className="max-h-[75vh] overflow-auto rounded-md border border-line bg-surface">
-        <table className="border-separate border-spacing-0">
+      <div tabIndex={0} role="region" aria-label="Days present per month" className="max-h-[75vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">
+        {crossStyle}
+        <table {...crossProps} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-shade">
             <tr>
               <th scope="col" className={`${nameCell} bg-shade!`}>Learner</th>
               {columns.map((c, i) => (
-                <th key={c.key} scope="col" className={`min-w-20 px-2 py-2 text-sm leading-tight ${i > 0 && columns[i - 1].term !== c.term ? "border-l-8 border-l-canvas" : ""}`}>
+                <th key={c.key} data-c={c.key} scope="col" className={`min-w-20 border-b border-r border-rule px-2 py-2 text-sm leading-tight ${i > 0 && columns[i - 1].term !== c.term ? "border-l-8 border-l-canvas" : ""}`}>
                   {c.label.replace(/ \(.*/, "")}
                   <span className="block text-xs font-medium">Term {c.term}</span>
                 </th>
@@ -72,7 +76,7 @@ export function MonthlyDays({ data, metrics }: TabProps) {
             <tr>
               <th scope="row" className={`${nameCell} bg-shade!`}>Class days</th>
               {columns.map((c, i) => (
-                <td key={c.key} className={`p-1.5 text-center ${i > 0 && columns[i - 1].term !== c.term ? "border-l-8 border-l-canvas" : ""}`}>
+                <td key={c.key} data-c={c.key} className={`border-b border-r border-rule p-0 text-center ${i > 0 && columns[i - 1].term !== c.term ? "border-l-8 border-l-canvas" : ""}`}>
                   <ScoreInput
                     strong value={classDays[i].value} column={c.key} label={`Class days, ${c.label}`}
                     check={(n) => (n === null || (Number.isInteger(n) && n <= 31) ? null : "Use a whole number up to 31.")}
@@ -85,9 +89,9 @@ export function MonthlyDays({ data, metrics }: TabProps) {
           <tbody>
             {students.map((s) => (
               <tr key={s.id}>
-                <th scope="row" className={`${nameCell} font-medium`}>{s.name}</th>
+                <th scope="row" className={`${nameCell} font-medium`}><LearnerLink student={s} /></th>
                 {columns.map((c, i) => (
-                  <td key={c.key} className={`border-b border-line p-1 text-center ${i > 0 && columns[i - 1].term !== c.term ? "border-l-8 border-l-canvas" : ""}`}>
+                  <td key={c.key} data-c={c.key} className={`border-b border-r border-rule p-0 text-center ${i > 0 && columns[i - 1].term !== c.term ? "border-l-8 border-l-canvas" : ""}`}>
                     <ScoreInput
                       value={(values.get(s.id)?.[c.key] as number | undefined) ?? null} column={c.key} label={`${s.name}, days present in ${c.label}`}
                       check={(n) => (n === null ? null : !Number.isInteger(n) ? "Use a whole number." : n > classDays[i].value ? `There were ${classDays[i].value} class days.` : null)}

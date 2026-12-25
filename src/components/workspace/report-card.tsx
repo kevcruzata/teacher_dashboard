@@ -38,7 +38,8 @@ export function ReportCard({ data, metrics, openTab }: TabProps) {
       <section>
         <h2 className="text-xl font-bold">Headings on the report card</h2>
         <p className="mb-5 mt-0.5 max-w-3xl text-muted">
-          Filled in from your school details. Change any that should read differently on the SF9. Clear a box to go back to
+          SF9 is School Form 9, the report card. PACE is the Performance and Competency Evaluation form.
+          These are filled in from your school details. Change any that should read differently on the SF9. Clear a box to go back to
           the suggested text.
         </p>
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

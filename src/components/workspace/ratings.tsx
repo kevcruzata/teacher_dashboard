@@ -4,20 +4,16 @@ import { memo, useRef, useState, type KeyboardEvent } from "react";
 import { setEntries, setEntry } from "@/src/lib/actions";
 import type { Student, Term } from "@/src/lib/db";
 import { plural } from "@/src/lib/format";
+import { ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Button, Segmented, SelectField } from "../ui";
+import { useCross } from "./cross";
 import { SEX_GROUPS, nameCell } from "./gradebook";
+import { RatingKey } from "./key";
+import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
 import { NoLearners, type TabProps } from "./workspace";
-
-const FIVE = ["bg-band-1", "bg-band-2", "bg-band-3", "bg-band-4", "bg-band-5"];
-const TEXT = ["text-on-accent", "text-white dark:text-on-part", "text-on-amber", "text-on-amber", "text-on-coral"];
-/** Highest rating green, lowest coral. Three-step scales skip the in-between colours. */
-export const ratingColor = (index: number, count: number) => {
-  const i = count === 3 ? [0, 3, 4][index] : index;
-  return `${FIVE[i]} ${TEXT[i]}`;
-};
 
 const itemName = (c: EntryColumn) => `${c.item}${c.skill ? ` ${c.skill}` : ""}`;
 
@@ -29,6 +25,7 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
   const [chosenDomain, setDomain] = useState<string | null>(null);
   const [active, setActive] = useState({ row: 0, column: 0 });
   const [undo, setUndo] = useState<{ grid: string; key: string; ids: string[] } | null>(null);
+  const { crossProps, crossStyle } = useCross("ratings");
   const table = useRef<HTMLTableElement>(null);
 
   if (data.students.length === 0) return <NoLearners openTab={openTab} purpose="rate each skill here" />;
@@ -128,7 +125,7 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
                   }}
                   className={`min-h-11 min-w-12 rounded-md px-3 font-bold transition-[filter] duration-150 hover:brightness-90 ${ratingColor(i, section.options.length)}`}
                 >
-                  {o}
+                  {o} <span className="font-medium">{ratingName(o)}</span>
                 </button>
               ))}
             </>
@@ -142,9 +139,11 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
         <span className="font-semibold tabular-nums text-ink">{done} of {all} rated here.</span> Click a cell to step
         through {section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.
       </p>
+      <div className="mb-4"><RatingKey options={section.options} /></div>
 
-      <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-md border border-line bg-surface">
-        <table ref={table} onKeyDown={onKeyDown} className="border-separate border-spacing-0">
+      <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
+        {crossStyle}
+        <table {...crossProps} ref={table} onKeyDown={onKeyDown} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20">
             <tr>
               <th scope="col" className={`${nameCell} bg-shade! py-2`}>Learner</th>
@@ -206,18 +205,19 @@ const RatingRow = memo(
   function RatingRow({ student, row, columns, grid, options, values, activeColumn, onActive }: RowProps) {
     return (
       <tr>
-        <th scope="row" className={`${nameCell} font-medium`}><span className="line-clamp-2">{student.name}</span></th>
+        <th scope="row" className={`${nameCell} font-medium`}><LearnerLink student={student} className="line-clamp-2" /></th>
         {columns.map((c, i) => {
           const value = values[c.key] as string | undefined;
           const index = value ? options.indexOf(value) : -1;
           const newItem = i > 0 && columns[i - 1].item !== c.item;
           return (
-            <td key={c.key} className={`border-b border-line p-0.5 text-center ${newItem ? "border-l-4 border-l-canvas" : ""}`}>
+            <td key={c.key} data-c={i} className={`border-b border-r border-rule p-1 text-center ${newItem ? "border-l-4 border-l-canvas" : ""}`}>
               <button
                 type="button"
                 data-cell={`${row}:${i}`}
                 tabIndex={i === activeColumn ? 0 : -1}
-                aria-label={`${student.name}, item ${itemName(c)}: ${value ?? "not rated"}`}
+                aria-label={`${student.name}, item ${itemName(c)}: ${value ? `${value}, ${ratingName(value)}` : "not rated"}`}
+                title={value && ratingName(value)}
                 onFocus={() => onActive(i)}
                 onClick={() => setEntry(student, grid, c.key, options[index + 1] ?? null)}
                 className={`h-11 w-full min-w-13 rounded font-bold ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}

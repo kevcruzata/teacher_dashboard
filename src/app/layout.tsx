@@ -22,8 +22,8 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Runs before the first paint, so a dark-mode user never sees a light flash. */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}})()`;
+/** Runs before the first paint, so the theme and a hidden sidebar never flash. */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark");if(localStorage.getItem("sidebar")==="hidden")document.documentElement.classList.add("no-board")}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

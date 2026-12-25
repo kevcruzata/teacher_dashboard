@@ -297,7 +297,7 @@ Rating: `CO`, `DV` or `BG`. Learner rows: 16–64 / 66–114 (male / female). Th
 |---|---|---|---|
 | KIN-1 | High | TERM 1–3 SUMMARY: A16:BU114 | Input Data has 50 slots per sex, but the term sheets hold 49. Learner 50 (row 60) never appears. Row numbers also skip 30, so match learners by row, not by printed number. |
 | KIN-2 | Medium | TERM 1 SUMMARY: N66:BU114 | The dropdown for female learners says 'GB' where every other one says 'BG'. It looks like a typo. |
-| KIN-3 | Medium | All | No sheet explains CO, DV or BG. They probably mean Consistent, Developing and Beginning. |
+| KIN-3 | Medium | All | No sheet explains CO, DV or BG. Training slides for DepEd Order 15, s. 2026 use Consistent, Developing and Beginning. |
 | KIN-4 | Medium | TERM 1–3 SUMMARY: Z12:AS14 | The 20 cognitive items share only two descriptions, alternating between odd and even numbers. The item numbers are the only way to tell them apart. |
 | KIN-5 | Low | TERM 2 SUMMARY: I51:L114 | Ages from row 51 down use different cut-off dates (June 1 and May 31) from the other rows and terms (June 8 and April 8), which are fixed to 2026–2027. |
 

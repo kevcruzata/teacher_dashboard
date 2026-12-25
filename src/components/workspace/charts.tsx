@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import {
-  Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart, CartesianGrid, LabelList, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { dateLabel } from "@/src/lib/format";
 import type { ClassMetrics } from "@/src/lib/metrics";
@@ -77,6 +77,50 @@ export function ComponentChart({ data }: { data: ClassMetrics["componentAverages
           </Bar>
         ))}
       </BarChart>
+    </Frame>
+  );
+}
+
+/** One learner against the class, term by term. */
+export function GradeTrend({ data }: { data: { name: string; learner: number | null; class: number | null }[] }) {
+  // Numbers go on the side away from the class line and the passing line.
+  const low = data.some((d) => d.learner !== null && d.class !== null && d.learner < d.class);
+  return (
+    <Frame>
+      <LineChart accessibilityLayer={false} data={data} margin={{ left: -20, right: 24, top: 24, bottom: 0 }}>
+        <CartesianGrid vertical={false} stroke="var(--line)" />
+        <XAxis dataKey="name" padding={{ left: 32, right: 32 }} {...axis} />
+        <YAxis domain={[60, 100]} ticks={[60, 70, 75, 80, 90, 100]} {...axis} axisLine={false} />
+        <Tooltip {...tooltip} />
+        <Legend formatter={legend} itemSorter={null} />
+        <ReferenceLine y={75} stroke="var(--coral)" strokeWidth={2} />
+        <Line dataKey="learner" name="This learner" stroke="var(--accent)" strokeWidth={3} dot={{ r: 6, fill: "var(--accent)", strokeWidth: 0 }} {...MOTION}>
+          <LabelList dataKey="learner" position={low ? "bottom" : "top"} offset={12} style={{ ...valueLabel, fontSize: 16 }} />
+        </Line>
+        <Line dataKey="class" name="Class average" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" dot={{ r: 3, fill: "var(--muted)", strokeWidth: 0 }} {...MOTION} />
+      </LineChart>
+    </Frame>
+  );
+}
+
+export function ScoreTrend({ data, tone }: {
+  data: { id: string; name: string; full: string; learner: number | null; class: number | null }[];
+  tone: keyof typeof COLOR;
+}) {
+  const names = new Map(data.map((d) => [d.id, d]));
+  return (
+    <Frame>
+      <LineChart accessibilityLayer={false} data={data} margin={{ left: -20, right: 24, top: 24, bottom: 0 }}>
+        <CartesianGrid vertical={false} stroke="var(--line)" />
+        <XAxis dataKey="id" tickFormatter={(id: string) => names.get(id)?.name ?? ""} padding={{ left: 24, right: 24 }} minTickGap={12} {...axis} />
+        <YAxis domain={[0, 100]} {...axis} axisLine={false} />
+        <Tooltip {...tooltip} labelFormatter={(id) => names.get(String(id))?.full} formatter={(value) => `${value}%`} />
+        <Legend formatter={legend} itemSorter={null} />
+        <Line connectNulls dataKey="learner" name="This learner" stroke={COLOR[tone]} strokeWidth={3} dot={{ r: 6, fill: COLOR[tone], strokeWidth: 0 }} {...MOTION}>
+          <LabelList dataKey="learner" position="top" offset={12} style={valueLabel} />
+        </Line>
+        <Line connectNulls dataKey="class" name="Class average" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" dot={false} {...MOTION} />
+      </LineChart>
     </Frame>
   );
 }

@@ -9,7 +9,7 @@ import type { ClassRecord } from "@/src/lib/db";
 import { plural, schoolYearLabel } from "@/src/lib/format";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
-import { loadSampleClasses } from "@/src/lib/sample-data";
+import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
 import { useAllClasses } from "@/src/lib/use-class-data";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
@@ -48,7 +48,7 @@ export function Dashboard() {
 
   return (
     <>
-      <div className="mb-6 lg:hidden">
+      <div className="mb-6 board:hidden">
         <LevelSelect id="level-page" labelClass="text-muted" className="bg-shade! text-ink" />
       </div>
       {!classes ? (
@@ -66,6 +66,7 @@ export function Dashboard() {
               {sample === "loading" ? "Loading sample classes…" : "Load Sample Class (Demo)"}
             </button>
           </div>
+          <p className="mt-3 text-muted">The demo has one made-up class for every grade, from Kinder to Grade 12.</p>
           <p role="status" className="mt-3 text-coral">
             {sample === "failed" && "The sample classes did not load. Check your connection and try again."}
           </p>
@@ -81,25 +82,35 @@ export function Dashboard() {
               No {levelName?.toLowerCase()} classes yet. Add one, or choose another school level to see the rest.
             </p>
           )}
+          <div className={shown.length ? "overflow-hidden rounded-lg border border-line bg-surface shadow-card" : "hidden"}>
           <div
             aria-hidden
-            className={`hidden grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_11rem] gap-6 border-b border-line-strong px-4 pb-2 text-sm font-semibold text-muted ${shown.length ? "xl:grid" : ""}`}
+            className="hidden grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_11rem] gap-6 bg-shade px-4 py-2.5 font-semibold xl:grid"
           >
             <span>Class</span><span>Grades so far</span><span>Average</span><span>Attendance</span><span>Needs attention</span>
           </div>
-          <ul className={shown.length ? "divide-y divide-line border-b border-line max-xl:border-t" : "hidden"}>
+          <ul className="divide-y divide-line">
             {shown.map(({ cls, metrics }) => (
               <li key={cls.id}><ClassRow cls={cls} metrics={metrics} /></li>
             ))}
           </ul>
-          {demos > 0 && (
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 text-muted">
-              Classes marked Demo use made-up learners.
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
+            {demos > 0 && <span>Classes marked Demo use made-up learners.</span>}
+            {demos < SAMPLE_COUNT && (
+              <button type="button" disabled={sample === "loading"} onClick={loadSamples} className={textButton}>
+                {sample === "loading" ? "Loading demo classes…" : demos ? "Add demo classes for the other grades" : "Load demo classes for every grade"}
+              </button>
+            )}
+            {demos > 0 && (
               <button type="button" onClick={() => setDialog("removeDemo")} className={textButton}>
                 Remove demo classes
               </button>
-            </p>
-          )}
+            )}
+            <span role="status" className="text-coral">
+              {sample === "failed" && "The demo classes did not load. Check your connection and try again."}
+            </span>
+          </div>
         </>
       )}
       {dialog === "add" && (
@@ -135,7 +146,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
   return (
     <Link
       href={`/class/${cls.id}`}
-      className="grid grid-cols-2 items-center gap-x-6 gap-y-4 px-2 py-5 transition-colors duration-150 hover:bg-surface sm:px-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_11rem]"
+      className="grid grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 transition-colors duration-150 hover:bg-sunken sm:px-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_11rem]"
     >
       <div className="col-span-2 min-w-0 xl:col-span-1">
         <h2 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">

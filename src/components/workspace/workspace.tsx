@@ -14,6 +14,7 @@ import { Badge, Button, ConfirmDialog, IconButton, Loading } from "../ui";
 import { Attendance } from "./attendance";
 import { ExportTab } from "./export-tab";
 import { Gradebook } from "./gradebook";
+import { LearnerProfile } from "./learner-profile";
 import { Learners } from "./learners";
 import { Overview } from "./overview";
 import { Ratings } from "./ratings";
@@ -48,7 +49,8 @@ const tabsFor = (level: number): TabId[] =>
 export function Workspace() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const requested = useSearchParams().get("tab");
+  const params = useSearchParams();
+  const requested = params.get("tab");
   const { data, metrics } = useClassData(id);
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
 
@@ -56,6 +58,14 @@ export function Workspace() {
   useEffect(() => {
     if (title) document.title = title;
   }, [title]);
+
+  // On a phone the tabs scroll sideways: keep the open one in view.
+  const ready = !!data;
+  useEffect(() => {
+    const open = document.querySelector<HTMLElement>("[role=tab][aria-selected=true]");
+    const strip = open?.parentElement;
+    if (open && strip) strip.scrollLeft = open.offsetLeft - strip.offsetLeft - (strip.clientWidth - open.offsetWidth) / 2;
+  }, [requested, ready]);
 
   if (data === undefined) return <Loading />;
   if (data === null || !metrics) {
@@ -84,12 +94,13 @@ export function Workspace() {
     document.getElementById(`tab-${next}`)?.focus();
   }
 
+  const learner = tab === "learners" && metrics.students.find((s) => s.student.id === params.get("learner"));
   const props: TabProps = { data, metrics, openTab, editClass: () => setDialog("edit") };
   return (
     <>
       <Link
         href="/"
-        className="-mt-2 mb-1 inline-flex min-h-11 items-center text-muted underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink lg:hidden"
+        className="-mt-2 mb-1 inline-flex min-h-11 items-center text-muted underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink board:hidden"
       >
         All classes
       </Link>
@@ -146,7 +157,8 @@ export function Workspace() {
         {tab === "ratings" && <Ratings {...props} />}
         {tab === "card" && <ReportCard {...props} />}
         {tab === "attendance" && <Attendance {...props} />}
-        {tab === "learners" && <Learners data={data} plan={metrics.plan} />}
+        {learner && <LearnerProfile key={learner.student.id} summary={learner} {...props} />}
+        {tab === "learners" && !learner && <Learners data={data} plan={metrics.plan} />}
         {tab === "export" && <ExportTab {...props} />}
       </div>
 

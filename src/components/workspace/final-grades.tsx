@@ -5,10 +5,11 @@ import { setEntry } from "@/src/lib/actions";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
 import { inputClass, SavedInput } from "../ui";
 import { nameCell, SEX_GROUPS } from "./gradebook";
+import { LearnerLink } from "./learner-link";
 import { SOLID } from "./tones";
 import type { TabProps } from "./workspace";
 
-const cell = "border-b border-line px-3 py-1.5";
+const cell = "border-b border-r border-rule px-3 py-1.5";
 const grade = (value: number | null) => (value !== null && value < PASSING_GRADE ? "text-coral" : "");
 
 /** The same numbers as the Final Grades sheet, plus its only input: the remark (Grades 2 to 10). */
@@ -22,8 +23,8 @@ export function FinalGrades({ data, metrics }: TabProps) {
         A final grade appears once {plan.terms.length === 1 ? "the term has a grade" : `all ${plan.terms.length} terms have a grade`}.
         {hasRemarks && " Remarks are optional and go to the Final Grades sheet."}
       </p>
-      <div tabIndex={0} role="region" aria-label="Final grades" className="max-h-[80vh] overflow-auto rounded-md border border-line bg-surface">
-        <table className="w-full border-separate border-spacing-0">
+      <div tabIndex={0} role="region" aria-label="Final grades" className="max-h-[80vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">
+        <table data-cross="final" className="w-full border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-surface">
             <tr>
               <th scope="col" className={`${nameCell} bg-shade! py-3`}>Learner</th>
@@ -44,7 +45,7 @@ export function FinalGrades({ data, metrics }: TabProps) {
                   </tr>
                   {rows.map((s) => (
                     <tr key={s.student.id}>
-                      <th scope="row" className={`${nameCell} h-14 font-medium`}>{s.student.name}</th>
+                      <th scope="row" className={`${nameCell} h-14 font-medium`}><LearnerLink student={s.student} /></th>
                       {plan.terms.map((t) => (
                         <td key={t} className={`${cell} text-center tabular-nums ${grade(s.termGrades[t - 1])}`}>{s.termGrades[t - 1] ?? "–"}</td>
                       ))}

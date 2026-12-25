@@ -17,18 +17,32 @@ const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
   ["Peña, Faith Ramos", "F", 0.89, 0], ["Quizon, Mara", "F", 0.3, 0.1],
 ];
 
-/** One class per kind of official file, so every screen can be tried. */
+/** One class for every grade. Together they use all 7 official files. */
 const CLASSES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[] = [
+  { subject: "Kindergarten", gradeLevel: 0, section: "Sunflower" },
+  { subject: "All learning areas", gradeLevel: 1, section: "Mabini" },
+  { subject: "Makabansa", gradeLevel: 2, section: "Bonifacio" },
+  { subject: "Filipino", gradeLevel: 3, section: "Luna" },
+  { subject: "GMRC", gradeLevel: 4, section: "Rizal" },
+  { subject: "EPP/TLE", gradeLevel: 5, section: "Silang" },
+  { subject: "Araling Panlipunan", gradeLevel: 6, section: "Aquino" },
   { subject: "Science", gradeLevel: 7, section: "Sampaguita" },
   { subject: "MAPEH", gradeLevel: 8, section: "Narra" },
-  { subject: "GMRC", gradeLevel: 4, section: "Rizal" },
+  { subject: "English", gradeLevel: 9, section: "Molave" },
+  { subject: "Mathematics", gradeLevel: 10, section: "Acacia" },
   {
     subject: "General Science", gradeLevel: 11, section: "Diamond",
     shs: { category: "SSHS - CORE", cluster: "CORE", terms: 3, weights: [20, 50, 30], examSplit: [30, 30, 40] },
   },
-  { subject: "Kindergarten", gradeLevel: 0, section: "Sunflower" },
-  { subject: "All learning areas", gradeLevel: 1, section: "Mabini" },
+  {
+    subject: "Creative Composition 1", gradeLevel: 12, section: "Ruby",
+    shs: {
+      category: "SSHS - ACADEMIC", cluster: "ARTS, SOCIAL SCIENCES, AND HUMANITIES", terms: 1, termBlock: "FIRST TERM",
+      weights: [20, 60, 20], examSplit: [30, 30, 40],
+    },
+  },
 ];
+export const SAMPLE_COUNT = CLASSES.length;
 
 /** Small seeded generator, so the demo looks the same every time. */
 function seeded(seed: number) {
@@ -48,12 +62,15 @@ function lastSchoolDays(count: number): string[] {
   return days;
 }
 
+/** Adds a demo class for every grade that does not have one yet. */
 export async function loadSampleClasses() {
+  const have = new Set((await db.classes.toArray()).filter((c) => c.isDemo).map((c) => c.gradeLevel));
   const all = {
     classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
     entries: [] as EntryRow[], attendance: [] as AttendanceDay[],
   };
   for (const [i, sample] of CLASSES.entries()) {
+    if (have.has(sample.gradeLevel)) continue;
     const random = seeded(15 + i);
     const classId = newId();
     const plan = planFor(sample);
@@ -75,6 +92,8 @@ export async function loadSampleClasses() {
     }));
     all.students.push(...learners.map((l) => l.student));
 
+    // Some learners improve from term to term and some slip, so the progress graphs have something to show.
+    const later = (n: number, term: number) => (((n * 7) % 5) - 2) * 0.035 * (term - 1);
     const earned = (skill: number) => Math.min(1, Math.max(0.1, skill + (random() - 0.5) * 0.16));
 
     for (const { id: sheet, term } of plan.sheets) {
@@ -87,11 +106,11 @@ export async function loadSampleClasses() {
         }),
       );
       all.terms.push({ id: `${classId}:${sheet}`, classId, sheet, hps });
-      for (const { student, skill } of learners) {
+      for (const [n, { student, skill }] of learners.entries()) {
         all.scores.push({
           id: `${student.id}:${sheet}`, classId, studentId: student.id, sheet,
           scores: Object.fromEntries(
-            Object.entries(hps).map(([key, slots]) => [key, slots.map((max) => max && Math.round(max * earned(skill)))]),
+            Object.entries(hps).map(([key, slots]) => [key, slots.map((max) => max && Math.round(max * earned(skill + later(n, term))))]),
           ),
         });
       }
@@ -99,14 +118,14 @@ export async function loadSampleClasses() {
 
     if (plan.kind === "ratings") {
       for (const section of ratingSections(await loadTemplateMap(plan.template))) {
-        if (section.term > 1) continue;
-        for (const { student, skill } of learners) {
+        if (section.term > 2) continue;
+        for (const [n, { student, skill }] of learners.entries()) {
           const id = `${student.id}:${section.grid}`;
           let row = all.entries.find((e) => e.id === id);
           if (!row) all.entries.push((row = { id, classId, studentId: student.id, grid: section.grid, values: {} }));
           for (const c of section.columns) {
             // Options run from highest to lowest.
-            row.values[c.key] = section.options[Math.min(section.options.length - 1, Math.floor((1 - earned(skill)) * section.options.length * 1.6))];
+            row.values[c.key] = section.options[Math.min(section.options.length - 1, Math.floor((1 - earned(skill + later(n, section.term))) * section.options.length * 1.6))];
           }
         }
       }

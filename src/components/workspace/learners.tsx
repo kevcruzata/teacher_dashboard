@@ -9,6 +9,7 @@ import type { ClassData } from "@/src/lib/metrics";
 import type { Plan } from "@/src/lib/plan";
 import { Badge, Button, ConfirmDialog, Dialog, Field, IconButton, inputClass, Segmented } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
+import { LearnerLink } from "./learner-link";
 
 const SEXES: { value: Sex; label: string }[] = [
   { value: "M", label: "Male" },
@@ -36,7 +37,7 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
         <div>
           <h2 className="text-xl font-bold">{plural(students.length, "learner")}</h2>
           <p className="mt-0.5 text-muted">
-            {males} male, {students.length - males} female. The official file holds {plan.capacityPerSex} of each.
+            Choose a name to see that learner’s progress. {males} male, {students.length - males} female. The official file holds {plan.capacityPerSex} of each.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -54,12 +55,12 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
           Paste your class list to add everyone at once{plan.needsBirthdate ? ", with LRNs and birthdates on the same lines" : plan.needsLrn ? ", with LRNs on the same lines" : ""}.
         </p>
       ) : (
-        <div className="overflow-hidden rounded-md border border-line bg-surface">
-          <table className="w-full text-left">
+        <div className="overflow-hidden rounded-lg border border-rule shadow-card bg-surface">
+          <table className="ruled w-full text-left">
             <thead className="bg-shade">
               <tr>
                 <th scope="col" className="px-4 py-2.5">Full name</th>
-                <th scope="col" className="hidden px-4 py-2.5 md:table-cell">LRN</th>
+                <th scope="col" className="hidden px-4 py-2.5 md:table-cell"><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></th>
                 {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell">Birthdate</th>}
                 <th scope="col" className="px-2 py-2.5"><span className="sr-only">Actions</span></th>
               </tr>
@@ -75,7 +76,7 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
                     return (
                       <tr key={s.id} className="border-t border-line">
                         <th scope="row" className="px-4 py-1.5 font-semibold">
-                          {s.name}
+                          <LearnerLink student={s} />
                           <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal tabular-nums text-muted md:hidden">{lrn}{born && <span>{born}</span>}</span>
                         </th>
                         <td className="hidden px-4 py-1.5 tabular-nums md:table-cell">{lrn}</td>
@@ -154,7 +155,7 @@ function LearnerDialog({
         <Field label="Full name" hint="Last name first, like Dela Cruz, Juan Santos" error={tried ? nameError : undefined}>
           {(p) => <input {...p} autoFocus autoComplete="off" className={inputClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
         </Field>
-        <Field label="LRN" hint={plan.needsLrn ? "12 digits. The official file needs it, but you can add it later." : "12 digits. Optional: this class record has no LRN column."} error={tried ? lrnError : undefined}>
+        <Field label="LRN (Learner Reference Number)" hint={plan.needsLrn ? "12 digits. The official file needs it, but you can add it later." : "12 digits. Optional: this class record has no LRN column."} error={tried ? lrnError : undefined}>
           {(p) => <input {...p} inputMode="numeric" autoComplete="off" spellCheck={false} className={`${inputClass} tabular-nums`} value={form.lrn} onChange={(e) => setForm({ ...form, lrn: e.target.value })} />}
         </Field>
         {plan.needsBirthdate && (

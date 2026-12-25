@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A wide screen with the sidebar showing. Without it, the shell is a slim top bar. */
+@custom-variant board {
+  @media (min-width: 64rem) {
+    &:where(html:not(.no-board) *) {
+      @slot;
+    }
+  }
+}
 
 /* Light: Sage Paper with hunter green */
 :root {
@@ -10,6 +18,9 @@
   --sunken: #ebf0ea;
   --line: #dce4dc;
   --line-strong: #7f9187;
+  --rule: #bccabe;
+  --cross: #cde0cf;
+  --card-shadow: #d5ddd5;
   --accent: #355e3b;
   --accent-hover: #284a2e;
   --on-accent: #fafbf9;
@@ -60,6 +71,9 @@
   --sunken: #111915;
   --line: #26352d;
   --line-strong: #607a6b;
+  --rule: #37493f;
+  --cross: #223d2b;
+  --card-shadow: #0a0e0c;
   --accent: #8fc79a;
   --accent-hover: #a9d8b2;
   --on-accent: #0f1512;
@@ -148,6 +162,9 @@
   --color-band-3: var(--chart-3);
   --color-band-4: var(--chart-4);
   --color-band-5: var(--chart-5);
+  --color-rule: var(--rule);
+  --color-cross: var(--cross);
+  --shadow-card: 0 1px 3px var(--card-shadow);
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -200,6 +217,31 @@
 
   .on-board dialog :focus-visible {
     outline-color: var(--accent);
+  }
+
+  /* Tables with a line between every column. */
+  .ruled :is(th, td) + :is(th, td) {
+    border-left: 1px solid var(--rule);
+  }
+
+  .ruled tr {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* The row being edited. The column part is in cross.tsx. '!important' here also beats 'bg-shade!' on a cell. */
+  [data-cross] tr:has(:is(input, button):focus) > td {
+    background-color: var(--cross) !important;
+  }
+
+  [data-cross] tr:has(:is(input, button):focus) > th[scope="row"] {
+    background-color: var(--accent) !important;
+    color: var(--on-accent) !important;
+  }
+
+  [data-cross] tbody input:focus, [data-cross] thead input:focus {
+    background-color: var(--surface) !important;
+    box-shadow: 0 0 0 3px var(--accent);
+    font-weight: 700;
   }
 
   dialog::backdrop {

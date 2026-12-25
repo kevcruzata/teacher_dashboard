@@ -247,3 +247,32 @@ export function Segmented<T extends string | number>({
     </div>
   );
 }
+
+/** A panel that groups one topic. */
+export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <section className={`min-w-0 rounded-lg border border-line bg-surface p-4 shadow-card sm:p-6 ${className}`}>{children}</section>
+);
+
+/** One figure in a 'dl'. 'main' is the most important one on the page. */
+export function Kpi({ label, value, note, main }: { label: string; value: string; note: string; main?: boolean }) {
+  return (
+    <div className={`rounded-lg px-4 py-4 shadow-card sm:px-5 ${main ? "bg-accent text-on-accent" : "border border-line bg-surface"}`}>
+      <dt className="font-semibold">{label}</dt>
+      <dd className="mt-1 text-4xl font-extrabold tabular-nums">{value}</dd>
+      <dd className={`mt-1 text-sm ${main ? "" : "text-muted"}`}>{note}</dd>
+    </div>
+  );
+}
+
+export function Heading({ title, note, flush }: { title: string; note: string; flush?: boolean }) {
+  return (
+    <div className={flush ? "" : "mb-5"}>
+      <h2 className="text-xl font-bold">{title}</h2>
+      <p className="mt-0.5 text-muted">{note}</p>
+    </div>
+  );
+}
+
+export const Empty = ({ children }: { children: ReactNode }) => (
+  <p className="rounded-md bg-sunken px-5 py-8 text-muted">{children}</p>
+);

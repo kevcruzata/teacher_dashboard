@@ -8,17 +8,22 @@ import {
   columnName, columnShort, describe, hasColumn, PASSING_GRADE, type ComponentDef, type SheetGrade, type SlotSet,
 } from "@/src/lib/grading";
 import { Segmented } from "../ui";
+import { useCross } from "./cross";
 import { FinalGrades } from "./final-grades";
+import { ScoreKey } from "./key";
+import { LearnerLink } from "./learner-link";
 import { ScoreInput } from "./score-input";
 import { SOLID, TINT } from "./tones";
 import { NoLearners, type TabProps } from "./workspace";
 
-const cell = "border-b border-line px-1 text-center";
+const cell = "border-b border-r border-rule px-1 text-center";
+/** Score cells have no padding: the input fills them, so the table lines are the box. */
+const scoreCell = "border-b border-r border-rule p-0 text-center";
 /** A wide gap in the page colour separates one component from the next. */
-const groupStart = "border-l-8 border-l-canvas pl-1.5";
+const groupStart = "border-l-8 border-l-canvas";
 /** Stays in view on wider screens while the score columns scroll under it. */
-const gradeCell = "border-b border-line bg-tint-g px-1 text-center sm:sticky sm:right-0 sm:border-l-4 sm:border-l-canvas sm:z-10";
-export const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-line bg-surface px-3 text-left sm:w-60 sm:min-w-60 sm:max-w-60 sm:px-4";
+const gradeCell = "border-b border-rule bg-tint-g px-1 text-center sm:sticky sm:right-0 sm:border-l-4 sm:border-l-canvas sm:z-10";
+export const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-rule bg-surface px-3 text-left sm:w-60 sm:min-w-60 sm:max-w-60 sm:px-4";
 export const SEX_GROUPS = [
   { label: "Male", sex: "M" },
   { label: "Female", sex: "F" },
@@ -53,10 +58,11 @@ export function Gradebook(props: TabProps) {
         <FinalGrades {...props} />
       ) : (
         <>
-          <p className="mb-5 max-w-3xl text-muted">
-            Type the highest possible score to open a column. Scores save as you type. Dashed cells are blank and count as
+          <p className="mb-3 max-w-3xl text-muted">
+            Type the highest possible score to open a column. Scores save as you type. Yellow cells are blank and count as
             zero, the same as in the DepEd file.
           </p>
+          <div className="mb-4"><ScoreKey parts={plan.components} weighted /></div>
           <ScoreTable key={sheet.id} {...props} sheet={sheet.id} name={`Term ${sheet.term}${sheet.area ? `, ${sheet.area}` : ""}`} classId={cls.id} />
         </>
       )}
@@ -66,6 +72,7 @@ export function Gradebook(props: TabProps) {
 
 function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet: string; name: string; classId: string }) {
   const { plan } = metrics;
+  const { crossProps, crossStyle } = useCross("scores");
   const parts = plan.components;
   const hps: SlotSet = { ...emptySlots(parts), ...data.hps.find((row) => row.sheet === sheet)?.hps };
   const scoresById = new Map(data.scores.map((row) => [row.id, row.scores]));
@@ -84,9 +91,10 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
         tabIndex={0}
         role="region"
         aria-label={`${name} scores`}
-        className="max-h-[80vh] overflow-auto overscroll-x-contain rounded-md border border-line bg-surface"
+        className="max-h-[80vh] overflow-auto overscroll-x-contain rounded-lg border border-rule bg-surface shadow-card"
       >
-        <table className="border-separate border-spacing-0">
+        {crossStyle}
+        <table {...crossProps} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-surface">
             <tr>
               <th rowSpan={2} scope="col" className={`${nameCell} bg-shade! align-bottom pb-2`}>Learner</th>
@@ -131,7 +139,7 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
               {parts.map((c) => (
                 <Fragment key={c.key}>
                   {slotsOf(c).map(({ slot }, i) => (
-                    <th key={slot} scope="col" className={`${cell} py-2 ${TINT[c.tone]} ${i === 0 ? groupStart : ""}`}>
+                    <th key={slot} data-c={`${c.key}${slot}`} scope="col" className={`${cell} py-2 ${TINT[c.tone]} ${i === 0 ? groupStart : ""}`}>
                       <abbr title={columnName(c, slot)} className="no-underline">{columnShort(c, slot)}</abbr>
                     </th>
                   ))}
@@ -146,7 +154,7 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
               {parts.map((c) => (
                 <Fragment key={c.key}>
                   {slotsOf(c).map(({ max, slot }, i) => (
-                    <td key={slot} className={`${cell} py-1.5 ${i === 0 ? groupStart : ""}`}>
+                    <td key={slot} data-c={`${c.key}${slot}`} className={`${scoreCell} ${i === 0 ? groupStart : ""}`}>
                       <ScoreInput
                         strong
                         value={max}
@@ -217,14 +225,14 @@ const LearnerRow = memo(function LearnerRow({ student, sheet, parts, hps, scores
   const started = parts.some((c) => result.components[c.key]);
   return (
     <tr>
-      <th scope="row" title={student.name} className={`${nameCell} font-medium`}>
-        <span className="line-clamp-2">{student.name}</span>
+      <th scope="row" className={`${nameCell} font-medium`}>
+        <LearnerLink student={student} className="line-clamp-2" />
       </th>
       {parts.map((c) => (
         <Fragment key={c.key}>
           {hps[c.key].map((max, slot) =>
             hasColumn(c, slot) ? (
-              <td key={slot} className={`${cell} py-1 ${slot === c.shares?.findIndex((s) => s > 0) || (!c.shares && slot === 0) ? groupStart : ""}`}>
+              <td key={slot} data-c={`${c.key}${slot}`} className={`${scoreCell} ${slot === c.shares?.findIndex((s) => s > 0) || (!c.shares && slot === 0) ? groupStart : ""}`}>
                 <ScoreInput
                   value={scores[c.key]?.[slot] ?? null}
                   column={`${c.key}${slot}`}

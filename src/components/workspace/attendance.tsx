@@ -7,6 +7,7 @@ import type { Mark } from "@/src/lib/db";
 import { dateLabel, isoDate } from "@/src/lib/format";
 import { ABSENCE_LIMIT } from "@/src/lib/metrics";
 import { Button, ConfirmDialog, Field, IconButton, inputClass, Segmented } from "../ui";
+import { LearnerLink } from "./learner-link";
 import { MonthlyDays } from "./monthly-days";
 import { NoLearners, type TabProps } from "./workspace";
 
@@ -96,7 +97,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
             ))}
           </div>
 
-          <section className="overflow-hidden rounded-md border border-line bg-surface">
+          <section className="overflow-hidden rounded-lg border border-rule shadow-card bg-surface">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-4 sm:px-6">
               <div>
                 <h2 className="text-xl font-bold">{dateLabel(day.date, "long")}</h2>
@@ -130,7 +131,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                 </IconButton>
               </div>
             </div>
-            <table className="w-full text-left">
+            <table className="ruled w-full text-left">
               <thead className="bg-shade">
                 <tr>
                   <th scope="col" className="py-3 pl-3 pr-2 sm:px-6">Learner</th>
@@ -154,7 +155,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                         const mark = MARKS[day.marks[student.id] ?? "none"];
                         return (
                           <tr key={student.id} className="border-t border-line">
-                            <th scope="row" className="py-1.5 pl-3 pr-2 font-medium sm:px-6">{student.name}</th>
+                            <th scope="row" className="py-1.5 pl-3 pr-2 font-medium sm:px-6"><LearnerLink student={student} /></th>
                             <td className="px-1 py-1.5">
                               <button
                                 type="button"

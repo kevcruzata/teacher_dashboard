@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Plus, Settings, Sun } from "lucide-react";
+import { Moon, PanelLeftClose, PanelLeftOpen, Plus, Settings, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
@@ -22,6 +22,17 @@ function toggleTheme() {
   }
 }
 
+/** The choice is a class on 'html', set before the first paint by the script in layout.tsx. */
+function showSidebar(show: boolean) {
+  document.documentElement.classList.toggle("no-board", !show);
+  try {
+    localStorage.setItem("sidebar", show ? "shown" : "hidden");
+  } catch {
+    // As above: it still changes for this visit.
+  }
+  document.getElementById(show ? "hide-sidebar" : "show-sidebar")?.focus();
+}
+
 const boardButton =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-board-muted transition-colors duration-150 hover:bg-board-raised hover:text-board-ink";
 
@@ -41,34 +52,46 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="min-h-dvh board:grid board:grid-cols-[16rem_minmax(0,1fr)]">
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-accent px-4 py-3 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
       >
         Skip to content
       </a>
-      <header className="on-board flex flex-col bg-board text-board-ink lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-board-line">
-        <div className="flex h-16 shrink-0 items-center justify-between pl-4 pr-2 lg:h-20 lg:pl-5">
-          <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
+      <header className="on-board flex flex-col bg-board text-board-ink board:sticky board:top-0 board:h-dvh board:border-r board:border-board-line">
+        <div className="flex h-16 shrink-0 items-center justify-between pl-4 pr-2 board:h-20 board:pl-5">
+          <button
+            id="show-sidebar" type="button" aria-label="Show sidebar" title="Show sidebar" onClick={() => showSidebar(true)}
+            className={`${boardButton} -ml-2 mr-1 max-lg:hidden board:hidden`}
+          >
+            <PanelLeftOpen aria-hidden className="size-5" />
+          </button>
+          <Link href="/" className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md">
             <LogoMark />
             <span translate="no" className="text-2xl font-extrabold tracking-tight">Teach</span>
             <span className="sr-only">, all classes</span>
           </Link>
-          <div className="flex items-center gap-1 lg:hidden">
+          <button
+            id="hide-sidebar" type="button" aria-label="Hide sidebar" title="Hide sidebar" onClick={() => showSidebar(false)}
+            className={`${boardButton} not-board:hidden`}
+          >
+            <PanelLeftClose aria-hidden className="size-5" />
+          </button>
+          <div className="flex items-center gap-1 board:hidden">
             <SavedStatus short />
             {tools}
           </div>
         </div>
-        <Suspense fallback={<div className="hidden flex-1 lg:block" />}>
+        <Suspense fallback={<div className="hidden flex-1 board:block" />}>
           <ClassNav />
         </Suspense>
-        <div className="hidden items-center justify-between border-t border-board-line py-2 pl-5 pr-2 lg:flex">
+        <div className="hidden items-center justify-between border-t border-board-line py-2 pl-5 pr-2 board:flex">
           <SavedStatus />
           {tools}
         </div>
       </header>
-      <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 lg:pt-8">
+      <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] lg:max-w-[110rem] board:max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 board:pt-8">
         {children}
       </main>
       {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
@@ -95,7 +118,14 @@ function ClassNav() {
     `block rounded-md px-3 py-2 transition-colors duration-150 ${active ? "bg-board-raised text-board-ink" : "text-board-muted hover:bg-board-raised hover:text-board-ink"}`;
 
   return (
-    <nav aria-label="Classes" className="hidden min-h-0 flex-1 flex-col px-2 lg:flex">
+    <nav aria-label="Classes" className="hidden min-h-0 flex-1 flex-col px-2 board:flex">
+      <button
+        type="button"
+        onClick={() => setAdding(true)}
+        className="mx-1 mb-5 flex min-h-12 items-center justify-center gap-2 rounded-md bg-board-ink px-3 text-lg font-bold text-board transition-colors duration-150 hover:bg-board-muted"
+      >
+        <Plus aria-hidden className="size-5" strokeWidth={2.75} /> Add class
+      </button>
       <div className="mb-3 px-1">
         <LevelSelect id="level-board" labelClass="text-board-muted" className="bg-board-raised text-board-ink" />
       </div>
@@ -115,13 +145,6 @@ function ClassNav() {
           );
         })}
       </ul>
-      <button
-        type="button"
-        onClick={() => setAdding(true)}
-        className="my-3 flex min-h-11 items-center gap-2 rounded-md px-3 font-semibold text-board-ink transition-colors duration-150 hover:bg-board-raised"
-      >
-        <Plus aria-hidden className="size-5" /> Add class
-      </button>
       {adding && (
         <ClassFormDialog
           onClose={() => setAdding(false)}

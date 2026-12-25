@@ -1,89 +1,107 @@
-import { db, type AttendanceDay, type ClassRecord, type ScoreRow, type Student, type TermSheet } from "./db";
-import { COMPONENTS } from "./grading";
+import { db, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type ScoreRow, type Student } from "./db";
+import { migrateV1, type V1Data } from "./migrate";
 
-interface Backup {
+interface Tables {
+  classes: ClassRecord[];
+  students: Student[];
+  terms: HpsRow[];
+  scores: ScoreRow[];
+  entries: EntryRow[];
+  attendance: AttendanceDay[];
+}
+export interface Backup {
   app: "teach";
-  version: 1;
+  version: 2;
   exportedAt: string;
-  data: {
-    classes: ClassRecord[];
-    students: Student[];
-    terms: TermSheet[];
-    scores: ScoreRow[];
-    attendance: AttendanceDay[];
-  };
+  data: Tables;
 }
 
+const TABLES = ["classes", "students", "terms", "scores", "entries", "attendance"] as const;
+
 export async function createBackup(): Promise<Backup> {
-  const [classes, students, terms, scores, attendance] = await db.transaction("r", db.tables, () =>
-    Promise.all([
-      db.classes.toArray(), db.students.toArray(), db.terms.toArray(), db.scores.toArray(), db.attendance.toArray(),
-    ]),
-  );
+  const rows = await db.transaction("r", db.tables, () => Promise.all(TABLES.map((name) => db.table(name).toArray())));
   return {
     app: "teach",
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
-    data: { classes, students, terms, scores, attendance },
+    data: Object.fromEntries(TABLES.map((name, i) => [name, rows[i]])) as unknown as Tables,
   };
 }
 
 type Loose = Record<string, unknown>;
 const isObject = (v: unknown): v is Loose => typeof v === "object" && v !== null && !Array.isArray(v);
 const strings = (row: Loose, ...keys: string[]) => keys.every((k) => typeof row[k] === "string");
-const isTerm = (v: unknown) => v === 1 || v === 2 || v === 3;
 const isSlots = (v: unknown) =>
   isObject(v) &&
-  COMPONENTS.every((c) => {
-    const slots = v[c];
-    return Array.isArray(slots) && slots.length <= 10 && slots.every((n) => n === null || (Number.isFinite(n) && n >= 0));
-  });
+  Object.values(v).every(
+    (slots) => Array.isArray(slots) && slots.length <= 10 && slots.every((n) => n === null || (Number.isFinite(n) && n >= 0)),
+  );
+const isShs = (v: unknown) =>
+  isObject(v) && strings(v, "category", "cluster") && [1, 2, 3].includes(v.terms as number) &&
+  [v.weights, v.examSplit].every((list) => Array.isArray(list) && list.length === 3 && list.every((n) => Number.isFinite(n)));
 
-const CHECKS: Record<keyof Backup["data"], (row: Loose) => boolean> = {
-  classes: (r) =>
-    strings(r, "id", "subject", "section", "schoolYear", "teacher", "createdAt") &&
-    Number.isInteger(r.gradeLevel) &&
-    isObject(r.details) &&
-    isObject(r.weights) &&
-    COMPONENTS.every((c) => Number.isFinite((r.weights as Loose)[c])),
-  students: (r) => strings(r, "id", "classId", "name", "lrn") && (r.sex === "M" || r.sex === "F"),
-  terms: (r) => strings(r, "id", "classId") && isTerm(r.term) && isSlots(r.hps),
-  scores: (r) => strings(r, "id", "classId", "studentId") && isTerm(r.term) && isSlots(r.scores),
-  attendance: (r) =>
-    strings(r, "id", "classId", "date") &&
-    /^\d{4}-\d{2}-\d{2}$/.test(r.date as string) &&
-    isObject(r.marks) &&
-    Object.values(r.marks).every((m) => m === "P" || m === "A" || m === "L"),
+const student = (r: Loose) => strings(r, "id", "classId", "name", "lrn") && (r.sex === "M" || r.sex === "F");
+const attendance = (r: Loose) =>
+  strings(r, "id", "classId", "date") &&
+  /^\d{4}-\d{2}-\d{2}$/.test(r.date as string) &&
+  isObject(r.marks) &&
+  Object.values(r.marks).every((m) => m === "P" || m === "A" || m === "L");
+const cls = (r: Loose) =>
+  strings(r, "id", "subject", "section", "schoolYear", "teacher", "createdAt") && Number.isInteger(r.gradeLevel) && isObject(r.details);
+
+const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
+  1: {
+    classes: (r) => cls(r) && isObject(r.weights) && ["ww", "pt", "ex"].every((k) => Number.isFinite((r.weights as Loose)[k])),
+    students: student,
+    terms: (r) => strings(r, "id", "classId") && [1, 2, 3].includes(r.term as number) && hasOldSlots(r.hps),
+    scores: (r) => strings(r, "id", "classId", "studentId") && [1, 2, 3].includes(r.term as number) && hasOldSlots(r.scores),
+    attendance,
+  },
+  2: {
+    classes: (r) => cls(r) && (r.shs === undefined || isShs(r.shs)) && (r.extras === undefined || isObject(r.extras)),
+    students: student,
+    terms: (r) => strings(r, "id", "classId", "sheet") && isSlots(r.hps),
+    scores: (r) => strings(r, "id", "classId", "studentId", "sheet") && isSlots(r.scores),
+    entries: (r) =>
+      strings(r, "id", "classId", "studentId", "grid") && isObject(r.values) &&
+      Object.values(r.values).every((v) => typeof v === "string" || Number.isFinite(v)),
+    attendance,
+  },
 };
+function hasOldSlots(v: unknown) {
+  return isSlots(v) && ["ww", "pt", "ex"].every((key) => key in (v as Loose));
+}
 
-/** Reads a backup file. Throws a message a teacher can act on if anything is off. */
+const NOT_A_BACKUP = "This file is not a Teach backup. Choose a .json file saved with “Export all data”.";
+
+/** Reads a backup file from this or an older version. Throws a message a teacher can act on. */
 export function parseBackup(text: string): Backup {
   let file: unknown;
   try {
     file = JSON.parse(text);
   } catch {
-    throw new Error("This file is not a Teach backup. Choose a .json file saved with “Export all data”.");
+    throw new Error(NOT_A_BACKUP);
   }
-  if (!isObject(file) || file.app !== "teach" || !isObject(file.data)) {
-    throw new Error("This file is not a Teach backup. Choose a .json file saved with “Export all data”.");
-  }
-  if (file.version !== 1) throw new Error("This backup was made by a newer version of Teach.");
-  for (const [table, check] of Object.entries(CHECKS)) {
+  if (!isObject(file) || file.app !== "teach" || !isObject(file.data)) throw new Error(NOT_A_BACKUP);
+  if (file.version !== 1 && file.version !== 2) throw new Error("This backup was made by a newer version of Teach. Update the app, then try again.");
+  for (const [table, check] of Object.entries(CHECKS[file.version])) {
     const rows = file.data[table];
     if (!Array.isArray(rows) || !rows.every((row) => isObject(row) && check(row))) {
       throw new Error(`This backup is damaged: its ${table} could not be read. Nothing was changed.`);
     }
   }
-  return file as unknown as Backup;
+  if (file.version === 2) return file as unknown as Backup;
+  return {
+    app: "teach", version: 2, exportedAt: String(file.exportedAt),
+    data: { ...(file.data as unknown as Tables), entries: [], ...migrateV1(file.data as unknown as V1Data) },
+  };
 }
 
 /** Replaces everything on this device. All or nothing. */
 export const restoreBackup = ({ data }: Backup) =>
   db.transaction("rw", db.tables, async () => {
-    for (const table of db.tables) await table.clear();
-    await db.classes.bulkAdd(data.classes);
-    await db.students.bulkAdd(data.students);
-    await db.terms.bulkAdd(data.terms);
-    await db.scores.bulkAdd(data.scores);
-    await db.attendance.bulkAdd(data.attendance);
+    for (const name of TABLES) {
+      await db.table(name).clear();
+      await db.table(name).bulkAdd(data[name]);
+    }
   });

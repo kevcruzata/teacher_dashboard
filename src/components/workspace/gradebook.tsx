@@ -2,110 +2,118 @@
 
 import { Minus, Plus } from "lucide-react";
 import { Fragment, memo, useState } from "react";
-import { addColumn, MAX_COLUMNS, removeLastColumn, setHps, setScore } from "@/src/lib/actions";
-import { emptyScoreRow, emptyTermSheet, TERMS, type Student, type Term } from "@/src/lib/db";
+import { addColumn, removeLastColumn, setHps, setScore } from "@/src/lib/actions";
+import { emptySlots, type Student, type Term } from "@/src/lib/db";
 import {
-  COMPONENT_LABELS, COMPONENTS, PASSING_GRADE, roundsEachStep, type Component, type SlotSet, type TermGrade,
+  columnName, columnShort, describe, hasColumn, PASSING_GRADE, type ComponentDef, type SheetGrade, type SlotSet,
 } from "@/src/lib/grading";
-import type { ClassData, ClassMetrics } from "@/src/lib/metrics";
 import { Segmented } from "../ui";
+import { FinalGrades } from "./final-grades";
 import { ScoreInput } from "./score-input";
-import { NoLearners, type TabId } from "./workspace";
-
-const EXAMS = [
-  { short: "ST1", long: "Summative Test 1" },
-  { short: "ST2", long: "Summative Test 2" },
-  { short: "TE", long: "Term Exam" },
-];
-const columnName = (c: Component, slot: number) => (c === "ex" ? EXAMS[slot].long : `${c.toUpperCase()}${slot + 1}`);
-const WAITING: Record<Component, string> = { ww: "written works", pt: "performance tasks", ex: "exams" };
+import { SOLID, TINT } from "./tones";
+import { NoLearners, type TabProps } from "./workspace";
 
 const cell = "border-b border-line px-1 text-center";
-const groupStart = "border-l border-l-line pl-2";
+/** A wide gap in the page colour separates one component from the next. */
+const groupStart = "border-l-8 border-l-canvas pl-1.5";
 /** Stays in view on wider screens while the score columns scroll under it. */
-const gradeCell = "border-b border-line bg-surface px-1 text-center sm:sticky sm:right-0 sm:z-10 sm:border-x";
-const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-line bg-surface px-3 text-left sm:w-60 sm:min-w-60 sm:max-w-60 sm:px-4";
+const gradeCell = "border-b border-line bg-tint-g px-1 text-center sm:sticky sm:right-0 sm:border-l-4 sm:border-l-canvas sm:z-10";
+export const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-line bg-surface px-3 text-left sm:w-60 sm:min-w-60 sm:max-w-60 sm:px-4";
+export const SEX_GROUPS = [
+  { label: "Male", sex: "M" },
+  { label: "Female", sex: "F" },
+] as const;
 
-export function Gradebook({
-  data,
-  metrics,
-  openTab,
-}: {
-  data: ClassData;
-  metrics: ClassMetrics;
-  openTab: (tab: TabId) => void;
-}) {
-  const [term, setTerm] = useState<Term>(1);
+export function Gradebook(props: TabProps) {
+  const { data, metrics, openTab } = props;
+  const { plan } = metrics;
+  const [chosen, setChosen] = useState<Term | "final">(1);
+  const [chosenArea, setArea] = useState<string | null>(null);
   if (data.students.length === 0) return <NoLearners openTab={openTab} purpose="record their scores here" />;
 
   const { cls } = data;
-  const hps = (data.terms.find((t) => t.term === term) ?? emptyTermSheet(cls.id, term)).hps;
-  const scoresById = new Map(data.scores.map((row) => [row.id, row.scores]));
-  const highest = (c: Component, slot: number) =>
-    Math.max(-1, ...data.students.map((s) => scoresById.get(`${s.id}:${term}`)?.[c][slot] ?? -1));
+  const view = chosen === "final" || plan.terms.includes(chosen) ? chosen : plan.terms[0];
+  const areas = plan.sheets.filter((s) => s.term === view && s.area);
+  const sheet = view === "final" ? undefined : (areas.find((s) => s.area === chosenArea) ?? plan.sheets.find((s) => s.term === view));
 
-  const checkHps = (c: Component, slot: number) => (next: number | null) => {
-    const top = highest(c, slot);
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <Segmented<Term | "final">
+          label="Term"
+          options={[...plan.terms.map((t) => ({ value: t, label: `Term ${t}` })), { value: "final" as const, label: "Final" }]}
+          value={view}
+          onChange={setChosen}
+        />
+        {areas.length > 0 && sheet && (
+          <Segmented label="Sheet" options={areas.map((s) => ({ value: s.area!, label: s.area! }))} value={sheet.area!} onChange={setArea} />
+        )}
+      </div>
+      {!sheet ? (
+        <FinalGrades {...props} />
+      ) : (
+        <>
+          <p className="mb-5 max-w-3xl text-muted">
+            Type the highest possible score to open a column. Scores save as you type. Dashed cells are blank and count as
+            zero, the same as in the DepEd file.
+          </p>
+          <ScoreTable key={sheet.id} {...props} sheet={sheet.id} name={`Term ${sheet.term}${sheet.area ? `, ${sheet.area}` : ""}`} classId={cls.id} />
+        </>
+      )}
+    </div>
+  );
+}
+
+function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet: string; name: string; classId: string }) {
+  const { plan } = metrics;
+  const parts = plan.components;
+  const hps: SlotSet = { ...emptySlots(parts), ...data.hps.find((row) => row.sheet === sheet)?.hps };
+  const scoresById = new Map(data.scores.map((row) => [row.id, row.scores]));
+  const slotsOf = (c: ComponentDef) => hps[c.key].map((max, slot) => ({ max, slot })).filter(({ slot }) => hasColumn(c, slot));
+
+  const checkHps = (c: ComponentDef, slot: number) => (next: number | null) => {
+    const top = Math.max(-1, ...data.students.map((s) => scoresById.get(`${s.id}:${sheet}`)?.[c.key]?.[slot] ?? -1));
     if (next === null) return top >= 0 ? "Clear this column’s scores first." : null;
     if (!Number.isInteger(next) || next < 1 || next > 1000) return "Use a whole number from 1 to 1000.";
     return next < top ? `A learner already scored ${top}.` : null;
   };
-
-  const totalColumns = COMPONENTS.reduce((sum, c) => sum + hps[c].length + 1, 4);
-  const groups = [
-    { label: "Male", sex: "M" },
-    { label: "Female", sex: "F" },
-  ] as const;
+  const totalColumns = parts.reduce((sum, c) => sum + slotsOf(c).length + 1, 4);
 
   return (
-    <div>
-      <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Segmented
-          label="Term"
-          options={TERMS.map((t) => ({ value: t, label: `Term ${t}` }))}
-          value={term}
-          onChange={setTerm}
-        />
-        <p className="max-w-2xl flex-1 basis-72 text-sm text-muted">
-          Type the highest possible score at the top of a column to open it. Scores save as you type. A blank counts as
-          zero once its component has a score, the same as in the DepEd file.
-        </p>
-      </div>
-
       <div
         tabIndex={0}
         role="region"
-        aria-label={`Term ${term} scores`}
-        className="max-h-[78vh] overflow-auto rounded-xl border border-line bg-surface"
+        aria-label={`${name} scores`}
+        className="max-h-[80vh] overflow-auto overscroll-x-contain rounded-md border border-line bg-surface"
       >
-        <table key={term} className="border-separate border-spacing-0 text-[15px]">
+        <table className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-surface">
             <tr>
-              <th rowSpan={2} scope="col" className={`${nameCell} align-bottom pb-2`}>Learner</th>
-              {COMPONENTS.map((c) => (
-                <th key={c} colSpan={hps[c].length + 1} scope="colgroup" className={`h-14 border-l border-line px-3 text-left`}>
+              <th rowSpan={2} scope="col" className={`${nameCell} bg-shade! align-bottom pb-2`}>Learner</th>
+              {parts.map((c) => (
+                <th key={c.key} colSpan={slotsOf(c).length + 1} scope="colgroup" className={`h-14 border-l-8 border-l-canvas px-3 text-left ${SOLID[c.tone]}`}>
                   <span className="flex items-center gap-1 whitespace-nowrap">
                     <span className="mr-2">
-                      {COMPONENT_LABELS[c]} <span className="font-medium text-muted">{cls.weights[c]}%</span>
+                      {c.label} <span className="font-medium">{c.weight}%</span>
                     </span>
-                    {c !== "ex" && (
+                    {c.maxColumns > c.columns && (
                       <>
                         <button
                           type="button"
-                          disabled={hps[c].length >= MAX_COLUMNS}
-                          onClick={() => addColumn(cls.id, term, c)}
-                          aria-label={`Add Column to ${COMPONENT_LABELS[c]}`}
-                          className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-semibold text-accent transition-colors hover:bg-accent-soft disabled:text-muted disabled:opacity-60"
+                          disabled={hps[c.key].length >= c.maxColumns}
+                          onClick={() => addColumn(classId, sheet, plan, c)}
+                          aria-label={`Add Column to ${c.label}`}
+                          className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 bg-surface text-sm font-semibold text-ink transition-colors enabled:hover:bg-shade disabled:bg-disabled disabled:text-on-disabled"
                         >
                           <Plus className="size-4" /> Add Column
                         </button>
-                        {hps[c].length > 1 && hps[c].at(-1) === null && (
+                        {hps[c.key].length > 1 && hps[c.key].at(-1) === null && (
                           <button
                             type="button"
-                            onClick={() => removeLastColumn(cls.id, term, c)}
-                            aria-label={`Remove empty column ${columnName(c, hps[c].length - 1)}`}
+                            onClick={() => removeLastColumn(classId, sheet, plan, c)}
+                            aria-label={`Remove empty column ${columnName(c, hps[c.key].length - 1)}`}
                             title="Remove last empty column"
-                            className="inline-flex size-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-sunken hover:text-ink"
+                            className="ml-1 inline-flex size-9 items-center justify-center rounded-md bg-surface text-ink transition-colors hover:bg-shade"
                           >
                             <Minus className="size-4" />
                           </button>
@@ -115,69 +123,70 @@ export function Gradebook({
                   </span>
                 </th>
               ))}
-              <th rowSpan={2} scope="col" className={`${cell} ${groupStart} min-w-20 pb-2 align-bottom`}>Initial grade</th>
-              <th rowSpan={2} scope="col" className={`${gradeCell} min-w-28 pb-2 align-bottom`}>Transmuted grade</th>
-              <th rowSpan={2} scope="col" className={`${cell} min-w-40 pb-2 pl-3 text-left align-bottom`}>Descriptor</th>
+              <th rowSpan={2} scope="col" className={`${cell} ${groupStart} min-w-20 pb-2 align-bottom ${SOLID.g}`}>Initial grade</th>
+              <th rowSpan={2} scope="col" className={`${gradeCell} min-w-28 bg-part-g! pb-2 align-bottom text-on-part`}>Transmuted grade</th>
+              <th rowSpan={2} scope="col" className={`${cell} min-w-40 pb-2 pl-3 text-left align-bottom ${SOLID.g}`}>Descriptor</th>
             </tr>
-            <tr className="text-sm text-muted">
-              {COMPONENTS.map((c) => (
-                <Fragment key={c}>
-                  {hps[c].map((_, slot) => (
-                    <th key={slot} scope="col" className={`${cell} pb-2 ${slot === 0 ? groupStart : ""}`}>
-                      {c === "ex" ? <abbr title={EXAMS[slot].long} className="no-underline">{EXAMS[slot].short}</abbr> : columnName(c, slot)}
+            <tr className="text-sm">
+              {parts.map((c) => (
+                <Fragment key={c.key}>
+                  {slotsOf(c).map(({ slot }, i) => (
+                    <th key={slot} scope="col" className={`${cell} py-2 ${TINT[c.tone]} ${i === 0 ? groupStart : ""}`}>
+                      <abbr title={columnName(c, slot)} className="no-underline">{columnShort(c, slot)}</abbr>
                     </th>
                   ))}
-                  <th scope="col" className={`${cell} min-w-16 pb-2`}>
+                  <th scope="col" className={`${cell} min-w-16 py-2 ${TINT[c.tone]}`}>
                     <abbr title="Weighted score" className="no-underline">WS</abbr>
                   </th>
                 </Fragment>
               ))}
             </tr>
-            <tr className="bg-sunken">
-              <th scope="row" className={`${nameCell} bg-sunken! text-sm sm:text-[15px]`}>Highest possible score</th>
-              {COMPONENTS.map((c) => (
-                <Fragment key={c}>
-                  {hps[c].map((max, slot) => (
-                    <td key={slot} className={`${cell} py-1.5 ${slot === 0 ? groupStart : ""}`}>
+            <tr className="bg-shade">
+              <th scope="row" className={`${nameCell} bg-shade!`}>Highest possible score</th>
+              {parts.map((c) => (
+                <Fragment key={c.key}>
+                  {slotsOf(c).map(({ max, slot }, i) => (
+                    <td key={slot} className={`${cell} py-1.5 ${i === 0 ? groupStart : ""}`}>
                       <ScoreInput
                         strong
                         value={max}
-                        column={`${c}${slot}`}
+                        column={`${c.key}${slot}`}
                         label={`Highest possible score, ${columnName(c, slot)}`}
                         check={checkHps(c, slot)}
-                        onSave={(next) => setHps(cls.id, term, c, slot, next)}
+                        onSave={(next) => setHps(classId, sheet, plan, c.key, slot, next)}
                       />
                     </td>
                   ))}
-                  <td className={`${cell} font-semibold tabular-nums text-muted`}>{cls.weights[c]}</td>
+                  <td className={`${cell} font-semibold tabular-nums ${TINT[c.tone]}`}>{c.weight}</td>
                 </Fragment>
               ))}
               <td className={`${cell} ${groupStart} font-semibold tabular-nums text-muted`}>100</td>
-              <td className={`${gradeCell} bg-sunken! font-semibold tabular-nums text-muted`}>100</td>
+              <td className={`${gradeCell} font-semibold tabular-nums text-muted`}>100</td>
               <td className={cell} />
             </tr>
           </thead>
           <tbody>
-            {groups.map(({ label, sex }) => {
+            {SEX_GROUPS.map(({ label, sex }) => {
               const rows = metrics.students.filter((s) => s.student.sex === sex);
               if (rows.length === 0) return null;
               return (
                 <Fragment key={sex}>
                   <tr>
-                    <th scope="colgroup" className={`${nameCell} py-2 text-sm text-muted`}>
+                    <th scope="colgroup" className={`${nameCell} bg-sunken! py-2 text-sm`}>
                       {label} ({rows.length})
                     </th>
-                    <td colSpan={totalColumns - 1} className="border-b border-line" />
+                    <td colSpan={totalColumns - 1} className="border-b border-line bg-sunken" />
                   </tr>
                   {rows.map((s) => (
                     <LearnerRow
                       key={s.student.id}
                       student={s.student}
-                      term={term}
+                      sheet={sheet}
+                      parts={parts}
                       hps={hps}
-                      scores={scoresById.get(`${s.student.id}:${term}`) ?? emptyScoreRow(cls.id, s.student.id, term).scores}
-                      result={s.termGrades[term - 1]}
-                      wholeOnly={roundsEachStep(cls.gradeLevel)}
+                      scores={scoresById.get(`${s.student.id}:${sheet}`) ?? {}}
+                      result={s.sheets[sheet]}
+                      wholeOnly={plan.wholeScores}
                     />
                   ))}
                 </Fragment>
@@ -188,58 +197,60 @@ export function Gradebook({
         {/* Room for a warning under the last row. */}
         <div className="h-16" />
       </div>
-    </div>
   );
 }
 
 interface RowProps {
   student: Student;
-  term: Term;
+  sheet: string;
+  parts: ComponentDef[];
   hps: SlotSet;
   scores: SlotSet;
-  result: TermGrade | null;
+  result: SheetGrade;
   wholeOnly: boolean;
 }
 
 /** Dexie returns fresh objects after every save, so compare contents: only the edited row redraws. */
 const sameRow = (a: RowProps, b: RowProps) => JSON.stringify(a) === JSON.stringify(b);
 
-const LearnerRow = memo(function LearnerRow({ student, term, hps, scores, result, wholeOnly }: RowProps) {
-  const waiting = result?.waitingFor ?? [];
-  const started = waiting.length < 3 && COMPONENTS.some((c) => result?.components[c]);
+const LearnerRow = memo(function LearnerRow({ student, sheet, parts, hps, scores, result, wholeOnly }: RowProps) {
+  const started = parts.some((c) => result.components[c.key]);
   return (
     <tr>
-      <th scope="row" title={student.name} className={`${nameCell} text-sm font-medium sm:text-[15px]`}>
+      <th scope="row" title={student.name} className={`${nameCell} font-medium`}>
         <span className="line-clamp-2">{student.name}</span>
       </th>
-      {COMPONENTS.map((c) => (
-        <Fragment key={c}>
-          {hps[c].map((max, slot) => (
-            <td key={slot} className={`${cell} py-1 ${slot === 0 ? groupStart : ""}`}>
-              <ScoreInput
-                value={scores[c][slot] ?? null}
-                column={`${c}${slot}`}
-                label={`${student.name}, ${columnName(c, slot)}`}
-                disabled={max === null}
-                check={(next) => {
-                  if (next === null) return null;
-                  if (max !== null && next > max) return `The highest possible score is ${max}.`;
-                  return wholeOnly && !Number.isInteger(next) ? "Senior High uses whole numbers." : null;
-                }}
-                onSave={(next) => setScore(student.classId, student.id, term, c, slot, next)}
-              />
-            </td>
-          ))}
-          <td className={`${cell} tabular-nums text-muted`}>{result?.components[c]?.weighted.toFixed(2) ?? "–"}</td>
+      {parts.map((c) => (
+        <Fragment key={c.key}>
+          {hps[c.key].map((max, slot) =>
+            hasColumn(c, slot) ? (
+              <td key={slot} className={`${cell} py-1 ${slot === c.shares?.findIndex((s) => s > 0) || (!c.shares && slot === 0) ? groupStart : ""}`}>
+                <ScoreInput
+                  value={scores[c.key]?.[slot] ?? null}
+                  column={`${c.key}${slot}`}
+                  label={`${student.name}, ${columnName(c, slot)}`}
+                  disabled={max === null}
+                  check={(next) => {
+                    if (next === null) return null;
+                    if (max !== null && next > max) return `The highest possible score is ${max}.`;
+                    return wholeOnly && !Number.isInteger(next) ? "Senior High uses whole numbers." : null;
+                  }}
+                  onSave={(next) => setScore(student, sheet, c.key, slot, next)}
+                />
+              </td>
+            ) : null,
+          )}
+          <td className={`${cell} font-semibold tabular-nums ${TINT[c.tone]}`}>{result.components[c.key]?.weighted.toFixed(2) ?? "–"}</td>
         </Fragment>
       ))}
-      <td className={`${cell} ${groupStart} tabular-nums`}>{result?.initial?.toFixed(2) ?? "–"}</td>
-      <td className={`${gradeCell} text-lg font-bold tabular-nums ${result?.grade != null && result.grade < PASSING_GRADE ? "text-coral" : ""}`}>
-        {result?.grade ?? "–"}
+      <td className={`${cell} ${groupStart} tabular-nums`}>{result.initial?.toFixed(2) ?? "–"}</td>
+      <td className={`${gradeCell} text-lg font-bold tabular-nums ${result.grade !== null && result.grade < PASSING_GRADE ? "text-coral" : ""}`}>
+        {result.grade ?? "–"}
       </td>
       <td className={`${cell} whitespace-nowrap pl-3 pr-4 text-left`}>
-        {result?.descriptor ??
-          (started && <span className="text-sm text-muted">Waiting for {waiting.map((c) => WAITING[c]).join(", ")}</span>)}
+        {result.grade !== null
+          ? describe(result.grade)
+          : started && <span className="text-sm text-muted">Waiting for {result.waitingFor.join(", ")}</span>}
       </td>
     </tr>
   );

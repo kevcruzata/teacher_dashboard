@@ -5,26 +5,36 @@ import { Fragment, useState } from "react";
 import { addAttendanceDay, cycleMark, removeAttendanceDay, setMarks } from "@/src/lib/actions";
 import type { Mark } from "@/src/lib/db";
 import { dateLabel, isoDate } from "@/src/lib/format";
-import { ABSENCE_LIMIT, type ClassData, type ClassMetrics } from "@/src/lib/metrics";
-import { Button, ConfirmDialog, Field, IconButton, inputClass } from "../ui";
-import { NoLearners, type TabId } from "./workspace";
+import { ABSENCE_LIMIT } from "@/src/lib/metrics";
+import { Button, ConfirmDialog, Field, IconButton, inputClass, Segmented } from "../ui";
+import { MonthlyDays } from "./monthly-days";
+import { NoLearners, type TabProps } from "./workspace";
 
 const MARKS = {
-  P: { label: "Present", icon: Check, className: "bg-accent-soft text-accent border-accent/30" },
-  A: { label: "Absent", icon: X, className: "bg-coral-soft text-coral border-coral/30" },
-  L: { label: "Late", icon: Clock, className: "bg-amber-soft text-amber border-amber/30" },
-  none: { label: "Not marked", icon: Minus, className: "bg-canvas text-muted border-line-strong border-dashed" },
+  P: { label: "Present", icon: Check, className: "bg-accent text-on-accent" },
+  A: { label: "Absent", icon: X, className: "bg-solid-coral text-on-coral" },
+  L: { label: "Late", icon: Clock, className: "bg-solid-amber text-on-amber" },
+  none: { label: "Not marked", icon: Minus, className: "bg-shade text-ink" },
 };
 
-export function Attendance({
-  data,
-  metrics,
-  openTab,
-}: {
-  data: ClassData;
-  metrics: ClassMetrics;
-  openTab: (tab: TabId) => void;
-}) {
+/** Grade 1 also records days present per month, on its own official sheet. */
+export function Attendance(props: TabProps) {
+  const [view, setView] = useState<"daily" | "monthly">("daily");
+  if (props.data.cls.gradeLevel !== 1 || props.data.students.length === 0) return <DailyMarks {...props} />;
+  return (
+    <>
+      <div className="mb-6">
+        <Segmented
+          label="Attendance view" value={view} onChange={setView}
+          options={[{ value: "daily", label: "Daily marks" }, { value: "monthly", label: "Monthly totals" }]}
+        />
+      </div>
+      {view === "daily" ? <DailyMarks {...props} /> : <MonthlyDays {...props} />}
+    </>
+  );
+}
+
+function DailyMarks({ data, metrics, openTab }: TabProps) {
   const today = isoDate(new Date());
   const [newDate, setNewDate] = useState(today);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -62,7 +72,7 @@ export function Attendance({
       </form>
 
       {!day ? (
-        <p className="rounded-xl border border-dashed border-line-strong px-6 py-14 text-center text-muted">
+        <p className="rounded-md border border-dashed border-line-strong px-6 py-14 text-center text-muted">
           No attendance yet. Add a date to start.
         </p>
       ) : (
@@ -77,8 +87,8 @@ export function Attendance({
                   setChosen(d.date);
                   setUndo(null);
                 }}
-                className={`min-h-11 shrink-0 rounded-lg border px-3 text-[15px] font-semibold transition-colors duration-150 ${
-                  d.id === day.id ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink"
+                className={`min-h-11 shrink-0 rounded-md px-3 font-semibold transition-colors duration-150 ${
+                  d.id === day.id ? "bg-accent text-on-accent" : "bg-shade text-ink hover:bg-shade-hover"
                 }`}
               >
                 {dateLabel(d.date)}
@@ -86,7 +96,7 @@ export function Attendance({
             ))}
           </div>
 
-          <section className="overflow-hidden rounded-xl border border-line bg-surface">
+          <section className="overflow-hidden rounded-md border border-line bg-surface">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-4 sm:px-6">
               <div>
                 <h2 className="text-xl font-bold">{dateLabel(day.date, "long")}</h2>
@@ -112,20 +122,20 @@ export function Attendance({
                       await setMarks(day.id, Object.fromEntries(data.students.map((s) => [s.id, "P" as const])));
                     }}
                   >
-                    <CheckCheck className="size-5" /> Mark All Present
+                    <CheckCheck aria-hidden className="size-5" /> Mark All Present
                   </Button>
                 )}
                 <IconButton label={`Remove ${dateLabel(day.date)}`} onClick={() => setRemoving(true)}>
-                  <Trash2 className="size-5" />
+                  <Trash2 aria-hidden className="size-5" />
                 </IconButton>
               </div>
             </div>
             <table className="w-full text-left">
-              <thead className="text-sm text-muted">
+              <thead className="bg-shade">
                 <tr>
-                  <th scope="col" className="px-4 py-3 sm:px-6">Learner</th>
+                  <th scope="col" className="py-3 pl-3 pr-2 sm:px-6">Learner</th>
                   <th scope="col" className="px-1 py-3">Status</th>
-                  <th scope="col" className="px-1 py-3 text-right sm:px-6">Absences</th>
+                  <th scope="col" className="py-3 pl-1 pr-3 text-right sm:px-6">Absences</th>
                   <th scope="col" className="hidden px-6 py-3 text-right sm:table-cell">Lates</th>
                 </tr>
               </thead>
@@ -136,7 +146,7 @@ export function Attendance({
                   return (
                     <Fragment key={sex}>
                       <tr className="bg-sunken">
-                        <th scope="colgroup" colSpan={4} className="px-4 py-2 text-sm text-muted sm:px-6">
+                        <th scope="colgroup" colSpan={4} className="px-4 py-1.5 text-sm sm:px-6">
                           {label} ({rows.length})
                         </th>
                       </tr>
@@ -144,7 +154,7 @@ export function Attendance({
                         const mark = MARKS[day.marks[student.id] ?? "none"];
                         return (
                           <tr key={student.id} className="border-t border-line">
-                            <th scope="row" className="px-4 py-1.5 font-medium sm:px-6">{student.name}</th>
+                            <th scope="row" className="py-1.5 pl-3 pr-2 font-medium sm:px-6">{student.name}</th>
                             <td className="px-1 py-1.5">
                               <button
                                 type="button"
@@ -153,15 +163,15 @@ export function Attendance({
                                   setUndo(null);
                                   cycleMark(day.id, student.id);
                                 }}
-                                className={`inline-flex min-h-11 w-32 items-center gap-2 rounded-lg border px-3 text-[15px] font-semibold transition-colors duration-150 hover:border-current ${mark.className}`}
+                                className={`inline-flex min-h-11 w-31 items-center sm:w-34 gap-2 rounded-md px-3 font-semibold transition-[filter] duration-150 hover:brightness-90 ${mark.className}`}
                               >
-                                <mark.icon className="size-4 shrink-0" /> {mark.label}
+                                <mark.icon aria-hidden className="size-4 shrink-0" /> {mark.label}
                               </button>
                             </td>
                             <td className="px-3 py-1.5 text-right tabular-nums sm:px-6">
                               <span
                                 title={isOftenAbsent ? `${ABSENCE_LIMIT} or more absences` : undefined}
-                                className={isOftenAbsent ? "rounded-md bg-amber-soft px-2 py-1 font-bold text-amber" : ""}
+                                className={isOftenAbsent ? "rounded bg-solid-amber px-2 py-1 font-bold text-on-amber" : ""}
                               >
                                 {absences}
                               </span>

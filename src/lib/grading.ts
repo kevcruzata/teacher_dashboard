@@ -1,31 +1,44 @@
 /**
- * DepEd grading math (DepEd Order No. 015, s. 2026).
+ * DepEd grading math (DO 015, s. 2026). Pure functions, no storage and no UI.
+ * Checked against Excel's own results for every official score template.
  *
- * Pure functions only: no React, no database. The steps mirror the official E-Class Record sheets:
- *
- *   1. Percentage score (PS) = learner's total / highest possible total x 100
- *   2. Weighted score (WS)   = PS x component weight
- *   3. Initial grade         = sum of the weighted scores
- *   4. Term grade            = initial grade looked up in the transmutation table
+ * Steps for one score sheet:
+ *   1. Percentage score = points earned / highest possible points x 100, per component.
+ *      Examinations are different: each exam has its own fixed share (usually 30 / 30 / 40).
+ *   2. Weighted score = percentage score x component weight.
+ *   3. Initial grade = sum of the weighted scores.
+ *   4. Term grade = the initial grade looked up in the transmutation table.
  */
 
-export type Component = "ww" | "pt" | "ex";
-export type Weights = Record<Component, number>; // whole percents, total 100
 export type Slots = (number | null)[]; // one entry per column; null = blank
-export type SlotSet = Record<Component, Slots>;
+export type SlotSet = Record<string, Slots>; // by component key, as in the template maps
 
-export const COMPONENTS: Component[] = ["ww", "pt", "ex"];
-export const COMPONENT_LABELS: Record<Component, string> = {
-  ww: "Written works",
-  pt: "Performance tasks",
-  ex: "Examinations",
-};
+export interface ComponentDef {
+  key: string;
+  label: string;
+  /** Column prefix, like 'WW' in 'WW1'. */
+  short: string;
+  /** Colour family: written works, performance tasks or exams, with darker shades for sub-parts. */
+  tone: "w" | "w2" | "p" | "p2" | "p3" | "e";
+  weight: number; // whole percent
+  /** Columns shown at first, and the most the official file can hold. */
+  columns: number;
+  maxColumns: number;
+  /** Examinations only: the share of each exam. 0 = this subject does not have that exam. */
+  shares?: number[];
+}
 
-export const DEFAULT_WEIGHTS: Weights = { ww: 20, pt: 50, ex: 30 };
+export const EXAMS = [
+  { short: "ST1", label: "Summative Test 1" },
+  { short: "ST2", label: "Summative Test 2" },
+  { short: "TE", label: "Term Exam" },
+];
+
+export const columnName = (c: ComponentDef, slot: number) => (c.shares ? EXAMS[slot].label : `${c.short}${slot + 1}`);
+export const columnShort = (c: ComponentDef, slot: number) => (c.shares ? EXAMS[slot].short : `${c.short}${slot + 1}`);
+export const hasColumn = (c: ComponentDef, slot: number) => !c.shares || c.shares[slot] > 0;
+
 export const PASSING_GRADE = 75;
-
-/** Share of each exam in the examinations component: ST1, ST2, Term Exam. */
-export const EXAM_SHARES = [30, 30, 40];
 
 /** [lowest initial grade, transmuted grade], copied from the official templates. */
 export const TRANSMUTATION_TABLE: readonly (readonly [number, number])[] = [
@@ -38,30 +51,24 @@ export const TRANSMUTATION_TABLE: readonly (readonly [number, number])[] = [
   [18.68, 64], [14.01, 63], [9.35, 62], [4.68, 61], [0, 60],
 ];
 
+/** Highest first. 60 is the lowest grade the table can give. */
 export const DESCRIPTORS = [
-  { name: "Advancing", min: 90, range: "90–100" },
-  { name: "Benchmarking", min: 80, range: "80–89" },
-  { name: "Connecting", min: 75, range: "75–79" },
-  { name: "Developing", min: 65, range: "65–74" },
-  { name: "Emerging", min: 0, range: "Below 65" },
+  { name: "Advancing", min: 90, max: 100, range: "90–100" },
+  { name: "Benchmarking", min: 80, max: 89, range: "80–89" },
+  { name: "Connecting", min: 75, max: 79, range: "75–79" },
+  { name: "Developing", min: 65, max: 74, range: "65–74" },
+  { name: "Emerging", min: 60, max: 64, range: "Below 65" },
 ] as const;
 
 export type Descriptor = (typeof DESCRIPTORS)[number]["name"];
 
-export interface ComponentResult {
-  total: number;
-  percentage: number;
-  weighted: number;
-}
-
-export interface TermGrade {
-  components: Record<Component, ComponentResult | null>;
-  /** null until every weighted component has at least one score. */
+export interface SheetGrade {
+  components: Record<string, { percentage: number; weighted: number } | null>;
+  /** null until every component has at least one score. */
   initial: number | null;
   grade: number | null;
-  descriptor: Descriptor | null;
-  /** Weighted components that have no score yet. */
-  waitingFor: Component[];
+  /** Labels of the components that have no score yet. */
+  waitingFor: string[];
   /** Blank scores in columns that already have a highest possible score. They count as zero. */
   blanks: number;
 }
@@ -70,71 +77,59 @@ export interface TermGrade {
 const clean = (value: number) => Number(value.toPrecision(12));
 
 /** Rounds half up to 2 decimals, the way Excel's ROUND does. */
-export const round2 = (value: number) => Math.round(clean(value * 100)) / 100;
+const round2 = (value: number) => Math.round(clean(value * 100)) / 100;
 
 export function transmute(initial: number): number {
   const value = clean(initial);
   return TRANSMUTATION_TABLE.find(([min]) => value >= min)?.[1] ?? 60;
 }
 
-export function describe(grade: number): Descriptor {
-  return DESCRIPTORS.find((d) => grade >= d.min)!.name;
-}
+export const describe = (grade: number): Descriptor => DESCRIPTORS.find((d) => grade >= d.min)?.name ?? "Emerging";
 
-/** The Senior High School sheet rounds every step to 2 decimals. The Grades 2 to 10 sheets do not. */
-export const roundsEachStep = (gradeLevel: number) => gradeLevel >= 11;
-
-function scoreComponent(key: Component, hps: Slots, scores: Slots, round: (n: number) => number) {
+function scoreComponent(def: ComponentDef, hps: Slots, scores: Slots, round: (n: number) => number) {
   const columns = hps
     .map((max, slot) => ({ max, slot, score: scores[slot] ?? null }))
-    .filter((c): c is { max: number; slot: number; score: number | null } => c.max !== null && c.max > 0);
+    .filter((c): c is { max: number; slot: number; score: number | null } => !!c.max && hasColumn(def, c.slot));
   const blanks = columns.filter((c) => c.score === null).length;
-  if (blanks === columns.length) return { result: null, blanks };
+  if (blanks === columns.length) return { percentage: null, blanks };
 
-  const total = columns.reduce((sum, c) => sum + (c.score ?? 0), 0);
-  const percentage =
-    key === "ex"
-      ? // Each exam carries a fixed share, so an exam that has not been set also counts as zero.
-        columns.reduce((sum, c) => sum + round(((c.score ?? 0) / c.max) * EXAM_SHARES[c.slot]), 0)
-      : round((total / columns.reduce((sum, c) => sum + c.max, 0)) * 100);
-  return { result: { total, percentage }, blanks };
+  const { shares } = def;
+  const percentage = shares
+    ? // Each exam carries a fixed share, so an exam that has not been set also counts as zero.
+      columns.reduce((sum, c) => sum + round(((c.score ?? 0) / c.max) * shares[c.slot]), 0)
+    : round((columns.reduce((sum, c) => sum + (c.score ?? 0), 0) / columns.reduce((sum, c) => sum + c.max, 0)) * 100);
+  return { percentage, blanks };
 }
 
-export function computeTermGrade(input: {
-  hps: SlotSet;
-  scores: SlotSet;
-  weights: Weights;
-  gradeLevel: number;
-}): TermGrade {
-  const round = roundsEachStep(input.gradeLevel) ? round2 : (n: number) => n;
-  const components: TermGrade["components"] = { ww: null, pt: null, ex: null };
-  const waitingFor: Component[] = [];
+/** 'roundsSteps': the Senior High School sheet rounds every step to 2 decimals. The others do not. */
+export function computeSheetGrade(
+  components: ComponentDef[], hps: SlotSet, scores: SlotSet, roundsSteps: boolean,
+): SheetGrade {
+  const round = roundsSteps ? round2 : (n: number) => n;
+  const result: SheetGrade = { components: {}, initial: null, grade: null, waitingFor: [], blanks: 0 };
   let sum = 0;
-  let blanks = 0;
-
-  for (const key of COMPONENTS) {
-    const scored = scoreComponent(key, input.hps[key], input.scores[key], round);
-    blanks += scored.blanks;
-    if (scored.result) {
-      const weighted = round((scored.result.percentage * input.weights[key]) / 100);
-      components[key] = { ...scored.result, weighted };
-      sum += weighted;
-    } else if (input.weights[key] > 0) {
-      waitingFor.push(key);
+  for (const def of components) {
+    const { percentage, blanks } = scoreComponent(def, hps[def.key] ?? [], scores[def.key] ?? [], round);
+    result.blanks += blanks;
+    if (percentage === null) {
+      result.components[def.key] = null;
+      result.waitingFor.push(def.label.toLowerCase());
+      continue;
     }
+    const weighted = round((percentage * def.weight) / 100);
+    result.components[def.key] = { percentage, weighted };
+    sum += weighted;
   }
-
-  if (waitingFor.length > 0) {
-    return { components, initial: null, grade: null, descriptor: null, waitingFor, blanks };
+  if (result.waitingFor.length === 0) {
+    result.initial = clean(sum);
+    result.grade = transmute(result.initial);
   }
-  const initial = clean(sum);
-  const grade = transmute(initial);
-  return { components, initial, grade, descriptor: describe(grade), waitingFor, blanks };
+  return result;
 }
 
-/** Average of the term grades available so far, rounded like the Final Grades sheet. */
-export function runningGrade(termGrades: (number | null)[]): number | null {
-  const available = termGrades.filter((g): g is number => g !== null);
+/** Whole-number average of the grades available so far, rounded like the Final Grades sheet. */
+export function averageGrade(grades: (number | null)[]): number | null {
+  const available = grades.filter((g): g is number => g !== null);
   if (available.length === 0) return null;
   return Math.round(clean(available.reduce((a, b) => a + b, 0) / available.length));
 }

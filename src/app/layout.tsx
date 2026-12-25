@@ -1,13 +1,25 @@
-import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
-import { TopBar } from "@/src/components/top-bar";
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { AppShell } from "@/src/components/app-shell";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin", "latin-ext"] });
+// Made so that 0/O and 1/l/I cannot be confused, which matters when a digit is a grade.
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
+  subsets: ["latin", "latin-ext"],
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   title: { default: "Teach", template: "%s | Teach" },
   description: "Class records, grades and attendance for DepEd teachers, saved on your own device.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#355e3b" },
+    { media: "(prefers-color-scheme: dark)", color: "#355e3b" },
+  ],
 };
 
 /** Runs before the first paint, so a dark-mode user never sees a light flash. */
@@ -15,13 +27,12 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t?t=
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hanken.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${atkinson.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col font-sans">
-        <TopBar />
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+      <body className="font-sans">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

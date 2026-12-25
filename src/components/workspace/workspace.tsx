@@ -4,30 +4,51 @@ import { Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { deleteClass, updateClass } from "@/src/lib/actions";
+import { deleteClass, updateClass, wouldLoseRecords } from "@/src/lib/actions";
 import { schoolYearLabel } from "@/src/lib/format";
+import type { ClassData, ClassMetrics } from "@/src/lib/metrics";
+import { gradeName } from "@/src/lib/plan";
 import { useClassData } from "@/src/lib/use-class-data";
 import { ClassFormDialog } from "../class-form-dialog";
-import { Badge, ConfirmDialog, IconButton, Loading } from "../ui";
+import { Badge, Button, ConfirmDialog, IconButton, Loading } from "../ui";
 import { Attendance } from "./attendance";
-import { ExportPanel } from "./export-panel";
+import { ExportTab } from "./export-tab";
 import { Gradebook } from "./gradebook";
+import { Learners } from "./learners";
 import { Overview } from "./overview";
-import { Roster } from "./roster";
+import { Ratings } from "./ratings";
+import { ReportCard } from "./report-card";
+import { Statistics } from "./statistics";
 
-const TABS = [
-  { id: "overview", label: "Overview & Live Graphs", short: "Overview" },
-  { id: "gradebook", label: "Gradebook", short: "Gradebook" },
-  { id: "attendance", label: "Attendance", short: "Attendance" },
-  { id: "roster", label: "Roster & Export", short: "Roster" },
-] as const;
-export type TabId = (typeof TABS)[number]["id"];
+const TAB_LABELS = {
+  overview: "Overview",
+  gradebook: "Gradebook",
+  statistics: "Statistics",
+  ratings: "Ratings",
+  card: "Report card",
+  attendance: "Attendance",
+  learners: "Learners",
+  export: "Export",
+};
+export type TabId = keyof typeof TAB_LABELS;
+export interface TabProps {
+  data: ClassData;
+  metrics: ClassMetrics;
+  openTab: (tab: TabId) => void;
+  editClass: () => void;
+}
+
+const tabsFor = (level: number): TabId[] =>
+  level > 1
+    ? ["overview", "gradebook", "statistics", "attendance", "learners", "export"]
+    : level === 1
+      ? ["overview", "ratings", "card", "attendance", "learners", "export"]
+      : ["overview", "ratings", "attendance", "learners", "export"];
 
 export function Workspace() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const requested = useSearchParams().get("tab");
-  const tab: TabId = TABS.find((t) => t.id === requested)?.id ?? "overview";
   const { data, metrics } = useClassData(id);
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
 
@@ -36,51 +57,59 @@ export function Workspace() {
     if (title) document.title = title;
   }, [title]);
 
+  if (data === undefined) return <Loading />;
+  if (data === null || !metrics) {
+    return (
+      <div className="max-w-xl pt-[12vh]">
+        <h1 className="text-3xl font-extrabold">This class is not on this device</h1>
+        <p className="mb-4 mt-3 text-lg text-muted">It may have been deleted, or it was saved in another browser.</p>
+        <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+          See all classes
+        </Link>
+      </div>
+    );
+  }
+
+  const { cls } = data;
+  const tabs = tabsFor(cls.gradeLevel);
+  const tab = tabs.find((t) => t === requested) ?? "overview";
   const openTab = (next: TabId) => window.history.replaceState(null, "", `/class/${id}?tab=${next}`);
 
   function onTabKey(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
-    const next = TABS[(TABS.findIndex((t) => t.id === tab) + step + TABS.length) % TABS.length].id;
+    const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
     openTab(next);
     document.getElementById(`tab-${next}`)?.focus();
   }
 
-  if (data === undefined) return <Loading />;
-  if (data === null || !metrics) {
-    return (
-      <div className="py-24 text-center">
-        <h1 className="text-2xl font-bold">This class is not on this device</h1>
-        <p className="mb-4 mt-2 text-muted">It may have been deleted, or it was saved in another browser.</p>
-        <BackLink />
-      </div>
-    );
-  }
-
-  const { cls } = data;
+  const props: TabProps = { data, metrics, openTab, editClass: () => setDialog("edit") };
   return (
     <>
-      <BackLink />
-      <div className="mt-2 flex items-start justify-between gap-4">
+      <Link
+        href="/"
+        className="-mt-2 mb-1 inline-flex min-h-11 items-center text-muted underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink lg:hidden"
+      >
+        All classes
+      </Link>
+      <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 break-words text-3xl font-bold">
-            {cls.subject}
+          <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl font-extrabold">
+            <span className="min-w-0 break-words">{cls.subject}</span>
             {cls.isDemo && <Badge tone="neutral">Demo</Badge>}
           </h1>
-          <p className="mt-1.5 text-muted">
-            Grade {cls.gradeLevel} – {cls.section}
-            <span className="block">
-              SY {schoolYearLabel(cls.schoolYear)}, {cls.teacher}
-            </span>
+          <p className="mt-1 text-muted">
+            {gradeName(cls.gradeLevel)}, {cls.section}
+            <span className="block text-sm">{cls.teacher}, SY&nbsp;{schoolYearLabel(cls.schoolYear)}</span>
           </p>
         </div>
         <div className="flex">
           <IconButton label="Edit class" onClick={() => setDialog("edit")}>
-            <Pencil className="size-5" />
+            <Pencil aria-hidden className="size-5" />
           </IconButton>
           <IconButton label="Delete class" onClick={() => setDialog("delete")}>
-            <Trash2 className="size-5" />
+            <Trash2 aria-hidden className="size-5" />
           </IconButton>
         </div>
       </div>
@@ -89,38 +118,36 @@ export function Workspace() {
         role="tablist"
         aria-label="Class sections"
         onKeyDown={onTabKey}
-        className="mb-8 mt-6 flex overflow-x-auto border-b border-line sm:gap-2"
+        className="-mx-4 mb-8 mt-5 flex overflow-x-auto border-b-2 border-accent px-4 sm:mx-0 sm:gap-1 sm:px-0"
       >
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button
-            key={t.id}
-            id={`tab-${t.id}`}
+            key={t}
+            id={`tab-${t}`}
             type="button"
             role="tab"
-            aria-selected={t.id === tab}
+            aria-selected={t === tab}
             aria-controls="tab-panel"
-            tabIndex={t.id === tab ? 0 : -1}
-            onClick={() => openTab(t.id)}
-            className={`min-h-12 flex-1 whitespace-nowrap border-b-2 px-1.5 text-sm font-semibold transition-colors duration-150 focus-visible:-outline-offset-2 sm:flex-none sm:px-4 sm:text-base ${
-              t.id === tab ? "border-accent text-accent" : "border-transparent text-muted hover:text-ink"
+            tabIndex={t === tab ? 0 : -1}
+            onClick={() => openTab(t)}
+            className={`min-h-12 whitespace-nowrap px-4 font-semibold transition-colors duration-150 focus-visible:-outline-offset-2 ${
+              t === tab ? "rounded-t-md bg-accent text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
             }`}
           >
-            <span className="sm:hidden">{t.short}</span>
-            <span className="hidden sm:inline">{t.label}</span>
+            {TAB_LABELS[t]}
           </button>
         ))}
       </div>
 
       <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {tab === "overview" && <Overview data={data} metrics={metrics} openTab={openTab} />}
-        {tab === "gradebook" && <Gradebook data={data} metrics={metrics} openTab={openTab} />}
-        {tab === "attendance" && <Attendance data={data} metrics={metrics} openTab={openTab} />}
-        {tab === "roster" && (
-          <div className="space-y-12">
-            <Roster data={data} />
-            <ExportPanel data={data} />
-          </div>
-        )}
+        {tab === "overview" && <Overview {...props} />}
+        {tab === "gradebook" && <Gradebook {...props} />}
+        {tab === "statistics" && <Statistics {...props} />}
+        {tab === "ratings" && <Ratings {...props} />}
+        {tab === "card" && <ReportCard {...props} />}
+        {tab === "attendance" && <Attendance {...props} />}
+        {tab === "learners" && <Learners data={data} plan={metrics.plan} />}
+        {tab === "export" && <ExportTab {...props} />}
       </div>
 
       {dialog === "edit" && (
@@ -128,6 +155,9 @@ export function Workspace() {
           initial={cls}
           onClose={() => setDialog(null)}
           onSave={async (input) => {
+            if (await wouldLoseRecords(cls, input)) {
+              return "This class already has records that the new grade or subject cannot hold. Add it as a new class instead.";
+            }
             await updateClass(cls.id, input);
             setDialog(null);
           }}
@@ -144,7 +174,7 @@ export function Workspace() {
             router.push("/");
           }}
         >
-          {cls.subject}, {cls.section} and all its learners, scores and attendance will be deleted from this device.
+          {cls.subject}, {cls.section} and all its learners, records and attendance will be deleted from this device.
           This cannot be undone.
         </ConfirmDialog>
       )}
@@ -152,30 +182,13 @@ export function Workspace() {
   );
 }
 
-function BackLink() {
-  return (
-    <Link
-      href="/"
-      className="inline-flex min-h-11 items-center text-[15px] text-muted underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-    >
-      Back to Dashboard
-    </Link>
-  );
-}
-
 /** Shown on tabs that have nothing to work with until learners are added. */
 export function NoLearners({ openTab, purpose }: { openTab: (tab: TabId) => void; purpose: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-line-strong px-6 py-14 text-center">
-      <h2 className="text-xl font-bold">No learners yet</h2>
-      <p className="mb-5 mt-2 text-muted">Add your class list first, then {purpose}.</p>
-      <button
-        type="button"
-        onClick={() => openTab("roster")}
-        className="min-h-11 rounded-lg bg-accent px-4 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover"
-      >
-        Add learners
-      </button>
+    <div className="max-w-lg py-10">
+      <h2 className="text-2xl font-bold">No learners yet</h2>
+      <p className="mb-6 mt-2 text-lg text-muted">Add your class list first, then {purpose}.</p>
+      <Button variant="primary" onClick={() => openTab("learners")}>Add learners</Button>
     </div>
   );
 }

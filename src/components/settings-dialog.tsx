@@ -65,12 +65,12 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
               setMessage({ text: "Backup saved. It contains learner names and LRNs, so keep it somewhere private." });
             }}
           >
-            <Download className="size-4" /> Export
+            <Download aria-hidden className="size-4" /> Export
           </Button>
         </Row>
         <Row title="Import a backup" text="Replaces everything on this device with the contents of a backup file.">
           <Button onClick={() => fileInput.current?.click()}>
-            <Upload className="size-4" /> Choose file
+            <Upload aria-hidden className="size-4" /> Choose file
           </Button>
           <input
             ref={fileInput}
@@ -87,25 +87,25 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         </Row>
         <Row title="Google Drive backup" text="Will save backups to your own Drive.">
           <Badge tone="neutral">
-            <Cloud className="size-4" /> Coming Soon
+            <Cloud aria-hidden className="size-4" /> Coming Soon
           </Badge>
         </Row>
         <Row title="Clear All Local Data" text="For shared computers. Deletes everything in this browser. This cannot be undone.">
           <Button variant="danger" onClick={() => setPending({ kind: "clear" })}>
-            <Trash2 className="size-4" /> Clear All Local Data
+            <Trash2 aria-hidden className="size-4" /> Clear All Local Data
           </Button>
         </Row>
       </ul>
 
       {pending && (
-        <div role="alert" className="mt-4 rounded-lg bg-coral-soft p-4">
+        <div role="alert" className="mt-4 rounded-md bg-coral-soft p-4">
           <p className="font-semibold text-coral">
             {pending.kind === "clear"
               ? "Delete every class, score and attendance record on this device?"
               : `Replace everything on this device with this backup (${plural(pending.backup.data.classes.length, "class", "classes")}, ${plural(pending.backup.data.students.length, "learner")})?`}
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Button variant="danger" className="bg-surface" onClick={confirm}>
+            <Button variant="danger" onClick={confirm}>
               {pending.kind === "clear" ? "Delete everything" : "Replace my data"}
             </Button>
             <Button variant="quiet" onClick={() => setPending(null)}>

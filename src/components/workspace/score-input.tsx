@@ -81,13 +81,13 @@ export function ScoreInput({
         }}
         className={`h-11 w-14 scroll-mb-20 scroll-ml-40 sm:scroll-mx-64 rounded-md border text-center text-base tabular-nums transition-colors focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-transparent ${
           strong ? "font-bold" : ""
-        } ${warning ? "border-coral bg-coral-soft text-coral outline-coral!" : "border-line bg-canvas hover:border-line-strong"}`}
+        } ${warning ? "border-coral bg-coral-soft text-coral outline-coral!" : value === null && draft === null && !strong ? "border-dashed border-line-strong bg-transparent hover:border-ink" : "border-line bg-canvas hover:border-line-strong"}`}
       />
       {warning && (
         <p
           id={id}
           role="alert"
-          className={`absolute left-1/2 top-full z-20 mt-1 w-44 -translate-x-1/2 rounded-md border border-coral/40 bg-surface px-3 py-2 text-left text-sm font-medium text-coral shadow-md ${focused ? "" : "sr-only"}`}
+          className={`absolute left-1/2 top-full z-20 mt-1 w-44 -translate-x-1/2 rounded-md border border-coral bg-surface px-3 py-2 text-left text-sm font-medium text-coral shadow-md ${focused ? "" : "sr-only"}`}
         >
           {warning} Not saved.
         </p>

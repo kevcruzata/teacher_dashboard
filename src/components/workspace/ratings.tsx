@@ -1,0 +1,236 @@
+"use client";
+
+import { memo, useRef, useState, type KeyboardEvent } from "react";
+import { setEntries, setEntry } from "@/src/lib/actions";
+import type { Student, Term } from "@/src/lib/db";
+import { plural } from "@/src/lib/format";
+import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
+import { useTemplateMap } from "@/src/lib/use-template-map";
+import { Button, Segmented, SelectField } from "../ui";
+import { SEX_GROUPS, nameCell } from "./gradebook";
+import { MapStatus } from "./map-status";
+import { NoLearners, type TabProps } from "./workspace";
+
+const FIVE = ["bg-band-1", "bg-band-2", "bg-band-3", "bg-band-4", "bg-band-5"];
+const TEXT = ["text-on-accent", "text-white dark:text-on-part", "text-on-amber", "text-on-amber", "text-on-coral"];
+/** Highest rating green, lowest coral. Three-step scales skip the in-between colours. */
+export const ratingColor = (index: number, count: number) => {
+  const i = count === 3 ? [0, 3, 4][index] : index;
+  return `${FIVE[i]} ${TEXT[i]}`;
+};
+
+const itemName = (c: EntryColumn) => `${c.item}${c.skill ? ` ${c.skill}` : ""}`;
+
+/** Item-by-item ratings for Kinder and Grade 1. Click to step through, or type the first letter. */
+export function Ratings({ data, metrics, openTab }: TabProps) {
+  const { map, failed, retry } = useTemplateMap(metrics.plan.template);
+  const [term, setTerm] = useState<Term>(1);
+  const [chosenArea, setArea] = useState<string | null>(null);
+  const [chosenDomain, setDomain] = useState<string | null>(null);
+  const [active, setActive] = useState({ row: 0, column: 0 });
+  const [undo, setUndo] = useState<{ grid: string; key: string; ids: string[] } | null>(null);
+  const table = useRef<HTMLTableElement>(null);
+
+  if (data.students.length === 0) return <NoLearners openTab={openTab} purpose="rate each skill here" />;
+  if (!map) return <MapStatus failed={failed} retry={retry} />;
+
+  const sections = ratingSections(map).filter((s) => s.term === term);
+  const section = sections.find((s) => s.area === chosenArea) ?? sections[0];
+  const domainOf = (c: EntryColumn) => c.strand ?? c.domain ?? "";
+  const domains = [...new Set(section.columns.map(domainOf))];
+  const split = domains.length > 1 && section.columns.length > 20;
+  const domain = domains.find((d) => d === chosenDomain) ?? domains[0];
+  const columns = split ? section.columns.filter((c) => domainOf(c) === domain) : section.columns;
+  const at = { row: Math.min(active.row, data.students.length - 1), column: Math.min(active.column, columns.length - 1) };
+  const item = columns[at.column];
+  const values = new Map(data.entries.filter((e) => e.grid === section.grid).map((e) => [e.studentId, e.values]));
+  const blanks = data.students.filter((s) => !values.get(s.id)?.[item.key]);
+  const done = columns.reduce((sum, c) => sum + data.students.filter((s) => values.get(s.id)?.[c.key]).length, 0);
+  const all = columns.length * data.students.length;
+
+  function move(row: number, column: number) {
+    if (row < 0 || column < 0 || row >= data.students.length || column >= columns.length) return;
+    setActive({ row, column });
+    table.current?.querySelector<HTMLElement>(`[data-cell="${row}:${column}"]`)?.focus();
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLTableElement>) {
+    const cell = (event.target as HTMLElement).dataset.cell;
+    if (!cell || event.metaKey || event.ctrlKey || event.altKey) return;
+    const [row, column] = cell.split(":").map(Number);
+    const steps: Record<string, [number, number]> = {
+      ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
+    };
+    if (steps[event.key]) {
+      event.preventDefault();
+      move(row + steps[event.key][0], column + steps[event.key][1]);
+      return;
+    }
+    const rating = section.options.find((o) => o[0].toLowerCase() === event.key.toLowerCase());
+    if (rating || event.key === "Backspace" || event.key === "Delete") {
+      event.preventDefault();
+      setEntry(data.students[row], section.grid, columns[column].key, rating ?? null);
+      if (rating) move(row + 1, column);
+    }
+  }
+
+  const reset = () => {
+    setActive({ row: 0, column: 0 });
+    setUndo(null);
+  };
+
+  return (
+    <div>
+      <div className="mb-5 flex flex-wrap items-end gap-x-5 gap-y-4">
+        <Segmented
+          label="Term" options={metrics.plan.terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term}
+          onChange={(t) => { setTerm(t); reset(); }}
+        />
+        <SelectField
+          label="Learning area" className="w-full sm:w-96" value={section.area} options={sections.map((s) => s.area)}
+          onChange={(a) => { setArea(a); setDomain(null); reset(); }}
+        />
+        {split && (
+          <SelectField
+            label="Skill group" className="w-full sm:w-72" value={domain} options={domains}
+            onChange={(d) => { setDomain(d); reset(); }}
+          />
+        )}
+      </div>
+
+      <div className="mb-4 rounded-md bg-shade px-4 py-3 sm:px-5" aria-live="polite">
+        <p className="text-lg font-bold">
+          {itemName(item)}. {item.label}
+          {item.subLabel && <span className="font-medium">{" "}{item.subLabel}</span>}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {undo?.key === item.key ? (
+            <Button
+              className="bg-surface!"
+              onClick={async () => {
+                await setEntries(data.cls.id, undo.grid, undo.ids.map((studentId) => ({ studentId, key: undo.key, value: null })));
+                setUndo(null);
+              }}
+            >
+              Undo {plural(undo.ids.length, "rating")}
+            </Button>
+          ) : blanks.length > 0 ? (
+            <>
+              <span className="mr-1">Rate the {plural(blanks.length, "blank")} in this item:</span>
+              {section.options.map((o, i) => (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={async () => {
+                    const ids = blanks.map((s) => s.id);
+                    await setEntries(data.cls.id, section.grid, ids.map((studentId) => ({ studentId, key: item.key, value: o })));
+                    setUndo({ grid: section.grid, key: item.key, ids });
+                  }}
+                  className={`min-h-11 min-w-12 rounded-md px-3 font-bold transition-[filter] duration-150 hover:brightness-90 ${ratingColor(i, section.options.length)}`}
+                >
+                  {o}
+                </button>
+              ))}
+            </>
+          ) : (
+            <span>Every learner is rated in this item.</span>
+          )}
+        </div>
+      </div>
+
+      <p className="mb-3 text-muted">
+        <span className="font-semibold tabular-nums text-ink">{done} of {all} rated here.</span> Click a cell to step
+        through {section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.
+      </p>
+
+      <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-md border border-line bg-surface">
+        <table ref={table} onKeyDown={onKeyDown} className="border-separate border-spacing-0">
+          <thead className="sticky top-0 z-20">
+            <tr>
+              <th scope="col" className={`${nameCell} bg-shade! py-2`}>Learner</th>
+              {columns.map((c, i) => {
+                const newItem = i === 0 || columns[i - 1].item !== c.item;
+                return (
+                  <th key={c.key} scope="col" className={`p-0 ${newItem && i > 0 ? "border-l-4 border-l-canvas" : ""} ${i === at.column ? "bg-accent text-on-accent" : "bg-shade"}`}>
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      title={`${c.label}${c.subLabel ? ` ${c.subLabel}` : ""}`}
+                      onClick={() => setActive({ row: at.row, column: i })}
+                      className="min-h-12 w-full min-w-14 px-1 text-sm leading-tight"
+                    >
+                      {c.item}
+                      {c.skill && <span className="block text-xs font-medium">{c.skill}</span>}
+                    </button>
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {SEX_GROUPS.map(({ label, sex }) => {
+              const rows = data.students.map((student, row) => ({ student, row })).filter(({ student }) => student.sex === sex);
+              return rows.length === 0 ? null : [
+                <tr key={sex}>
+                  <th scope="colgroup" className={`${nameCell} bg-sunken! py-1.5 text-sm`}>{label} ({rows.length})</th>
+                  <td colSpan={columns.length} className="border-b border-line bg-sunken" />
+                </tr>,
+                ...rows.map(({ student, row }) => (
+                  <RatingRow
+                    key={student.id} student={student} row={row} columns={columns} grid={section.grid} options={section.options}
+                    values={values.get(student.id) ?? {}} activeColumn={row === at.row ? at.column : -1}
+                    onActive={(column) => setActive({ row, column })}
+                  />
+                )),
+              ];
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+interface RowProps {
+  student: Student;
+  row: number;
+  columns: EntryColumn[];
+  grid: string;
+  options: string[];
+  values: Record<string, string | number>;
+  activeColumn: number;
+  onActive: (column: number) => void;
+}
+
+const RatingRow = memo(
+  function RatingRow({ student, row, columns, grid, options, values, activeColumn, onActive }: RowProps) {
+    return (
+      <tr>
+        <th scope="row" className={`${nameCell} font-medium`}><span className="line-clamp-2">{student.name}</span></th>
+        {columns.map((c, i) => {
+          const value = values[c.key] as string | undefined;
+          const index = value ? options.indexOf(value) : -1;
+          const newItem = i > 0 && columns[i - 1].item !== c.item;
+          return (
+            <td key={c.key} className={`border-b border-line p-0.5 text-center ${newItem ? "border-l-4 border-l-canvas" : ""}`}>
+              <button
+                type="button"
+                data-cell={`${row}:${i}`}
+                tabIndex={i === activeColumn ? 0 : -1}
+                aria-label={`${student.name}, item ${itemName(c)}: ${value ?? "not rated"}`}
+                onFocus={() => onActive(i)}
+                onClick={() => setEntry(student, grid, c.key, options[index + 1] ?? null)}
+                className={`h-11 w-full min-w-13 rounded font-bold ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}
+              >
+                {value ?? "–"}
+              </button>
+            </td>
+          );
+        })}
+      </tr>
+    );
+  },
+  (a, b) =>
+    a.row === b.row && a.activeColumn === b.activeColumn && a.columns.length === b.columns.length && a.columns[0] === b.columns[0] &&
+    a.grid === b.grid && a.student.name === b.student.name && JSON.stringify(a.values) === JSON.stringify(b.values),
+);

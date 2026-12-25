@@ -1,0 +1,292 @@
+"use client";
+
+import { ClipboardPaste, Pencil, Plus, Trash2 } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { addStudents, removeStudent, updateStudent, type StudentInput } from "@/src/lib/actions";
+import type { Sex, Student } from "@/src/lib/db";
+import { plural } from "@/src/lib/format";
+import type { ClassData } from "@/src/lib/metrics";
+import type { Plan } from "@/src/lib/plan";
+import { Badge, Button, ConfirmDialog, Dialog, Field, IconButton, inputClass, Segmented } from "../ui";
+import { SEX_GROUPS } from "./gradebook";
+
+const SEXES: { value: Sex; label: string }[] = [
+  { value: "M", label: "Male" },
+  { value: "F", label: "Female" },
+];
+
+type Open = { kind: "add" } | { kind: "paste" } | { kind: "edit"; student: Student } | { kind: "remove"; student: Student };
+
+const birthLabel = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" });
+};
+
+export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
+  const { cls, students } = data;
+  const [open, setOpen] = useState<Open | null>(null);
+  const close = () => setOpen(null);
+  const males = students.filter((s) => s.sex === "M").length;
+  const missing = (value: string | undefined, required: boolean, label: string) =>
+    value || (required ? <Badge tone="amber">Add {label}</Badge> : <span className="text-muted">None</span>);
+
+  return (
+    <section>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold">{plural(students.length, "learner")}</h2>
+          <p className="mt-0.5 text-muted">
+            {males} male, {students.length - males} female. The official file holds {plan.capacityPerSex} of each.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button variant={students.length ? "secondary" : "primary"} onClick={() => setOpen({ kind: "paste" })}>
+            <ClipboardPaste aria-hidden className="size-4" /> Paste a list
+          </Button>
+          <Button variant={students.length ? "primary" : "secondary"} onClick={() => setOpen({ kind: "add" })}>
+            <Plus aria-hidden className="size-5" /> Add learner
+          </Button>
+        </div>
+      </div>
+
+      {students.length === 0 ? (
+        <p className="rounded-md border border-dashed border-line-strong px-5 py-10 text-lg text-muted">
+          Paste your class list to add everyone at once{plan.needsBirthdate ? ", with LRNs and birthdates on the same lines" : plan.needsLrn ? ", with LRNs on the same lines" : ""}.
+        </p>
+      ) : (
+        <div className="overflow-hidden rounded-md border border-line bg-surface">
+          <table className="w-full text-left">
+            <thead className="bg-shade">
+              <tr>
+                <th scope="col" className="px-4 py-2.5">Full name</th>
+                <th scope="col" className="hidden px-4 py-2.5 md:table-cell">LRN</th>
+                {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell">Birthdate</th>}
+                <th scope="col" className="px-2 py-2.5"><span className="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            {SEX_GROUPS.map(({ label, sex }) => {
+              const rows = students.filter((s) => s.sex === sex);
+              return rows.length === 0 ? null : (
+                <tbody key={sex}>
+                  <tr><th scope="colgroup" colSpan={4} className="bg-sunken px-4 py-1.5 text-sm">{label} ({rows.length})</th></tr>
+                  {rows.map((s) => {
+                    const lrn = missing(s.lrn, plan.needsLrn, "LRN");
+                    const born = plan.needsBirthdate && missing(s.birthdate && birthLabel(s.birthdate), true, "birthdate");
+                    return (
+                      <tr key={s.id} className="border-t border-line">
+                        <th scope="row" className="px-4 py-1.5 font-semibold">
+                          {s.name}
+                          <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal tabular-nums text-muted md:hidden">{lrn}{born && <span>{born}</span>}</span>
+                        </th>
+                        <td className="hidden px-4 py-1.5 tabular-nums md:table-cell">{lrn}</td>
+                        {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell">{born}</td>}
+                        <td className="whitespace-nowrap py-1.5 pr-2 text-right">
+                          <IconButton label={`Edit ${s.name}`} onClick={() => setOpen({ kind: "edit", student: s })}>
+                            <Pencil aria-hidden className="size-4" />
+                          </IconButton>
+                          <IconButton label={`Remove ${s.name}`} onClick={() => setOpen({ kind: "remove", student: s })}>
+                            <Trash2 aria-hidden className="size-4" />
+                          </IconButton>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              );
+            })}
+          </table>
+        </div>
+      )}
+
+      {(open?.kind === "add" || open?.kind === "edit") && (
+        <LearnerDialog classId={cls.id} plan={plan} students={students} student={open.kind === "edit" ? open.student : undefined} onClose={close} />
+      )}
+      {open?.kind === "paste" && <PasteDialog classId={cls.id} plan={plan} students={students} onClose={close} />}
+      {open?.kind === "remove" && (
+        <ConfirmDialog
+          title={`Remove ${open.student.name}?`}
+          confirmLabel="Remove learner"
+          onClose={close}
+          onConfirm={async () => {
+            await removeStudent(open.student);
+            close();
+          }}
+        >
+          Their records and attendance in this class will be deleted too. This cannot be undone.
+        </ConfirmDialog>
+      )}
+    </section>
+  );
+}
+
+function LearnerDialog({
+  classId, plan, students, student, onClose,
+}: {
+  classId: string;
+  plan: Plan;
+  students: Student[];
+  student?: Student;
+  onClose: () => void;
+}) {
+  const [form, setForm] = useState({
+    name: student?.name ?? "", lrn: student?.lrn ?? "", sex: student?.sex ?? ("M" as Sex), birthdate: student?.birthdate ?? "",
+  });
+  const [tried, setTried] = useState(false);
+
+  const lrn = form.lrn.replace(/[\s-]/g, "");
+  const twin = lrn && students.find((s) => s.lrn === lrn && s.id !== student?.id);
+  const nameError = form.name.trim() ? undefined : "Enter the learner’s name.";
+  const lrnError = lrn && !/^\d{12}$/.test(lrn) ? "An LRN has 12 digits." : twin ? `${twin.name} already has this LRN.` : undefined;
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    setTried(true);
+    if (nameError || lrnError) return;
+    const input: StudentInput = { name: form.name.trim(), lrn, sex: form.sex, birthdate: form.birthdate || undefined };
+    if (student) await updateStudent(student.id, input);
+    else await addStudents(classId, [input]);
+    onClose();
+  }
+
+  return (
+    <Dialog title={student ? "Edit learner" : "Add learner"} onClose={onClose}>
+      <form onSubmit={submit} noValidate className="space-y-5">
+        <Field label="Full name" hint="Last name first, like Dela Cruz, Juan Santos" error={tried ? nameError : undefined}>
+          {(p) => <input {...p} autoFocus autoComplete="off" className={inputClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
+        </Field>
+        <Field label="LRN" hint={plan.needsLrn ? "12 digits. The official file needs it, but you can add it later." : "12 digits. Optional: this class record has no LRN column."} error={tried ? lrnError : undefined}>
+          {(p) => <input {...p} inputMode="numeric" autoComplete="off" spellCheck={false} className={`${inputClass} tabular-nums`} value={form.lrn} onChange={(e) => setForm({ ...form, lrn: e.target.value })} />}
+        </Field>
+        {plan.needsBirthdate && (
+          <Field label="Birthdate" hint="The official file works out ages from this.">
+            {(p) => <input {...p} type="date" className={inputClass} value={form.birthdate} onChange={(e) => setForm({ ...form, birthdate: e.target.value })} />}
+          </Field>
+        )}
+        <div>
+          <p className="mb-1.5 font-semibold">Sex</p>
+          <Segmented label="Sex" options={SEXES} value={form.sex} onChange={(sex) => setForm({ ...form, sex })} />
+        </div>
+        <div className="flex justify-end gap-3 pt-3">
+          <Button onClick={onClose}>Cancel</Button>
+          <Button type="submit" variant="primary">{student ? "Save changes" : "Add learner"}</Button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}
+
+/** Reads 2020-05-31 or 5/31/2020 (month first). Returns the ISO date and the text it came from. */
+function findDate(line: string): { iso: string; text: string } | null {
+  const iso = line.match(/(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/);
+  const us = line.match(/(?<!\d)(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?!\d)/);
+  const parts = iso ? [iso[1], iso[2], iso[3]] : us ? [us[3], us[1], us[2]] : null;
+  if (!parts) return null;
+  const [y, m, d] = parts.map(Number);
+  const date = new Date(y, m - 1, d);
+  if (date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+  return { iso: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, text: (iso ?? us)![0] };
+}
+
+/** One learner per line. A 12-digit number in the line becomes the LRN, and a date the birthdate. */
+export function parseLines(text: string, students: Student[]) {
+  const key = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const known = new Map(students.map((s) => [key(s.name), s]));
+  const seen = new Set<string>();
+  const lrns = new Set(students.map((s) => s.lrn).filter(Boolean));
+  const fresh: { name: string; lrn: string; birthdate?: string }[] = [];
+  const updates: { student: Student; lrn: string; birthdate?: string }[] = [];
+  let skipped = 0;
+  for (const line of text.split(/\r?\n/)) {
+    const lrn = line.match(/(?<!\d)\d{12}(?!\d)/)?.[0] ?? "";
+    const born = findDate(line);
+    const name = line
+      .replace(lrn, "")
+      .replace(born?.text ?? "", "")
+      .replace(/^\s*\d{1,3}[.)\s]\s*/, "") // list numbers like "12. "
+      .replace(/\s+/g, " ")
+      .replace(/^[\s,;]+|[\s,;]+$/g, "");
+    if (!name) continue;
+    const id = key(name);
+    const existing = known.get(id);
+    const newLrn = lrn && !lrns.has(lrn) ? lrn : "";
+    if (seen.has(id) || (!existing && lrn && !newLrn)) {
+      skipped++;
+      continue;
+    }
+    seen.add(id);
+    if (existing) {
+      // Already listed: only fill in what is missing.
+      const add = { lrn: existing.lrn || newLrn, birthdate: existing.birthdate ?? born?.iso };
+      if (add.lrn !== existing.lrn || add.birthdate !== existing.birthdate) updates.push({ student: existing, ...add });
+      else skipped++;
+    } else {
+      fresh.push({ name, lrn: newLrn, birthdate: born?.iso });
+    }
+    if (newLrn) lrns.add(newLrn);
+  }
+  return { fresh, updates, skipped };
+}
+
+function PasteDialog({ classId, plan, students, onClose }: { classId: string; plan: Plan; students: Student[]; onClose: () => void }) {
+  const [text, setText] = useState("");
+  const [sex, setSex] = useState<Sex>("M");
+  const [added, setAdded] = useState<string | null>(null);
+  const { fresh, updates, skipped } = parseLines(text, students);
+  const nothing = fresh.length + updates.length === 0;
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (nothing) return;
+    await addStudents(classId, fresh.map((f) => ({ ...f, sex })));
+    for (const u of updates) await updateStudent(u.student.id, { name: u.student.name, sex: u.student.sex, lrn: u.lrn, birthdate: u.birthdate });
+    setAdded(
+      [
+        fresh.length && `Added ${plural(fresh.length, sex === "M" ? "male learner" : "female learner")}.`,
+        updates.length && `Completed ${plural(updates.length, "learner")}.`,
+      ].filter(Boolean).join(" "),
+    );
+    setText("");
+    if (fresh.length) setSex(sex === "M" ? "F" : "M");
+  }
+
+  const extras = plan.needsBirthdate ? "Put the LRN and birthdate (month/day/year) on the same line." : "You can put the LRN on the same line.";
+  const preview = [
+    fresh.length && `${plural(fresh.length, "learner")} ready to add`,
+    updates.length && `${updates.length} already listed will get missing details`,
+    skipped && `${skipped} skipped because they are already listed`,
+  ].filter(Boolean).join(", ");
+  return (
+    <Dialog title="Paste a class list" onClose={onClose}>
+      <form onSubmit={submit} className="space-y-5">
+        <div>
+          <p className="mb-1.5 font-semibold">These learners are</p>
+          <Segmented label="Sex of these learners" options={SEXES} value={sex} onChange={setSex} />
+        </div>
+        <Field label="Names" hint={`One learner per line, last name first. ${extras}`}>
+          {(p) => (
+            <textarea
+              {...p}
+              autoFocus
+              rows={9}
+              spellCheck={false}
+              className={`${inputClass} py-2.5 leading-relaxed`}
+              placeholder={plan.needsBirthdate ? "Dela Cruz, Juan Santos 123456789012 5/31/2020…" : "Dela Cruz, Juan Santos\nReyes, Marco Villanueva…"}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                setAdded(null);
+              }}
+            />
+          )}
+        </Field>
+        <p role="status" className="min-h-6 text-muted">{added ?? (preview && `${preview}.`)}</p>
+        <div className="flex justify-end gap-3">
+          <Button onClick={onClose}>{added ? "Done" : "Cancel"}</Button>
+          <Button type="submit" variant="primary" disabled={nothing}>
+            {fresh.length ? `Add ${plural(fresh.length, "learner")}` : updates.length ? "Add missing details" : "Add learners"}
+          </Button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}

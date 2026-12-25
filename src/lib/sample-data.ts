@@ -1,6 +1,10 @@
-import { db, newId, TERMS, type AttendanceDay, type Mark, type ScoreRow, type Sex, type Student } from "./db";
+import {
+  db, newId, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type Mark, type ScoreRow, type Sex, type Student,
+} from "./db";
 import { isoDate } from "./format";
-import { DEFAULT_WEIGHTS, type SlotSet } from "./grading";
+import { hasColumn, type SlotSet } from "./grading";
+import { planFor } from "./plan";
+import { loadTemplateMap, ratingSections } from "./template-map";
 
 /** Made-up learners. Skill is the usual share of points earned; absent is how often they miss class. */
 const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
@@ -13,11 +17,17 @@ const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
   ["Peña, Faith Ramos", "F", 0.89, 0], ["Quizon, Mara", "F", 0.3, 0.1],
 ];
 
-const HPS: SlotSet[] = [
-  { ww: [20, 15, 25, null, null], pt: [50, 40, null, null, null], ex: [30, 30, 50] },
-  { ww: [20, 20, 15, 10, null], pt: [50, 50, null, null, null], ex: [30, 30, 50] },
-  // Term 3 has just started: no exams yet, so no term grade yet.
-  { ww: [20, null, null, null, null], pt: [40, null, null, null, null], ex: [null, null, null] },
+/** One class per kind of official file, so every screen can be tried. */
+const CLASSES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[] = [
+  { subject: "Science", gradeLevel: 7, section: "Sampaguita" },
+  { subject: "MAPEH", gradeLevel: 8, section: "Narra" },
+  { subject: "GMRC", gradeLevel: 4, section: "Rizal" },
+  {
+    subject: "General Science", gradeLevel: 11, section: "Diamond",
+    shs: { category: "SSHS - CORE", cluster: "CORE", terms: 3, weights: [20, 50, 30], examSplit: [30, 30, 40] },
+  },
+  { subject: "Kindergarten", gradeLevel: 0, section: "Sunflower" },
+  { subject: "All learning areas", gradeLevel: 1, section: "Mabini" },
 ];
 
 /** Small seeded generator, so the demo looks the same every time. */
@@ -38,47 +48,81 @@ function lastSchoolDays(count: number): string[] {
   return days;
 }
 
-export async function loadSampleClass(): Promise<string> {
-  const random = seeded(15);
-  const classId = newId();
-  const students: (Student & { skill: number; absent: number })[] = LEARNERS.map(([name, sex, skill, absent], i) => ({
-    id: newId(), classId, name, sex, skill, absent, lrn: String(900000000001 + i),
-  }));
-
-  const scores: ScoreRow[] = students.flatMap((s) =>
-    TERMS.map((term, i) => {
-      const fill = (slots: (number | null)[]) =>
-        slots.map((max) =>
-          max === null ? null : Math.round(max * Math.min(1, Math.max(0.1, s.skill + (random() - 0.5) * 0.16))),
-        );
-      const hps = HPS[i];
-      return {
-        id: `${s.id}:${term}`, classId, studentId: s.id, term,
-        scores: { ww: fill(hps.ww), pt: fill(hps.pt), ex: fill(hps.ex) },
-      };
-    }),
-  );
-
-  const attendance: AttendanceDay[] = lastSchoolDays(15).map((date) => ({
-    id: `${classId}:${date}`, classId, date,
-    marks: Object.fromEntries(
-      students.map((s): [string, Mark] => [s.id, random() < s.absent ? "A" : random() < 0.05 ? "L" : "P"]),
-    ),
-  }));
-
-  await db.transaction("rw", db.tables, async () => {
-    await db.classes.add({
-      id: classId, subject: "Science", gradeLevel: 7, section: "Sampaguita", schoolYear: "2026-2027",
-      teacher: "Sample Teacher", weights: { ...DEFAULT_WEIGHTS }, isDemo: true, createdAt: new Date().toISOString(),
+export async function loadSampleClasses() {
+  const all = {
+    classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
+    entries: [] as EntryRow[], attendance: [] as AttendanceDay[],
+  };
+  for (const [i, sample] of CLASSES.entries()) {
+    const random = seeded(15 + i);
+    const classId = newId();
+    const plan = planFor(sample);
+    all.classes.push({
+      ...sample, id: classId, schoolYear: "2026-2027", teacher: "Sample Teacher", isDemo: true,
+      createdAt: new Date(Date.now() + i).toISOString(),
       details: {
         region: "Region V", division: "Sample Division", schoolId: "123456", schoolName: "Sample School",
-        learningArea: "Science",
+        ...(sample.gradeLevel <= 1 && { municipality: "Sample City", district: "Sample District", schoolHead: "Sample Principal" }),
       },
     });
-    await db.students.bulkAdd(students.map(({ id, name, sex, lrn }) => ({ id, classId, name, sex, lrn })));
-    await db.terms.bulkAdd(TERMS.map((term, i) => ({ id: `${classId}:${term}`, classId, term, hps: HPS[i] })));
-    await db.scores.bulkAdd(scores);
-    await db.attendance.bulkAdd(attendance);
+
+    const learners = LEARNERS.map(([name, sex, skill, absent], n) => ({
+      skill, absent,
+      student: {
+        id: newId(), classId, name, sex, lrn: String(900000000001 + n),
+        ...(plan.needsBirthdate && { birthdate: `${2021 - sample.gradeLevel}-${String((n % 12) + 1).padStart(2, "0")}-15` }),
+      } satisfies Student,
+    }));
+    all.students.push(...learners.map((l) => l.student));
+
+    const earned = (skill: number) => Math.min(1, Math.max(0.1, skill + (random() - 0.5) * 0.16));
+
+    for (const { id: sheet, term } of plan.sheets) {
+      // Term 3 has just started: one column each, and no exams yet.
+      const hps: SlotSet = Object.fromEntries(
+        plan.components.map((c) => {
+          const points = c.shares ? [30, 30, 50] : c.short.startsWith("W") ? [20, 15, 25] : [50, 40];
+          const used = term < 3 ? points : c.shares ? [] : points.slice(0, 1);
+          return [c.key, Array.from({ length: c.columns }, (_, slot) => (hasColumn(c, slot) ? (used[slot] ?? null) : null))];
+        }),
+      );
+      all.terms.push({ id: `${classId}:${sheet}`, classId, sheet, hps });
+      for (const { student, skill } of learners) {
+        all.scores.push({
+          id: `${student.id}:${sheet}`, classId, studentId: student.id, sheet,
+          scores: Object.fromEntries(
+            Object.entries(hps).map(([key, slots]) => [key, slots.map((max) => max && Math.round(max * earned(skill)))]),
+          ),
+        });
+      }
+    }
+
+    if (plan.kind === "ratings") {
+      for (const section of ratingSections(await loadTemplateMap(plan.template))) {
+        if (section.term > 1) continue;
+        for (const { student, skill } of learners) {
+          const id = `${student.id}:${section.grid}`;
+          let row = all.entries.find((e) => e.id === id);
+          if (!row) all.entries.push((row = { id, classId, studentId: student.id, grid: section.grid, values: {} }));
+          for (const c of section.columns) {
+            // Options run from highest to lowest.
+            row.values[c.key] = section.options[Math.min(section.options.length - 1, Math.floor((1 - earned(skill)) * section.options.length * 1.6))];
+          }
+        }
+      }
+    }
+
+    all.attendance.push(
+      ...lastSchoolDays(15).map((date) => ({
+        id: `${classId}:${date}`, classId, date,
+        marks: Object.fromEntries(
+          learners.map((l): [string, Mark] => [l.student.id, random() < l.absent ? "A" : random() < 0.05 ? "L" : "P"]),
+        ),
+      })),
+    );
+  }
+
+  await db.transaction("rw", db.tables, async () => {
+    for (const [name, rows] of Object.entries(all)) await db.table(name).bulkAdd(rows);
   });
-  return classId;
 }

@@ -1,23 +1,30 @@
-import { TERMS, type AttendanceDay, type ClassRecord, type ScoreRow, type Student, type TermSheet } from "./db";
+import type { AttendanceDay, ClassRecord, EntryRow, HpsRow, ScoreRow, Student, Term } from "./db";
 import {
-  COMPONENTS, computeTermGrade, describe, DESCRIPTORS, PASSING_GRADE, runningGrade,
-  type Component, type TermGrade,
+  averageGrade, computeSheetGrade, describe, DESCRIPTORS, PASSING_GRADE, type SheetGrade, type SlotSet,
 } from "./grading";
+import { planFor, type Plan } from "./plan";
 
 export const ABSENCE_LIMIT = 3;
+export const ALL_TERMS: Term[] = [1, 2, 3];
 
 export interface ClassData {
   cls: ClassRecord;
   students: Student[]; // sorted: male then female, A to Z
-  terms: TermSheet[];
+  hps: HpsRow[];
   scores: ScoreRow[];
+  entries: EntryRow[];
   days: AttendanceDay[]; // sorted by date
 }
 
 export interface StudentSummary {
   student: Student;
-  termGrades: (TermGrade | null)[];
+  sheets: Record<string, SheetGrade>;
+  /** Index 0 = Term 1. MAPEH averages its two sheets, as Final Grades does. */
+  termGrades: (number | null)[];
+  /** Average of the terms graded so far. */
   grade: number | null;
+  /** The official final grade. null until every term taught has a grade. */
+  final: number | null;
   absences: number;
   lates: number;
   isFailing: boolean;
@@ -30,29 +37,30 @@ export const sortStudents = (students: Student[]) =>
 const average = (values: number[]) =>
   values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
 
-const EMPTY = { ww: [], pt: [], ex: [] };
+const NONE: SlotSet = {};
 
-export function summarize(data: ClassData) {
-  const { cls, students, terms, scores, days } = data;
-  const scoresById = new Map(scores.map((row) => [row.id, row.scores]));
-  const termsByNumber = new Map(terms.map((sheet) => [sheet.term, sheet]));
+export function summarize(data: ClassData, plan: Plan = planFor(data.cls)) {
+  const { students, days } = data;
+  const scores = new Map(data.scores.map((row) => [row.id, row.scores]));
+  const hps = new Map(data.hps.map((row) => [row.sheet, row.hps]));
 
   const summaries: StudentSummary[] = students.map((student) => {
-    const termGrades = TERMS.map((term) => {
-      const sheet = termsByNumber.get(term);
-      if (!sheet) return null;
-      return computeTermGrade({
-        hps: sheet.hps,
-        scores: scoresById.get(`${student.id}:${term}`) ?? EMPTY,
-        weights: cls.weights,
-        gradeLevel: cls.gradeLevel,
-      });
-    });
-    const grade = runningGrade(termGrades.map((t) => t?.grade ?? null));
+    const sheets = Object.fromEntries(
+      plan.sheets.map(({ id }) => [
+        id,
+        computeSheetGrade(plan.components, hps.get(id) ?? NONE, scores.get(`${student.id}:${id}`) ?? NONE, plan.roundsSteps),
+      ]),
+    );
+    const termGrades = ALL_TERMS.map((term) =>
+      averageGrade(plan.sheets.filter((s) => s.term === term).map((s) => sheets[s.id].grade)),
+    );
+    const taught = plan.kind === "scores" ? plan.terms.map((t) => termGrades[t - 1]) : [];
+    const grade = averageGrade(taught);
     const absences = days.filter((d) => d.marks[student.id] === "A").length;
-    const lates = days.filter((d) => d.marks[student.id] === "L").length;
     return {
-      student, termGrades, grade, absences, lates,
+      student, sheets, termGrades, grade, absences,
+      final: taught.length > 0 && taught.every((g) => g !== null) ? grade : null,
+      lates: days.filter((d) => d.marks[student.id] === "L").length,
       isFailing: grade !== null && grade < PASSING_GRADE,
       isOftenAbsent: absences >= ABSENCE_LIMIT,
     };
@@ -65,12 +73,13 @@ export function summarize(data: ClassData) {
       const marks = students.flatMap((s) => day.marks[s.id] ?? []);
       const present = marks.filter((m) => m === "P").length;
       const late = marks.filter((m) => m === "L").length;
-      return { date: day.date, present, absentOrLate: marks.length - present, attended: present + late, marked: marks.length };
+      return { date: day.date, present, late, absent: marks.length - present - late, attended: present + late, marked: marks.length };
     })
     .filter((d) => d.marked > 0);
   const marked = trend.reduce((sum, d) => sum + d.marked, 0);
 
   return {
+    plan,
     students: summaries,
     gradedCount: grades.length,
     classAverage: average(grades),
@@ -79,16 +88,21 @@ export function summarize(data: ClassData) {
     attendanceRate: marked ? (trend.reduce((sum, d) => sum + d.attended, 0) / marked) * 100 : null,
     needsAttention: summaries.filter((s) => s.isFailing || s.isOftenAbsent),
     distribution: DESCRIPTORS.map((d) => ({
-      name: d.name,
-      range: d.range,
-      count: grades.filter((g) => describe(g) === d.name).length,
+      ...d,
+      learners: summaries.filter((s) => s.grade !== null && describe(s.grade) === d.name),
     })),
     trend,
     /** Average percentage score per component, one value per term. */
-    componentAverages: COMPONENTS.map((component: Component) => ({
-      component,
-      terms: TERMS.map((_, i) =>
-        average(summaries.flatMap((s) => s.termGrades[i]?.components[component]?.percentage ?? [])),
+    componentAverages: plan.components.map(({ key, label, tone }) => ({
+      key,
+      label,
+      tone,
+      terms: ALL_TERMS.map((term) =>
+        average(
+          summaries.flatMap((s) =>
+            plan.sheets.filter((x) => x.term === term).flatMap((x) => s.sheets[x.id].components[key]?.percentage ?? []),
+          ),
+        ),
       ),
     })),
   };

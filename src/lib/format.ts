@@ -23,6 +23,8 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n ==
 export const downloadJson = (filename: string, data: unknown) =>
   downloadFile(filename, new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
 
+export const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
 export function downloadFile(filename: string, file: Blob) {
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");

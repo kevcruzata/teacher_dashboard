@@ -3,23 +3,23 @@
 import { Check, CircleAlert, FileSpreadsheet } from "lucide-react";
 import { useState } from "react";
 import { updateDetails } from "@/src/lib/actions";
+import { cleanWorkbook } from "@/src/lib/clean-workbook";
 import { buildExport, type FixPlace } from "@/src/lib/export-payload";
 import { exportXlsx, type ExportResponse } from "@/src/lib/export-xlsx";
-import { downloadFile, slug } from "@/src/lib/format";
+import { downloadFile, slug, XLSX_TYPE } from "@/src/lib/format";
 import { gradeName } from "@/src/lib/plan";
 import { useTemplateMap } from "@/src/lib/use-template-map";
+import { InfoTip } from "../info-tip";
 import { Badge, Button, Field, Heading, SavedInput, SelectField } from "../ui";
 import { MapStatus } from "./map-status";
 import { notesHref } from "./notes";
 import { PrintSection } from "./print-sheets";
 import type { TabProps } from "./workspace";
 
-const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-
 export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const { cls } = data;
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
-  const [job, setJob] = useState<"working" | ExportResponse | null>(null);
+  const [job, setJob] = useState<"working" | "clean" | ExportResponse | null>(null);
   if (!map) return <MapStatus failed={failed} retry={retry} />;
 
   const { payload, checks, ready } = buildExport(data, map);
@@ -41,6 +41,11 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
     const response = await exportXlsx(payload);
     if (response.ok) downloadFile(`${filename}-class-record.xlsx`, new Blob([response.file], { type: XLSX_TYPE }));
     setJob(response);
+  }
+
+  function exportClean() {
+    downloadFile(`${filename}-clean.xlsx`, new Blob([cleanWorkbook(data, metrics, map!)], { type: XLSX_TYPE }));
+    setJob("clean");
   }
 
   const save = (key: keyof typeof cls.details) => (value: string) => updateDetails(cls.id, { [key]: value });
@@ -83,15 +88,26 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           })}
         </ul>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button variant="primary" className="min-h-13 px-6 text-lg" disabled={!ready || job === "working"} onClick={exportOfficial}>
             <FileSpreadsheet aria-hidden className="size-5" />
             {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
           </Button>
+          <div className="flex items-center gap-1">
+            <Button className="min-h-13 px-6 text-lg" disabled={data.students.length === 0 || job === "working"} onClick={exportClean}>
+              <FileSpreadsheet aria-hidden className="size-5" /> Export Clean .xlsx
+            </Button>
+            <InfoTip about="Clean Excel file">
+              A plain class record for your own use, not a DepEd form. It keeps the same sheets and formulas, with only the
+              learners, columns and terms you use. You can export it any time, even with parts still missing.
+            </InfoTip>
+          </div>
         </div>
         <div role="status" className="mt-3">
           {job === "working" ? (
             <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
+          ) : job === "clean" ? (
+            <p>Saved to your downloads. This is your own copy. Submit the official file to DepEd.</p>
           ) : job?.ok ? (
             <>
               <p>Saved to your downloads. Open it in Excel to see the computed grades. Rows without a learner are hidden. If someone joins later, export again.</p>

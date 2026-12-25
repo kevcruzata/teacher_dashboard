@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light: Sage Paper */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --canvas: #f3f6f2;
+  --surface: #fafbf9;
+  --sunken: #ebf0ea;
+  --line: #dce4dc;
+  --line-strong: #7f9187;
+  --accent: #1f6f50;
+  --accent-hover: #18593f;
+  --on-accent: #fafbf9;
+  --accent-soft: #dfece4;
+  --ink: #1a241e;
+  --muted: #526358;
+  --amber: #7d5200;
+  --amber-soft: #f8ebcb;
+  --coral: #a93a2a;
+  --coral-soft: #f8e2dc;
+  --chart-1: #1f6f50;
+  --chart-2: #4c9a78;
+  --chart-3: #8a9f5c;
+  --chart-4: #c68a1f;
+  --chart-5: #c4553f;
+}
+
+/* Dark: Evening Chalkboard */
+.dark {
+  color-scheme: dark;
+  --canvas: #0f1512;
+  --surface: #17201b;
+  --sunken: #111915;
+  --line: #26352d;
+  --line-strong: #607a6b;
+  --accent: #34d399;
+  --accent-hover: #22c55e;
+  --on-accent: #0f1512;
+  --accent-soft: #1b3a2d;
+  --ink: #e8efea;
+  --muted: #94a89b;
+  --amber: #f0bf5c;
+  --amber-soft: #38301a;
+  --coral: #f59a86;
+  --coral-soft: #3d231e;
+  --chart-1: #34d399;
+  --chart-2: #22a079;
+  --chart-3: #a3b96b;
+  --chart-4: #e0a83e;
+  --chart-5: #e77f69;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    transition: background-color 200ms, color 200ms;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  button:not(:disabled), select, summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(15 21 18 / 0.45);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-in 180ms ease-out;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
 }

@@ -1,14 +1,29 @@
 "use client";
 
-import { Cloud, Download, Trash2, Upload } from "lucide-react";
+import { Cloud, Download, RotateCcw, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { clearAllData } from "@/src/lib/actions";
 import { createBackup, parseBackup, restoreBackup } from "@/src/lib/backup";
 import { downloadJson, isoDate, plural } from "@/src/lib/format";
+import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
+import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { Badge, Button, Dialog } from "./ui";
 
-type Pending = { kind: "clear" } | { kind: "restore"; backup: ReturnType<typeof parseBackup> };
+type Pending = { kind: "clear" } | { kind: "reset" } | { kind: "restore"; backup: ReturnType<typeof parseBackup> };
+
+/** Theme from the device, sidebar showing: the same as on a first visit. */
+function resetDisplay() {
+  try {
+    localStorage.removeItem("theme");
+    localStorage.removeItem("sidebar");
+  } catch {
+    // Private browsing can block storage. The classes below still change for this visit.
+  }
+  const root = document.documentElement.classList;
+  root.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
+  root.remove("no-board");
+}
 
 function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
@@ -26,7 +41,14 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Pending | null>(null);
+  const [working, setWorking] = useState(false);
+  const [, setLevel] = useSchoolLevel();
   const [message, setMessage] = useState<{ text: string; isError?: boolean } | null>(null);
+
+  function ask(next: Pending) {
+    setMessage(null);
+    setPending(next);
+  }
 
   async function readFile(file: File) {
     setMessage(null);
@@ -38,20 +60,29 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   }
 
   async function confirm() {
-    if (!pending) return;
+    if (!pending || working) return;
+    setWorking(true);
     try {
       if (pending.kind === "clear") await clearAllData();
+      else if (pending.kind === "reset") {
+        await loadSampleClasses(true);
+        resetDisplay();
+        setLevel(null);
+      }
       else await restoreBackup(pending.backup);
       setMessage({
         text:
           pending.kind === "clear"
             ? "All data on this device was deleted."
+            : pending.kind === "reset"
+              ? `Reset done. The ${SAMPLE_COUNT} demo classes are back.`
             : `Restored ${plural(pending.backup.data.classes.length, "class", "classes")}.`,
       });
       router.push("/");
     } catch {
       setMessage({ text: "That did not work, so nothing was changed. Try again.", isError: true });
     }
+    setWorking(false);
     setPending(null);
   }
 
@@ -90,8 +121,13 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
             <Cloud aria-hidden className="size-4" /> Coming Soon
           </Badge>
         </Row>
+        <Row title="Reset to default" text={`Deletes everything you added, then loads the ${SAMPLE_COUNT} demo classes and the original display settings.`}>
+          <Button onClick={() => ask({ kind: "reset" })}>
+            <RotateCcw aria-hidden className="size-4" /> Reset to default
+          </Button>
+        </Row>
         <Row title="Clear All Local Data" text="For shared computers. Deletes everything in this browser. This cannot be undone.">
-          <Button variant="danger" onClick={() => setPending({ kind: "clear" })}>
+          <Button variant="danger" onClick={() => ask({ kind: "clear" })}>
             <Trash2 aria-hidden className="size-4" /> Clear All Local Data
           </Button>
         </Row>
@@ -102,13 +138,15 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
           <p className="font-semibold text-coral">
             {pending.kind === "clear"
               ? "Delete every class, score and attendance record on this device?"
-              : `Replace everything on this device with this backup (${plural(pending.backup.data.classes.length, "class", "classes")}, ${plural(pending.backup.data.students.length, "learner")})?`}
+              : pending.kind === "reset"
+                ? "Delete all your classes and records, and go back to the demo classes? Export a backup first if you may need them."
+                : `Replace everything on this device with this backup (${plural(pending.backup.data.classes.length, "class", "classes")}, ${plural(pending.backup.data.students.length, "learner")})?`}
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Button variant="danger" onClick={confirm}>
-              {pending.kind === "clear" ? "Delete everything" : "Replace my data"}
+            <Button variant="danger" disabled={working} onClick={confirm}>
+              {working ? "Working…" : pending.kind === "clear" ? "Delete everything" : pending.kind === "reset" ? "Delete and reset" : "Replace my data"}
             </Button>
-            <Button variant="quiet" onClick={() => setPending(null)}>
+            <Button variant="quiet" disabled={working} onClick={() => setPending(null)}>
               Keep my data
             </Button>
           </div>

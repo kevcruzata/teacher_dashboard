@@ -62,9 +62,12 @@ function lastSchoolDays(count: number): string[] {
   return days;
 }
 
-/** Adds a demo class for every grade that does not have one yet. */
-export async function loadSampleClasses() {
-  const have = new Set((await db.classes.toArray()).filter((c) => c.isDemo).map((c) => c.gradeLevel));
+/**
+ * Adds a demo class for every grade that does not have one yet. With 'replaceAll', every saved record is
+ * deleted first, in the same step: if anything fails, nothing is lost.
+ */
+export async function loadSampleClasses(replaceAll = false) {
+  const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo).map((c) => c.gradeLevel));
   const all = {
     classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
     entries: [] as EntryRow[], attendance: [] as AttendanceDay[],
@@ -142,6 +145,7 @@ export async function loadSampleClasses() {
   }
 
   await db.transaction("rw", db.tables, async () => {
+    if (replaceAll) for (const table of db.tables) await table.clear();
     for (const [name, rows] of Object.entries(all)) await db.table(name).bulkAdd(rows);
   });
 }

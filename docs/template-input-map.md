@@ -25,22 +25,20 @@ The same data is in [public/templates/maps/](../public/templates/maps/), with on
 - Set the highest possible score (HPS) before any scores in that column.
 - For merged cells, write to the top-left cell, which is the one listed.
 
-## Fix before relying on the export
+## Filling the templates
 
-These affect `scripts/update_ecr.py`, checked against the SHS template:
+`scripts/update_ecr.py` reads these maps and fills any of the seven templates from a JSON payload. The payload format is described at the top of the script.
 
-| # | Problem | Fix |
-|---|---|---|
-| 1 | The `exam` score goes to column AD, which is Summative Test 1, not the Term Exam. | Send three separate exam scores to AD, AE and AF. |
-| 2 | Only one written work and one performance task are written per term. The sheet takes 10 of each. | Accept lists and fill D–M and Q–Z. |
-| 3 | The term block (H33, H51) is never written. Subjects taught for 1 or 2 terms will show INCORRECT SHEET and no grades. | Add a term block to the payload. |
-| 4 | There is no limit on class size. Male learner 51 would land on the FEMALE header row, and later ones on female learners’ rows. | Stop with an error above 50 per sex. |
-| 5 | openpyxl removes the logos if Pillow is not installed. | Install Pillow. With it, the images were kept in the four files tested (SHS, Core, Kinder, Grade 1). |
-| 6 | Even with Pillow, saving the SHS file removes the Category, Cluster and Subject dropdowns, two formatting rules and the dynamic-array markers (SHS-1). | Check an exported file in Excel. If the dropdowns matter, edit the XML directly instead of saving through openpyxl. |
-| 7 | The school year is sent as text, and the sample exam split adds up to 25%. | Send 2026 as a number, and use 0.3 / 0.3 / 0.4 for the split. |
-| 8 | The script only fits the SHS layout. | Read cell positions from the JSON maps. |
+- `python3 scripts/update_ecr.py payload.json output.xlsx` fills one file.
+- `python3 scripts/make_sample_ecrs.py` fills every template with made-up learners, into `sample-output/`.
 
-**Decisions for you or DepEd**
+The script changes only the mapped cells inside the workbook's XML, so logos, dropdowns and formulas are kept. If anything in the payload is wrong (too many learners, a score above the HPS, a missing term block), it lists every problem and writes nothing.
+
+A blank score counts as zero once that column has an HPS. This is how the DepEd formulas work.
+
+## Open questions
+
+These need an answer from you or DepEd:
 
 - **Grade 1, Term 3 Language:** which "school" block should be used, AQ–AR or AS–AT? PACE only reads AQ–AR as "school" (G1-2).
 - **Kinder:** what should happen with a 50th learner, and is `GB` a typo for `BG` (KIN-1, KIN-2)?
@@ -122,7 +120,7 @@ Final Grades has no inputs.
 
 | ID | Severity | Where | Problem |
 |---|---|---|---|
-| SHS-1 | High | INPUT DATA: F28:H31 | Saving with openpyxl removes the Category, Cluster and Subject dropdowns, two conditional-format rules and the dynamic-array markers on 82 cells. The score dropdowns depend on those arrays. |
+| SHS-1 | High | INPUT DATA: F28:H31 | Saving with openpyxl removes the Category, Cluster and Subject dropdowns, two conditional-format rules and the dynamic-array markers on 82 cells. The score dropdowns depend on those arrays. 'scripts/update_ecr.py' avoids this by not using openpyxl. |
 
 ## Grades 2–10: Core, EPP/TLE, GMRC/EP and MAPEH
 

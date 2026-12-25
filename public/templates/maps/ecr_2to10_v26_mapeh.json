@@ -247,7 +247,9 @@
      ]
     }
    ],
-   "subjectPart": "Music and Arts"
+   "subjectPart": "Music and Arts",
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_1_pe_and_h",
@@ -345,7 +347,9 @@
      ]
     }
    ],
-   "subjectPart": "Physical Education and Health"
+   "subjectPart": "Physical Education and Health",
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_2_m_and_a",
@@ -443,7 +447,9 @@
      ]
     }
    ],
-   "subjectPart": "Music and Arts"
+   "subjectPart": "Music and Arts",
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_2_pe_and_h",
@@ -541,7 +547,9 @@
      ]
     }
    ],
-   "subjectPart": "Physical Education and Health"
+   "subjectPart": "Physical Education and Health",
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_3_m_and_a",
@@ -639,7 +647,9 @@
      ]
     }
    ],
-   "subjectPart": "Music and Arts"
+   "subjectPart": "Music and Arts",
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_3_pe_and_h",
@@ -737,7 +747,9 @@
      ]
     }
    ],
-   "subjectPart": "Physical Education and Health"
+   "subjectPart": "Physical Education and Health",
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "remarks",
@@ -755,6 +767,7 @@
    },
    "columns": [
     {
+     "key": "remark",
      "col": "Q",
      "label": "Remark"
     }

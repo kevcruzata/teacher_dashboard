@@ -43,3 +43,6 @@ next-env.d.ts
 # AI agent customizations
 .agents/
 AGENTS.md
+
+# filled sample workbooks (scripts/make_sample_ecrs.py)
+/sample-output/

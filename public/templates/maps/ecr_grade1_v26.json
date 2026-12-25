@@ -384,11 +384,13 @@
    },
    "columns": [
     {
+     "key": "canDo",
      "col": "N",
      "label": "What your child can do (Mga Nagagawa)",
      "merged": "N:P"
     },
     {
+     "key": "toImprove",
      "col": "Q",
      "label": "What your child is learning to improve (Dapat Linangin)",
      "merged": "Q:S"
@@ -413,11 +415,13 @@
    },
    "columns": [
     {
+     "key": "canDo",
      "col": "N",
      "label": "What your child can do (Mga Nagagawa)",
      "merged": "N:P"
     },
     {
+     "key": "toImprove",
      "col": "Q",
      "label": "What your child is learning to improve (Dapat Linangin)",
      "merged": "Q:S"
@@ -442,11 +446,13 @@
    },
    "columns": [
     {
+     "key": "canDo",
      "col": "N",
      "label": "What your child can do (Mga Nagagawa)",
      "merged": "N:P"
     },
     {
+     "key": "toImprove",
      "col": "Q",
      "label": "What your child is learning to improve (Dapat Linangin)",
      "merged": "Q:S"
@@ -477,6 +483,7 @@
    },
    "columns": [
     {
+     "key": "1.Listening",
      "col": "K",
      "item": "1",
      "label": "Chant rhymes and poems.",
@@ -484,6 +491,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "1.Speaking",
      "col": "L",
      "item": "1",
      "label": "Chant rhymes and poems.",
@@ -491,6 +499,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "2.Listening",
      "col": "M",
      "item": "2",
      "label": "Segment a two to three syllable word into its syllabic parts.",
@@ -498,6 +507,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "2.Speaking",
      "col": "N",
      "item": "2",
      "label": "Segment a two to three syllable word into its syllabic parts.",
@@ -505,6 +515,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "3.Listening",
      "col": "O",
      "item": "3",
      "label": "Identify rhyming words in nursery rhymes, poems, and chants.",
@@ -512,6 +523,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "3.Speaking",
      "col": "P",
      "item": "3",
      "label": "Identify rhyming words in nursery rhymes, poems, and chants.",
@@ -519,6 +531,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "4.Listening",
      "col": "Q",
      "item": "4",
      "label": "Say two or three words that rhyme.",
@@ -526,6 +539,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "4.Speaking",
      "col": "R",
      "item": "4",
      "label": "Say two or three words that rhyme.",
@@ -533,6 +547,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "5.Listening",
      "col": "S",
      "item": "5",
      "label": "Identify initial sounds (vowels, consonants, and semi-vowels, if any).",
@@ -540,6 +555,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "5.Speaking",
      "col": "T",
      "item": "5",
      "label": "Identify initial sounds (vowels, consonants, and semi-vowels, if any).",
@@ -547,6 +563,7 @@
      "domain": "Phonological Awareness (oracy for literacy)"
     },
     {
+     "key": "6.Listening",
      "col": "U",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -554,6 +571,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "6.Speaking",
      "col": "V",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -561,6 +579,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "6.Reading",
      "col": "W",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -568,6 +587,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Listening",
      "col": "X",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -575,6 +595,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Speaking",
      "col": "Y",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -582,6 +603,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Reading",
      "col": "Z",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -589,6 +611,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Listening",
      "col": "AA",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -596,6 +619,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Speaking",
      "col": "AB",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -603,6 +627,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Reading",
      "col": "AC",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -610,6 +635,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Listening",
      "col": "AD",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -617,6 +643,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Speaking",
      "col": "AE",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -624,6 +651,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Reading",
      "col": "AF",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -631,6 +659,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Listening",
      "col": "AG",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -638,6 +667,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Speaking",
      "col": "AH",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -645,6 +675,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Reading",
      "col": "AI",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -652,6 +683,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "11.Listening",
      "col": "AJ",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -659,6 +691,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "11.Speaking",
      "col": "AK",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -666,6 +699,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "11.Reading",
      "col": "AL",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -673,6 +707,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Listening",
      "col": "AM",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -681,6 +716,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Speaking",
      "col": "AN",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -689,6 +725,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Reading",
      "col": "AO",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -697,6 +734,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Listening",
      "col": "AQ",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -705,6 +743,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Speaking",
      "col": "AR",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -713,6 +752,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Reading",
      "col": "AS",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -721,6 +761,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Listening",
      "col": "AU",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -728,6 +769,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Speaking",
      "col": "AV",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -735,6 +777,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Reading",
      "col": "AW",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -742,6 +785,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Listening",
      "col": "AX",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -749,6 +793,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Speaking",
      "col": "AY",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -756,6 +801,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Reading",
      "col": "AZ",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -763,6 +809,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Listening",
      "col": "BA",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -770,6 +817,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Speaking",
      "col": "BB",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -777,6 +825,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Reading",
      "col": "BC",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -784,6 +833,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Writing",
      "col": "BD",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -791,6 +841,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "16.Listening",
      "col": "BE",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -798,6 +849,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "16.Speaking",
      "col": "BF",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -805,6 +857,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "16.Reading",
      "col": "BG",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -812,6 +865,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Listening",
      "col": "BH",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -819,6 +873,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Speaking",
      "col": "BI",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -826,6 +881,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Reading",
      "col": "BJ",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -833,6 +889,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Listening",
      "col": "BK",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -840,6 +897,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Speaking",
      "col": "BL",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -847,6 +905,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Reading",
      "col": "BM",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -854,6 +913,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "20a.Listening",
      "col": "BQ",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -862,6 +922,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20a.Speaking",
      "col": "BR",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -870,6 +931,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Listening",
      "col": "BT",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -878,6 +940,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Speaking",
      "col": "BU",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -886,6 +949,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Listening",
      "col": "BW",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -894,6 +958,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Speaking",
      "col": "BX",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -902,6 +967,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Listening",
      "col": "BZ",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -910,6 +976,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Speaking",
      "col": "CA",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -918,6 +985,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Listening",
      "col": "CC",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -926,6 +994,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Speaking",
      "col": "CD",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -934,6 +1003,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Listening",
      "col": "CL",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -942,6 +1012,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Speaking",
      "col": "CM",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -950,6 +1021,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Listening",
      "col": "CO",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -958,6 +1030,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Speaking",
      "col": "CP",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -966,6 +1039,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "22a.Speaking",
      "col": "CR",
      "item": "22a",
      "label": "Narrate one’s personal experiences.",
@@ -974,6 +1048,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22a.Writing",
      "col": "CS",
      "item": "22a",
      "label": "Narrate one’s personal experiences.",
@@ -982,6 +1057,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "23.Speaking",
      "col": "CX",
      "item": "23",
      "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
@@ -989,6 +1065,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24a.Speaking",
      "col": "CZ",
      "item": "24a",
      "label": "Express ideas about:",
@@ -997,6 +1074,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24a.Writing",
      "col": "DA",
      "item": "24a",
      "label": "Express ideas about:",
@@ -1005,6 +1083,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "25.Speaking",
      "col": "DF",
      "item": "25",
      "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
@@ -1012,6 +1091,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "25.Writing",
      "col": "DG",
      "item": "25",
      "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
@@ -1073,6 +1153,7 @@
    },
    "columns": [
     {
+     "key": "6.Listening",
      "col": "U",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -1080,6 +1161,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "6.Speaking",
      "col": "V",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -1087,6 +1169,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "6.Reading",
      "col": "W",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -1094,6 +1177,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Listening",
      "col": "X",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -1101,6 +1185,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Speaking",
      "col": "Y",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -1108,6 +1193,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Reading",
      "col": "Z",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -1115,6 +1201,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Listening",
      "col": "AA",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -1122,6 +1209,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Speaking",
      "col": "AB",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -1129,6 +1217,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Reading",
      "col": "AC",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -1136,6 +1225,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Listening",
      "col": "AD",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -1143,6 +1233,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Speaking",
      "col": "AE",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -1150,6 +1241,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Reading",
      "col": "AF",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -1157,6 +1249,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Listening",
      "col": "AG",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -1164,6 +1257,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Speaking",
      "col": "AH",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -1171,6 +1265,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Reading",
      "col": "AI",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -1178,6 +1273,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "11.Listening",
      "col": "AJ",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -1185,6 +1281,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "11.Speaking",
      "col": "AK",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -1192,6 +1289,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "11.Reading",
      "col": "AL",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -1199,6 +1297,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Listening",
      "col": "AM",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1207,6 +1306,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Speaking",
      "col": "AN",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1215,6 +1315,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Reading",
      "col": "AO",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1223,6 +1324,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Writing",
      "col": "AP",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1231,6 +1333,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Listening",
      "col": "AQ",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1239,6 +1342,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Speaking",
      "col": "AR",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1247,6 +1351,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Reading",
      "col": "AS",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1255,6 +1360,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Writing",
      "col": "AT",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1263,6 +1369,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Listening",
      "col": "AU",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -1270,6 +1377,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Speaking",
      "col": "AV",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -1277,6 +1385,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Reading",
      "col": "AW",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -1284,6 +1393,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Listening",
      "col": "AX",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -1291,6 +1401,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Speaking",
      "col": "AY",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -1298,6 +1409,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Reading",
      "col": "AZ",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -1305,6 +1417,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Listening",
      "col": "BA",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1312,6 +1425,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Speaking",
      "col": "BB",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1319,6 +1433,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Reading",
      "col": "BC",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1326,6 +1441,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Writing",
      "col": "BD",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1333,6 +1449,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "16.Listening",
      "col": "BE",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -1340,6 +1457,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "16.Speaking",
      "col": "BF",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -1347,6 +1465,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "16.Reading",
      "col": "BG",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -1354,6 +1473,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Listening",
      "col": "BH",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -1361,6 +1481,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Speaking",
      "col": "BI",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -1368,6 +1489,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Reading",
      "col": "BJ",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -1375,6 +1497,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Listening",
      "col": "BK",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -1382,6 +1505,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Speaking",
      "col": "BL",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -1389,6 +1513,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Reading",
      "col": "BM",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -1396,6 +1521,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "20a.Listening",
      "col": "BQ",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -1404,6 +1530,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20a.Speaking",
      "col": "BR",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -1412,6 +1539,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20a.Reading",
      "col": "BS",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -1420,6 +1548,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Listening",
      "col": "BT",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -1428,6 +1557,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Speaking",
      "col": "BU",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -1436,6 +1566,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Reading",
      "col": "BV",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -1444,6 +1575,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Listening",
      "col": "BW",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -1452,6 +1584,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Speaking",
      "col": "BX",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -1460,6 +1593,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Reading",
      "col": "BY",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -1468,6 +1602,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Listening",
      "col": "BZ",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -1476,6 +1611,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Speaking",
      "col": "CA",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -1484,6 +1620,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Reading",
      "col": "CB",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -1492,6 +1629,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Listening",
      "col": "CC",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -1500,6 +1638,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Speaking",
      "col": "CD",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -1508,6 +1647,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Reading",
      "col": "CE",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -1516,6 +1656,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20f.Listening",
      "col": "CF",
      "item": "20f",
      "label": "Comprehend stories.",
@@ -1524,6 +1665,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20f.Speaking",
      "col": "CG",
      "item": "20f",
      "label": "Comprehend stories.",
@@ -1532,6 +1674,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20f.Reading",
      "col": "CH",
      "item": "20f",
      "label": "Comprehend stories.",
@@ -1540,6 +1683,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Listening",
      "col": "CL",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -1548,6 +1692,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Speaking",
      "col": "CM",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -1556,6 +1701,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Reading",
      "col": "CN",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -1564,6 +1710,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Listening",
      "col": "CO",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -1572,6 +1719,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Speaking",
      "col": "CP",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -1580,6 +1728,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Reading",
      "col": "CQ",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -1588,6 +1737,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "22a.Speaking",
      "col": "CR",
      "item": "22a",
      "label": "Narrate one’s personal experiences.",
@@ -1596,6 +1746,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22a.Writing",
      "col": "CS",
      "item": "22a",
      "label": "Narrate one’s personal experiences.",
@@ -1604,6 +1755,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "23.Speaking",
      "col": "CX",
      "item": "23",
      "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
@@ -1611,6 +1763,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24a.Speaking",
      "col": "CZ",
      "item": "24a",
      "label": "Express ideas about:",
@@ -1619,6 +1772,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24a.Writing",
      "col": "DA",
      "item": "24a",
      "label": "Express ideas about:",
@@ -1627,6 +1781,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "25.Speaking",
      "col": "DF",
      "item": "25",
      "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
@@ -1634,6 +1789,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "25.Writing",
      "col": "DG",
      "item": "25",
      "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
@@ -1693,6 +1849,7 @@
    },
    "columns": [
     {
+     "key": "6.Listening",
      "col": "U",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -1700,6 +1857,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "6.Speaking",
      "col": "V",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -1707,6 +1865,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "6.Reading",
      "col": "W",
      "item": "6",
      "label": "Produce the sound of the letters of L1.",
@@ -1714,6 +1873,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Listening",
      "col": "X",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -1721,6 +1881,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Speaking",
      "col": "Y",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -1728,6 +1889,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "7.Reading",
      "col": "Z",
      "item": "7",
      "label": "Identify the letters in L1.",
@@ -1735,6 +1897,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Listening",
      "col": "AA",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -1742,6 +1905,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Speaking",
      "col": "AB",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -1749,6 +1913,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "8.Reading",
      "col": "AC",
      "item": "8",
      "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
@@ -1756,6 +1921,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Listening",
      "col": "AD",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -1763,6 +1929,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Speaking",
      "col": "AE",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -1770,6 +1937,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "9.Reading",
      "col": "AF",
      "item": "9",
      "label": "Substitute individual sounds in simple words to make new words.",
@@ -1777,6 +1945,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Listening",
      "col": "AG",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -1784,6 +1953,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Speaking",
      "col": "AH",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -1791,6 +1961,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "10.Reading",
      "col": "AI",
      "item": "10",
      "label": "Sound out words accurately.",
@@ -1798,6 +1969,7 @@
      "domain": "Phonics and Word Study (sounds to words)"
     },
     {
+     "key": "11.Listening",
      "col": "AJ",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -1805,6 +1977,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "11.Speaking",
      "col": "AK",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -1812,6 +1985,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "11.Reading",
      "col": "AL",
      "item": "11",
      "label": "Use vocabulary referring to self, family, school, community, and environment.",
@@ -1819,6 +1993,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Listening",
      "col": "AM",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1827,6 +2002,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Speaking",
      "col": "AN",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1835,6 +2011,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Reading",
      "col": "AO",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1843,6 +2020,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12a.Writing",
      "col": "AP",
      "item": "12a",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1851,6 +2029,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Listening",
      "col": "AQ",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1859,6 +2038,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Speaking",
      "col": "AR",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1867,6 +2047,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Reading",
      "col": "AS",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1875,6 +2056,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "12b.Writing",
      "col": "AT",
      "item": "12b",
      "label": "Identify words with different functions (naming and describing words).",
@@ -1883,6 +2065,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Listening",
      "col": "AU",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -1890,6 +2073,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Speaking",
      "col": "AV",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -1897,6 +2081,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "13.Reading",
      "col": "AW",
      "item": "13",
      "label": "Read high-frequency words accurately for meaning.",
@@ -1904,6 +2089,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Listening",
      "col": "AX",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -1911,6 +2097,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Speaking",
      "col": "AY",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -1918,6 +2105,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "14.Reading",
      "col": "AZ",
      "item": "14",
      "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
@@ -1925,6 +2113,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Listening",
      "col": "BA",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1932,6 +2121,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Speaking",
      "col": "BB",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1939,6 +2129,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Reading",
      "col": "BC",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1946,6 +2137,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "15.Writing",
      "col": "BD",
      "item": "15",
      "label": "Write words legibly and correctly.",
@@ -1953,6 +2145,7 @@
      "domain": "Vocabulary and Word Knowledge (words)"
     },
     {
+     "key": "16.Listening",
      "col": "BE",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -1960,6 +2153,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "16.Speaking",
      "col": "BF",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -1967,6 +2161,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "16.Reading",
      "col": "BG",
      "item": "16",
      "label": "Recognize environmental print (symbols).",
@@ -1974,6 +2169,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Listening",
      "col": "BH",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -1981,6 +2177,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Speaking",
      "col": "BI",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -1988,6 +2185,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "17.Reading",
      "col": "BJ",
      "item": "17",
      "label": "Recognize the parts of the book (cover page, title page, etc.).",
@@ -1995,6 +2193,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Listening",
      "col": "BK",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -2002,6 +2201,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Speaking",
      "col": "BL",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -2009,6 +2209,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "18.Reading",
      "col": "BM",
      "item": "18",
      "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
@@ -2016,6 +2217,7 @@
      "domain": "Book and Print Knowledge (book knowledge & print awareness)"
     },
     {
+     "key": "19.Listening",
      "col": "BN",
      "item": "19",
      "label": "Read sentences with appropriate speed, accuracy, and expression.",
@@ -2023,6 +2225,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "19.Speaking",
      "col": "BO",
      "item": "19",
      "label": "Read sentences with appropriate speed, accuracy, and expression.",
@@ -2030,6 +2233,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "19.Reading",
      "col": "BP",
      "item": "19",
      "label": "Read sentences with appropriate speed, accuracy, and expression.",
@@ -2037,6 +2241,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20a.Listening",
      "col": "BQ",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -2045,6 +2250,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20a.Speaking",
      "col": "BR",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -2053,6 +2259,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20a.Reading",
      "col": "BS",
      "item": "20a",
      "label": "Comprehend stories.",
@@ -2061,6 +2268,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Listening",
      "col": "BT",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -2069,6 +2277,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Speaking",
      "col": "BU",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -2077,6 +2286,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20b.Reading",
      "col": "BV",
      "item": "20b",
      "label": "Comprehend stories.",
@@ -2085,6 +2295,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Listening",
      "col": "BW",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -2093,6 +2304,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Speaking",
      "col": "BX",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -2101,6 +2313,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20c.Reading",
      "col": "BY",
      "item": "20c",
      "label": "Comprehend stories.",
@@ -2109,6 +2322,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Listening",
      "col": "BZ",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -2117,6 +2331,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Speaking",
      "col": "CA",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -2125,6 +2340,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20d.Reading",
      "col": "CB",
      "item": "20d",
      "label": "Comprehend stories.",
@@ -2133,6 +2349,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Listening",
      "col": "CC",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -2141,6 +2358,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Speaking",
      "col": "CD",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -2149,6 +2367,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20e.Reading",
      "col": "CE",
      "item": "20e",
      "label": "Comprehend stories.",
@@ -2157,6 +2376,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20f.Listening",
      "col": "CF",
      "item": "20f",
      "label": "Comprehend stories.",
@@ -2165,6 +2385,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20f.Speaking",
      "col": "CG",
      "item": "20f",
      "label": "Comprehend stories.",
@@ -2173,6 +2394,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20f.Reading",
      "col": "CH",
      "item": "20f",
      "label": "Comprehend stories.",
@@ -2181,6 +2403,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20g.Listening",
      "col": "CI",
      "item": "20g",
      "label": "Comprehend stories.",
@@ -2189,6 +2412,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20g.Speaking",
      "col": "CJ",
      "item": "20g",
      "label": "Comprehend stories.",
@@ -2197,6 +2421,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "20g.Reading",
      "col": "CK",
      "item": "20g",
      "label": "Comprehend stories.",
@@ -2205,6 +2430,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Listening",
      "col": "CL",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -2213,6 +2439,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Speaking",
      "col": "CM",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -2221,6 +2448,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21a.Reading",
      "col": "CN",
      "item": "21a",
      "label": "Comprehend informational text.",
@@ -2229,6 +2457,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Listening",
      "col": "CO",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -2237,6 +2466,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Speaking",
      "col": "CP",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -2245,6 +2475,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "21b.Reading",
      "col": "CQ",
      "item": "21b",
      "label": "Comprehend informational text.",
@@ -2253,6 +2484,7 @@
      "domain": "Comprehending and Analyzing Texts (discourse)"
     },
     {
+     "key": "22a.Speaking",
      "col": "CR",
      "item": "22a",
      "label": "Narrate one’s personal experiences.",
@@ -2261,6 +2493,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22a.Writing",
      "col": "CS",
      "item": "22a",
      "label": "Narrate one’s personal experiences.",
@@ -2269,6 +2502,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22b.Speaking",
      "col": "CT",
      "item": "22b",
      "label": "Narrate one’s personal experiences.",
@@ -2277,6 +2511,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22b.Writing",
      "col": "CU",
      "item": "22b",
      "label": "Narrate one’s personal experiences.",
@@ -2285,6 +2520,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22c.Speaking",
      "col": "CV",
      "item": "22c",
      "label": "Narrate one’s personal experiences.",
@@ -2293,6 +2529,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "22c.Writing",
      "col": "CW",
      "item": "22c",
      "label": "Narrate one’s personal experiences.",
@@ -2301,6 +2538,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "23.Speaking",
      "col": "CX",
      "item": "23",
      "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
@@ -2308,6 +2546,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "23.Writing",
      "col": "CY",
      "item": "23",
      "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
@@ -2315,6 +2554,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24a.Speaking",
      "col": "CZ",
      "item": "24a",
      "label": "Express ideas about:",
@@ -2323,6 +2563,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24a.Writing",
      "col": "DA",
      "item": "24a",
      "label": "Express ideas about:",
@@ -2331,6 +2572,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24b.Speaking",
      "col": "DB",
      "item": "24b",
      "label": "Express ideas about:",
@@ -2339,6 +2581,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24b.Writing",
      "col": "DC",
      "item": "24b",
      "label": "Express ideas about:",
@@ -2347,6 +2590,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24c.Speaking",
      "col": "DD",
      "item": "24c",
      "label": "Express ideas about:",
@@ -2355,6 +2599,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "24c.Writing",
      "col": "DE",
      "item": "24c",
      "label": "Express ideas about:",
@@ -2363,6 +2608,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "25.Speaking",
      "col": "DF",
      "item": "25",
      "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
@@ -2370,6 +2616,7 @@
      "domain": "Creating and Composing Texts (discourse)"
     },
     {
+     "key": "25.Writing",
      "col": "DG",
      "item": "25",
      "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
@@ -2414,6 +2661,7 @@
    },
    "columns": [
     {
+     "key": "1a.Listening",
      "col": "K",
      "item": "1a",
      "label": "Talk about one’s personal experiences.",
@@ -2422,6 +2670,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "1a.Speaking",
      "col": "L",
      "item": "1a",
      "label": "Talk about one’s personal experiences.",
@@ -2430,6 +2679,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2a.Listening",
      "col": "Q",
      "item": "2a",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -2438,6 +2688,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2a.Speaking",
      "col": "R",
      "item": "2a",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -2446,6 +2697,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2b.Listening",
      "col": "S",
      "item": "2b",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -2454,6 +2706,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2b.Speaking",
      "col": "T",
      "item": "2b",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -2462,6 +2715,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3a.Listening",
      "col": "U",
      "item": "3a",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2470,6 +2724,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3a.Speaking",
      "col": "V",
      "item": "3a",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2478,6 +2733,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3b.Listening",
      "col": "W",
      "item": "3b",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2486,6 +2742,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3b.Speaking",
      "col": "X",
      "item": "3b",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2494,6 +2751,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3c.Listening",
      "col": "Y",
      "item": "3c",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2502,6 +2760,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3c.Speaking",
      "col": "Z",
      "item": "3c",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2510,6 +2769,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3d.Listening",
      "col": "AA",
      "item": "3d",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2518,6 +2778,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3d.Speaking",
      "col": "AB",
      "item": "3d",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2526,6 +2787,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3e.Listening",
      "col": "AC",
      "item": "3e",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2534,6 +2796,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3e.Speaking",
      "col": "AD",
      "item": "3e",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2542,6 +2805,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3f.Listening",
      "col": "AE",
      "item": "3f",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2550,6 +2814,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3f.Speaking",
      "col": "AF",
      "item": "3f",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -2558,6 +2823,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4a.Listening",
      "col": "AG",
      "item": "4a",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -2566,6 +2832,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4a.Speaking",
      "col": "AH",
      "item": "4a",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -2574,6 +2841,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4b.Listening",
      "col": "AI",
      "item": "4b",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -2582,6 +2850,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4b.Speaking",
      "col": "AJ",
      "item": "4b",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -2590,6 +2859,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4c.Listening",
      "col": "AK",
      "item": "4c",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -2598,6 +2868,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4c.Speaking",
      "col": "AL",
      "item": "4c",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -2606,6 +2877,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "5.Listening",
      "col": "AM",
      "item": "5",
      "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
@@ -2613,6 +2885,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "5.Speaking",
      "col": "AN",
      "item": "5",
      "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
@@ -2620,6 +2893,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "6a.Listening",
      "col": "AO",
      "item": "6a",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -2628,6 +2902,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6a.Speaking",
      "col": "AP",
      "item": "6a",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -2636,6 +2911,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7a.Listening",
      "col": "AU",
      "item": "7a",
      "label": "Use words to represent ideas and events.",
@@ -2644,6 +2920,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7a.Speaking",
      "col": "AV",
      "item": "7a",
      "label": "Use words to represent ideas and events.",
@@ -2652,6 +2929,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7b.Listening",
      "col": "AW",
      "item": "7b",
      "label": "Use words to represent ideas and events.",
@@ -2660,6 +2938,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7b.Speaking",
      "col": "AX",
      "item": "7b",
      "label": "Use words to represent ideas and events.",
@@ -2668,6 +2947,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7c.Listening",
      "col": "AY",
      "item": "7c",
      "label": "Use words to represent ideas and events.",
@@ -2676,6 +2956,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7c.Speaking",
      "col": "AZ",
      "item": "7c",
      "label": "Use words to represent ideas and events.",
@@ -2684,6 +2965,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8a.Listening",
      "col": "BA",
      "item": "8a",
      "label": "Use high-frequency and content-specific words.",
@@ -2692,6 +2974,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8a.Speaking",
      "col": "BB",
      "item": "8a",
      "label": "Use high-frequency and content-specific words.",
@@ -2700,6 +2983,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9a.Listening",
      "col": "BG",
      "item": "9a",
      "label": "Use language to express connections between ideas.",
@@ -2708,6 +2992,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9a.Speaking",
      "col": "BH",
      "item": "9a",
      "label": "Use language to express connections between ideas.",
@@ -2716,6 +3001,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9b.Listening",
      "col": "BI",
      "item": "9b",
      "label": "Use language to express connections between ideas.",
@@ -2724,6 +3010,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9b.Speaking",
      "col": "BJ",
      "item": "9b",
      "label": "Use language to express connections between ideas.",
@@ -2732,6 +3019,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9c.Listening",
      "col": "BK",
      "item": "9c",
      "label": "Use language to express connections between ideas.",
@@ -2740,6 +3028,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9c.Speaking",
      "col": "BL",
      "item": "9c",
      "label": "Use language to express connections between ideas.",
@@ -2748,6 +3037,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "10.Listening",
      "col": "BM",
      "item": "10",
      "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
@@ -2755,6 +3045,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "10.Speaking",
      "col": "BN",
      "item": "10",
      "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
@@ -2762,6 +3053,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "11.Listening",
      "col": "BO",
      "item": "11",
      "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
@@ -2769,6 +3061,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "11.Speaking",
      "col": "BP",
      "item": "11",
      "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
@@ -2776,6 +3069,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12a.Listening",
      "col": "BQ",
      "item": "12a",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -2784,6 +3078,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12a.Speaking",
      "col": "BR",
      "item": "12a",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -2792,6 +3087,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12b.Listening",
      "col": "BS",
      "item": "12b",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -2800,6 +3096,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12b.Speaking",
      "col": "BT",
      "item": "12b",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -2808,6 +3105,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13a.Listening",
      "col": "BU",
      "item": "13a",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2816,6 +3114,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13a.Speaking",
      "col": "BV",
      "item": "13a",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2824,6 +3123,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13b.Listening",
      "col": "BW",
      "item": "13b",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2832,6 +3132,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13b.Speaking",
      "col": "BX",
      "item": "13b",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2840,6 +3141,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13c.Listening",
      "col": "BY",
      "item": "13c",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2848,6 +3150,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13c.Speaking",
      "col": "BZ",
      "item": "13c",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2856,6 +3159,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13d.Listening",
      "col": "CA",
      "item": "13d",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2864,6 +3168,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13d.Speaking",
      "col": "CB",
      "item": "13d",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -2872,6 +3177,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "14.Listening",
      "col": "CC",
      "item": "14",
      "label": "View and listen to a range of texts for enjoyment and interest.",
@@ -2879,6 +3185,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "15.Listening",
      "col": "CD",
      "item": "15",
      "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
@@ -2886,6 +3193,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "15.Speaking",
      "col": "CE",
      "item": "15",
      "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
@@ -2893,6 +3201,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16a.Listening",
      "col": "CF",
      "item": "16a",
      "label": "Engage with or respond to a range of texts",
@@ -2901,6 +3210,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16a.Speaking",
      "col": "CG",
      "item": "16a",
      "label": "Engage with or respond to a range of texts",
@@ -2909,6 +3219,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16b.Listening",
      "col": "CH",
      "item": "16b",
      "label": "Engage with or respond to a range of texts",
@@ -2917,6 +3228,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16b.Speaking",
      "col": "CI",
      "item": "16b",
      "label": "Engage with or respond to a range of texts",
@@ -2925,6 +3237,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16c.Listening",
      "col": "CJ",
      "item": "16c",
      "label": "Engage with or respond to a range of texts",
@@ -2933,6 +3246,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16c.Speaking",
      "col": "CK",
      "item": "16c",
      "label": "Engage with or respond to a range of texts",
@@ -2941,6 +3255,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16d.Listening",
      "col": "CL",
      "item": "16d",
      "label": "Engage with or respond to a range of texts",
@@ -2949,6 +3264,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16d.Speaking",
      "col": "CM",
      "item": "16d",
      "label": "Engage with or respond to a range of texts",
@@ -2957,6 +3273,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "17.Listening",
      "col": "CN",
      "item": "17",
      "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
@@ -2964,6 +3281,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "17.Speaking",
      "col": "CO",
      "item": "17",
      "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
@@ -2971,6 +3289,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "18a.Listening",
      "col": "CP",
      "item": "18a",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -2979,6 +3298,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18a.Speaking",
      "col": "CQ",
      "item": "18a",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -2987,6 +3307,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18b.Listening",
      "col": "CR",
      "item": "18b",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -2995,6 +3316,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18b.Speaking",
      "col": "CS",
      "item": "18b",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3003,6 +3325,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18c.Listening",
      "col": "CT",
      "item": "18c",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3011,6 +3334,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18c.Speaking",
      "col": "CU",
      "item": "18c",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3019,6 +3343,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "19.Listening",
      "col": "CV",
      "item": "19",
      "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
@@ -3026,6 +3351,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "19.Speaking",
      "col": "CW",
      "item": "19",
      "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
@@ -3033,6 +3359,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20a.Listening",
      "col": "CX",
      "item": "20a",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3041,6 +3368,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20a.Speaking",
      "col": "CY",
      "item": "20a",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3049,6 +3377,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20b.Listening",
      "col": "CZ",
      "item": "20b",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3057,6 +3386,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20b.Speaking",
      "col": "DA",
      "item": "20b",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3065,6 +3395,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20c.Listening",
      "col": "DB",
      "item": "20c",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3073,6 +3404,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20c.Speaking",
      "col": "DC",
      "item": "20c",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3081,6 +3413,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20d.Listening",
      "col": "DD",
      "item": "20d",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3089,6 +3422,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20d.Speaking",
      "col": "DE",
      "item": "20d",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3097,6 +3431,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20e.Listening",
      "col": "DF",
      "item": "20e",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3105,6 +3440,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20e.Speaking",
      "col": "DG",
      "item": "20e",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3152,6 +3488,7 @@
    },
    "columns": [
     {
+     "key": "1a.Listening",
      "col": "K",
      "item": "1a",
      "label": "Talk about one’s personal experiences.",
@@ -3160,6 +3497,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "1a.Speaking",
      "col": "L",
      "item": "1a",
      "label": "Talk about one’s personal experiences.",
@@ -3168,6 +3506,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2a.Listening",
      "col": "Q",
      "item": "2a",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3176,6 +3515,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2a.Speaking",
      "col": "R",
      "item": "2a",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3184,6 +3524,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2b.Listening",
      "col": "S",
      "item": "2b",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3192,6 +3533,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2b.Speaking",
      "col": "T",
      "item": "2b",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3200,6 +3542,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3a.Listening",
      "col": "U",
      "item": "3a",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3208,6 +3551,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3a.Speaking",
      "col": "V",
      "item": "3a",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3216,6 +3560,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3b.Listening",
      "col": "W",
      "item": "3b",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3224,6 +3569,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3b.Speaking",
      "col": "X",
      "item": "3b",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3232,6 +3578,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3c.Listening",
      "col": "Y",
      "item": "3c",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3240,6 +3587,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3c.Speaking",
      "col": "Z",
      "item": "3c",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3248,6 +3596,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3d.Listening",
      "col": "AA",
      "item": "3d",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3256,6 +3605,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3d.Speaking",
      "col": "AB",
      "item": "3d",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3264,6 +3614,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3e.Listening",
      "col": "AC",
      "item": "3e",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3272,6 +3623,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3e.Speaking",
      "col": "AD",
      "item": "3e",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3280,6 +3632,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3f.Listening",
      "col": "AE",
      "item": "3f",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3288,6 +3641,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3f.Speaking",
      "col": "AF",
      "item": "3f",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3296,6 +3650,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4a.Listening",
      "col": "AG",
      "item": "4a",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -3304,6 +3659,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4a.Speaking",
      "col": "AH",
      "item": "4a",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -3312,6 +3668,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4b.Listening",
      "col": "AI",
      "item": "4b",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -3320,6 +3677,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4b.Speaking",
      "col": "AJ",
      "item": "4b",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -3328,6 +3686,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4c.Listening",
      "col": "AK",
      "item": "4c",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -3336,6 +3695,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4c.Speaking",
      "col": "AL",
      "item": "4c",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -3344,6 +3704,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "5.Listening",
      "col": "AM",
      "item": "5",
      "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
@@ -3351,6 +3712,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "5.Speaking",
      "col": "AN",
      "item": "5",
      "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
@@ -3358,6 +3720,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "6a.Listening",
      "col": "AO",
      "item": "6a",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -3366,6 +3729,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6a.Speaking",
      "col": "AP",
      "item": "6a",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -3374,6 +3738,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7a.Listening",
      "col": "AU",
      "item": "7a",
      "label": "Use words to represent ideas and events.",
@@ -3382,6 +3747,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7a.Speaking",
      "col": "AV",
      "item": "7a",
      "label": "Use words to represent ideas and events.",
@@ -3390,6 +3756,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7b.Listening",
      "col": "AW",
      "item": "7b",
      "label": "Use words to represent ideas and events.",
@@ -3398,6 +3765,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7b.Speaking",
      "col": "AX",
      "item": "7b",
      "label": "Use words to represent ideas and events.",
@@ -3406,6 +3774,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7c.Listening",
      "col": "AY",
      "item": "7c",
      "label": "Use words to represent ideas and events.",
@@ -3414,6 +3783,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7c.Speaking",
      "col": "AZ",
      "item": "7c",
      "label": "Use words to represent ideas and events.",
@@ -3422,6 +3792,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8a.Listening",
      "col": "BA",
      "item": "8a",
      "label": "Use high-frequency and content-specific words.",
@@ -3430,6 +3801,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8a.Speaking",
      "col": "BB",
      "item": "8a",
      "label": "Use high-frequency and content-specific words.",
@@ -3438,6 +3810,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9a.Listening",
      "col": "BG",
      "item": "9a",
      "label": "Use language to express connections between ideas.",
@@ -3446,6 +3819,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9a.Speaking",
      "col": "BH",
      "item": "9a",
      "label": "Use language to express connections between ideas.",
@@ -3454,6 +3828,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9b.Listening",
      "col": "BI",
      "item": "9b",
      "label": "Use language to express connections between ideas.",
@@ -3462,6 +3837,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9b.Speaking",
      "col": "BJ",
      "item": "9b",
      "label": "Use language to express connections between ideas.",
@@ -3470,6 +3846,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9c.Listening",
      "col": "BK",
      "item": "9c",
      "label": "Use language to express connections between ideas.",
@@ -3478,6 +3855,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9c.Speaking",
      "col": "BL",
      "item": "9c",
      "label": "Use language to express connections between ideas.",
@@ -3486,6 +3864,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "10.Listening",
      "col": "BM",
      "item": "10",
      "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
@@ -3493,6 +3872,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "10.Speaking",
      "col": "BN",
      "item": "10",
      "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
@@ -3500,6 +3880,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "11.Listening",
      "col": "BO",
      "item": "11",
      "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
@@ -3507,6 +3888,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "11.Speaking",
      "col": "BP",
      "item": "11",
      "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
@@ -3514,6 +3896,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12a.Listening",
      "col": "BQ",
      "item": "12a",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -3522,6 +3905,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12a.Speaking",
      "col": "BR",
      "item": "12a",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -3530,6 +3914,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12b.Listening",
      "col": "BS",
      "item": "12b",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -3538,6 +3923,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12b.Speaking",
      "col": "BT",
      "item": "12b",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -3546,6 +3932,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13a.Listening",
      "col": "BU",
      "item": "13a",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3554,6 +3941,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13a.Speaking",
      "col": "BV",
      "item": "13a",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3562,6 +3950,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13b.Listening",
      "col": "BW",
      "item": "13b",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3570,6 +3959,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13b.Speaking",
      "col": "BX",
      "item": "13b",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3578,6 +3968,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13c.Listening",
      "col": "BY",
      "item": "13c",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3586,6 +3977,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13c.Speaking",
      "col": "BZ",
      "item": "13c",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3594,6 +3986,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13d.Listening",
      "col": "CA",
      "item": "13d",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3602,6 +3995,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13d.Speaking",
      "col": "CB",
      "item": "13d",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -3610,6 +4004,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "14.Listening",
      "col": "CC",
      "item": "14",
      "label": "View and listen to a range of texts for enjoyment and interest.",
@@ -3617,6 +4012,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "15.Listening",
      "col": "CD",
      "item": "15",
      "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
@@ -3624,6 +4020,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "15.Speaking",
      "col": "CE",
      "item": "15",
      "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
@@ -3631,6 +4028,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16a.Listening",
      "col": "CF",
      "item": "16a",
      "label": "Engage with or respond to a range of texts",
@@ -3639,6 +4037,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16a.Speaking",
      "col": "CG",
      "item": "16a",
      "label": "Engage with or respond to a range of texts",
@@ -3647,6 +4046,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16b.Listening",
      "col": "CH",
      "item": "16b",
      "label": "Engage with or respond to a range of texts",
@@ -3655,6 +4055,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16b.Speaking",
      "col": "CI",
      "item": "16b",
      "label": "Engage with or respond to a range of texts",
@@ -3663,6 +4064,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16c.Listening",
      "col": "CJ",
      "item": "16c",
      "label": "Engage with or respond to a range of texts",
@@ -3671,6 +4073,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16c.Speaking",
      "col": "CK",
      "item": "16c",
      "label": "Engage with or respond to a range of texts",
@@ -3679,6 +4082,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16d.Listening",
      "col": "CL",
      "item": "16d",
      "label": "Engage with or respond to a range of texts",
@@ -3687,6 +4091,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16d.Speaking",
      "col": "CM",
      "item": "16d",
      "label": "Engage with or respond to a range of texts",
@@ -3695,6 +4100,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "17.Listening",
      "col": "CN",
      "item": "17",
      "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
@@ -3702,6 +4108,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "17.Speaking",
      "col": "CO",
      "item": "17",
      "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
@@ -3709,6 +4116,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "18a.Listening",
      "col": "CP",
      "item": "18a",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3717,6 +4125,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18a.Speaking",
      "col": "CQ",
      "item": "18a",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3725,6 +4134,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18b.Listening",
      "col": "CR",
      "item": "18b",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3733,6 +4143,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18b.Speaking",
      "col": "CS",
      "item": "18b",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3741,6 +4152,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18c.Listening",
      "col": "CT",
      "item": "18c",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3749,6 +4161,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18c.Speaking",
      "col": "CU",
      "item": "18c",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -3757,6 +4170,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "19.Listening",
      "col": "CV",
      "item": "19",
      "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
@@ -3764,6 +4178,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "19.Speaking",
      "col": "CW",
      "item": "19",
      "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
@@ -3771,6 +4186,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20a.Listening",
      "col": "CX",
      "item": "20a",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3779,6 +4195,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20a.Speaking",
      "col": "CY",
      "item": "20a",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3787,6 +4204,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20b.Listening",
      "col": "CZ",
      "item": "20b",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3795,6 +4213,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20b.Speaking",
      "col": "DA",
      "item": "20b",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3803,6 +4222,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20c.Listening",
      "col": "DB",
      "item": "20c",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3811,6 +4231,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20c.Speaking",
      "col": "DC",
      "item": "20c",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3819,6 +4240,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20d.Listening",
      "col": "DD",
      "item": "20d",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3827,6 +4249,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20d.Speaking",
      "col": "DE",
      "item": "20d",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3835,6 +4258,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20e.Listening",
      "col": "DF",
      "item": "20e",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3843,6 +4267,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20e.Speaking",
      "col": "DG",
      "item": "20e",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -3890,6 +4315,7 @@
    },
    "columns": [
     {
+     "key": "1b.Listening",
      "col": "M",
      "item": "1b",
      "label": "Talk about one’s personal experiences.",
@@ -3898,6 +4324,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "1b.Speaking",
      "col": "N",
      "item": "1b",
      "label": "Talk about one’s personal experiences.",
@@ -3906,6 +4333,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "1c.Listening",
      "col": "O",
      "item": "1c",
      "label": "Talk about one’s personal experiences.",
@@ -3914,6 +4342,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "1c.Speaking",
      "col": "P",
      "item": "1c",
      "label": "Talk about one’s personal experiences.",
@@ -3922,6 +4351,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2a.Listening",
      "col": "Q",
      "item": "2a",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3930,6 +4360,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2a.Speaking",
      "col": "R",
      "item": "2a",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3938,6 +4369,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2b.Listening",
      "col": "S",
      "item": "2b",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3946,6 +4378,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "2b.Speaking",
      "col": "T",
      "item": "2b",
      "label": "Participate in classroom interactions using verbal and non-verbal responses.",
@@ -3954,6 +4387,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3a.Listening",
      "col": "U",
      "item": "3a",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3962,6 +4396,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3a.Speaking",
      "col": "V",
      "item": "3a",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3970,6 +4405,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3b.Listening",
      "col": "W",
      "item": "3b",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3978,6 +4414,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3b.Speaking",
      "col": "X",
      "item": "3b",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3986,6 +4423,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3c.Listening",
      "col": "Y",
      "item": "3c",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -3994,6 +4432,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3c.Speaking",
      "col": "Z",
      "item": "3c",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4002,6 +4441,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3d.Listening",
      "col": "AA",
      "item": "3d",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4010,6 +4450,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3d.Speaking",
      "col": "AB",
      "item": "3d",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4018,6 +4459,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3e.Listening",
      "col": "AC",
      "item": "3e",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4026,6 +4468,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3e.Speaking",
      "col": "AD",
      "item": "3e",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4034,6 +4477,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3f.Listening",
      "col": "AE",
      "item": "3f",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4042,6 +4486,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "3f.Speaking",
      "col": "AF",
      "item": "3f",
      "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
@@ -4050,6 +4495,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4a.Listening",
      "col": "AG",
      "item": "4a",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -4058,6 +4504,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4a.Speaking",
      "col": "AH",
      "item": "4a",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -4066,6 +4513,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4b.Listening",
      "col": "AI",
      "item": "4b",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -4074,6 +4522,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4b.Speaking",
      "col": "AJ",
      "item": "4b",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -4082,6 +4531,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4c.Listening",
      "col": "AK",
      "item": "4c",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -4090,6 +4540,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "4c.Speaking",
      "col": "AL",
      "item": "4c",
      "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
@@ -4098,6 +4549,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "5.Listening",
      "col": "AM",
      "item": "5",
      "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
@@ -4105,6 +4557,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "5.Speaking",
      "col": "AN",
      "item": "5",
      "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
@@ -4112,6 +4565,7 @@
      "domain": "Language for Interacting with Others"
     },
     {
+     "key": "6b.Listening",
      "col": "AQ",
      "item": "6b",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -4120,6 +4574,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6b.Speaking",
      "col": "AR",
      "item": "6b",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -4128,6 +4583,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6b-second.Listening",
      "col": "AS",
      "item": "6b",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -4136,6 +4592,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6b-second.Speaking",
      "col": "AT",
      "item": "6b",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -4144,6 +4601,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6c.Listening",
      "col": "AU",
      "item": "6c",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -4152,6 +4610,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "6c.Speaking",
      "col": "AV",
      "item": "6c",
      "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
@@ -4160,6 +4619,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7a.Listening",
      "col": "AW",
      "item": "7a",
      "label": "Use words to represent ideas and events.",
@@ -4168,6 +4628,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7a.Speaking",
      "col": "AX",
      "item": "7a",
      "label": "Use words to represent ideas and events.",
@@ -4176,6 +4637,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7b.Listening",
      "col": "AY",
      "item": "7b",
      "label": "Use words to represent ideas and events.",
@@ -4184,6 +4646,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7b.Speaking",
      "col": "AZ",
      "item": "7b",
      "label": "Use words to represent ideas and events.",
@@ -4192,6 +4655,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7c.Listening",
      "col": "BA",
      "item": "7c",
      "label": "Use words to represent ideas and events.",
@@ -4200,6 +4664,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "7c.Speaking",
      "col": "BB",
      "item": "7c",
      "label": "Use words to represent ideas and events.",
@@ -4208,6 +4673,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8b.Listening",
      "col": "BE",
      "item": "8b",
      "label": "Use high-frequency and content-specific words.",
@@ -4216,6 +4682,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8b.Speaking",
      "col": "BF",
      "item": "8b",
      "label": "Use high-frequency and content-specific words.",
@@ -4224,6 +4691,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8c.Listening",
      "col": "BG",
      "item": "8c",
      "label": "Use high-frequency and content-specific words.",
@@ -4232,6 +4700,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "8c.Speaking",
      "col": "BH",
      "item": "8c",
      "label": "Use high-frequency and content-specific words.",
@@ -4240,6 +4709,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9a.Listening",
      "col": "BI",
      "item": "9a",
      "label": "Use language to express connections between ideas.",
@@ -4248,6 +4718,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9a.Speaking",
      "col": "BJ",
      "item": "9a",
      "label": "Use language to express connections between ideas.",
@@ -4256,6 +4727,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9b.Listening",
      "col": "BK",
      "item": "9b",
      "label": "Use language to express connections between ideas.",
@@ -4264,6 +4736,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9b.Speaking",
      "col": "BL",
      "item": "9b",
      "label": "Use language to express connections between ideas.",
@@ -4272,6 +4745,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9c.Listening",
      "col": "BM",
      "item": "9c",
      "label": "Use language to express connections between ideas.",
@@ -4280,6 +4754,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "9c.Speaking",
      "col": "BN",
      "item": "9c",
      "label": "Use language to express connections between ideas.",
@@ -4288,6 +4763,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "10.Listening",
      "col": "BO",
      "item": "10",
      "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
@@ -4295,6 +4771,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "10.Speaking",
      "col": "BP",
      "item": "10",
      "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
@@ -4302,6 +4779,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "11.Listening",
      "col": "BQ",
      "item": "11",
      "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
@@ -4309,6 +4787,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "11.Speaking",
      "col": "BR",
      "item": "11",
      "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
@@ -4316,6 +4795,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12a.Listening",
      "col": "BS",
      "item": "12a",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -4324,6 +4804,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12a.Speaking",
      "col": "BT",
      "item": "12a",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -4332,6 +4813,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12b.Listening",
      "col": "BU",
      "item": "12b",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -4340,6 +4822,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "12b.Speaking",
      "col": "BV",
      "item": "12b",
      "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
@@ -4348,6 +4831,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13a.Listening",
      "col": "BW",
      "item": "13a",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4356,6 +4840,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13a.Speaking",
      "col": "BX",
      "item": "13a",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4364,6 +4849,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13b.Listening",
      "col": "BY",
      "item": "13b",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4372,6 +4858,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13b.Speaking",
      "col": "BZ",
      "item": "13b",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4380,6 +4867,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13c.Listening",
      "col": "CA",
      "item": "13c",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4388,6 +4876,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13c.Speaking",
      "col": "CB",
      "item": "13c",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4396,6 +4885,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13d.Listening",
      "col": "CC",
      "item": "13d",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4404,6 +4894,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "13d.Speaking",
      "col": "CD",
      "item": "13d",
      "label": "Recognize how language reflects cultural practices and norms.",
@@ -4412,6 +4903,7 @@
      "domain": "Language for Developing and Expressing Ideas"
     },
     {
+     "key": "14.Listening",
      "col": "CE",
      "item": "14",
      "label": "View and listen to a range of texts for enjoyment and interest.",
@@ -4419,6 +4911,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "15.Listening",
      "col": "CF",
      "item": "15",
      "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
@@ -4426,6 +4919,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "15.Speaking",
      "col": "CG",
      "item": "15",
      "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
@@ -4433,6 +4927,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16a.Listening",
      "col": "CH",
      "item": "16a",
      "label": "Engage with or respond to a range of texts",
@@ -4441,6 +4936,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16a.Speaking",
      "col": "CI",
      "item": "16a",
      "label": "Engage with or respond to a range of texts",
@@ -4449,6 +4945,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16b.Listening",
      "col": "CJ",
      "item": "16b",
      "label": "Engage with or respond to a range of texts",
@@ -4457,6 +4954,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16b.Speaking",
      "col": "CK",
      "item": "16b",
      "label": "Engage with or respond to a range of texts",
@@ -4465,6 +4963,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16c.Listening",
      "col": "CL",
      "item": "16c",
      "label": "Engage with or respond to a range of texts",
@@ -4473,6 +4972,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16c.Speaking",
      "col": "CM",
      "item": "16c",
      "label": "Engage with or respond to a range of texts",
@@ -4481,6 +4981,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16d.Listening",
      "col": "CN",
      "item": "16d",
      "label": "Engage with or respond to a range of texts",
@@ -4489,6 +4990,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "16d.Speaking",
      "col": "CO",
      "item": "16d",
      "label": "Engage with or respond to a range of texts",
@@ -4497,6 +4999,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "17.Listening",
      "col": "CP",
      "item": "17",
      "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
@@ -4504,6 +5007,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "17.Speaking",
      "col": "CQ",
      "item": "17",
      "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
@@ -4511,6 +5015,7 @@
      "domain": "Interacting with Texts"
     },
     {
+     "key": "18a.Listening",
      "col": "CR",
      "item": "18a",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -4519,6 +5024,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18a.Speaking",
      "col": "CS",
      "item": "18a",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -4527,6 +5033,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18b.Listening",
      "col": "CT",
      "item": "18b",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -4535,6 +5042,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18b.Speaking",
      "col": "CU",
      "item": "18b",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -4543,6 +5051,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18c.Listening",
      "col": "CV",
      "item": "18c",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -4551,6 +5060,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "18c.Speaking",
      "col": "CW",
      "item": "18c",
      "label": "Record and report ideas and events using some learnt vocabulary.",
@@ -4559,6 +5069,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "19.Listening",
      "col": "CX",
      "item": "19",
      "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
@@ -4566,6 +5077,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "19.Speaking",
      "col": "CY",
      "item": "19",
      "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
@@ -4573,6 +5085,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20a.Listening",
      "col": "CZ",
      "item": "20a",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4581,6 +5094,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20a.Speaking",
      "col": "DA",
      "item": "20a",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4589,6 +5103,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20b.Listening",
      "col": "DB",
      "item": "20b",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4597,6 +5112,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20b.Speaking",
      "col": "DC",
      "item": "20b",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4605,6 +5121,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20c.Listening",
      "col": "DD",
      "item": "20c",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4613,6 +5130,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20c.Speaking",
      "col": "DE",
      "item": "20c",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4621,6 +5139,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20d.Listening",
      "col": "DF",
      "item": "20d",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4629,6 +5148,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20d.Speaking",
      "col": "DG",
      "item": "20d",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4637,6 +5157,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20e.Listening",
      "col": "DH",
      "item": "20e",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4645,6 +5166,7 @@
      "domain": "Creating Texts"
     },
     {
+     "key": "20e.Speaking",
      "col": "DI",
      "item": "20e",
      "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
@@ -4686,54 +5208,63 @@
    },
    "columns": [
     {
+     "key": "T1.1",
      "col": "K",
      "item": "1",
      "label": "Count up to 100 (includes counting up or down from a given number and identifying a number that is 1 more or 1 less than a given number).",
      "term": 1
     },
     {
+     "key": "T1.2",
      "col": "L",
      "item": "2",
      "label": "Read and write numerals up to 100.",
      "term": 1
     },
     {
+     "key": "T1.3",
      "col": "M",
      "item": "3",
      "label": "Recognize and represent numbers up to 100 using a variety of concrete and pictorial models (e.g., number line, block or bar models, and numerals).",
      "term": 1
     },
     {
+     "key": "T1.4",
      "col": "N",
      "item": "4",
      "label": "Compare two numbers up to 20.",
      "term": 1
     },
     {
+     "key": "T1.5",
      "col": "O",
      "item": "5",
      "label": "Order numbers up to 20 from smallest to largest, and vice versa.",
      "term": 1
     },
     {
+     "key": "T1.6",
      "col": "P",
      "item": "6",
      "label": "Describe the position of objects using ordinal numbers: 1st, 2nd, 3rd, up to 10th.",
      "term": 1
     },
     {
+     "key": "T1.7",
      "col": "Q",
      "item": "7",
      "label": "Compose and decompose numbers up to 10 using concrete materials",
      "term": 1
     },
     {
+     "key": "T1.8",
      "col": "R",
      "item": "8",
      "label": "Illustrate addition of numbers with sums up to 20 using a variety of concrete and pictorial models and describes addition as “counting up,” and “putting together.”",
      "term": 1
     },
     {
+     "key": "T1.9a",
      "col": "S",
      "item": "9a",
      "label": "Illustrate by applying the following properties of addition, using sums up to 20:",
@@ -4741,6 +5272,7 @@
      "term": 1
     },
     {
+     "key": "T1.9b",
      "col": "T",
      "item": "9b",
      "label": "Illustrate by applying the following properties of addition, using sums up to 20:",
@@ -4748,90 +5280,105 @@
      "term": 1
     },
     {
+     "key": "T1.10",
      "col": "U",
      "item": "10",
      "label": "Solve problems (given orally or in pictures) involving addition with sums up to 20.",
      "term": 1
     },
     {
+     "key": "T1.11",
      "col": "V",
      "item": "11",
      "label": "Identify simple 2-dimensional shapes (triangle, rectangle, square) of different size and in different orientation.",
      "term": 1
     },
     {
+     "key": "T1.12",
      "col": "W",
      "item": "12",
      "label": "Compare and distinguish 2-dimensional shapes according to features such as sides and corners.",
      "term": 1
     },
     {
+     "key": "T1.13",
      "col": "X",
      "item": "13",
      "label": "Compose and decompose triangles, squares, and rectangles.",
      "term": 1
     },
     {
+     "key": "T1.14",
      "col": "Y",
      "item": "14",
      "label": "Measure the length of an object and the distance between two objects using non-standard units.",
      "term": 1
     },
     {
+     "key": "T1.15",
      "col": "Z",
      "item": "15",
      "label": "Compare lengths and distances using non-standard units.",
      "term": 1
     },
     {
+     "key": "T1.16",
      "col": "AA",
      "item": "16",
      "label": "Solve problems involving lengths and distances using non-standard units.",
      "term": 1
     },
     {
+     "key": "T2.1",
      "col": "AB",
      "item": "1",
      "label": "Order numbers up to 100 from smallest to largest, and vice versa.",
      "term": 2
     },
     {
+     "key": "T2.2",
      "col": "AC",
      "item": "2",
      "label": "Counts by 2s, 5s and 10s up to 100.",
      "term": 2
     },
     {
+     "key": "T2.3",
      "col": "AD",
      "item": "3",
      "label": "Determine: the place value of a digit in a 2-digit number",
      "term": 2
     },
     {
+     "key": "T2.4",
      "col": "AE",
      "item": "4",
      "label": "Determine: the value of a digit",
      "term": 2
     },
     {
+     "key": "T2.5",
      "col": "AF",
      "item": "5",
      "label": "Determine: the digit of a number, given its place value",
      "term": 2
     },
     {
+     "key": "T2.6",
      "col": "AG",
      "item": "6",
      "label": "Decompose any 2-digit number into tens and ones.",
      "term": 2
     },
     {
+     "key": "T2.7",
      "col": "AH",
      "item": "7",
      "label": "Add numbers by expressing addends as tens and ones (expanded form).",
      "term": 2
     },
     {
+     "key": "T2.8a",
      "col": "AI",
      "item": "8a",
      "label": "Add numbers with sums up to 100 without regrouping, using a variety of concrete and pictorial models for:",
@@ -4839,6 +5386,7 @@
      "term": 2
     },
     {
+     "key": "T2.8b",
      "col": "AJ",
      "item": "8b",
      "label": "Add numbers with sums up to 100 without regrouping, using a variety of concrete and pictorial models for:",
@@ -4846,36 +5394,42 @@
      "term": 2
     },
     {
+     "key": "T2.9",
      "col": "AK",
      "item": "9",
      "label": "Solve problems (given orally or in pictures) involving addition with sums up to 100 without regrouping.",
      "term": 2
     },
     {
+     "key": "T2.10",
      "col": "AL",
      "item": "10",
      "label": "Illustrate subtraction involving numbers up to 20 using a variety of concrete and pictorial models and describes subtraction as “taking away.”",
      "term": 2
     },
     {
+     "key": "T2.11",
      "col": "AM",
      "item": "11",
      "label": "Find the missing number in addition or subtraction sentences involving numbers up to 20.",
      "term": 2
     },
     {
+     "key": "T2.12",
      "col": "AN",
      "item": "12",
      "label": "Write an equivalent expression to a given addition or subtraction expression (e.g., 2+3 = 1+4; 10-5 = 6-1).",
      "term": 2
     },
     {
+     "key": "T2.13",
      "col": "AO",
      "item": "13",
      "label": "Solve subtraction problems (given orally or in pictures) where both numbers are less than 20.",
      "term": 2
     },
     {
+     "key": "T2.14a",
      "col": "AP",
      "item": "14a",
      "label": "Subtract numbers where both numbers are less than 100 using concrete and pictorial models, without regrouping:",
@@ -4883,6 +5437,7 @@
      "term": 2
     },
     {
+     "key": "T2.14b",
      "col": "AQ",
      "item": "14b",
      "label": "Subtract numbers where both numbers are less than 100 using concrete and pictorial models, without regrouping:",
@@ -4890,114 +5445,133 @@
      "term": 2
     },
     {
+     "key": "T2.15",
      "col": "AR",
      "item": "15",
      "label": "Subtract numbers by expressing minuends and subtrahends as tens and ones (expanded form), without regrouping.",
      "term": 2
     },
     {
+     "key": "T2.16",
      "col": "AS",
      "item": "16",
      "label": "Collect data in one variable through a simple interview.",
      "term": 2
     },
     {
+     "key": "T2.17",
      "col": "AT",
      "item": "17",
      "label": "Present data in a pictograph without a scale.",
      "term": 2
     },
     {
+     "key": "T2.18",
      "col": "AU",
      "item": "18",
      "label": "Interpret a pictograph without a scale.",
      "term": 2
     },
     {
+     "key": "T2.19",
      "col": "AV",
      "item": "19",
      "label": "Organize data in a pictograph without a scale into a table.",
      "term": 2
     },
     {
+     "key": "T3.1",
      "col": "AW",
      "item": "1",
      "label": "Determine the next term/s in a repeating pattern (patterns could use rhythmic properties, visual elements in the arts, …)",
      "term": 3
     },
     {
+     "key": "T3.2",
      "col": "AX",
      "item": "2",
      "label": "Create repeating patterns using objects, images, or numbers.",
      "term": 3
     },
     {
+     "key": "T3.3",
      "col": "AY",
      "item": "3",
      "label": "Illustrate 1/2 and 1/4 as parts of a whole.",
      "term": 3
     },
     {
+     "key": "T3.4",
      "col": "AZ",
      "item": "4",
      "label": "Compare 1/2 and 1/4 using models.",
      "term": 3
     },
     {
+     "key": "T3.5",
      "col": "BA",
      "item": "5",
      "label": "Count halves and quarters.",
      "term": 3
     },
     {
+     "key": "T3.6",
      "col": "BB",
      "item": "6",
      "label": "Recognize coins (excluding centavo coins) and bills up to ₱100 and their notations.",
      "term": 3
     },
     {
+     "key": "T3.7",
      "col": "BC",
      "item": "7",
      "label": "Determine the value of a number of bills and/or a number of coins (excluding centavo coins) up to ₱100.",
      "term": 3
     },
     {
+     "key": "T3.8",
      "col": "BD",
      "item": "8",
      "label": "Compare different denominations of peso coins (excluding centavo coins) and bills up to ₱100.",
      "term": 3
     },
     {
+     "key": "T3.9",
      "col": "BE",
      "item": "9",
      "label": "Solve 1-step problems (given orally or in pictures) involving addition of money where the sum is up to ₱100, or subtraction of money where both amounts are less than ₱100.",
      "term": 3
     },
     {
+     "key": "T3.10",
      "col": "BF",
      "item": "10",
      "label": "Identify the position of objects moved in half turn or in quarter turn, in clockwise or in counter-clockwise direction, given an initial facing direction.",
      "term": 3
     },
     {
+     "key": "T3.11",
      "col": "BG",
      "item": "11",
      "label": "Read and write time by the hour, half hour, and quarter hour using an analog clock.",
      "term": 3
     },
     {
+     "key": "T3.12",
      "col": "BH",
      "item": "12",
      "label": "Give the days of the week and months of the year in the correct order.",
      "term": 3
     },
     {
+     "key": "T3.13",
      "col": "BI",
      "item": "13",
      "label": "Determine the day and month of the year using a calendar.",
      "term": 3
     },
     {
+     "key": "T3.14",
      "col": "BJ",
      "item": "14",
      "label": "Solve problems involving time (hour, half hour, quarter hour, days in a week, and months in a year).",
@@ -5028,144 +5602,168 @@
    },
    "columns": [
     {
+     "key": "T1.1",
      "col": "K",
      "item": "1",
      "label": "Tiwala sa Sarili (Self-Confidence)",
      "term": 1
     },
     {
+     "key": "T1.2",
      "col": "L",
      "item": "2",
      "label": "Pagiging Totoo (Sincerity)",
      "term": 1
     },
     {
+     "key": "T1.3",
      "col": "M",
      "item": "3",
      "label": "Tiyaga (Perseverance)",
      "term": 1
     },
     {
+     "key": "T1.4",
      "col": "N",
      "item": "4",
      "label": "Madasalin (Prayerful)",
      "term": 1
     },
     {
+     "key": "T1.5",
      "col": "O",
      "item": "5",
      "label": "Mapagpasalamat (Gratitude)",
      "term": 1
     },
     {
+     "key": "T1.6",
      "col": "P",
      "item": "6",
      "label": "Magalang (Respectful)",
      "term": 1
     },
     {
+     "key": "T1.7",
      "col": "Q",
      "item": "7",
      "label": "Kalinisan (Cleanliness)",
      "term": 1
     },
     {
+     "key": "T2.1",
      "col": "R",
      "item": "1",
      "label": "Magalang (Respectful)",
      "term": 2
     },
     {
+     "key": "T2.2",
      "col": "S",
      "item": "2",
      "label": "Responsable (Responsible)",
      "term": 2
     },
     {
+     "key": "T2.3",
      "col": "T",
      "item": "3",
      "label": "Matulungin (Helpful)",
      "term": 2
     },
     {
+     "key": "T2.4",
      "col": "U",
      "item": "4",
      "label": "Matulungin (Helpful)",
      "term": 2
     },
     {
+     "key": "T2.5",
      "col": "V",
      "item": "5",
      "label": "Madasalin (Prayerful)",
      "term": 2
     },
     {
+     "key": "T2.6",
      "col": "W",
      "item": "6",
      "label": "Kalinisan (Cleanliness)",
      "term": 2
     },
     {
+     "key": "T2.7",
      "col": "X",
      "item": "7",
      "label": "Masunurin (Obedient)",
      "term": 2
     },
     {
+     "key": "T2.8",
      "col": "Y",
      "item": "8",
      "label": "Tiwala sa Sarili (Self-Confidence)",
      "term": 2
     },
     {
+     "key": "T2.9",
      "col": "Z",
      "item": "9",
      "label": "Mapagbigay (Generosity)",
      "term": 2
     },
     {
+     "key": "T3.1",
      "col": "AA",
      "item": "1",
      "label": "Magalang (Respectful)",
      "term": 3
     },
     {
+     "key": "T3.2",
      "col": "AB",
      "item": "2",
      "label": "Kalinisan (Cleanliness)",
      "term": 3
     },
     {
+     "key": "T3.3",
      "col": "AC",
      "item": "3",
      "label": "Mapagmalasakit (Compassion)",
      "term": 3
     },
     {
+     "key": "T3.4",
      "col": "AD",
      "item": "4",
      "label": "Mapagbigay (Generosity)",
      "term": 3
     },
     {
+     "key": "T3.5",
      "col": "AE",
      "item": "5",
      "label": "Mabuting Mamamayan (Good Citizenship)",
      "term": 3
     },
     {
+     "key": "T3.6",
      "col": "AF",
      "item": "6",
      "label": "Magalang (Respectful)",
      "term": 3
     },
     {
+     "key": "T3.7",
      "col": "AG",
      "item": "7",
      "label": "Mapagmalasakit (Compassion)",
      "term": 3
     },
     {
+     "key": "T3.8",
      "col": "AH",
      "item": "8",
      "label": "Pagmamahal sa Bayan (Love of Country)",
@@ -5196,6 +5794,7 @@
    },
    "columns": [
     {
+     "key": "T1.1a",
      "col": "K",
      "item": "1a",
      "label": "Nailalarawan na ang bawat tao ay may iba’t-ibang:",
@@ -5203,6 +5802,7 @@
      "term": 1
     },
     {
+     "key": "T1.1b",
      "col": "L",
      "item": "1b",
      "label": "Nailalarawan na ang bawat tao ay may iba’t-ibang:",
@@ -5210,72 +5810,84 @@
      "term": 1
     },
     {
+     "key": "T1.2",
      "col": "M",
      "item": "2",
      "label": "Naipaliliwanag ang karapatan at tungkulin ng bawat bata.",
      "term": 1
     },
     {
+     "key": "T1.3",
      "col": "N",
      "item": "3",
      "label": "Napahahalagahan ang indibidwalidad ng bawat tao.",
      "term": 1
     },
     {
+     "key": "T2.1",
      "col": "O",
      "item": "1",
      "label": "Naipaliliwanag ang konsepto ng pamilya batay sa bumubuo nito tulad ng two-parent, solo parent, extended family, at iba pa.",
      "term": 2
     },
     {
+     "key": "T2.2",
      "col": "P",
      "item": "2",
      "label": "Naipaliliwanag ang papel at tungkulin ng mga kasapi ng pamilya.",
      "term": 2
     },
     {
+     "key": "T2.3",
      "col": "Q",
      "item": "3",
      "label": "Napahahalagahan ang papel at tungkulin ng mga kasapi ng pamilya.",
      "term": 2
     },
     {
+     "key": "T3.1",
      "col": "R",
      "item": "1",
      "label": "Nailalahad ang mga batayang impormasyon tulad ng pangalan, pinagmulan, laki at lawak, kinaroroonan, at kwento ng sariling paaralan.",
      "term": 3
     },
     {
+     "key": "T3.2",
      "col": "S",
      "item": "2",
      "label": "Naipaliliwanag ang tungkulin ng mga taong bumubuo sa paaralan tulad ng punong-guro, guro, doctor, nars, dyanitor, mag-aaral at iba pa.",
      "term": 3
     },
     {
+     "key": "T3.3",
      "col": "T",
      "item": "3",
      "label": "Natutukoy ang kahalagahan ng mga palatandaan at estruktura mula sa tahanan patungo sa paaralan.",
      "term": 3
     },
     {
+     "key": "T3.4",
      "col": "U",
      "item": "4",
      "label": "Napahahalagahan ang sariling paaralan bilang bahagi ng pamayanan.",
      "term": 3
     },
     {
+     "key": "T3.5",
      "col": "V",
      "item": "5",
      "label": "Natutukoy ang iba pang kasapi ng pamayanan na umaagapay sa pamilya at paaralan.",
      "term": 3
     },
     {
+     "key": "T3.6",
      "col": "W",
      "item": "6",
      "label": "Naipaliliwanag ang papel ng mga kasapi ng kinabibilangang pamayanan.",
      "term": 3
     },
     {
+     "key": "T3.7",
      "col": "X",
      "item": "7",
      "label": "Napahahalagahan ang papel ng mga kasapi ng kinabibilangang pamayanan.",
@@ -5299,72 +5911,84 @@
    },
    "columns": [
     {
+     "key": "jun",
      "col": "F",
      "label": "June",
      "term": 1,
      "classDaysCell": "F116"
     },
     {
+     "key": "jul",
      "col": "G",
      "label": "July",
      "term": 1,
      "classDaysCell": "G116"
     },
     {
+     "key": "aug",
      "col": "H",
      "label": "August",
      "term": 1,
      "classDaysCell": "H116"
     },
     {
+     "key": "sep1",
      "col": "I",
      "label": "September (Term 1)",
      "term": 1,
      "classDaysCell": "I116"
     },
     {
+     "key": "sep2",
      "col": "J",
      "label": "September (Term 2)",
      "term": 2,
      "classDaysCell": "J116"
     },
     {
+     "key": "oct",
      "col": "K",
      "label": "October",
      "term": 2,
      "classDaysCell": "K116"
     },
     {
+     "key": "nov",
      "col": "L",
      "label": "November",
      "term": 2,
      "classDaysCell": "L116"
     },
     {
+     "key": "dec",
      "col": "M",
      "label": "December",
      "term": 2,
      "classDaysCell": "M116"
     },
     {
+     "key": "jan",
      "col": "N",
      "label": "January",
      "term": 3,
      "classDaysCell": "N116"
     },
     {
+     "key": "feb",
      "col": "O",
      "label": "February",
      "term": 3,
      "classDaysCell": "O116"
     },
     {
+     "key": "mar",
      "col": "P",
      "label": "March",
      "term": 3,
      "classDaysCell": "P116"
     },
     {
+     "key": "apr",
      "col": "Q",
      "label": "April",
      "term": 3,

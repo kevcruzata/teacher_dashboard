@@ -175,198 +175,231 @@
    },
    "columns": [
     {
+     "key": "I.1",
      "col": "N",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "1",
      "label": "Identifies external body parts and their functions"
     },
     {
+     "key": "I.2",
      "col": "O",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "2",
      "label": "Identifies ways to care for and protects one’s body"
     },
     {
+     "key": "I.3",
      "col": "P",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "3",
      "label": "Demonstrates gross motor skills (locomotor, non-locomotor)"
     },
     {
+     "key": "I.4",
      "col": "Q",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "4",
      "label": "Moves body parts as directed"
     },
     {
+     "key": "I.5",
      "col": "R",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "5",
      "label": "Demonstrates fine motor skills (tearing, cutting, rolling, molding with playdough)"
     },
     {
+     "key": "II.1",
      "col": "S",
      "domain": "II. Socio-emotional Development",
      "item": "1",
      "label": "Identifies and expresses feelings in appropriate ways"
     },
     {
+     "key": "II.2",
      "col": "T",
      "domain": "II. Socio-emotional Development",
      "item": "2",
      "label": "Recognizes and respect feelings of others"
     },
     {
+     "key": "II.3",
      "col": "U",
      "domain": "II. Socio-emotional Development",
      "item": "3",
      "label": "Expresses needs and preferences"
     },
     {
+     "key": "II.4",
      "col": "V",
      "domain": "II. Socio-emotional Development",
      "item": "4",
      "label": "Behaves appropriately in different situations"
     },
     {
+     "key": "II.5",
      "col": "W",
      "domain": "II. Socio-emotional Development",
      "item": "5",
      "label": "Participates in classroom routines and activities"
     },
     {
+     "key": "II.6",
      "col": "X",
      "domain": "II. Socio-emotional Development",
      "item": "6",
      "label": "Follows classroom and school rules"
     },
     {
+     "key": "II.7",
      "col": "Y",
      "domain": "II. Socio-emotional Development",
      "item": "7",
      "label": "Fulfills classroom responsibilities"
     },
     {
+     "key": "III.1",
      "col": "Z",
      "domain": "III. Cognitive Development",
      "item": "1",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.2",
      "col": "AA",
      "domain": "III. Cognitive Development",
      "item": "2",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.3",
      "col": "AB",
      "domain": "III. Cognitive Development",
      "item": "3",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.4",
      "col": "AC",
      "domain": "III. Cognitive Development",
      "item": "4",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.5",
      "col": "AD",
      "domain": "III. Cognitive Development",
      "item": "5",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.6",
      "col": "AE",
      "domain": "III. Cognitive Development",
      "item": "6",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.7",
      "col": "AF",
      "domain": "III. Cognitive Development",
      "item": "7",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.8",
      "col": "AG",
      "domain": "III. Cognitive Development",
      "item": "8",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.9",
      "col": "AH",
      "domain": "III. Cognitive Development",
      "item": "9",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.10",
      "col": "AI",
      "domain": "III. Cognitive Development",
      "item": "10",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.11",
      "col": "AJ",
      "domain": "III. Cognitive Development",
      "item": "11",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.12",
      "col": "AK",
      "domain": "III. Cognitive Development",
      "item": "12",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.13",
      "col": "AL",
      "domain": "III. Cognitive Development",
      "item": "13",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.14",
      "col": "AM",
      "domain": "III. Cognitive Development",
      "item": "14",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.15",
      "col": "AN",
      "domain": "III. Cognitive Development",
      "item": "15",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.16",
      "col": "AO",
      "domain": "III. Cognitive Development",
      "item": "16",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.17",
      "col": "AP",
      "domain": "III. Cognitive Development",
      "item": "17",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.18",
      "col": "AQ",
      "domain": "III. Cognitive Development",
      "item": "18",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.19",
      "col": "AR",
      "domain": "III. Cognitive Development",
      "item": "19",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.20",
      "col": "AS",
      "domain": "III. Cognitive Development",
      "item": "20",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "IV.1",
      "col": "AT",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "1",
@@ -374,6 +407,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.2",
      "col": "AU",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "2",
@@ -381,6 +415,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.3",
      "col": "AV",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "3",
@@ -388,6 +423,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.4",
      "col": "AW",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "4",
@@ -395,6 +431,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.5",
      "col": "AX",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "5",
@@ -402,6 +439,7 @@
      "strand": "B. Sight Word Recognition"
     },
     {
+     "key": "IV.6",
      "col": "AY",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "6",
@@ -409,6 +447,7 @@
      "strand": "B. Sight Word Recognition"
     },
     {
+     "key": "IV.7",
      "col": "AZ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "7",
@@ -416,6 +455,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.8",
      "col": "BA",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "8",
@@ -423,6 +463,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.9",
      "col": "BB",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "9",
@@ -430,6 +471,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.10",
      "col": "BC",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "10",
@@ -437,6 +479,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.11",
      "col": "BD",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "11",
@@ -444,6 +487,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.12",
      "col": "BE",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "12",
@@ -451,6 +495,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.13",
      "col": "BF",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "13",
@@ -458,6 +503,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.14",
      "col": "BG",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "14",
@@ -465,6 +511,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.15",
      "col": "BH",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "15",
@@ -472,6 +519,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.16",
      "col": "BI",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "16",
@@ -479,6 +527,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.17",
      "col": "BJ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "17",
@@ -486,6 +535,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.18",
      "col": "BK",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "18",
@@ -493,6 +543,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.19",
      "col": "BL",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "19",
@@ -500,6 +551,7 @@
      "strand": "E. Comprehension"
     },
     {
+     "key": "IV.20",
      "col": "BM",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "20",
@@ -507,6 +559,7 @@
      "strand": "E. Comprehension"
     },
     {
+     "key": "IV.21",
      "col": "BN",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "21",
@@ -514,6 +567,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.22",
      "col": "BO",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "22",
@@ -521,6 +575,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.23",
      "col": "BP",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "23",
@@ -528,6 +583,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.24",
      "col": "BQ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "24",
@@ -535,6 +591,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.25",
      "col": "BR",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "25",
@@ -542,6 +599,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.26",
      "col": "BS",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "26",
@@ -549,6 +607,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.27",
      "col": "BT",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "27",
@@ -556,6 +615,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.28",
      "col": "BU",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "28",
@@ -598,198 +658,231 @@
    },
    "columns": [
     {
+     "key": "I.1",
      "col": "N",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "1",
      "label": "Identifies external body parts and their functions"
     },
     {
+     "key": "I.2",
      "col": "O",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "2",
      "label": "Identifies ways to care for and protects one’s body"
     },
     {
+     "key": "I.3",
      "col": "P",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "3",
      "label": "Demonstrates gross motor skills (locomotor, non-locomotor)"
     },
     {
+     "key": "I.4",
      "col": "Q",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "4",
      "label": "Moves body parts as directed"
     },
     {
+     "key": "I.5",
      "col": "R",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "5",
      "label": "Demonstrates fine motor skills (tearing, cutting, rolling, molding with playdough)"
     },
     {
+     "key": "II.1",
      "col": "S",
      "domain": "II. Socio-emotional Development",
      "item": "1",
      "label": "Identifies and expresses feelings in appropriate ways"
     },
     {
+     "key": "II.2",
      "col": "T",
      "domain": "II. Socio-emotional Development",
      "item": "2",
      "label": "Recognizes and respect feelings of others"
     },
     {
+     "key": "II.3",
      "col": "U",
      "domain": "II. Socio-emotional Development",
      "item": "3",
      "label": "Expresses needs and preferences"
     },
     {
+     "key": "II.4",
      "col": "V",
      "domain": "II. Socio-emotional Development",
      "item": "4",
      "label": "Behaves appropriately in different situations"
     },
     {
+     "key": "II.5",
      "col": "W",
      "domain": "II. Socio-emotional Development",
      "item": "5",
      "label": "Participates in classroom routines and activities"
     },
     {
+     "key": "II.6",
      "col": "X",
      "domain": "II. Socio-emotional Development",
      "item": "6",
      "label": "Follows classroom and school rules"
     },
     {
+     "key": "II.7",
      "col": "Y",
      "domain": "II. Socio-emotional Development",
      "item": "7",
      "label": "Fulfills classroom responsibilities"
     },
     {
+     "key": "III.1",
      "col": "Z",
      "domain": "III. Cognitive Development",
      "item": "1",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.2",
      "col": "AA",
      "domain": "III. Cognitive Development",
      "item": "2",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.3",
      "col": "AB",
      "domain": "III. Cognitive Development",
      "item": "3",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.4",
      "col": "AC",
      "domain": "III. Cognitive Development",
      "item": "4",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.5",
      "col": "AD",
      "domain": "III. Cognitive Development",
      "item": "5",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.6",
      "col": "AE",
      "domain": "III. Cognitive Development",
      "item": "6",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.7",
      "col": "AF",
      "domain": "III. Cognitive Development",
      "item": "7",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.8",
      "col": "AG",
      "domain": "III. Cognitive Development",
      "item": "8",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.9",
      "col": "AH",
      "domain": "III. Cognitive Development",
      "item": "9",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.10",
      "col": "AI",
      "domain": "III. Cognitive Development",
      "item": "10",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.11",
      "col": "AJ",
      "domain": "III. Cognitive Development",
      "item": "11",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.12",
      "col": "AK",
      "domain": "III. Cognitive Development",
      "item": "12",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.13",
      "col": "AL",
      "domain": "III. Cognitive Development",
      "item": "13",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.14",
      "col": "AM",
      "domain": "III. Cognitive Development",
      "item": "14",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.15",
      "col": "AN",
      "domain": "III. Cognitive Development",
      "item": "15",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.16",
      "col": "AO",
      "domain": "III. Cognitive Development",
      "item": "16",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.17",
      "col": "AP",
      "domain": "III. Cognitive Development",
      "item": "17",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.18",
      "col": "AQ",
      "domain": "III. Cognitive Development",
      "item": "18",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.19",
      "col": "AR",
      "domain": "III. Cognitive Development",
      "item": "19",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.20",
      "col": "AS",
      "domain": "III. Cognitive Development",
      "item": "20",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "IV.1",
      "col": "AT",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "1",
@@ -797,6 +890,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.2",
      "col": "AU",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "2",
@@ -804,6 +898,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.3",
      "col": "AV",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "3",
@@ -811,6 +906,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.4",
      "col": "AW",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "4",
@@ -818,6 +914,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.5",
      "col": "AX",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "5",
@@ -825,6 +922,7 @@
      "strand": "B. Sight Word Recognition"
     },
     {
+     "key": "IV.6",
      "col": "AY",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "6",
@@ -832,6 +930,7 @@
      "strand": "B. Sight Word Recognition"
     },
     {
+     "key": "IV.7",
      "col": "AZ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "7",
@@ -839,6 +938,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.8",
      "col": "BA",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "8",
@@ -846,6 +946,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.9",
      "col": "BB",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "9",
@@ -853,6 +954,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.10",
      "col": "BC",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "10",
@@ -860,6 +962,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.11",
      "col": "BD",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "11",
@@ -867,6 +970,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.12",
      "col": "BE",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "12",
@@ -874,6 +978,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.13",
      "col": "BF",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "13",
@@ -881,6 +986,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.14",
      "col": "BG",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "14",
@@ -888,6 +994,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.15",
      "col": "BH",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "15",
@@ -895,6 +1002,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.16",
      "col": "BI",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "16",
@@ -902,6 +1010,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.17",
      "col": "BJ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "17",
@@ -909,6 +1018,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.18",
      "col": "BK",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "18",
@@ -916,6 +1026,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.19",
      "col": "BL",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "19",
@@ -923,6 +1034,7 @@
      "strand": "E. Comprehension"
     },
     {
+     "key": "IV.20",
      "col": "BM",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "20",
@@ -930,6 +1042,7 @@
      "strand": "E. Comprehension"
     },
     {
+     "key": "IV.21",
      "col": "BN",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "21",
@@ -937,6 +1050,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.22",
      "col": "BO",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "22",
@@ -944,6 +1058,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.23",
      "col": "BP",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "23",
@@ -951,6 +1066,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.24",
      "col": "BQ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "24",
@@ -958,6 +1074,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.25",
      "col": "BR",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "25",
@@ -965,6 +1082,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.26",
      "col": "BS",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "26",
@@ -972,6 +1090,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.27",
      "col": "BT",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "27",
@@ -979,6 +1098,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.28",
      "col": "BU",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "28",
@@ -1009,198 +1129,231 @@
    },
    "columns": [
     {
+     "key": "I.1",
      "col": "N",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "1",
      "label": "Identifies external body parts and their functions"
     },
     {
+     "key": "I.2",
      "col": "O",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "2",
      "label": "Identifies ways to care for and protects one’s body"
     },
     {
+     "key": "I.3",
      "col": "P",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "3",
      "label": "Demonstrates gross motor skills (locomotor, non-locomotor)"
     },
     {
+     "key": "I.4",
      "col": "Q",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "4",
      "label": "Moves body parts as directed"
     },
     {
+     "key": "I.5",
      "col": "R",
      "domain": "I. Sensory Perceptual and Motor Development",
      "item": "5",
      "label": "Demonstrates fine motor skills (tearing, cutting, rolling, molding with playdough)"
     },
     {
+     "key": "II.1",
      "col": "S",
      "domain": "II. Socio-emotional Development",
      "item": "1",
      "label": "Identifies and expresses feelings in appropriate ways"
     },
     {
+     "key": "II.2",
      "col": "T",
      "domain": "II. Socio-emotional Development",
      "item": "2",
      "label": "Recognizes and respect feelings of others"
     },
     {
+     "key": "II.3",
      "col": "U",
      "domain": "II. Socio-emotional Development",
      "item": "3",
      "label": "Expresses needs and preferences"
     },
     {
+     "key": "II.4",
      "col": "V",
      "domain": "II. Socio-emotional Development",
      "item": "4",
      "label": "Behaves appropriately in different situations"
     },
     {
+     "key": "II.5",
      "col": "W",
      "domain": "II. Socio-emotional Development",
      "item": "5",
      "label": "Participates in classroom routines and activities"
     },
     {
+     "key": "II.6",
      "col": "X",
      "domain": "II. Socio-emotional Development",
      "item": "6",
      "label": "Follows classroom and school rules"
     },
     {
+     "key": "II.7",
      "col": "Y",
      "domain": "II. Socio-emotional Development",
      "item": "7",
      "label": "Fulfills classroom responsibilities"
     },
     {
+     "key": "III.1",
      "col": "Z",
      "domain": "III. Cognitive Development",
      "item": "1",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.2",
      "col": "AA",
      "domain": "III. Cognitive Development",
      "item": "2",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.3",
      "col": "AB",
      "domain": "III. Cognitive Development",
      "item": "3",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.4",
      "col": "AC",
      "domain": "III. Cognitive Development",
      "item": "4",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.5",
      "col": "AD",
      "domain": "III. Cognitive Development",
      "item": "5",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.6",
      "col": "AE",
      "domain": "III. Cognitive Development",
      "item": "6",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.7",
      "col": "AF",
      "domain": "III. Cognitive Development",
      "item": "7",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.8",
      "col": "AG",
      "domain": "III. Cognitive Development",
      "item": "8",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.9",
      "col": "AH",
      "domain": "III. Cognitive Development",
      "item": "9",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.10",
      "col": "AI",
      "domain": "III. Cognitive Development",
      "item": "10",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.11",
      "col": "AJ",
      "domain": "III. Cognitive Development",
      "item": "11",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.12",
      "col": "AK",
      "domain": "III. Cognitive Development",
      "item": "12",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.13",
      "col": "AL",
      "domain": "III. Cognitive Development",
      "item": "13",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.14",
      "col": "AM",
      "domain": "III. Cognitive Development",
      "item": "14",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.15",
      "col": "AN",
      "domain": "III. Cognitive Development",
      "item": "15",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.16",
      "col": "AO",
      "domain": "III. Cognitive Development",
      "item": "16",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.17",
      "col": "AP",
      "domain": "III. Cognitive Development",
      "item": "17",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.18",
      "col": "AQ",
      "domain": "III. Cognitive Development",
      "item": "18",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "III.19",
      "col": "AR",
      "domain": "III. Cognitive Development",
      "item": "19",
      "label": "Identifies attributes of objects (color, shape, size)"
     },
     {
+     "key": "III.20",
      "col": "AS",
      "domain": "III. Cognitive Development",
      "item": "20",
      "label": "Matches objects based on attributes"
     },
     {
+     "key": "IV.1",
      "col": "AT",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "1",
@@ -1208,6 +1361,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.2",
      "col": "AU",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "2",
@@ -1215,6 +1369,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.3",
      "col": "AV",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "3",
@@ -1222,6 +1377,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.4",
      "col": "AW",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "4",
@@ -1229,6 +1385,7 @@
      "strand": "A. Listening and Viewing"
     },
     {
+     "key": "IV.5",
      "col": "AX",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "5",
@@ -1236,6 +1393,7 @@
      "strand": "B. Sight Word Recognition"
     },
     {
+     "key": "IV.6",
      "col": "AY",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "6",
@@ -1243,6 +1401,7 @@
      "strand": "B. Sight Word Recognition"
     },
     {
+     "key": "IV.7",
      "col": "AZ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "7",
@@ -1250,6 +1409,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.8",
      "col": "BA",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "8",
@@ -1257,6 +1417,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.9",
      "col": "BB",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "9",
@@ -1264,6 +1425,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.10",
      "col": "BC",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "10",
@@ -1271,6 +1433,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.11",
      "col": "BD",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "11",
@@ -1278,6 +1441,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.12",
      "col": "BE",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "12",
@@ -1285,6 +1449,7 @@
      "strand": "C. Speaking"
     },
     {
+     "key": "IV.13",
      "col": "BF",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "13",
@@ -1292,6 +1457,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.14",
      "col": "BG",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "14",
@@ -1299,6 +1465,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.15",
      "col": "BH",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "15",
@@ -1306,6 +1473,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.16",
      "col": "BI",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "16",
@@ -1313,6 +1481,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.17",
      "col": "BJ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "17",
@@ -1320,6 +1489,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.18",
      "col": "BK",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "18",
@@ -1327,6 +1497,7 @@
      "strand": "D. Reading"
     },
     {
+     "key": "IV.19",
      "col": "BL",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "19",
@@ -1334,6 +1505,7 @@
      "strand": "E. Comprehension"
     },
     {
+     "key": "IV.20",
      "col": "BM",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "20",
@@ -1341,6 +1513,7 @@
      "strand": "E. Comprehension"
     },
     {
+     "key": "IV.21",
      "col": "BN",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "21",
@@ -1348,6 +1521,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.22",
      "col": "BO",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "22",
@@ -1355,6 +1529,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.23",
      "col": "BP",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "23",
@@ -1362,6 +1537,7 @@
      "strand": "F. Concepts of Print"
     },
     {
+     "key": "IV.24",
      "col": "BQ",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "24",
@@ -1369,6 +1545,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.25",
      "col": "BR",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "25",
@@ -1376,6 +1553,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.26",
      "col": "BS",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "26",
@@ -1383,6 +1561,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.27",
      "col": "BT",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "27",
@@ -1390,6 +1569,7 @@
      "strand": "G. Writing"
     },
     {
+     "key": "IV.28",
      "col": "BU",
      "domain": "IV. Language, Literacy, and Communication Development",
      "item": "28",

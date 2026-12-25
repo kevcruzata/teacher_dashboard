@@ -323,7 +323,9 @@
       }
      ]
     }
-   ]
+   ],
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_2",
@@ -496,7 +498,9 @@
       }
      ]
     }
-   ]
+   ],
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "term_3",
@@ -669,7 +673,9 @@
       }
      ]
     }
-   ]
+   ],
+   "scoreType": "number",
+   "hpsMax": 1000
   },
   {
    "id": "remarks",
@@ -687,6 +693,7 @@
    },
    "columns": [
     {
+     "key": "remark",
      "col": "K",
      "label": "Remark"
     }

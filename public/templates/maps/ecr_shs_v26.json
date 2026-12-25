@@ -137,7 +137,8 @@
    "condition": "cluster (F29) is not 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
    "notes": "Depends on category, cluster and grade level.",
    "optionsFrom": "subjectCatalog",
-   "merged": "F30:H31"
+   "merged": "F30:H31",
+   "requiredWhen": "catalogSubject"
   },
   {
    "id": "termBlock",
@@ -152,7 +153,8 @@
     "THIRD TERM"
    ],
    "condition": "the selected subject runs for 1 or 2 terms (F33 is 1 or 2)",
-   "notes": "If this is blank for a 1- or 2-term subject, every term sheet says INCORRECT SHEET and shows no learners."
+   "notes": "If this is blank for a 1- or 2-term subject, every term sheet says INCORRECT SHEET and shows no learners.",
+   "requiredWhen": "partialYearSubject"
   },
   {
    "id": "otherElective",
@@ -162,7 +164,8 @@
    "type": "text",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
-   "merged": "F39:H40"
+   "merged": "F39:H40",
+   "requiredWhen": "otherElective"
   },
   {
    "id": "weightWrittenWorks",
@@ -172,7 +175,8 @@
    "type": "percent",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
-   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1."
+   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1.",
+   "requiredWhen": "otherElective"
   },
   {
    "id": "weightPerformanceTasks",
@@ -182,7 +186,8 @@
    "type": "percent",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
-   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1."
+   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1.",
+   "requiredWhen": "otherElective"
   },
   {
    "id": "weightExaminations",
@@ -192,7 +197,8 @@
    "type": "percent",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
-   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1."
+   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1.",
+   "requiredWhen": "otherElective"
   },
   {
    "id": "weightSummative1",
@@ -202,7 +208,8 @@
    "type": "percent",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and it has examinations",
-   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4)."
+   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4).",
+   "requiredWhen": "electiveWithExams"
   },
   {
    "id": "weightSummative2",
@@ -212,7 +219,8 @@
    "type": "percent",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and it has examinations",
-   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4)."
+   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4).",
+   "requiredWhen": "electiveWithExams"
   },
   {
    "id": "weightTermExam",
@@ -222,7 +230,8 @@
    "type": "percent",
    "required": true,
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and it has examinations",
-   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4)."
+   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4).",
+   "requiredWhen": "electiveWithExams"
   },
   {
    "id": "otherTerms",
@@ -236,7 +245,8 @@
     2,
     3
    ],
-   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'"
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "requiredWhen": "otherElective"
   },
   {
    "id": "otherTermBlock",
@@ -251,7 +261,8 @@
     "THIRD TERM"
    ],
    "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and F51 is 1 or 2",
-   "notes": "A 2-term elective cannot start in the THIRD TERM."
+   "notes": "A 2-term elective cannot start in the THIRD TERM.",
+   "requiredWhen": "partialYearElective"
   },
   {
    "id": "otherUnits",
@@ -260,7 +271,8 @@
    "label": "Other elective: units per term",
    "type": "number",
    "required": true,
-   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'"
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "requiredWhen": "otherElective"
   }
  ],
  "roster": {
@@ -438,7 +450,8 @@
      ]
     }
    ],
-   "notes": "Weights come from the subject. Some subjects have no examinations, or only a Term Exam: check weights in subjectCatalog before writing AD:AF."
+   "notes": "Weights come from the subject. Some subjects have no examinations, or only a Term Exam: check weights in subjectCatalog before writing AD:AF.",
+   "scoreType": "integer"
   },
   {
    "id": "term2",
@@ -595,7 +608,8 @@
       }
      ]
     }
-   ]
+   ],
+   "scoreType": "integer"
   },
   {
    "id": "term3",
@@ -752,7 +766,8 @@
       }
      ]
     }
-   ]
+   ],
+   "scoreType": "integer"
   }
  ],
  "doNotWrite": [
@@ -850,7 +865,7 @@
    "cells": [
     "F28:H31"
    ],
-   "description": "Saving with openpyxl removes the Category, Cluster and Subject dropdowns, two conditional-format rules and the dynamic-array markers on 82 cells. The score dropdowns depend on those arrays."
+   "description": "Saving with openpyxl removes the Category, Cluster and Subject dropdowns, two conditional-format rules and the dynamic-array markers on 82 cells. The score dropdowns depend on those arrays. 'scripts/update_ecr.py' avoids this by not using openpyxl."
   }
  ],
  "subjectCatalog": [

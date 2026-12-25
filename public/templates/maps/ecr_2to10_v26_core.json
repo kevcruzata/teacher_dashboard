@@ -1,0 +1,530 @@
+{
+ "schemaVersion": 1,
+ "template": "ecr_2to10_v26_core.xlsx",
+ "templateVersion": "2026_v1.0",
+ "appliesTo": "Grades 2–10: Science, Mathematics, Filipino, English, Araling Panlipunan, Makabansa",
+ "fields": [
+  {
+   "id": "region",
+   "sheet": "INPUT DATA",
+   "cell": "E10",
+   "label": "Region",
+   "type": "select",
+   "required": true,
+   "options": [
+    "CAR",
+    "NCR",
+    "Region I",
+    "Region II",
+    "Region III",
+    "Region IV-A",
+    "MIMAROPA",
+    "Region V",
+    "Region VI",
+    "Region VII",
+    "Region VIII",
+    "NIR",
+    "Region IX",
+    "Region X",
+    "Region XI",
+    "Region XII",
+    "CARAGA",
+    "BARMM"
+   ],
+   "merged": "E10:F10"
+  },
+  {
+   "id": "division",
+   "sheet": "INPUT DATA",
+   "cell": "E11",
+   "label": "Division",
+   "type": "text",
+   "required": true,
+   "merged": "E11:F11"
+  },
+  {
+   "id": "schoolId",
+   "sheet": "INPUT DATA",
+   "cell": "E13",
+   "label": "School ID",
+   "type": "text",
+   "required": true,
+   "merged": "E13:F13"
+  },
+  {
+   "id": "schoolName",
+   "sheet": "INPUT DATA",
+   "cell": "E14",
+   "label": "School name",
+   "type": "text",
+   "required": true,
+   "merged": "E14:F14"
+  },
+  {
+   "id": "schoolYear",
+   "sheet": "INPUT DATA",
+   "cell": "E15",
+   "label": "School year",
+   "type": "select",
+   "required": true,
+   "options": [
+    "2026-2027",
+    "2027-2028",
+    "2028-2029",
+    "2029-2030"
+   ],
+   "merged": "E15:F15"
+  },
+  {
+   "id": "schoolHead",
+   "sheet": "INPUT DATA",
+   "cell": "E16",
+   "label": "School head",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell.",
+   "merged": "E16:F16"
+  },
+  {
+   "id": "teacher",
+   "sheet": "INPUT DATA",
+   "cell": "E23",
+   "label": "Subject teacher",
+   "type": "text",
+   "required": true,
+   "merged": "E23:F23"
+  },
+  {
+   "id": "subject",
+   "sheet": "INPUT DATA",
+   "cell": "E24",
+   "label": "Subject",
+   "type": "select",
+   "required": true,
+   "options": [
+    "Science",
+    "Mathematics",
+    "Filipino",
+    "English",
+    "Araling Panlipunan",
+    "Makabansa"
+   ],
+   "merged": "E24:F24"
+  },
+  {
+   "id": "gradeLevel",
+   "sheet": "INPUT DATA",
+   "cell": "E25",
+   "label": "Grade level",
+   "type": "select",
+   "required": true,
+   "options": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "merged": "E25:F25"
+  },
+  {
+   "id": "section",
+   "sheet": "INPUT DATA",
+   "cell": "E26",
+   "label": "Section",
+   "type": "text",
+   "required": true,
+   "merged": "E26:F26"
+  }
+ ],
+ "roster": {
+  "sheet": "INPUT DATA",
+  "capacityPerSex": 50,
+  "rows": {
+   "startRow": 11,
+   "endRow": 60
+  },
+  "male": {
+   "name": "K"
+  },
+  "female": {
+   "name": "N"
+  },
+  "notes": "Names only. There is no LRN column."
+ },
+ "grids": [
+  {
+   "id": "term_1",
+   "sheet": "TERM 1",
+   "term": 1,
+   "kind": "scores",
+   "hpsRow": 15,
+   "hpsRule": "Whole number from 0 to 1000",
+   "learnerRows": {
+    "male": {
+     "startRow": 18,
+     "endRow": 67
+    },
+    "female": {
+     "startRow": 69,
+     "endRow": 118
+    }
+   },
+   "scoreRule": "Number no higher than the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorks",
+     "label": "Written / oral works",
+     "weight": 0.2,
+     "columns": [
+      {
+       "col": "F",
+       "label": "1",
+       "hpsCell": "F15"
+      },
+      {
+       "col": "G",
+       "label": "2",
+       "hpsCell": "G15"
+      },
+      {
+       "col": "H",
+       "label": "3",
+       "hpsCell": "H15"
+      },
+      {
+       "col": "I",
+       "label": "4",
+       "hpsCell": "I15"
+      },
+      {
+       "col": "J",
+       "label": "5",
+       "hpsCell": "J15"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasks",
+     "label": "Product / performance tasks",
+     "weight": 0.5,
+     "columns": [
+      {
+       "col": "N",
+       "label": "1",
+       "hpsCell": "N15"
+      },
+      {
+       "col": "O",
+       "label": "2",
+       "hpsCell": "O15"
+      },
+      {
+       "col": "P",
+       "label": "3",
+       "hpsCell": "P15"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "T",
+       "label": "Summative Test 1",
+       "hpsCell": "T15"
+      },
+      {
+       "col": "U",
+       "label": "Summative Test 2",
+       "hpsCell": "U15"
+      },
+      {
+       "col": "V",
+       "label": "Term Exam",
+       "hpsCell": "V15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "term_2",
+   "sheet": "TERM 2",
+   "term": 2,
+   "kind": "scores",
+   "hpsRow": 15,
+   "hpsRule": "Whole number from 0 to 1000",
+   "learnerRows": {
+    "male": {
+     "startRow": 18,
+     "endRow": 67
+    },
+    "female": {
+     "startRow": 69,
+     "endRow": 118
+    }
+   },
+   "scoreRule": "Number no higher than the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorks",
+     "label": "Written / oral works",
+     "weight": 0.2,
+     "columns": [
+      {
+       "col": "F",
+       "label": "1",
+       "hpsCell": "F15"
+      },
+      {
+       "col": "G",
+       "label": "2",
+       "hpsCell": "G15"
+      },
+      {
+       "col": "H",
+       "label": "3",
+       "hpsCell": "H15"
+      },
+      {
+       "col": "I",
+       "label": "4",
+       "hpsCell": "I15"
+      },
+      {
+       "col": "J",
+       "label": "5",
+       "hpsCell": "J15"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasks",
+     "label": "Product / performance tasks",
+     "weight": 0.5,
+     "columns": [
+      {
+       "col": "N",
+       "label": "1",
+       "hpsCell": "N15"
+      },
+      {
+       "col": "O",
+       "label": "2",
+       "hpsCell": "O15"
+      },
+      {
+       "col": "P",
+       "label": "3",
+       "hpsCell": "P15"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "T",
+       "label": "Summative Test 1",
+       "hpsCell": "T15"
+      },
+      {
+       "col": "U",
+       "label": "Summative Test 2",
+       "hpsCell": "U15"
+      },
+      {
+       "col": "V",
+       "label": "Term Exam",
+       "hpsCell": "V15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "term_3",
+   "sheet": "TERM 3",
+   "term": 3,
+   "kind": "scores",
+   "hpsRow": 15,
+   "hpsRule": "Whole number from 0 to 1000",
+   "learnerRows": {
+    "male": {
+     "startRow": 18,
+     "endRow": 67
+    },
+    "female": {
+     "startRow": 69,
+     "endRow": 118
+    }
+   },
+   "scoreRule": "Number no higher than the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorks",
+     "label": "Written / oral works",
+     "weight": 0.2,
+     "columns": [
+      {
+       "col": "F",
+       "label": "1",
+       "hpsCell": "F15"
+      },
+      {
+       "col": "G",
+       "label": "2",
+       "hpsCell": "G15"
+      },
+      {
+       "col": "H",
+       "label": "3",
+       "hpsCell": "H15"
+      },
+      {
+       "col": "I",
+       "label": "4",
+       "hpsCell": "I15"
+      },
+      {
+       "col": "J",
+       "label": "5",
+       "hpsCell": "J15"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasks",
+     "label": "Product / performance tasks",
+     "weight": 0.5,
+     "columns": [
+      {
+       "col": "N",
+       "label": "1",
+       "hpsCell": "N15"
+      },
+      {
+       "col": "O",
+       "label": "2",
+       "hpsCell": "O15"
+      },
+      {
+       "col": "P",
+       "label": "3",
+       "hpsCell": "P15"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "T",
+       "label": "Summative Test 1",
+       "hpsCell": "T15"
+      },
+      {
+       "col": "U",
+       "label": "Summative Test 2",
+       "hpsCell": "U15"
+      },
+      {
+       "col": "V",
+       "label": "Term Exam",
+       "hpsCell": "V15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remarks",
+   "sheet": "FINAL GRADES",
+   "kind": "text",
+   "learnerRows": {
+    "male": {
+     "startRow": 14,
+     "endRow": 63
+    },
+    "female": {
+     "startRow": 65,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "label": "Remark"
+    }
+   ],
+   "required": false,
+   "notes": "Blank, unlocked, with no dropdown and no instructions. DepEd does not say what belongs here."
+  }
+ ],
+ "doNotWrite": [
+  {
+   "sheet": "INPUT DATA",
+   "ranges": [
+    "J11:J60",
+    "M11:M60"
+   ],
+   "reason": "Row numbers. Names go in K and N."
+  },
+  {
+   "sheet": "TERM 1",
+   "ranges": [
+    "K15:M118",
+    "Q15:S118",
+    "W15:AD118",
+    "C18:E118"
+   ],
+   "reason": "Formulas, fixed weights and learner names pulled from INPUT DATA. Some are unlocked, so protection will not stop you."
+  },
+  {
+   "sheet": "TERM 2",
+   "ranges": [
+    "K15:M118",
+    "Q15:S118",
+    "W15:AD118",
+    "C18:E118"
+   ],
+   "reason": "Formulas, fixed weights and learner names pulled from INPUT DATA. Some are unlocked, so protection will not stop you."
+  },
+  {
+   "sheet": "TERM 3",
+   "ranges": [
+    "K15:M118",
+    "Q15:S118",
+    "W15:AD118",
+    "C18:E118"
+   ],
+   "reason": "Formulas, fixed weights and learner names pulled from INPUT DATA. Some are unlocked, so protection will not stop you."
+  },
+  {
+   "sheet": "FINAL GRADES",
+   "ranges": [
+    "C14:J114"
+   ],
+   "reason": "Formulas."
+  },
+  {
+   "sheet": "HELPER",
+   "ranges": [
+    "A1:I50"
+   ],
+   "reason": "Lookup tables."
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,5587 @@
+{
+ "schemaVersion": 1,
+ "template": "ecr_grade1_v26.xlsx",
+ "templateVersion": "2026_v1.0",
+ "appliesTo": "Grade 1",
+ "fields": [
+  {
+   "id": "region",
+   "sheet": "INPUT DATA",
+   "cell": "F10",
+   "label": "Region",
+   "type": "select",
+   "required": true,
+   "options": [
+    "CAR",
+    "NCR",
+    "Region I",
+    "Region II",
+    "Region III",
+    "Region IV-A",
+    "MIMAROPA",
+    "Region V",
+    "Region VI",
+    "Region VII",
+    "Region VIII",
+    "NIR",
+    "Region IX",
+    "Region X",
+    "Region XI",
+    "Region XII",
+    "CARAGA",
+    "BARMM"
+   ],
+   "merged": "F10:G10"
+  },
+  {
+   "id": "division",
+   "sheet": "INPUT DATA",
+   "cell": "F11",
+   "label": "Division",
+   "type": "text",
+   "required": true
+  },
+  {
+   "id": "municipality",
+   "sheet": "INPUT DATA",
+   "cell": "F12",
+   "label": "City/Municipality",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell."
+  },
+  {
+   "id": "district",
+   "sheet": "INPUT DATA",
+   "cell": "F13",
+   "label": "District",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell."
+  },
+  {
+   "id": "schoolId",
+   "sheet": "INPUT DATA",
+   "cell": "F15",
+   "label": "School ID",
+   "type": "text",
+   "required": true
+  },
+  {
+   "id": "schoolName",
+   "sheet": "INPUT DATA",
+   "cell": "F16",
+   "label": "School name",
+   "type": "text",
+   "required": true,
+   "merged": "F16:G17"
+  },
+  {
+   "id": "schoolYear",
+   "sheet": "INPUT DATA",
+   "cell": "F18",
+   "label": "School year",
+   "type": "select",
+   "required": true,
+   "options": [
+    "2026-2027",
+    "2027-2028",
+    "2028-2029",
+    "2029-2030"
+   ],
+   "merged": "F18:G18"
+  },
+  {
+   "id": "schoolHead",
+   "sheet": "INPUT DATA",
+   "cell": "F19",
+   "label": "School head",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell.",
+   "merged": "F19:G19"
+  },
+  {
+   "id": "adviser",
+   "sheet": "INPUT DATA",
+   "cell": "F26",
+   "label": "Adviser",
+   "type": "text",
+   "required": true,
+   "merged": "F26:G26"
+  },
+  {
+   "id": "gradeLevel",
+   "sheet": "INPUT DATA",
+   "cell": "F27",
+   "label": "Grade level",
+   "type": "select",
+   "required": true,
+   "options": [
+    1
+   ],
+   "notes": "Use 1. The dropdown also lists 2 and 3, but this file is for Grade 1."
+  },
+  {
+   "id": "section",
+   "sheet": "INPUT DATA",
+   "cell": "F28",
+   "label": "Section",
+   "type": "text",
+   "required": true,
+   "merged": "F28:G28"
+  },
+  {
+   "id": "classDaysF",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "F116",
+   "label": "Class days: June",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 16.0
+  },
+  {
+   "id": "classDaysG",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "G116",
+   "label": "Class days: July",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 23.0
+  },
+  {
+   "id": "classDaysH",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "H116",
+   "label": "Class days: August",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 19.0
+  },
+  {
+   "id": "classDaysI",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "I116",
+   "label": "Class days: September (Term 1)",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 11.0
+  },
+  {
+   "id": "classDaysJ",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "J116",
+   "label": "Class days: September (Term 2)",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 11.0
+  },
+  {
+   "id": "classDaysK",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "K116",
+   "label": "Class days: October",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 22.0
+  },
+  {
+   "id": "classDaysL",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "L116",
+   "label": "Class days: November",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 19.0
+  },
+  {
+   "id": "classDaysM",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "M116",
+   "label": "Class days: December",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 13.0
+  },
+  {
+   "id": "classDaysN",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "N116",
+   "label": "Class days: January",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 20.0
+  },
+  {
+   "id": "classDaysO",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "O116",
+   "label": "Class days: February",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 20.0
+  },
+  {
+   "id": "classDaysP",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "P116",
+   "label": "Class days: March",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 21.0
+  },
+  {
+   "id": "classDaysQ",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "cell": "Q116",
+   "label": "Class days: April",
+   "type": "integer",
+   "required": false,
+   "notes": "Pre-filled. Change only if your school calendar differs.",
+   "prefilled": 6.0
+  },
+  {
+   "id": "sf9Learner",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "D15",
+   "label": "SF9: learner shown",
+   "type": "text",
+   "required": true,
+   "notes": "Pre-filled with 'sample'. Must match a name in the roster exactly. The sheet shows one learner at a time.",
+   "merged": "D15:L15"
+  },
+  {
+   "id": "sf9Region",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "C5",
+   "label": "SF9 heading: region",
+   "type": "text",
+   "required": true,
+   "merged": "C5:R5"
+  },
+  {
+   "id": "sf9Division",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "C6",
+   "label": "SF9 heading: schools division office",
+   "type": "text",
+   "required": true,
+   "merged": "C6:R6"
+  },
+  {
+   "id": "sf9District",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "C7",
+   "label": "SF9 heading: district",
+   "type": "text",
+   "required": true,
+   "merged": "C7:R7"
+  },
+  {
+   "id": "sf9Municipality",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "C8",
+   "label": "SF9 heading: municipality/city, province",
+   "type": "text",
+   "required": true,
+   "merged": "C8:R8"
+  },
+  {
+   "id": "sf9School",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "C10",
+   "label": "SF9 heading: school name",
+   "type": "text",
+   "required": true,
+   "notes": "Pre-filled with 'ABC ELEMENTARY SCHOOL'.",
+   "merged": "C10:R10"
+  },
+  {
+   "id": "sf9SchoolYear",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "C13",
+   "label": "SF9 heading: school year",
+   "type": "text",
+   "required": true,
+   "merged": "C13:R13"
+  },
+  {
+   "id": "sf9AdviserName",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "M72",
+   "label": "SF9: adviser name above signature line",
+   "type": "text",
+   "required": false,
+   "notes": "Inferred from the layout.",
+   "merged": "M72:Q72"
+  },
+  {
+   "id": "sf9SchoolHeadName",
+   "sheet": "SF9 - GRADE 1",
+   "cell": "M75",
+   "label": "SF9: school head name above signature line",
+   "type": "text",
+   "required": false,
+   "notes": "Inferred from the layout.",
+   "merged": "M75:Q75"
+  },
+  {
+   "id": "paceLearner",
+   "sheet": "PACE - GRADE 1",
+   "cell": "G6",
+   "label": "PACE: learner shown",
+   "type": "text",
+   "required": true,
+   "notes": "Pre-filled with 'sample'. Must match a name in the roster exactly. The sheet shows one learner at a time.",
+   "merged": "G6:L6"
+  }
+ ],
+ "roster": {
+  "sheet": "INPUT DATA",
+  "capacityPerSex": 50,
+  "rows": {
+   "startRow": 11,
+   "endRow": 60
+  },
+  "male": {
+   "name": "L",
+   "lrn": "M",
+   "birthdate": "N"
+  },
+  "female": {
+   "name": "Q",
+   "lrn": "R",
+   "birthdate": "S"
+  },
+  "notes": "Write birthdates as real Excel dates, not text. Ages are calculated from them."
+ },
+ "grids": [
+  {
+   "id": "summary1",
+   "sheet": "TERM 1 SUMMARY",
+   "term": 1,
+   "kind": "text",
+   "learnerRows": {
+    "male": {
+     "startRow": 14,
+     "endRow": 63
+    },
+    "female": {
+     "startRow": 65,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "N",
+     "label": "What your child can do (Mga Nagagawa)",
+     "merged": "N:P"
+    },
+    {
+     "col": "Q",
+     "label": "What your child is learning to improve (Dapat Linangin)",
+     "merged": "Q:S"
+    }
+   ],
+   "notes": "Narrative per learner. Feeds the SF9 report card."
+  },
+  {
+   "id": "summary2",
+   "sheet": "TERM 2 SUMMARY",
+   "term": 2,
+   "kind": "text",
+   "learnerRows": {
+    "male": {
+     "startRow": 14,
+     "endRow": 63
+    },
+    "female": {
+     "startRow": 65,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "N",
+     "label": "What your child can do (Mga Nagagawa)",
+     "merged": "N:P"
+    },
+    {
+     "col": "Q",
+     "label": "What your child is learning to improve (Dapat Linangin)",
+     "merged": "Q:S"
+    }
+   ],
+   "notes": "Narrative per learner. Feeds the SF9 report card."
+  },
+  {
+   "id": "summary3",
+   "sheet": "TERM 3 SUMMARY",
+   "term": 3,
+   "kind": "text",
+   "learnerRows": {
+    "male": {
+     "startRow": 14,
+     "endRow": 63
+    },
+    "female": {
+     "startRow": 65,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "N",
+     "label": "What your child can do (Mga Nagagawa)",
+     "merged": "N:P"
+    },
+    {
+     "col": "Q",
+     "label": "What your child is learning to improve (Dapat Linangin)",
+     "merged": "Q:S"
+    }
+   ],
+   "notes": "Narrative per learner. Feeds the SF9 report card."
+  },
+  {
+   "id": "term_1_reading_literacy",
+   "sheet": "TERM 1 READING & LITERACY",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "item": "1",
+     "label": "Chant rhymes and poems.",
+     "skill": "Listening",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "L",
+     "item": "1",
+     "label": "Chant rhymes and poems.",
+     "skill": "Speaking",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "M",
+     "item": "2",
+     "label": "Segment a two to three syllable word into its syllabic parts.",
+     "skill": "Listening",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "N",
+     "item": "2",
+     "label": "Segment a two to three syllable word into its syllabic parts.",
+     "skill": "Speaking",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "O",
+     "item": "3",
+     "label": "Identify rhyming words in nursery rhymes, poems, and chants.",
+     "skill": "Listening",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "P",
+     "item": "3",
+     "label": "Identify rhyming words in nursery rhymes, poems, and chants.",
+     "skill": "Speaking",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "Q",
+     "item": "4",
+     "label": "Say two or three words that rhyme.",
+     "skill": "Listening",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "R",
+     "item": "4",
+     "label": "Say two or three words that rhyme.",
+     "skill": "Speaking",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "S",
+     "item": "5",
+     "label": "Identify initial sounds (vowels, consonants, and semi-vowels, if any).",
+     "skill": "Listening",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "T",
+     "item": "5",
+     "label": "Identify initial sounds (vowels, consonants, and semi-vowels, if any).",
+     "skill": "Speaking",
+     "domain": "Phonological Awareness (oracy for literacy)"
+    },
+    {
+     "col": "U",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "V",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "W",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "X",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "Y",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "Z",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AA",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AB",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AC",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AD",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AE",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AF",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AG",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AH",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AI",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AJ",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AK",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AL",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AM",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AN",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AO",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AQ",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AR",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AS",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AU",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AV",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AW",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AX",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AY",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AZ",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BA",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BB",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BC",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BD",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BE",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BF",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BG",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BH",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BI",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BJ",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BK",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BL",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BM",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BQ",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BR",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BT",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BU",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BW",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BX",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BZ",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CA",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CC",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CD",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CL",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CM",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CO",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CP",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CR",
+     "item": "22a",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "oneself and family",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CS",
+     "item": "22a",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "oneself and family",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CX",
+     "item": "23",
+     "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CZ",
+     "item": "24a",
+     "label": "Express ideas about:",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DA",
+     "item": "24a",
+     "label": "Express ideas about:",
+     "subLabel": "oneself",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DF",
+     "item": "25",
+     "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DG",
+     "item": "25",
+     "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    }
+   ],
+   "term": 1,
+   "notAssessed": [
+    "AP",
+    "AT",
+    "BN",
+    "BO",
+    "BP",
+    "BS",
+    "BV",
+    "BY",
+    "CB",
+    "CE",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "CN",
+    "CQ",
+    "CT",
+    "CU",
+    "CV",
+    "CW",
+    "CY",
+    "DB",
+    "DC",
+    "DD",
+    "DE"
+   ]
+  },
+  {
+   "id": "term_2_reading_literacy",
+   "sheet": "TERM 2 READING & LITERACY",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "U",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "V",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "W",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "X",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "Y",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "Z",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AA",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AB",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AC",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AD",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AE",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AF",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AG",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AH",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AI",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AJ",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AK",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AL",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AM",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AN",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AO",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AP",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AQ",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AR",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AS",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AT",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AU",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AV",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AW",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AX",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AY",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AZ",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BA",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BB",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BC",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BD",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BE",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BF",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BG",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BH",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BI",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BJ",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BK",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BL",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BM",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BQ",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BR",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BS",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BT",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BU",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BV",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BW",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BX",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BY",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BZ",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CA",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CB",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CC",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CD",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CE",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CF",
+     "item": "20f",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify cause and effect of events.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CG",
+     "item": "20f",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify cause and effect of events.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CH",
+     "item": "20f",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify cause and effect of events.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CL",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CM",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CN",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CO",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CP",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CQ",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CR",
+     "item": "22a",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "oneself and family",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CS",
+     "item": "22a",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "oneself and family",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CX",
+     "item": "23",
+     "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CZ",
+     "item": "24a",
+     "label": "Express ideas about:",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DA",
+     "item": "24a",
+     "label": "Express ideas about:",
+     "subLabel": "oneself",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DF",
+     "item": "25",
+     "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DG",
+     "item": "25",
+     "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    }
+   ],
+   "term": 2,
+   "notAssessed": [
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "BN",
+    "BO",
+    "BP",
+    "CI",
+    "CJ",
+    "CK",
+    "CT",
+    "CU",
+    "CV",
+    "CW",
+    "CY",
+    "DB",
+    "DC",
+    "DD",
+    "DE"
+   ]
+  },
+  {
+   "id": "term_3_reading_literacy",
+   "sheet": "TERM 3 READING & LITERACY",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "U",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "V",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "W",
+     "item": "6",
+     "label": "Produce the sound of the letters of L1.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "X",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "Y",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "Z",
+     "item": "7",
+     "label": "Identify the letters in L1.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AA",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AB",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AC",
+     "item": "8",
+     "label": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AD",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AE",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AF",
+     "item": "9",
+     "label": "Substitute individual sounds in simple words to make new words.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AG",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Listening",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AH",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Speaking",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AI",
+     "item": "10",
+     "label": "Sound out words accurately.",
+     "skill": "Reading",
+     "domain": "Phonics and Word Study (sounds to words)"
+    },
+    {
+     "col": "AJ",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AK",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AL",
+     "item": "11",
+     "label": "Use vocabulary referring to self, family, school, community, and environment.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AM",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AN",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AO",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AP",
+     "item": "12a",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that label persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AQ",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AR",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AS",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AT",
+     "item": "12b",
+     "label": "Identify words with different functions (naming and describing words).",
+     "subLabel": "words that describe persons, places, things, animals, actions, situations, ideas, and emotions",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AU",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AV",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AW",
+     "item": "13",
+     "label": "Read high-frequency words accurately for meaning.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AX",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AY",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "AZ",
+     "item": "14",
+     "label": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BA",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Listening",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BB",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Speaking",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BC",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Reading",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BD",
+     "item": "15",
+     "label": "Write words legibly and correctly.",
+     "skill": "Writing",
+     "domain": "Vocabulary and Word Knowledge (words)"
+    },
+    {
+     "col": "BE",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BF",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BG",
+     "item": "16",
+     "label": "Recognize environmental print (symbols).",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BH",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BI",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BJ",
+     "item": "17",
+     "label": "Recognize the parts of the book (cover page, title page, etc.).",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BK",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Listening",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BL",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Speaking",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BM",
+     "item": "18",
+     "label": "Recognize proper eye movement skills in reading: left to right, top to bottom, and return sweep",
+     "skill": "Reading",
+     "domain": "Book and Print Knowledge (book knowledge & print awareness)"
+    },
+    {
+     "col": "BN",
+     "item": "19",
+     "label": "Read sentences with appropriate speed, accuracy, and expression.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BO",
+     "item": "19",
+     "label": "Read sentences with appropriate speed, accuracy, and expression.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BP",
+     "item": "19",
+     "label": "Read sentences with appropriate speed, accuracy, and expression.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BQ",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BR",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BS",
+     "item": "20a",
+     "label": "Comprehend stories.",
+     "subLabel": "Note important details in stories (character, setting, and events).",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BT",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BU",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BV",
+     "item": "20b",
+     "label": "Comprehend stories.",
+     "subLabel": "Sequence events in stories.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BW",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BX",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BY",
+     "item": "20c",
+     "label": "Comprehend stories.",
+     "subLabel": "Infer the character's feelings and traits.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "BZ",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CA",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CB",
+     "item": "20d",
+     "label": "Comprehend stories.",
+     "subLabel": "Predict possible ending.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CC",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CD",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CE",
+     "item": "20e",
+     "label": "Comprehend stories.",
+     "subLabel": "Relate story events to one’s experience.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CF",
+     "item": "20f",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify cause and effect of events.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CG",
+     "item": "20f",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify cause and effect of events.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CH",
+     "item": "20f",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify cause and effect of events.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CI",
+     "item": "20g",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify problem and solution in stories.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CJ",
+     "item": "20g",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify problem and solution in stories.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CK",
+     "item": "20g",
+     "label": "Comprehend stories.",
+     "subLabel": "Identify problem and solution in stories.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CL",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CM",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CN",
+     "item": "21a",
+     "label": "Comprehend informational text.",
+     "subLabel": "Note significant details in informational texts (list and describe).",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CO",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Listening",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CP",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Speaking",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CQ",
+     "item": "21b",
+     "label": "Comprehend informational text.",
+     "subLabel": "Identify problem and solution.",
+     "skill": "Reading",
+     "domain": "Comprehending and Analyzing Texts (discourse)"
+    },
+    {
+     "col": "CR",
+     "item": "22a",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "oneself and family",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CS",
+     "item": "22a",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "oneself and family",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CT",
+     "item": "22b",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "school",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CU",
+     "item": "22b",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "school",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CV",
+     "item": "22c",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "community",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CW",
+     "item": "22c",
+     "label": "Narrate one’s personal experiences.",
+     "subLabel": "community",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CX",
+     "item": "23",
+     "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CY",
+     "item": "23",
+     "label": "Use own words in retelling myths, legends, fables, and narrative poems.",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "CZ",
+     "item": "24a",
+     "label": "Express ideas about:",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DA",
+     "item": "24a",
+     "label": "Express ideas about:",
+     "subLabel": "oneself",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DB",
+     "item": "24b",
+     "label": "Express ideas about:",
+     "subLabel": "school",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DC",
+     "item": "24b",
+     "label": "Express ideas about:",
+     "subLabel": "school",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DD",
+     "item": "24c",
+     "label": "Express ideas about:",
+     "subLabel": "community",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DE",
+     "item": "24c",
+     "label": "Express ideas about:",
+     "subLabel": "community",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DF",
+     "item": "25",
+     "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+     "skill": "Speaking",
+     "domain": "Creating and Composing Texts (discourse)"
+    },
+    {
+     "col": "DG",
+     "item": "25",
+     "label": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+     "skill": "Writing",
+     "domain": "Creating and Composing Texts (discourse)"
+    }
+   ],
+   "term": 3,
+   "notAssessed": [
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+   ]
+  },
+  {
+   "id": "term_1_language",
+   "sheet": "TERM 1 LANGUAGE",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "item": "1a",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "oneself",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "L",
+     "item": "1a",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Q",
+     "item": "2a",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Respond to teacher’s instruction",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "R",
+     "item": "2a",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Respond to teacher’s instruction",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "S",
+     "item": "2b",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Ask and respond to questions",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "T",
+     "item": "2b",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Ask and respond to questions",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "U",
+     "item": "3a",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Make requests",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "V",
+     "item": "3a",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Make requests",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "W",
+     "item": "3b",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Offer information",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "X",
+     "item": "3b",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Offer information",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Y",
+     "item": "3c",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Communicate needs",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Z",
+     "item": "3c",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Communicate needs",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AA",
+     "item": "3d",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Clarify information",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AB",
+     "item": "3d",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Clarify information",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AC",
+     "item": "3e",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Seek help",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AD",
+     "item": "3e",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Seek help",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AE",
+     "item": "3f",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Take part in or take turns in conversation or discussion",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AF",
+     "item": "3f",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Take part in or take turns in conversation or discussion",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AG",
+     "item": "4a",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use simple and appropriate personal greetings",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AH",
+     "item": "4a",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use simple and appropriate personal greetings",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AI",
+     "item": "4b",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use familiar terms of address",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AJ",
+     "item": "4b",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use familiar terms of address",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AK",
+     "item": "4c",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Greet and respond appropriately to greetings",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AL",
+     "item": "4c",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Greet and respond appropriately to greetings",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AM",
+     "item": "5",
+     "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AN",
+     "item": "5",
+     "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AO",
+     "item": "6a",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "oneself",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AP",
+     "item": "6a",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AU",
+     "item": "7a",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent people, animals and objects, locations (naming words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AV",
+     "item": "7a",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent people, animals and objects, locations (naming words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AW",
+     "item": "7b",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent activities and situations (action words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AX",
+     "item": "7b",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent activities and situations (action words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AY",
+     "item": "7c",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent qualities or attributes (describing words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AZ",
+     "item": "7c",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent qualities or attributes (describing words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BA",
+     "item": "8a",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "oneself",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BB",
+     "item": "8a",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BG",
+     "item": "9a",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express compare and contrast",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BH",
+     "item": "9a",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express compare and contrast",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BI",
+     "item": "9b",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express cause and effect",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BJ",
+     "item": "9b",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express cause and effect",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BK",
+     "item": "9c",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Use time words to relate ideas",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BL",
+     "item": "9c",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Use time words to relate ideas",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BM",
+     "item": "10",
+     "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BN",
+     "item": "10",
+     "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BO",
+     "item": "11",
+     "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BP",
+     "item": "11",
+     "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BQ",
+     "item": "12a",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Recognize the difference between statements, questions, commands and exclamations.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BR",
+     "item": "12a",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Recognize the difference between statements, questions, commands and exclamations.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BS",
+     "item": "12b",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Respond to change of tones and cues through facial expressions, gestures and actions",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BT",
+     "item": "12b",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Respond to change of tones and cues through facial expressions, gestures and actions",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BU",
+     "item": "13a",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share about the language(s) spoken at home",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BV",
+     "item": "13a",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share about the language(s) spoken at home",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BW",
+     "item": "13b",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share words and phrases in their language",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BX",
+     "item": "13b",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share words and phrases in their language",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BY",
+     "item": "13c",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Notice how local names of streets, places and landmarks have origins in their language",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BZ",
+     "item": "13c",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Notice how local names of streets, places and landmarks have origins in their language",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CA",
+     "item": "13d",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Explore local terms for food and their origins.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CB",
+     "item": "13d",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Explore local terms for food and their origins.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CC",
+     "item": "14",
+     "label": "View and listen to a range of texts for enjoyment and interest.",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CD",
+     "item": "15",
+     "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CE",
+     "item": "15",
+     "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CF",
+     "item": "16a",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "View or listen to spoken texts",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CG",
+     "item": "16a",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "View or listen to spoken texts",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CH",
+     "item": "16b",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Identify a variety of purposes for viewing and listening to texts",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CI",
+     "item": "16b",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Identify a variety of purposes for viewing and listening to texts",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CJ",
+     "item": "16c",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Discuss what is interesting or entertaining in a text",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CK",
+     "item": "16c",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Discuss what is interesting or entertaining in a text",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CL",
+     "item": "16d",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Express personal preferences",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CM",
+     "item": "16d",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Express personal preferences",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CN",
+     "item": "17",
+     "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CO",
+     "item": "17",
+     "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CP",
+     "item": "18a",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Note and report main points",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CQ",
+     "item": "18a",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Note and report main points",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CR",
+     "item": "18b",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CS",
+     "item": "18b",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CT",
+     "item": "18c",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CU",
+     "item": "18c",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CV",
+     "item": "19",
+     "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CW",
+     "item": "19",
+     "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CX",
+     "item": "20a",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Note and describe main points (e.g., main characters and events)",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CY",
+     "item": "20a",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Note and describe main points (e.g., main characters and events)",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CZ",
+     "item": "20b",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DA",
+     "item": "20b",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DB",
+     "item": "20c",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Infer the character’s feelings and traits",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DC",
+     "item": "20c",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Infer the character’s feelings and traits",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DD",
+     "item": "20d",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Predict possible endings",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DE",
+     "item": "20d",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Predict possible endings",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DF",
+     "item": "20e",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DG",
+     "item": "20e",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    }
+   ],
+   "term": 1,
+   "notAssessed": [
+    "M",
+    "N",
+    "O",
+    "P",
+    "AQ",
+    "AR",
+    "AS",
+    "AT",
+    "BC",
+    "BD",
+    "BE",
+    "BF"
+   ]
+  },
+  {
+   "id": "term_2_language",
+   "sheet": "TERM 2 LANGUAGE",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "item": "1a",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "oneself",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "L",
+     "item": "1a",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Q",
+     "item": "2a",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Respond to teacher’s instruction",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "R",
+     "item": "2a",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Respond to teacher’s instruction",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "S",
+     "item": "2b",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Ask and respond to questions",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "T",
+     "item": "2b",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Ask and respond to questions",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "U",
+     "item": "3a",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Make requests",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "V",
+     "item": "3a",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Make requests",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "W",
+     "item": "3b",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Offer information",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "X",
+     "item": "3b",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Offer information",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Y",
+     "item": "3c",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Communicate needs",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Z",
+     "item": "3c",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Communicate needs",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AA",
+     "item": "3d",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Clarify information",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AB",
+     "item": "3d",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Clarify information",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AC",
+     "item": "3e",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Seek help",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AD",
+     "item": "3e",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Seek help",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AE",
+     "item": "3f",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Take part in or take turns in conversation or discussion",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AF",
+     "item": "3f",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Take part in or take turns in conversation or discussion",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AG",
+     "item": "4a",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use simple and appropriate personal greetings",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AH",
+     "item": "4a",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use simple and appropriate personal greetings",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AI",
+     "item": "4b",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use familiar terms of address",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AJ",
+     "item": "4b",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use familiar terms of address",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AK",
+     "item": "4c",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Greet and respond appropriately to greetings",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AL",
+     "item": "4c",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Greet and respond appropriately to greetings",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AM",
+     "item": "5",
+     "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AN",
+     "item": "5",
+     "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AO",
+     "item": "6a",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "oneself",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AP",
+     "item": "6a",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AU",
+     "item": "7a",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent people, animals and objects, locations (naming words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AV",
+     "item": "7a",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent people, animals and objects, locations (naming words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AW",
+     "item": "7b",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent activities and situations (action words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AX",
+     "item": "7b",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent activities and situations (action words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AY",
+     "item": "7c",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent qualities or attributes (describing words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AZ",
+     "item": "7c",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent qualities or attributes (describing words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BA",
+     "item": "8a",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "oneself",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BB",
+     "item": "8a",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "oneself",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BG",
+     "item": "9a",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express compare and contrast",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BH",
+     "item": "9a",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express compare and contrast",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BI",
+     "item": "9b",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express cause and effect",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BJ",
+     "item": "9b",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express cause and effect",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BK",
+     "item": "9c",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Use time words to relate ideas",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BL",
+     "item": "9c",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Use time words to relate ideas",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BM",
+     "item": "10",
+     "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BN",
+     "item": "10",
+     "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BO",
+     "item": "11",
+     "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BP",
+     "item": "11",
+     "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BQ",
+     "item": "12a",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Recognize the difference between statements, questions, commands and exclamations.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BR",
+     "item": "12a",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Recognize the difference between statements, questions, commands and exclamations.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BS",
+     "item": "12b",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Respond to change of tones and cues through facial expressions, gestures and actions",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BT",
+     "item": "12b",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Respond to change of tones and cues through facial expressions, gestures and actions",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BU",
+     "item": "13a",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share about the language(s) spoken at home",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BV",
+     "item": "13a",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share about the language(s) spoken at home",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BW",
+     "item": "13b",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share words and phrases in their language",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BX",
+     "item": "13b",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share words and phrases in their language",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BY",
+     "item": "13c",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Notice how local names of streets, places and landmarks have origins in their language",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BZ",
+     "item": "13c",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Notice how local names of streets, places and landmarks have origins in their language",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CA",
+     "item": "13d",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Explore local terms for food and their origins.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CB",
+     "item": "13d",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Explore local terms for food and their origins.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CC",
+     "item": "14",
+     "label": "View and listen to a range of texts for enjoyment and interest.",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CD",
+     "item": "15",
+     "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CE",
+     "item": "15",
+     "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CF",
+     "item": "16a",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "View or listen to spoken texts",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CG",
+     "item": "16a",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "View or listen to spoken texts",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CH",
+     "item": "16b",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Identify a variety of purposes for viewing and listening to texts",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CI",
+     "item": "16b",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Identify a variety of purposes for viewing and listening to texts",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CJ",
+     "item": "16c",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Discuss what is interesting or entertaining in a text",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CK",
+     "item": "16c",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Discuss what is interesting or entertaining in a text",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CL",
+     "item": "16d",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Express personal preferences",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CM",
+     "item": "16d",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Express personal preferences",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CN",
+     "item": "17",
+     "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CO",
+     "item": "17",
+     "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CP",
+     "item": "18a",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Note and report main points",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CQ",
+     "item": "18a",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Note and report main points",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CR",
+     "item": "18b",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CS",
+     "item": "18b",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CT",
+     "item": "18c",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CU",
+     "item": "18c",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CV",
+     "item": "19",
+     "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CW",
+     "item": "19",
+     "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CX",
+     "item": "20a",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Note and describe main points (e.g., main characters and events)",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CY",
+     "item": "20a",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Note and describe main points (e.g., main characters and events)",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CZ",
+     "item": "20b",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DA",
+     "item": "20b",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DB",
+     "item": "20c",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Infer the character’s feelings and traits",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DC",
+     "item": "20c",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Infer the character’s feelings and traits",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DD",
+     "item": "20d",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Predict possible endings",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DE",
+     "item": "20d",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Predict possible endings",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DF",
+     "item": "20e",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DG",
+     "item": "20e",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    }
+   ],
+   "term": 2,
+   "notAssessed": [
+    "M",
+    "N",
+    "O",
+    "P",
+    "AQ",
+    "AR",
+    "AS",
+    "AT",
+    "BC",
+    "BD",
+    "BE",
+    "BF"
+   ]
+  },
+  {
+   "id": "term_3_language",
+   "sheet": "TERM 3 LANGUAGE",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "M",
+     "item": "1b",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "school",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "N",
+     "item": "1b",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "school",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "O",
+     "item": "1c",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "community",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "P",
+     "item": "1c",
+     "label": "Talk about one’s personal experiences.",
+     "subLabel": "community",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Q",
+     "item": "2a",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Respond to teacher’s instruction",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "R",
+     "item": "2a",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Respond to teacher’s instruction",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "S",
+     "item": "2b",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Ask and respond to questions",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "T",
+     "item": "2b",
+     "label": "Participate in classroom interactions using verbal and non-verbal responses.",
+     "subLabel": "Ask and respond to questions",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "U",
+     "item": "3a",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Make requests",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "V",
+     "item": "3a",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Make requests",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "W",
+     "item": "3b",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Offer information",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "X",
+     "item": "3b",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Offer information",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Y",
+     "item": "3c",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Communicate needs",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "Z",
+     "item": "3c",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Communicate needs",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AA",
+     "item": "3d",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Clarify information",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AB",
+     "item": "3d",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Clarify information",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AC",
+     "item": "3e",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Seek help",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AD",
+     "item": "3e",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Seek help",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AE",
+     "item": "3f",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Take part in or take turns in conversation or discussion",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AF",
+     "item": "3f",
+     "label": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions.",
+     "subLabel": "Take part in or take turns in conversation or discussion",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AG",
+     "item": "4a",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use simple and appropriate personal greetings",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AH",
+     "item": "4a",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use simple and appropriate personal greetings",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AI",
+     "item": "4b",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use familiar terms of address",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AJ",
+     "item": "4b",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Use familiar terms of address",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AK",
+     "item": "4c",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Greet and respond appropriately to greetings",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AL",
+     "item": "4c",
+     "label": "Use common and socially acceptable expressions (e.g., greetings, leave-taking).",
+     "subLabel": "Greet and respond appropriately to greetings",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AM",
+     "item": "5",
+     "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+     "skill": "Listening",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AN",
+     "item": "5",
+     "label": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+     "skill": "Speaking",
+     "domain": "Language for Interacting with Others"
+    },
+    {
+     "col": "AQ",
+     "item": "6b",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "school",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AR",
+     "item": "6b",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "school",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AS",
+     "item": "6b",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "school",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AT",
+     "item": "6b",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "school",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AU",
+     "item": "6c",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "community",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AV",
+     "item": "6c",
+     "label": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles).",
+     "subLabel": "community",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AW",
+     "item": "7a",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent people, animals and objects, locations (naming words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AX",
+     "item": "7a",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent people, animals and objects, locations (naming words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AY",
+     "item": "7b",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent activities and situations (action words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "AZ",
+     "item": "7b",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent activities and situations (action words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BA",
+     "item": "7c",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent qualities or attributes (describing words)",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BB",
+     "item": "7c",
+     "label": "Use words to represent ideas and events.",
+     "subLabel": "words that represent qualities or attributes (describing words)",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BE",
+     "item": "8b",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "school",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BF",
+     "item": "8b",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "school",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BG",
+     "item": "8c",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "community",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BH",
+     "item": "8c",
+     "label": "Use high-frequency and content-specific words.",
+     "subLabel": "community",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BI",
+     "item": "9a",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express compare and contrast",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BJ",
+     "item": "9a",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express compare and contrast",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BK",
+     "item": "9b",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express cause and effect",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BL",
+     "item": "9b",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Express cause and effect",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BM",
+     "item": "9c",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Use time words to relate ideas",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BN",
+     "item": "9c",
+     "label": "Use language to express connections between ideas.",
+     "subLabel": "Use time words to relate ideas",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BO",
+     "item": "10",
+     "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BP",
+     "item": "10",
+     "label": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BQ",
+     "item": "11",
+     "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BR",
+     "item": "11",
+     "label": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BS",
+     "item": "12a",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Recognize the difference between statements, questions, commands and exclamations.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BT",
+     "item": "12a",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Recognize the difference between statements, questions, commands and exclamations.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BU",
+     "item": "12b",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Respond to change of tones and cues through facial expressions, gestures and actions",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BV",
+     "item": "12b",
+     "label": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions.",
+     "subLabel": "Respond to change of tones and cues through facial expressions, gestures and actions",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BW",
+     "item": "13a",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share about the language(s) spoken at home",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BX",
+     "item": "13a",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share about the language(s) spoken at home",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BY",
+     "item": "13b",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share words and phrases in their language",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "BZ",
+     "item": "13b",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Share words and phrases in their language",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CA",
+     "item": "13c",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Notice how local names of streets, places and landmarks have origins in their language",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CB",
+     "item": "13c",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Notice how local names of streets, places and landmarks have origins in their language",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CC",
+     "item": "13d",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Explore local terms for food and their origins.",
+     "skill": "Listening",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CD",
+     "item": "13d",
+     "label": "Recognize how language reflects cultural practices and norms.",
+     "subLabel": "Explore local terms for food and their origins.",
+     "skill": "Speaking",
+     "domain": "Language for Developing and Expressing Ideas"
+    },
+    {
+     "col": "CE",
+     "item": "14",
+     "label": "View and listen to a range of texts for enjoyment and interest.",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CF",
+     "item": "15",
+     "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CG",
+     "item": "15",
+     "label": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CH",
+     "item": "16a",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "View or listen to spoken texts",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CI",
+     "item": "16a",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "View or listen to spoken texts",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CJ",
+     "item": "16b",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Identify a variety of purposes for viewing and listening to texts",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CK",
+     "item": "16b",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Identify a variety of purposes for viewing and listening to texts",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CL",
+     "item": "16c",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Discuss what is interesting or entertaining in a text",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CM",
+     "item": "16c",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Discuss what is interesting or entertaining in a text",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CN",
+     "item": "16d",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Express personal preferences",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CO",
+     "item": "16d",
+     "label": "Engage with or respond to a range of texts",
+     "subLabel": "Express personal preferences",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CP",
+     "item": "17",
+     "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
+     "skill": "Listening",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CQ",
+     "item": "17",
+     "label": "Give reason/s for choosing books/texts for enjoyment and interest.",
+     "skill": "Speaking",
+     "domain": "Interacting with Texts"
+    },
+    {
+     "col": "CR",
+     "item": "18a",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Note and report main points",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CS",
+     "item": "18a",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Note and report main points",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CT",
+     "item": "18b",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CU",
+     "item": "18b",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CV",
+     "item": "18c",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CW",
+     "item": "18c",
+     "label": "Record and report ideas and events using some learnt vocabulary.",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CX",
+     "item": "19",
+     "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CY",
+     "item": "19",
+     "label": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "CZ",
+     "item": "20a",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Note and describe main points (e.g., main characters and events)",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DA",
+     "item": "20a",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Note and describe main points (e.g., main characters and events)",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DB",
+     "item": "20b",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DC",
+     "item": "20b",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Sequence up to key three (3) key events",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DD",
+     "item": "20c",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Infer the character’s feelings and traits",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DE",
+     "item": "20c",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Infer the character’s feelings and traits",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DF",
+     "item": "20d",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Predict possible endings",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DG",
+     "item": "20d",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Predict possible endings",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DH",
+     "item": "20e",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Listening",
+     "domain": "Creating Texts"
+    },
+    {
+     "col": "DI",
+     "item": "20e",
+     "label": "Draw and discuss information or ideas from a range of texts (e.g.,stories, images)",
+     "subLabel": "Relate ideas or events to one’s experience",
+     "skill": "Speaking",
+     "domain": "Creating Texts"
+    }
+   ],
+   "term": 3,
+   "notAssessed": [
+    "K",
+    "L",
+    "AO",
+    "AP",
+    "BC",
+    "BD"
+   ]
+  },
+  {
+   "id": "term_1_3_mathematics",
+   "sheet": "TERM 1-3 MATHEMATICS",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 16,
+     "endRow": 65
+    },
+    "female": {
+     "startRow": 67,
+     "endRow": 116
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "item": "1",
+     "label": "Count up to 100 (includes counting up or down from a given number and identifying a number that is 1 more or 1 less than a given number).",
+     "term": 1
+    },
+    {
+     "col": "L",
+     "item": "2",
+     "label": "Read and write numerals up to 100.",
+     "term": 1
+    },
+    {
+     "col": "M",
+     "item": "3",
+     "label": "Recognize and represent numbers up to 100 using a variety of concrete and pictorial models (e.g., number line, block or bar models, and numerals).",
+     "term": 1
+    },
+    {
+     "col": "N",
+     "item": "4",
+     "label": "Compare two numbers up to 20.",
+     "term": 1
+    },
+    {
+     "col": "O",
+     "item": "5",
+     "label": "Order numbers up to 20 from smallest to largest, and vice versa.",
+     "term": 1
+    },
+    {
+     "col": "P",
+     "item": "6",
+     "label": "Describe the position of objects using ordinal numbers: 1st, 2nd, 3rd, up to 10th.",
+     "term": 1
+    },
+    {
+     "col": "Q",
+     "item": "7",
+     "label": "Compose and decompose numbers up to 10 using concrete materials",
+     "term": 1
+    },
+    {
+     "col": "R",
+     "item": "8",
+     "label": "Illustrate addition of numbers with sums up to 20 using a variety of concrete and pictorial models and describes addition as “counting up,” and “putting together.”",
+     "term": 1
+    },
+    {
+     "col": "S",
+     "item": "9a",
+     "label": "Illustrate by applying the following properties of addition, using sums up to 20:",
+     "subLabel": "the sum of zero and any number is equal to the number",
+     "term": 1
+    },
+    {
+     "col": "T",
+     "item": "9b",
+     "label": "Illustrate by applying the following properties of addition, using sums up to 20:",
+     "subLabel": "changing the order of the addends does not change the sum",
+     "term": 1
+    },
+    {
+     "col": "U",
+     "item": "10",
+     "label": "Solve problems (given orally or in pictures) involving addition with sums up to 20.",
+     "term": 1
+    },
+    {
+     "col": "V",
+     "item": "11",
+     "label": "Identify simple 2-dimensional shapes (triangle, rectangle, square) of different size and in different orientation.",
+     "term": 1
+    },
+    {
+     "col": "W",
+     "item": "12",
+     "label": "Compare and distinguish 2-dimensional shapes according to features such as sides and corners.",
+     "term": 1
+    },
+    {
+     "col": "X",
+     "item": "13",
+     "label": "Compose and decompose triangles, squares, and rectangles.",
+     "term": 1
+    },
+    {
+     "col": "Y",
+     "item": "14",
+     "label": "Measure the length of an object and the distance between two objects using non-standard units.",
+     "term": 1
+    },
+    {
+     "col": "Z",
+     "item": "15",
+     "label": "Compare lengths and distances using non-standard units.",
+     "term": 1
+    },
+    {
+     "col": "AA",
+     "item": "16",
+     "label": "Solve problems involving lengths and distances using non-standard units.",
+     "term": 1
+    },
+    {
+     "col": "AB",
+     "item": "1",
+     "label": "Order numbers up to 100 from smallest to largest, and vice versa.",
+     "term": 2
+    },
+    {
+     "col": "AC",
+     "item": "2",
+     "label": "Counts by 2s, 5s and 10s up to 100.",
+     "term": 2
+    },
+    {
+     "col": "AD",
+     "item": "3",
+     "label": "Determine: the place value of a digit in a 2-digit number",
+     "term": 2
+    },
+    {
+     "col": "AE",
+     "item": "4",
+     "label": "Determine: the value of a digit",
+     "term": 2
+    },
+    {
+     "col": "AF",
+     "item": "5",
+     "label": "Determine: the digit of a number, given its place value",
+     "term": 2
+    },
+    {
+     "col": "AG",
+     "item": "6",
+     "label": "Decompose any 2-digit number into tens and ones.",
+     "term": 2
+    },
+    {
+     "col": "AH",
+     "item": "7",
+     "label": "Add numbers by expressing addends as tens and ones (expanded form).",
+     "term": 2
+    },
+    {
+     "col": "AI",
+     "item": "8a",
+     "label": "Add numbers with sums up to 100 without regrouping, using a variety of concrete and pictorial models for:",
+     "subLabel": "2-digit and 1-digit numbers",
+     "term": 2
+    },
+    {
+     "col": "AJ",
+     "item": "8b",
+     "label": "Add numbers with sums up to 100 without regrouping, using a variety of concrete and pictorial models for:",
+     "subLabel": "2-digit and 2-digit numbers",
+     "term": 2
+    },
+    {
+     "col": "AK",
+     "item": "9",
+     "label": "Solve problems (given orally or in pictures) involving addition with sums up to 100 without regrouping.",
+     "term": 2
+    },
+    {
+     "col": "AL",
+     "item": "10",
+     "label": "Illustrate subtraction involving numbers up to 20 using a variety of concrete and pictorial models and describes subtraction as “taking away.”",
+     "term": 2
+    },
+    {
+     "col": "AM",
+     "item": "11",
+     "label": "Find the missing number in addition or subtraction sentences involving numbers up to 20.",
+     "term": 2
+    },
+    {
+     "col": "AN",
+     "item": "12",
+     "label": "Write an equivalent expression to a given addition or subtraction expression (e.g., 2+3 = 1+4; 10-5 = 6-1).",
+     "term": 2
+    },
+    {
+     "col": "AO",
+     "item": "13",
+     "label": "Solve subtraction problems (given orally or in pictures) where both numbers are less than 20.",
+     "term": 2
+    },
+    {
+     "col": "AP",
+     "item": "14a",
+     "label": "Subtract numbers where both numbers are less than 100 using concrete and pictorial models, without regrouping:",
+     "subLabel": "2-digit minus 1-digit numbers",
+     "term": 2
+    },
+    {
+     "col": "AQ",
+     "item": "14b",
+     "label": "Subtract numbers where both numbers are less than 100 using concrete and pictorial models, without regrouping:",
+     "subLabel": "2-digit minus 2-digit numbers",
+     "term": 2
+    },
+    {
+     "col": "AR",
+     "item": "15",
+     "label": "Subtract numbers by expressing minuends and subtrahends as tens and ones (expanded form), without regrouping.",
+     "term": 2
+    },
+    {
+     "col": "AS",
+     "item": "16",
+     "label": "Collect data in one variable through a simple interview.",
+     "term": 2
+    },
+    {
+     "col": "AT",
+     "item": "17",
+     "label": "Present data in a pictograph without a scale.",
+     "term": 2
+    },
+    {
+     "col": "AU",
+     "item": "18",
+     "label": "Interpret a pictograph without a scale.",
+     "term": 2
+    },
+    {
+     "col": "AV",
+     "item": "19",
+     "label": "Organize data in a pictograph without a scale into a table.",
+     "term": 2
+    },
+    {
+     "col": "AW",
+     "item": "1",
+     "label": "Determine the next term/s in a repeating pattern (patterns could use rhythmic properties, visual elements in the arts, …)",
+     "term": 3
+    },
+    {
+     "col": "AX",
+     "item": "2",
+     "label": "Create repeating patterns using objects, images, or numbers.",
+     "term": 3
+    },
+    {
+     "col": "AY",
+     "item": "3",
+     "label": "Illustrate 1/2 and 1/4 as parts of a whole.",
+     "term": 3
+    },
+    {
+     "col": "AZ",
+     "item": "4",
+     "label": "Compare 1/2 and 1/4 using models.",
+     "term": 3
+    },
+    {
+     "col": "BA",
+     "item": "5",
+     "label": "Count halves and quarters.",
+     "term": 3
+    },
+    {
+     "col": "BB",
+     "item": "6",
+     "label": "Recognize coins (excluding centavo coins) and bills up to ₱100 and their notations.",
+     "term": 3
+    },
+    {
+     "col": "BC",
+     "item": "7",
+     "label": "Determine the value of a number of bills and/or a number of coins (excluding centavo coins) up to ₱100.",
+     "term": 3
+    },
+    {
+     "col": "BD",
+     "item": "8",
+     "label": "Compare different denominations of peso coins (excluding centavo coins) and bills up to ₱100.",
+     "term": 3
+    },
+    {
+     "col": "BE",
+     "item": "9",
+     "label": "Solve 1-step problems (given orally or in pictures) involving addition of money where the sum is up to ₱100, or subtraction of money where both amounts are less than ₱100.",
+     "term": 3
+    },
+    {
+     "col": "BF",
+     "item": "10",
+     "label": "Identify the position of objects moved in half turn or in quarter turn, in clockwise or in counter-clockwise direction, given an initial facing direction.",
+     "term": 3
+    },
+    {
+     "col": "BG",
+     "item": "11",
+     "label": "Read and write time by the hour, half hour, and quarter hour using an analog clock.",
+     "term": 3
+    },
+    {
+     "col": "BH",
+     "item": "12",
+     "label": "Give the days of the week and months of the year in the correct order.",
+     "term": 3
+    },
+    {
+     "col": "BI",
+     "item": "13",
+     "label": "Determine the day and month of the year using a calendar.",
+     "term": 3
+    },
+    {
+     "col": "BJ",
+     "item": "14",
+     "label": "Solve problems involving time (hour, half hour, quarter hour, days in a week, and months in a year).",
+     "term": 3
+    }
+   ]
+  },
+  {
+   "id": "term_1_3_gmrc",
+   "sheet": "TERM 1-3 GMRC",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "item": "1",
+     "label": "Tiwala sa Sarili (Self-Confidence)",
+     "term": 1
+    },
+    {
+     "col": "L",
+     "item": "2",
+     "label": "Pagiging Totoo (Sincerity)",
+     "term": 1
+    },
+    {
+     "col": "M",
+     "item": "3",
+     "label": "Tiyaga (Perseverance)",
+     "term": 1
+    },
+    {
+     "col": "N",
+     "item": "4",
+     "label": "Madasalin (Prayerful)",
+     "term": 1
+    },
+    {
+     "col": "O",
+     "item": "5",
+     "label": "Mapagpasalamat (Gratitude)",
+     "term": 1
+    },
+    {
+     "col": "P",
+     "item": "6",
+     "label": "Magalang (Respectful)",
+     "term": 1
+    },
+    {
+     "col": "Q",
+     "item": "7",
+     "label": "Kalinisan (Cleanliness)",
+     "term": 1
+    },
+    {
+     "col": "R",
+     "item": "1",
+     "label": "Magalang (Respectful)",
+     "term": 2
+    },
+    {
+     "col": "S",
+     "item": "2",
+     "label": "Responsable (Responsible)",
+     "term": 2
+    },
+    {
+     "col": "T",
+     "item": "3",
+     "label": "Matulungin (Helpful)",
+     "term": 2
+    },
+    {
+     "col": "U",
+     "item": "4",
+     "label": "Matulungin (Helpful)",
+     "term": 2
+    },
+    {
+     "col": "V",
+     "item": "5",
+     "label": "Madasalin (Prayerful)",
+     "term": 2
+    },
+    {
+     "col": "W",
+     "item": "6",
+     "label": "Kalinisan (Cleanliness)",
+     "term": 2
+    },
+    {
+     "col": "X",
+     "item": "7",
+     "label": "Masunurin (Obedient)",
+     "term": 2
+    },
+    {
+     "col": "Y",
+     "item": "8",
+     "label": "Tiwala sa Sarili (Self-Confidence)",
+     "term": 2
+    },
+    {
+     "col": "Z",
+     "item": "9",
+     "label": "Mapagbigay (Generosity)",
+     "term": 2
+    },
+    {
+     "col": "AA",
+     "item": "1",
+     "label": "Magalang (Respectful)",
+     "term": 3
+    },
+    {
+     "col": "AB",
+     "item": "2",
+     "label": "Kalinisan (Cleanliness)",
+     "term": 3
+    },
+    {
+     "col": "AC",
+     "item": "3",
+     "label": "Mapagmalasakit (Compassion)",
+     "term": 3
+    },
+    {
+     "col": "AD",
+     "item": "4",
+     "label": "Mapagbigay (Generosity)",
+     "term": 3
+    },
+    {
+     "col": "AE",
+     "item": "5",
+     "label": "Mabuting Mamamayan (Good Citizenship)",
+     "term": 3
+    },
+    {
+     "col": "AF",
+     "item": "6",
+     "label": "Magalang (Respectful)",
+     "term": 3
+    },
+    {
+     "col": "AG",
+     "item": "7",
+     "label": "Mapagmalasakit (Compassion)",
+     "term": 3
+    },
+    {
+     "col": "AH",
+     "item": "8",
+     "label": "Pagmamahal sa Bayan (Love of Country)",
+     "term": 3
+    }
+   ]
+  },
+  {
+   "id": "g1_pace_form_makabansa",
+   "sheet": "G1 PACE FORM MAKABANSA",
+   "kind": "ratings",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 15,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 115
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "item": "1a",
+     "label": "Nailalarawan na ang bawat tao ay may iba’t-ibang:",
+     "subLabel": "Katangiang Pisikal",
+     "term": 1
+    },
+    {
+     "col": "L",
+     "item": "1b",
+     "label": "Nailalarawan na ang bawat tao ay may iba’t-ibang:",
+     "subLabel": "Pangangailangan",
+     "term": 1
+    },
+    {
+     "col": "M",
+     "item": "2",
+     "label": "Naipaliliwanag ang karapatan at tungkulin ng bawat bata.",
+     "term": 1
+    },
+    {
+     "col": "N",
+     "item": "3",
+     "label": "Napahahalagahan ang indibidwalidad ng bawat tao.",
+     "term": 1
+    },
+    {
+     "col": "O",
+     "item": "1",
+     "label": "Naipaliliwanag ang konsepto ng pamilya batay sa bumubuo nito tulad ng two-parent, solo parent, extended family, at iba pa.",
+     "term": 2
+    },
+    {
+     "col": "P",
+     "item": "2",
+     "label": "Naipaliliwanag ang papel at tungkulin ng mga kasapi ng pamilya.",
+     "term": 2
+    },
+    {
+     "col": "Q",
+     "item": "3",
+     "label": "Napahahalagahan ang papel at tungkulin ng mga kasapi ng pamilya.",
+     "term": 2
+    },
+    {
+     "col": "R",
+     "item": "1",
+     "label": "Nailalahad ang mga batayang impormasyon tulad ng pangalan, pinagmulan, laki at lawak, kinaroroonan, at kwento ng sariling paaralan.",
+     "term": 3
+    },
+    {
+     "col": "S",
+     "item": "2",
+     "label": "Naipaliliwanag ang tungkulin ng mga taong bumubuo sa paaralan tulad ng punong-guro, guro, doctor, nars, dyanitor, mag-aaral at iba pa.",
+     "term": 3
+    },
+    {
+     "col": "T",
+     "item": "3",
+     "label": "Natutukoy ang kahalagahan ng mga palatandaan at estruktura mula sa tahanan patungo sa paaralan.",
+     "term": 3
+    },
+    {
+     "col": "U",
+     "item": "4",
+     "label": "Napahahalagahan ang sariling paaralan bilang bahagi ng pamayanan.",
+     "term": 3
+    },
+    {
+     "col": "V",
+     "item": "5",
+     "label": "Natutukoy ang iba pang kasapi ng pamayanan na umaagapay sa pamilya at paaralan.",
+     "term": 3
+    },
+    {
+     "col": "W",
+     "item": "6",
+     "label": "Naipaliliwanag ang papel ng mga kasapi ng kinabibilangang pamayanan.",
+     "term": 3
+    },
+    {
+     "col": "X",
+     "item": "7",
+     "label": "Napahahalagahan ang papel ng mga kasapi ng kinabibilangang pamayanan.",
+     "term": 3
+    }
+   ]
+  },
+  {
+   "id": "attendance",
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "kind": "daysPresent",
+   "learnerRows": {
+    "male": {
+     "startRow": 13,
+     "endRow": 62
+    },
+    "female": {
+     "startRow": 64,
+     "endRow": 113
+    }
+   },
+   "columns": [
+    {
+     "col": "F",
+     "label": "June",
+     "term": 1,
+     "classDaysCell": "F116"
+    },
+    {
+     "col": "G",
+     "label": "July",
+     "term": 1,
+     "classDaysCell": "G116"
+    },
+    {
+     "col": "H",
+     "label": "August",
+     "term": 1,
+     "classDaysCell": "H116"
+    },
+    {
+     "col": "I",
+     "label": "September (Term 1)",
+     "term": 1,
+     "classDaysCell": "I116"
+    },
+    {
+     "col": "J",
+     "label": "September (Term 2)",
+     "term": 2,
+     "classDaysCell": "J116"
+    },
+    {
+     "col": "K",
+     "label": "October",
+     "term": 2,
+     "classDaysCell": "K116"
+    },
+    {
+     "col": "L",
+     "label": "November",
+     "term": 2,
+     "classDaysCell": "L116"
+    },
+    {
+     "col": "M",
+     "label": "December",
+     "term": 2,
+     "classDaysCell": "M116"
+    },
+    {
+     "col": "N",
+     "label": "January",
+     "term": 3,
+     "classDaysCell": "N116"
+    },
+    {
+     "col": "O",
+     "label": "February",
+     "term": 3,
+     "classDaysCell": "O116"
+    },
+    {
+     "col": "P",
+     "label": "March",
+     "term": 3,
+     "classDaysCell": "P116"
+    },
+    {
+     "col": "Q",
+     "label": "April",
+     "term": 3,
+     "classDaysCell": "Q116"
+    }
+   ],
+   "scoreRule": "Whole number from 0 to the class days in row 116.",
+   "notes": "Days present per month. There is no dropdown or check in the sheet."
+  }
+ ],
+ "doNotWrite": [
+  {
+   "sheet": "TERM 1 SUMMARY",
+   "ranges": [
+    "A1:M114"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 2 SUMMARY",
+   "ranges": [
+    "A1:M114"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 3 SUMMARY",
+   "ranges": [
+    "A1:M114"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 1 READING & LITERACY",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 2 READING & LITERACY",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 3 READING & LITERACY",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 1 LANGUAGE",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 2 LANGUAGE",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 3 LANGUAGE",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 1-3 MATHEMATICS",
+   "ranges": [
+    "A1:J116"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 1-3 GMRC",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "G1 PACE FORM MAKABANSA",
+   "ranges": [
+    "A1:J115"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "G1 - ATTENDANCE SUMMARY",
+   "ranges": [
+    "A1:E114",
+    "E116"
+   ],
+   "reason": "Headers and formulas."
+  },
+  {
+   "sheet": "SF9 - GRADE 1",
+   "ranges": [
+    "N15",
+    "D16",
+    "H16",
+    "N16",
+    "G17",
+    "I17",
+    "O17",
+    "R17",
+    "E23",
+    "E31",
+    "E43",
+    "E51",
+    "E63",
+    "E71",
+    "O25:R37"
+   ],
+   "reason": "Formulas."
+  },
+  {
+   "sheet": "PACE - GRADE 1",
+   "ranges": [
+    "D6",
+    "N6",
+    "G19:I165",
+    "P19:R165",
+    "A166:AD311"
+   ],
+   "reason": "Lookups for the learner in G6, and text."
+  }
+ ],
+ "issues": [
+  {
+   "id": "G1-1",
+   "severity": "high",
+   "sheet": "PACE - GRADE 1",
+   "cells": [
+    "I139:I161",
+    "R98:R152"
+   ],
+   "description": "The Term 3 Language sheet has an extra 'school' block (AS:AT), but PACE still uses the old positions. Most Term 3 Language ratings after that point appear beside the wrong competency."
+  },
+  {
+   "id": "G1-2",
+   "severity": "high",
+   "sheet": "TERM 3 LANGUAGE",
+   "cells": [
+    "AQ:AR",
+    "AS:AT"
+   ],
+   "description": "Competency 6b, 'school', appears twice. AQ:AR is the one PACE shows as 'school'. PACE shows AS:AT as 'community', while the real community columns are AU:AV."
+  },
+  {
+   "id": "G1-3",
+   "severity": "medium",
+   "sheet": "PACE - GRADE 1",
+   "cells": [
+    "I109",
+    "I110",
+    "R112",
+    "R141"
+   ],
+   "description": "Wrong source: I109 and I110 read the Reading sheet instead of Language, R112 reads Term 2 and R141 reads Term 1. All four should read Term 3 Language."
+  },
+  {
+   "id": "G1-4",
+   "severity": "medium",
+   "sheet": "SF9 - GRADE 1",
+   "cells": [
+    "Q26"
+   ],
+   "description": "July attendance shows the August figure (lookup column 6 instead of 5)."
+  },
+  {
+   "id": "G1-5",
+   "severity": "medium",
+   "sheet": "TERM 1-3 MATHEMATICS",
+   "cells": [
+    "F16:F65",
+    "H16:H65"
+   ],
+   "description": "Male learners show the next learner's LRN and birthdate: the formulas are one row off."
+  },
+  {
+   "id": "G1-6",
+   "severity": "medium",
+   "sheet": "SF9 - GRADE 1 and PACE - GRADE 1",
+   "cells": [
+    "D15",
+    "G6"
+   ],
+   "description": "Each form shows one learner at a time. A full class needs one copy per learner. Lookups use names, so two learners with the same name will both show the first one."
+  },
+  {
+   "id": "G1-7",
+   "severity": "low",
+   "sheet": "TERM 1 and TERM 2 READING & LITERACY",
+   "cells": [
+    "CT:CW",
+    "CY",
+    "DB:DE"
+   ],
+   "description": "These columns are blacked out for Terms 1 and 2 but still have a dropdown (in Term 2, so do CI:CJ). Leave them blank."
+  },
+  {
+   "id": "G1-8",
+   "severity": "low",
+   "sheet": "TERM 2 READING & LITERACY",
+   "cells": [
+    "CY"
+   ],
+   "description": "Competency 23 (writing) is blacked out for male learners but open for female learners. Treated as not assessed in this map."
+  }
+ ]
+}

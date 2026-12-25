@@ -1,0 +1,4401 @@
+{
+ "schemaVersion": 1,
+ "template": "ecr_shs_v26.xlsx",
+ "templateVersion": "2026_v1.0",
+ "appliesTo": "Grades 11–12, Strengthened SHS",
+ "fields": [
+  {
+   "id": "region",
+   "sheet": "INPUT DATA",
+   "cell": "F10",
+   "label": "Region",
+   "type": "select",
+   "required": true,
+   "options": [
+    "CAR",
+    "NCR",
+    "Region I",
+    "Region II",
+    "Region III",
+    "Region IV-A",
+    "MIMAROPA",
+    "Region V",
+    "Region VI",
+    "Region VII",
+    "Region VIII",
+    "NIR",
+    "Region IX",
+    "Region X",
+    "Region XI",
+    "Region XII",
+    "CARAGA",
+    "BARMM"
+   ],
+   "merged": "F10:H10"
+  },
+  {
+   "id": "division",
+   "sheet": "INPUT DATA",
+   "cell": "F11",
+   "label": "Division",
+   "type": "text",
+   "required": true,
+   "merged": "F11:H11"
+  },
+  {
+   "id": "schoolId",
+   "sheet": "INPUT DATA",
+   "cell": "F13",
+   "label": "School ID",
+   "type": "text",
+   "required": true,
+   "notes": "Six digits, per the Instructions sheet."
+  },
+  {
+   "id": "schoolName",
+   "sheet": "INPUT DATA",
+   "cell": "F14",
+   "label": "School name",
+   "type": "text",
+   "required": true,
+   "merged": "F14:H15"
+  },
+  {
+   "id": "schoolYearStart",
+   "sheet": "INPUT DATA",
+   "cell": "F16",
+   "label": "School year (starting year)",
+   "type": "integer",
+   "required": true,
+   "notes": "Write the first year only, as a number (2026). G16 adds the second year. Pre-filled with 2026."
+  },
+  {
+   "id": "teacher",
+   "sheet": "INPUT DATA",
+   "cell": "F22",
+   "label": "Teacher",
+   "type": "text",
+   "required": true,
+   "merged": "F22:H23"
+  },
+  {
+   "id": "gradeLevel",
+   "sheet": "INPUT DATA",
+   "cell": "F24",
+   "label": "Grade level",
+   "type": "select",
+   "required": true,
+   "options": [
+    11,
+    12
+   ],
+   "notes": "Write as a number."
+  },
+  {
+   "id": "section",
+   "sheet": "INPUT DATA",
+   "cell": "F25",
+   "label": "Section name",
+   "type": "text",
+   "required": true,
+   "notes": "Use 'Various Sections' when learners come from different sections.",
+   "merged": "F25:H25"
+  },
+  {
+   "id": "subjectCategory",
+   "sheet": "INPUT DATA",
+   "cell": "F28",
+   "label": "Subject category",
+   "type": "select",
+   "required": true,
+   "options": [
+    "SSHS - CORE",
+    "SSHS - ACADEMIC",
+    "SSHS - TECH-PRO"
+   ],
+   "notes": "CORE is offered in Grade 11 only.",
+   "merged": "F28:H28"
+  },
+  {
+   "id": "cluster",
+   "sheet": "INPUT DATA",
+   "cell": "F29",
+   "label": "Cluster",
+   "type": "select",
+   "required": true,
+   "notes": "Depends on category. Copy the text exactly: three Tech-Pro clusters end with trailing spaces and the lookups need them.",
+   "optionsFrom": "subjectCatalog",
+   "merged": "F29:H29"
+  },
+  {
+   "id": "subject",
+   "sheet": "INPUT DATA",
+   "cell": "F30",
+   "label": "Subject",
+   "type": "select",
+   "required": true,
+   "condition": "cluster (F29) is not 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "notes": "Depends on category, cluster and grade level.",
+   "optionsFrom": "subjectCatalog",
+   "merged": "F30:H31"
+  },
+  {
+   "id": "termBlock",
+   "sheet": "INPUT DATA",
+   "cell": "H33",
+   "label": "Term block (first term taught)",
+   "type": "select",
+   "required": true,
+   "options": [
+    "FIRST TERM",
+    "SECOND TERM",
+    "THIRD TERM"
+   ],
+   "condition": "the selected subject runs for 1 or 2 terms (F33 is 1 or 2)",
+   "notes": "If this is blank for a 1- or 2-term subject, every term sheet says INCORRECT SHEET and shows no learners."
+  },
+  {
+   "id": "otherElective",
+   "sheet": "INPUT DATA",
+   "cell": "F39",
+   "label": "Other elective: subject name",
+   "type": "text",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "merged": "F39:H40"
+  },
+  {
+   "id": "weightWrittenWorks",
+   "sheet": "INPUT DATA",
+   "cell": "F43",
+   "label": "Weight: written/oral works",
+   "type": "percent",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1."
+  },
+  {
+   "id": "weightPerformanceTasks",
+   "sheet": "INPUT DATA",
+   "cell": "F44",
+   "label": "Weight: performance tasks",
+   "type": "percent",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1."
+  },
+  {
+   "id": "weightExaminations",
+   "sheet": "INPUT DATA",
+   "cell": "F45",
+   "label": "Weight: examinations",
+   "type": "percent",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'",
+   "notes": "Write as a fraction (0.25 = 25%). F43:F45 must total 1."
+  },
+  {
+   "id": "weightSummative1",
+   "sheet": "INPUT DATA",
+   "cell": "F46",
+   "label": "Exam split: Summative Test 1",
+   "type": "percent",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and it has examinations",
+   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4)."
+  },
+  {
+   "id": "weightSummative2",
+   "sheet": "INPUT DATA",
+   "cell": "F47",
+   "label": "Exam split: Summative Test 2",
+   "type": "percent",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and it has examinations",
+   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4)."
+  },
+  {
+   "id": "weightTermExam",
+   "sheet": "INPUT DATA",
+   "cell": "F48",
+   "label": "Exam split: Term Exam",
+   "type": "percent",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and it has examinations",
+   "notes": "Share of the examinations component, as a fraction. F46:F48 should total 1 (standard split is 0.3 / 0.3 / 0.4)."
+  },
+  {
+   "id": "otherTerms",
+   "sheet": "INPUT DATA",
+   "cell": "F51",
+   "label": "Other elective: number of terms",
+   "type": "select",
+   "required": true,
+   "options": [
+    1,
+    2,
+    3
+   ],
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'"
+  },
+  {
+   "id": "otherTermBlock",
+   "sheet": "INPUT DATA",
+   "cell": "H51",
+   "label": "Other elective: first term taught",
+   "type": "select",
+   "required": true,
+   "options": [
+    "FIRST TERM",
+    "SECOND TERM",
+    "THIRD TERM"
+   ],
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM' and F51 is 1 or 2",
+   "notes": "A 2-term elective cannot start in the THIRD TERM."
+  },
+  {
+   "id": "otherUnits",
+   "sheet": "INPUT DATA",
+   "cell": "F52",
+   "label": "Other elective: units per term",
+   "type": "number",
+   "required": true,
+   "condition": "cluster (F29) is 'OTHER ELECTIVE / SPECIAL CURRICULAR PROGRAM'"
+  }
+ ],
+ "roster": {
+  "sheet": "INPUT DATA",
+  "capacityPerSex": 50,
+  "rows": {
+   "startRow": 11,
+   "endRow": 60
+  },
+  "male": {
+   "lrn": "N",
+   "name": "O"
+  },
+  "female": {
+   "lrn": "R",
+   "name": "S"
+  },
+  "nameFormat": "Last, First Middle",
+  "notes": "LRN is required: without it, the learner gets no final grade. Duplicate LRNs are highlighted."
+ },
+ "grids": [
+  {
+   "id": "term1",
+   "sheet": "Term 1",
+   "term": 1,
+   "kind": "scores",
+   "hpsRow": 14,
+   "learnerRows": {
+    "male": {
+     "startRow": 17,
+     "endRow": 66
+    },
+    "female": {
+     "startRow": 68,
+     "endRow": 117
+    }
+   },
+   "condition": "the subject is taught in term 1 (B8 is blank)",
+   "scoreRule": "Whole number from 0 to the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorks",
+     "label": "Written / oral works",
+     "weight": null,
+     "columns": [
+      {
+       "col": "D",
+       "label": "1",
+       "hpsCell": "D14"
+      },
+      {
+       "col": "E",
+       "label": "2",
+       "hpsCell": "E14"
+      },
+      {
+       "col": "F",
+       "label": "3",
+       "hpsCell": "F14"
+      },
+      {
+       "col": "G",
+       "label": "4",
+       "hpsCell": "G14"
+      },
+      {
+       "col": "H",
+       "label": "5",
+       "hpsCell": "H14"
+      },
+      {
+       "col": "I",
+       "label": "6",
+       "hpsCell": "I14"
+      },
+      {
+       "col": "J",
+       "label": "7",
+       "hpsCell": "J14"
+      },
+      {
+       "col": "K",
+       "label": "8",
+       "hpsCell": "K14"
+      },
+      {
+       "col": "L",
+       "label": "9",
+       "hpsCell": "L14"
+      },
+      {
+       "col": "M",
+       "label": "10",
+       "hpsCell": "M14"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasks",
+     "label": "Product / performance tasks",
+     "weight": null,
+     "columns": [
+      {
+       "col": "Q",
+       "label": "1",
+       "hpsCell": "Q14"
+      },
+      {
+       "col": "R",
+       "label": "2",
+       "hpsCell": "R14"
+      },
+      {
+       "col": "S",
+       "label": "3",
+       "hpsCell": "S14"
+      },
+      {
+       "col": "T",
+       "label": "4",
+       "hpsCell": "T14"
+      },
+      {
+       "col": "U",
+       "label": "5",
+       "hpsCell": "U14"
+      },
+      {
+       "col": "V",
+       "label": "6",
+       "hpsCell": "V14"
+      },
+      {
+       "col": "W",
+       "label": "7",
+       "hpsCell": "W14"
+      },
+      {
+       "col": "X",
+       "label": "8",
+       "hpsCell": "X14"
+      },
+      {
+       "col": "Y",
+       "label": "9",
+       "hpsCell": "Y14"
+      },
+      {
+       "col": "Z",
+       "label": "10",
+       "hpsCell": "Z14"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": null,
+     "columns": [
+      {
+       "col": "AD",
+       "label": "Summative Test 1",
+       "hpsCell": "AD14"
+      },
+      {
+       "col": "AE",
+       "label": "Summative Test 2",
+       "hpsCell": "AE14"
+      },
+      {
+       "col": "AF",
+       "label": "Term Exam",
+       "hpsCell": "AF14"
+      }
+     ]
+    }
+   ],
+   "notes": "Weights come from the subject. Some subjects have no examinations, or only a Term Exam: check weights in subjectCatalog before writing AD:AF."
+  },
+  {
+   "id": "term2",
+   "sheet": "Term 2",
+   "term": 2,
+   "kind": "scores",
+   "hpsRow": 14,
+   "learnerRows": {
+    "male": {
+     "startRow": 17,
+     "endRow": 66
+    },
+    "female": {
+     "startRow": 68,
+     "endRow": 117
+    }
+   },
+   "condition": "the subject is taught in term 2 (B8 is blank)",
+   "scoreRule": "Whole number from 0 to the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorks",
+     "label": "Written / oral works",
+     "weight": null,
+     "columns": [
+      {
+       "col": "D",
+       "label": "1",
+       "hpsCell": "D14"
+      },
+      {
+       "col": "E",
+       "label": "2",
+       "hpsCell": "E14"
+      },
+      {
+       "col": "F",
+       "label": "3",
+       "hpsCell": "F14"
+      },
+      {
+       "col": "G",
+       "label": "4",
+       "hpsCell": "G14"
+      },
+      {
+       "col": "H",
+       "label": "5",
+       "hpsCell": "H14"
+      },
+      {
+       "col": "I",
+       "label": "6",
+       "hpsCell": "I14"
+      },
+      {
+       "col": "J",
+       "label": "7",
+       "hpsCell": "J14"
+      },
+      {
+       "col": "K",
+       "label": "8",
+       "hpsCell": "K14"
+      },
+      {
+       "col": "L",
+       "label": "9",
+       "hpsCell": "L14"
+      },
+      {
+       "col": "M",
+       "label": "10",
+       "hpsCell": "M14"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasks",
+     "label": "Product / performance tasks",
+     "weight": null,
+     "columns": [
+      {
+       "col": "Q",
+       "label": "1",
+       "hpsCell": "Q14"
+      },
+      {
+       "col": "R",
+       "label": "2",
+       "hpsCell": "R14"
+      },
+      {
+       "col": "S",
+       "label": "3",
+       "hpsCell": "S14"
+      },
+      {
+       "col": "T",
+       "label": "4",
+       "hpsCell": "T14"
+      },
+      {
+       "col": "U",
+       "label": "5",
+       "hpsCell": "U14"
+      },
+      {
+       "col": "V",
+       "label": "6",
+       "hpsCell": "V14"
+      },
+      {
+       "col": "W",
+       "label": "7",
+       "hpsCell": "W14"
+      },
+      {
+       "col": "X",
+       "label": "8",
+       "hpsCell": "X14"
+      },
+      {
+       "col": "Y",
+       "label": "9",
+       "hpsCell": "Y14"
+      },
+      {
+       "col": "Z",
+       "label": "10",
+       "hpsCell": "Z14"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": null,
+     "columns": [
+      {
+       "col": "AD",
+       "label": "Summative Test 1",
+       "hpsCell": "AD14"
+      },
+      {
+       "col": "AE",
+       "label": "Summative Test 2",
+       "hpsCell": "AE14"
+      },
+      {
+       "col": "AF",
+       "label": "Term Exam",
+       "hpsCell": "AF14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "term3",
+   "sheet": "Term 3",
+   "term": 3,
+   "kind": "scores",
+   "hpsRow": 14,
+   "learnerRows": {
+    "male": {
+     "startRow": 17,
+     "endRow": 66
+    },
+    "female": {
+     "startRow": 68,
+     "endRow": 117
+    }
+   },
+   "condition": "the subject is taught in term 3 (B8 is blank)",
+   "scoreRule": "Whole number from 0 to the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorks",
+     "label": "Written / oral works",
+     "weight": null,
+     "columns": [
+      {
+       "col": "D",
+       "label": "1",
+       "hpsCell": "D14"
+      },
+      {
+       "col": "E",
+       "label": "2",
+       "hpsCell": "E14"
+      },
+      {
+       "col": "F",
+       "label": "3",
+       "hpsCell": "F14"
+      },
+      {
+       "col": "G",
+       "label": "4",
+       "hpsCell": "G14"
+      },
+      {
+       "col": "H",
+       "label": "5",
+       "hpsCell": "H14"
+      },
+      {
+       "col": "I",
+       "label": "6",
+       "hpsCell": "I14"
+      },
+      {
+       "col": "J",
+       "label": "7",
+       "hpsCell": "J14"
+      },
+      {
+       "col": "K",
+       "label": "8",
+       "hpsCell": "K14"
+      },
+      {
+       "col": "L",
+       "label": "9",
+       "hpsCell": "L14"
+      },
+      {
+       "col": "M",
+       "label": "10",
+       "hpsCell": "M14"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasks",
+     "label": "Product / performance tasks",
+     "weight": null,
+     "columns": [
+      {
+       "col": "Q",
+       "label": "1",
+       "hpsCell": "Q14"
+      },
+      {
+       "col": "R",
+       "label": "2",
+       "hpsCell": "R14"
+      },
+      {
+       "col": "S",
+       "label": "3",
+       "hpsCell": "S14"
+      },
+      {
+       "col": "T",
+       "label": "4",
+       "hpsCell": "T14"
+      },
+      {
+       "col": "U",
+       "label": "5",
+       "hpsCell": "U14"
+      },
+      {
+       "col": "V",
+       "label": "6",
+       "hpsCell": "V14"
+      },
+      {
+       "col": "W",
+       "label": "7",
+       "hpsCell": "W14"
+      },
+      {
+       "col": "X",
+       "label": "8",
+       "hpsCell": "X14"
+      },
+      {
+       "col": "Y",
+       "label": "9",
+       "hpsCell": "Y14"
+      },
+      {
+       "col": "Z",
+       "label": "10",
+       "hpsCell": "Z14"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": null,
+     "columns": [
+      {
+       "col": "AD",
+       "label": "Summative Test 1",
+       "hpsCell": "AD14"
+      },
+      {
+       "col": "AE",
+       "label": "Summative Test 2",
+       "hpsCell": "AE14"
+      },
+      {
+       "col": "AF",
+       "label": "Term Exam",
+       "hpsCell": "AF14"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "doNotWrite": [
+  {
+   "sheet": "INSTRUCTIONS",
+   "ranges": [
+    "A1:AB168"
+   ],
+   "reason": "Guide only. The unlocked cells are part of the illustration."
+  },
+  {
+   "sheet": "INPUT DATA",
+   "ranges": [
+    "G16",
+    "I28:I30",
+    "F32:F35",
+    "I33:I35",
+    "H34",
+    "G35",
+    "G43",
+    "G46",
+    "I51",
+    "H52",
+    "I52",
+    "F53",
+    "G53"
+   ],
+   "reason": "Formulas."
+  },
+  {
+   "sheet": "Term 1",
+   "ranges": [
+    "B1:AM13",
+    "N14:P14",
+    "AA14:AC14",
+    "AG14:AK14",
+    "C17:C117",
+    "N17:P117",
+    "AA17:AC117",
+    "AG17:AM117",
+    "A118:AM120"
+   ],
+   "reason": "Formulas, headers and dropdown helpers."
+  },
+  {
+   "sheet": "Term 2",
+   "ranges": [
+    "B1:AM13",
+    "N14:P14",
+    "AA14:AC14",
+    "AG14:AK14",
+    "C17:C117",
+    "N17:P117",
+    "AA17:AC117",
+    "AG17:AM117",
+    "A118:AM120"
+   ],
+   "reason": "Formulas, headers and dropdown helpers."
+  },
+  {
+   "sheet": "Term 3",
+   "ranges": [
+    "B1:AM13",
+    "N14:P14",
+    "AA14:AC14",
+    "AG14:AK14",
+    "C17:C117",
+    "N17:P117",
+    "AA17:AC117",
+    "AG17:AM117",
+    "A118:AM120"
+   ],
+   "reason": "Formulas, headers and dropdown helpers."
+  },
+  {
+   "sheet": "FINAL GRADES",
+   "ranges": [
+    "A1:L124"
+   ],
+   "reason": "Fully calculated. No inputs."
+  },
+  {
+   "sheet": "HELPER",
+   "ranges": [
+    "A1:XFC163"
+   ],
+   "reason": "Hidden lookup tables."
+  }
+ ],
+ "issues": [
+  {
+   "id": "SHS-1",
+   "severity": "high",
+   "sheet": "INPUT DATA",
+   "cells": [
+    "F28:H31"
+   ],
+   "description": "Saving with openpyxl removes the Category, Cluster and Subject dropdowns, two conditional-format rules and the dynamic-array markers on 82 cells. The score dropdowns depend on those arrays."
+  }
+ ],
+ "subjectCatalog": [
+  {
+   "category": "SSHS - CORE",
+   "cluster": "CORE",
+   "subject": "Effective Communication",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 2,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - CORE",
+   "cluster": "CORE",
+   "subject": "General Mathematics",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 2,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - CORE",
+   "cluster": "CORE",
+   "subject": "General Science",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 2,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - CORE",
+   "cluster": "CORE",
+   "subject": "Life and Career Skills",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 2,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - CORE",
+   "cluster": "CORE",
+   "subject": "Mabisang Komunikasyon",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 2,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - CORE",
+   "cluster": "CORE",
+   "subject": "Pag-aaral ng Kasaysayan at Lipunang Pilipino",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 2,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Art Criticism and Creative Markets",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Citizenship and Civic Engagement",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Contemporary Literature 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Contemporary Literature 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Composition 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Composition 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Applied and Traditional Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Dance",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Literary Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Media Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Music",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Theater Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Industries - Visual Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Filipino 1 (Wika at Komunikasyon sa Akademikong Filipino)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Filipino 2 (Filipino sa Isports)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Filipino 2 (Filipino sa Larang Teknikal-Propesyonal)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Filipino 2 (Filipino sa Sining at Disenyo)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Filipino Identity Through the Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Introduction to the Philosophy of the Human Person",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Leadership and Management in the Arts",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Malikhaing Pagsulat",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Performance Criticism and Creative Markets",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Philippine Governance (Philippine Politics and Governance)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Social Sciences (Theory and Practice)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "ARTS, SOCIAL SCIENCES, AND HUMANITIES",
+   "subject": "Creative Production and Presentation",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "BUSINESS AND ENTREPRENEURSHIP",
+   "subject": "Business 1 (Basic Accounting)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "BUSINESS AND ENTREPRENEURSHIP",
+   "subject": "Business 2 (Business Finance and Income Taxation)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "BUSINESS AND ENTREPRENEURSHIP",
+   "subject": "Contemporary Marketing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "BUSINESS AND ENTREPRENEURSHIP",
+   "subject": "Entrepreneurship",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "BUSINESS AND ENTREPRENEURSHIP",
+   "subject": "Introduction to Organization and Management",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "BUSINESS AND ENTREPRENEURSHIP",
+   "subject": "Business 3 (Business Economics)",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Design and Innovation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 40,
+    "performanceTasks": 60,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Research 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 40,
+    "performanceTasks": 60,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Research 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 40,
+    "performanceTasks": 60,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship – Dance",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship - Literary Arts",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship - Media Arts",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship – Music",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship – Theater Arts",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship – Traditional Cultural Expressions",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Arts Apprenticeship – Visual Arts",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 6,
+     "unitsPerYear": 6
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Field Exposure (Off Campus)",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "In-Campus Field Exposure for Sports",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 70,
+    "examinations": 15,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "FIELD EXPERIENCE",
+   "subject": "Work Immersion for Academic Track",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 80,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Advanced Mathematics",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Basic Calculus",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": 100
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Biology 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Biology 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Biology 3",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Chemistry 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Chemistry 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Chemistry 3",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Earth and Space Science 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Earth and Space Science 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Earth and Space Science 3",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Empowerment Technologies",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Finite Mathematics 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Finite Mathematics 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Physics 1",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Physics 2",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Physics 3",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Pre-Calculus",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Biology 4",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Chemistry 4",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Conceptual Biology and Earth and Space Science",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Conceptual Physics and Chemistry in Daily Life",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Database Management",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Earth and Space Science 4",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Fundamentals of Data Analytics",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SCIENCE, TECHNOLOGY, ENGINEERING, AND MATHEMATICS",
+   "subject": "Physics 4",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 50,
+    "examinations": 30,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Exercise and Sports Programming",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "First Aid",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Fundamentals of Basic Life Support",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Human Movement 1 (Basic Anatomy in Sports and Exercise)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Human Movement 2 (Motor Skills Development)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Physical Education 1 (Fitness and Recreation)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Physical Education 2 (Sports and Dance)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Sports Activity Management",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Sports Coaching",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - ACADEMIC",
+   "cluster": "SPORTS, HEALTH, AND WELLNESS",
+   "subject": "Sports Officiating",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 3,
+     "unitsPerYear": 3
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 60,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AESTHETIC, WELLNESS, AND HUMAN CARE",
+   "subject": "Aesthetic Services (Beauty Care)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AESTHETIC, WELLNESS, AND HUMAN CARE",
+   "subject": "Caregiving (Adult Care)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AESTHETIC, WELLNESS, AND HUMAN CARE",
+   "subject": "Caregiving (Child Care)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AESTHETIC, WELLNESS, AND HUMAN CARE",
+   "subject": "Hairdressing Services",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Agricultural Crops Production",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Agro-entrepreneurship",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Aquaculture",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Fish Capture Operation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Food Processing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Organic Agriculture Production",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Poultry Production (Chicken)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Ruminants Production",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AGRI-FISHERY BUSINESS AND FOOD INNOVATION  ",
+   "subject": "Swine Production",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ARTISANRY AND CREATIVE ENTERPRISE ",
+   "subject": "Garments Artisanry",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ARTISANRY AND CREATIVE ENTERPRISE ",
+   "subject": "Handicrafts: Weaving",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AUTOMOTIVE AND SMALL ENGINE TECHNOLOGIES ",
+   "subject": "Driving and Automotive Servicing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AUTOMOTIVE AND SMALL ENGINE TECHNOLOGIES ",
+   "subject": "Motorcycle and Small Engine Servicing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AUTOMOTIVE AND SMALL ENGINE TECHNOLOGIES ",
+   "subject": "Automotive Servicing (Electrical Repair)",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "AUTOMOTIVE AND SMALL ENGINE TECHNOLOGIES ",
+   "subject": "Automotive Servicing (Engine and Chassis Repairs)",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CONSTRUCTION AND BUILDING TECHNOLOGIES",
+   "subject": "Carpentry",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CONSTRUCTION AND BUILDING TECHNOLOGIES",
+   "subject": "Construction Operation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CONSTRUCTION AND BUILDING TECHNOLOGIES",
+   "subject": "Manual Metal Arc Welding",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CONSTRUCTION AND BUILDING TECHNOLOGIES",
+   "subject": "Technical Drafting",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CREATIVE ARTS AND DESIGN TECHNOLOGIES",
+   "subject": "Animation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CREATIVE ARTS AND DESIGN TECHNOLOGIES",
+   "subject": "Illustration",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "CREATIVE ARTS AND DESIGN TECHNOLOGIES",
+   "subject": "Visual Graphic Design",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Bakery Operations",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Events Management Services",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Food and Beverage Operation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Hotel Operations (Front Office Services)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Hotel Operations (Housekeeping Services)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Kitchen Operations",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "HOSPITALITY AND TOURISM",
+   "subject": "Tourism Services",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES",
+   "subject": "Broadband Installation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES",
+   "subject": "Computer Programming (.Net Technology)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES",
+   "subject": "Computer Programming (Java)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES",
+   "subject": "Computer Programming (Oracle Database)",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES",
+   "subject": "Computer Systems Servicing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES",
+   "subject": "Contact Center Services",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "INDUSTRIAL TECHNOLOGIES",
+   "subject": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "INDUSTRIAL TECHNOLOGIES",
+   "subject": "Electrical Installation and Maintenance",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "INDUSTRIAL TECHNOLOGIES",
+   "subject": "Electronic Products Assembly and Servicing",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "INDUSTRIAL TECHNOLOGIES",
+   "subject": "Photovoltaic Systems Installation",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "INDUSTRIAL TECHNOLOGIES",
+   "subject": "Commercial Air-Conditioning Installation and Servicing",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "INDUSTRIAL TECHNOLOGIES",
+   "subject": "Mechatronics",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "MARITIME",
+   "subject": "Marine Engineering at the Support Level",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "MARITIME",
+   "subject": "Marine Transportation at the Support Level",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "MARITIME",
+   "subject": "Ships Catering Services",
+   "offerings": [
+    {
+     "gradeLevel": 11,
+     "terms": 3,
+     "unitsPerTerm": 4,
+     "unitsPerYear": 12
+    },
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 15,
+    "performanceTasks": 65,
+    "examinations": 20,
+    "summativeTest1": 30,
+    "summativeTest2": 30,
+    "termExam": 40
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "WORK IMMERSION",
+   "subject": "Work Immersion for Tech-Pro Track (320 hours)",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 12
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 80,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "WORK IMMERSION",
+   "subject": "Work Immersion for Tech-Pro Track (540 hours) - 1 Term",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 21,
+     "unitsPerYear": 21
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 80,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "WORK IMMERSION",
+   "subject": "Work Immersion for Tech-Pro Track (640 hours) - 1 Term",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 1,
+     "unitsPerTerm": 24,
+     "unitsPerYear": 24
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 80,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "WORK IMMERSION",
+   "subject": "Work Immersion for Tech-Pro Track (540 hours) - 2 Terms",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 2,
+     "unitsPerTerm": 10.5,
+     "unitsPerYear": 21
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 80,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  },
+  {
+   "category": "SSHS - TECH-PRO",
+   "cluster": "WORK IMMERSION",
+   "subject": "Work Immersion for Tech-Pro Track (640 hours) - 2 Terms",
+   "offerings": [
+    {
+     "gradeLevel": 12,
+     "terms": 2,
+     "unitsPerTerm": 12,
+     "unitsPerYear": 24
+    }
+   ],
+   "weights": {
+    "writtenWorks": 20,
+    "performanceTasks": 80,
+    "examinations": null,
+    "summativeTest1": null,
+    "summativeTest2": null,
+    "termExam": null
+   }
+  }
+ ]
+}

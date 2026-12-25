@@ -1,0 +1,782 @@
+{
+ "schemaVersion": 1,
+ "template": "ecr_2to10_v26_gmrc_ep.xlsx",
+ "templateVersion": "2026_v1.0",
+ "appliesTo": "Grades 2–10: GMRC and Values Education",
+ "fields": [
+  {
+   "id": "region",
+   "sheet": "INPUT DATA",
+   "cell": "E10",
+   "label": "Region",
+   "type": "select",
+   "required": true,
+   "options": [
+    "CAR",
+    "NCR",
+    "Region I",
+    "Region II",
+    "Region III",
+    "Region IV-A",
+    "MIMAROPA",
+    "Region V",
+    "Region VI",
+    "Region VII",
+    "Region VIII",
+    "NIR",
+    "Region IX",
+    "Region X",
+    "Region XI",
+    "Region XII",
+    "CARAGA",
+    "BARMM"
+   ],
+   "merged": "E10:F10"
+  },
+  {
+   "id": "division",
+   "sheet": "INPUT DATA",
+   "cell": "E11",
+   "label": "Division",
+   "type": "text",
+   "required": true
+  },
+  {
+   "id": "schoolId",
+   "sheet": "INPUT DATA",
+   "cell": "E13",
+   "label": "School ID",
+   "type": "text",
+   "required": true,
+   "merged": "E13:F13"
+  },
+  {
+   "id": "schoolName",
+   "sheet": "INPUT DATA",
+   "cell": "E14",
+   "label": "School name",
+   "type": "text",
+   "required": true,
+   "merged": "E14:F14"
+  },
+  {
+   "id": "schoolYear",
+   "sheet": "INPUT DATA",
+   "cell": "E15",
+   "label": "School year",
+   "type": "select",
+   "required": true,
+   "options": [
+    "2026-2027",
+    "2027-2028",
+    "2028-2029",
+    "2029-2030"
+   ],
+   "merged": "E15:F15"
+  },
+  {
+   "id": "schoolHead",
+   "sheet": "INPUT DATA",
+   "cell": "E16",
+   "label": "School head",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell.",
+   "merged": "E16:F16"
+  },
+  {
+   "id": "teacher",
+   "sheet": "INPUT DATA",
+   "cell": "E23",
+   "label": "Subject teacher",
+   "type": "text",
+   "required": true,
+   "merged": "E23:F23"
+  },
+  {
+   "id": "subject",
+   "sheet": "INPUT DATA",
+   "cell": "E24",
+   "label": "Subject",
+   "type": "select",
+   "required": true,
+   "options": [
+    "GMRC",
+    "Values Education"
+   ],
+   "merged": "E24:F24"
+  },
+  {
+   "id": "gradeLevel",
+   "sheet": "INPUT DATA",
+   "cell": "E25",
+   "label": "Grade level",
+   "type": "select",
+   "required": true,
+   "options": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "merged": "E25:F25"
+  },
+  {
+   "id": "section",
+   "sheet": "INPUT DATA",
+   "cell": "E26",
+   "label": "Section",
+   "type": "text",
+   "required": true,
+   "merged": "E26:F26"
+  }
+ ],
+ "roster": {
+  "sheet": "INPUT DATA",
+  "capacityPerSex": 50,
+  "rows": {
+   "startRow": 11,
+   "endRow": 60
+  },
+  "male": {
+   "name": "K"
+  },
+  "female": {
+   "name": "N"
+  },
+  "notes": "Names only. There is no LRN column."
+ },
+ "grids": [
+  {
+   "id": "term_1",
+   "sheet": "TERM 1",
+   "term": 1,
+   "kind": "scores",
+   "hpsRow": 16,
+   "hpsRule": "Whole number from 0 to 1000",
+   "learnerRows": {
+    "male": {
+     "startRow": 19,
+     "endRow": 68
+    },
+    "female": {
+     "startRow": 70,
+     "endRow": 119
+    }
+   },
+   "scoreRule": "Number no higher than the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorksCognitive",
+     "label": "Written / oral works: cognitive",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "F",
+       "label": "1",
+       "hpsCell": "F16"
+      },
+      {
+       "col": "G",
+       "label": "2",
+       "hpsCell": "G16"
+      },
+      {
+       "col": "H",
+       "label": "3",
+       "hpsCell": "H16"
+      },
+      {
+       "col": "I",
+       "label": "4",
+       "hpsCell": "I16"
+      },
+      {
+       "col": "J",
+       "label": "5",
+       "hpsCell": "J16"
+      }
+     ]
+    },
+    {
+     "key": "writtenWorksAffective",
+     "label": "Written / oral works: affective",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "N",
+       "label": "1",
+       "hpsCell": "N16"
+      },
+      {
+       "col": "O",
+       "label": "2",
+       "hpsCell": "O16"
+      },
+      {
+       "col": "P",
+       "label": "3",
+       "hpsCell": "P16"
+      },
+      {
+       "col": "Q",
+       "label": "4",
+       "hpsCell": "Q16"
+      },
+      {
+       "col": "R",
+       "label": "5",
+       "hpsCell": "R16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksCognitive",
+     "label": "Performance tasks: cognitive",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "V",
+       "label": "1",
+       "hpsCell": "V16"
+      },
+      {
+       "col": "W",
+       "label": "2",
+       "hpsCell": "W16"
+      },
+      {
+       "col": "X",
+       "label": "3",
+       "hpsCell": "X16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksAffective",
+     "label": "Performance tasks: affective",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "AB",
+       "label": "1",
+       "hpsCell": "AB16"
+      },
+      {
+       "col": "AC",
+       "label": "2",
+       "hpsCell": "AC16"
+      },
+      {
+       "col": "AD",
+       "label": "3",
+       "hpsCell": "AD16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksBehavioral",
+     "label": "Performance tasks: behavioral",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "AH",
+       "label": "1",
+       "hpsCell": "AH16"
+      },
+      {
+       "col": "AI",
+       "label": "2",
+       "hpsCell": "AI16"
+      },
+      {
+       "col": "AJ",
+       "label": "3",
+       "hpsCell": "AJ16"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "AN",
+       "label": "Summative Test 1",
+       "hpsCell": "AN16"
+      },
+      {
+       "col": "AO",
+       "label": "Summative Test 2",
+       "hpsCell": "AO16"
+      },
+      {
+       "col": "AP",
+       "label": "Term Exam",
+       "hpsCell": "AP16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "term_2",
+   "sheet": "TERM 2",
+   "term": 2,
+   "kind": "scores",
+   "hpsRow": 16,
+   "hpsRule": "Whole number from 0 to 1000",
+   "learnerRows": {
+    "male": {
+     "startRow": 19,
+     "endRow": 68
+    },
+    "female": {
+     "startRow": 70,
+     "endRow": 119
+    }
+   },
+   "scoreRule": "Number no higher than the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorksCognitive",
+     "label": "Written / oral works: cognitive",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "F",
+       "label": "1",
+       "hpsCell": "F16"
+      },
+      {
+       "col": "G",
+       "label": "2",
+       "hpsCell": "G16"
+      },
+      {
+       "col": "H",
+       "label": "3",
+       "hpsCell": "H16"
+      },
+      {
+       "col": "I",
+       "label": "4",
+       "hpsCell": "I16"
+      },
+      {
+       "col": "J",
+       "label": "5",
+       "hpsCell": "J16"
+      }
+     ]
+    },
+    {
+     "key": "writtenWorksAffective",
+     "label": "Written / oral works: affective",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "N",
+       "label": "1",
+       "hpsCell": "N16"
+      },
+      {
+       "col": "O",
+       "label": "2",
+       "hpsCell": "O16"
+      },
+      {
+       "col": "P",
+       "label": "3",
+       "hpsCell": "P16"
+      },
+      {
+       "col": "Q",
+       "label": "4",
+       "hpsCell": "Q16"
+      },
+      {
+       "col": "R",
+       "label": "5",
+       "hpsCell": "R16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksCognitive",
+     "label": "Performance tasks: cognitive",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "V",
+       "label": "1",
+       "hpsCell": "V16"
+      },
+      {
+       "col": "W",
+       "label": "2",
+       "hpsCell": "W16"
+      },
+      {
+       "col": "X",
+       "label": "3",
+       "hpsCell": "X16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksAffective",
+     "label": "Performance tasks: affective",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "AB",
+       "label": "1",
+       "hpsCell": "AB16"
+      },
+      {
+       "col": "AC",
+       "label": "2",
+       "hpsCell": "AC16"
+      },
+      {
+       "col": "AD",
+       "label": "3",
+       "hpsCell": "AD16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksBehavioral",
+     "label": "Performance tasks: behavioral",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "AH",
+       "label": "1",
+       "hpsCell": "AH16"
+      },
+      {
+       "col": "AI",
+       "label": "2",
+       "hpsCell": "AI16"
+      },
+      {
+       "col": "AJ",
+       "label": "3",
+       "hpsCell": "AJ16"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "AN",
+       "label": "Summative Test 1",
+       "hpsCell": "AN16"
+      },
+      {
+       "col": "AO",
+       "label": "Summative Test 2",
+       "hpsCell": "AO16"
+      },
+      {
+       "col": "AP",
+       "label": "Term Exam",
+       "hpsCell": "AP16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "term_3",
+   "sheet": "TERM 3",
+   "term": 3,
+   "kind": "scores",
+   "hpsRow": 16,
+   "hpsRule": "Whole number from 0 to 1000",
+   "learnerRows": {
+    "male": {
+     "startRow": 19,
+     "endRow": 68
+    },
+    "female": {
+     "startRow": 70,
+     "endRow": 119
+    }
+   },
+   "scoreRule": "Number no higher than the HPS of the same column. Set the HPS first.",
+   "components": [
+    {
+     "key": "writtenWorksCognitive",
+     "label": "Written / oral works: cognitive",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "F",
+       "label": "1",
+       "hpsCell": "F16"
+      },
+      {
+       "col": "G",
+       "label": "2",
+       "hpsCell": "G16"
+      },
+      {
+       "col": "H",
+       "label": "3",
+       "hpsCell": "H16"
+      },
+      {
+       "col": "I",
+       "label": "4",
+       "hpsCell": "I16"
+      },
+      {
+       "col": "J",
+       "label": "5",
+       "hpsCell": "J16"
+      }
+     ]
+    },
+    {
+     "key": "writtenWorksAffective",
+     "label": "Written / oral works: affective",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "N",
+       "label": "1",
+       "hpsCell": "N16"
+      },
+      {
+       "col": "O",
+       "label": "2",
+       "hpsCell": "O16"
+      },
+      {
+       "col": "P",
+       "label": "3",
+       "hpsCell": "P16"
+      },
+      {
+       "col": "Q",
+       "label": "4",
+       "hpsCell": "Q16"
+      },
+      {
+       "col": "R",
+       "label": "5",
+       "hpsCell": "R16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksCognitive",
+     "label": "Performance tasks: cognitive",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "V",
+       "label": "1",
+       "hpsCell": "V16"
+      },
+      {
+       "col": "W",
+       "label": "2",
+       "hpsCell": "W16"
+      },
+      {
+       "col": "X",
+       "label": "3",
+       "hpsCell": "X16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksAffective",
+     "label": "Performance tasks: affective",
+     "weight": 0.1,
+     "columns": [
+      {
+       "col": "AB",
+       "label": "1",
+       "hpsCell": "AB16"
+      },
+      {
+       "col": "AC",
+       "label": "2",
+       "hpsCell": "AC16"
+      },
+      {
+       "col": "AD",
+       "label": "3",
+       "hpsCell": "AD16"
+      }
+     ]
+    },
+    {
+     "key": "performanceTasksBehavioral",
+     "label": "Performance tasks: behavioral",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "AH",
+       "label": "1",
+       "hpsCell": "AH16"
+      },
+      {
+       "col": "AI",
+       "label": "2",
+       "hpsCell": "AI16"
+      },
+      {
+       "col": "AJ",
+       "label": "3",
+       "hpsCell": "AJ16"
+      }
+     ]
+    },
+    {
+     "key": "examinations",
+     "label": "Examinations",
+     "weight": 0.3,
+     "columns": [
+      {
+       "col": "AN",
+       "label": "Summative Test 1",
+       "hpsCell": "AN16"
+      },
+      {
+       "col": "AO",
+       "label": "Summative Test 2",
+       "hpsCell": "AO16"
+      },
+      {
+       "col": "AP",
+       "label": "Term Exam",
+       "hpsCell": "AP16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remarks",
+   "sheet": "FINAL GRADES",
+   "kind": "text",
+   "learnerRows": {
+    "male": {
+     "startRow": 14,
+     "endRow": 63
+    },
+    "female": {
+     "startRow": 65,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "K",
+     "label": "Remark"
+    }
+   ],
+   "required": false,
+   "notes": "Blank, unlocked, with no dropdown and no instructions. DepEd does not say what belongs here."
+  }
+ ],
+ "doNotWrite": [
+  {
+   "sheet": "INPUT DATA",
+   "ranges": [
+    "J11:J60",
+    "M11:M60"
+   ],
+   "reason": "Row numbers. Names go in K and N."
+  },
+  {
+   "sheet": "TERM 1",
+   "ranges": [
+    "K16:M119",
+    "S16:U119",
+    "Y16:AA119",
+    "AE16:AG119",
+    "AK16:AM119",
+    "AQ16:AX119",
+    "C19:E119"
+   ],
+   "reason": "Formulas, fixed weights and learner names pulled from INPUT DATA. Some are unlocked, so protection will not stop you."
+  },
+  {
+   "sheet": "TERM 2",
+   "ranges": [
+    "K16:M119",
+    "S16:U119",
+    "Y16:AA119",
+    "AE16:AG119",
+    "AK16:AM119",
+    "AQ16:AX119",
+    "C19:E119"
+   ],
+   "reason": "Formulas, fixed weights and learner names pulled from INPUT DATA. Some are unlocked, so protection will not stop you."
+  },
+  {
+   "sheet": "TERM 3",
+   "ranges": [
+    "K16:M119",
+    "S16:U119",
+    "Y16:AA119",
+    "AE16:AG119",
+    "AK16:AM119",
+    "AQ16:AX119",
+    "C19:E119"
+   ],
+   "reason": "Formulas, fixed weights and learner names pulled from INPUT DATA. Some are unlocked, so protection will not stop you."
+  },
+  {
+   "sheet": "FINAL GRADES",
+   "ranges": [
+    "C14:J114"
+   ],
+   "reason": "Formulas."
+  },
+  {
+   "sheet": "HELPER",
+   "ranges": [
+    "A1:I50"
+   ],
+   "reason": "Lookup tables."
+  }
+ ],
+ "issues": [
+  {
+   "id": "GMRC-1",
+   "severity": "medium",
+   "sheet": "TERM 1, TERM 2, TERM 3",
+   "cells": [
+    "F19:J119"
+   ],
+   "description": "Excel's score check compares cognitive written works with the affective HPS (N16:R16) in all terms. Typing a valid score by hand can be rejected."
+  },
+  {
+   "id": "GMRC-2",
+   "severity": "medium",
+   "sheet": "TERM 1, TERM 2",
+   "cells": [
+    "V19:X119",
+    "AB19:AD119"
+   ],
+   "description": "Cognitive performance tasks are checked against the behavioral HPS (AH16:AJ16). So are affective tasks: AB:AD in Term 1, AC:AD in Term 2."
+  }
+ ]
+}

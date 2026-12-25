@@ -1,0 +1,1477 @@
+{
+ "schemaVersion": 1,
+ "template": "ecr_kinder_v26.xlsx",
+ "templateVersion": "2026_v1.0",
+ "appliesTo": "Kindergarten",
+ "fields": [
+  {
+   "id": "region",
+   "sheet": "INPUT DATA",
+   "cell": "F10",
+   "label": "Region",
+   "type": "select",
+   "required": true,
+   "options": [
+    "CAR",
+    "NCR",
+    "Region I",
+    "Region II",
+    "Region III",
+    "Region IV-A",
+    "MIMAROPA",
+    "Region V",
+    "Region VI",
+    "Region VII",
+    "Region VIII",
+    "NIR",
+    "Region IX",
+    "Region X",
+    "Region XI",
+    "Region XII",
+    "CARAGA",
+    "BARMM"
+   ],
+   "merged": "F10:G10"
+  },
+  {
+   "id": "division",
+   "sheet": "INPUT DATA",
+   "cell": "F11",
+   "label": "Division",
+   "type": "text",
+   "required": true
+  },
+  {
+   "id": "municipality",
+   "sheet": "INPUT DATA",
+   "cell": "F12",
+   "label": "City/Municipality",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell."
+  },
+  {
+   "id": "district",
+   "sheet": "INPUT DATA",
+   "cell": "F13",
+   "label": "District",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell."
+  },
+  {
+   "id": "schoolId",
+   "sheet": "INPUT DATA",
+   "cell": "F15",
+   "label": "School ID",
+   "type": "text",
+   "required": true,
+   "merged": "F15:G15"
+  },
+  {
+   "id": "schoolName",
+   "sheet": "INPUT DATA",
+   "cell": "F16",
+   "label": "School name",
+   "type": "text",
+   "required": true,
+   "merged": "F16:G17"
+  },
+  {
+   "id": "schoolYear",
+   "sheet": "INPUT DATA",
+   "cell": "F18",
+   "label": "School year",
+   "type": "select",
+   "required": true,
+   "options": [
+    "2026-2027",
+    "2027-2028",
+    "2028-2029",
+    "2029-2030"
+   ],
+   "merged": "F18:G18"
+  },
+  {
+   "id": "schoolHead",
+   "sheet": "INPUT DATA",
+   "cell": "F19",
+   "label": "School head",
+   "type": "text",
+   "required": false,
+   "notes": "No other sheet reads this cell.",
+   "merged": "F19:G19"
+  },
+  {
+   "id": "adviser",
+   "sheet": "INPUT DATA",
+   "cell": "F26",
+   "label": "Adviser",
+   "type": "text",
+   "required": true,
+   "merged": "F26:G26"
+  },
+  {
+   "id": "gradeLevel",
+   "sheet": "INPUT DATA",
+   "cell": "F27",
+   "label": "Grade level",
+   "type": "select",
+   "required": true,
+   "options": [
+    "Kinder"
+   ],
+   "notes": "Use 'Kinder'."
+  },
+  {
+   "id": "section",
+   "sheet": "INPUT DATA",
+   "cell": "F28",
+   "label": "Section",
+   "type": "text",
+   "required": true,
+   "merged": "F28:G28"
+  }
+ ],
+ "roster": {
+  "sheet": "INPUT DATA",
+  "capacityPerSex": 49,
+  "rows": {
+   "startRow": 11,
+   "endRow": 59
+  },
+  "male": {
+   "name": "L",
+   "lrn": "M",
+   "birthdate": "N"
+  },
+  "female": {
+   "name": "Q",
+   "lrn": "R",
+   "birthdate": "S"
+  },
+  "notes": "Write birthdates as real Excel dates, not text. Ages are calculated from them."
+ },
+ "grids": [
+  {
+   "id": "term1",
+   "sheet": "TERM 1 SUMMARY",
+   "term": 1,
+   "kind": "ratings",
+   "options": [
+    "CO",
+    "DV",
+    "BG"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 16,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "N",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "1",
+     "label": "Identifies external body parts and their functions"
+    },
+    {
+     "col": "O",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "2",
+     "label": "Identifies ways to care for and protects one’s body"
+    },
+    {
+     "col": "P",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "3",
+     "label": "Demonstrates gross motor skills (locomotor, non-locomotor)"
+    },
+    {
+     "col": "Q",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "4",
+     "label": "Moves body parts as directed"
+    },
+    {
+     "col": "R",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "5",
+     "label": "Demonstrates fine motor skills (tearing, cutting, rolling, molding with playdough)"
+    },
+    {
+     "col": "S",
+     "domain": "II. Socio-emotional Development",
+     "item": "1",
+     "label": "Identifies and expresses feelings in appropriate ways"
+    },
+    {
+     "col": "T",
+     "domain": "II. Socio-emotional Development",
+     "item": "2",
+     "label": "Recognizes and respect feelings of others"
+    },
+    {
+     "col": "U",
+     "domain": "II. Socio-emotional Development",
+     "item": "3",
+     "label": "Expresses needs and preferences"
+    },
+    {
+     "col": "V",
+     "domain": "II. Socio-emotional Development",
+     "item": "4",
+     "label": "Behaves appropriately in different situations"
+    },
+    {
+     "col": "W",
+     "domain": "II. Socio-emotional Development",
+     "item": "5",
+     "label": "Participates in classroom routines and activities"
+    },
+    {
+     "col": "X",
+     "domain": "II. Socio-emotional Development",
+     "item": "6",
+     "label": "Follows classroom and school rules"
+    },
+    {
+     "col": "Y",
+     "domain": "II. Socio-emotional Development",
+     "item": "7",
+     "label": "Fulfills classroom responsibilities"
+    },
+    {
+     "col": "Z",
+     "domain": "III. Cognitive Development",
+     "item": "1",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AA",
+     "domain": "III. Cognitive Development",
+     "item": "2",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AB",
+     "domain": "III. Cognitive Development",
+     "item": "3",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AC",
+     "domain": "III. Cognitive Development",
+     "item": "4",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AD",
+     "domain": "III. Cognitive Development",
+     "item": "5",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AE",
+     "domain": "III. Cognitive Development",
+     "item": "6",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AF",
+     "domain": "III. Cognitive Development",
+     "item": "7",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AG",
+     "domain": "III. Cognitive Development",
+     "item": "8",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AH",
+     "domain": "III. Cognitive Development",
+     "item": "9",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AI",
+     "domain": "III. Cognitive Development",
+     "item": "10",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AJ",
+     "domain": "III. Cognitive Development",
+     "item": "11",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AK",
+     "domain": "III. Cognitive Development",
+     "item": "12",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AL",
+     "domain": "III. Cognitive Development",
+     "item": "13",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AM",
+     "domain": "III. Cognitive Development",
+     "item": "14",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AN",
+     "domain": "III. Cognitive Development",
+     "item": "15",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AO",
+     "domain": "III. Cognitive Development",
+     "item": "16",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AP",
+     "domain": "III. Cognitive Development",
+     "item": "17",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AQ",
+     "domain": "III. Cognitive Development",
+     "item": "18",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AR",
+     "domain": "III. Cognitive Development",
+     "item": "19",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AS",
+     "domain": "III. Cognitive Development",
+     "item": "20",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AT",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "1",
+     "label": "Identifies familiar environmental sound",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AU",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "2",
+     "label": "Recalls what happens first, middle and end in a story",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AV",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "3",
+     "label": "Retells story in sequence",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AW",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "4",
+     "label": "Follows 1-2 step instructions",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AX",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "5",
+     "label": "Recognizes non-decodable words in and out of context automatically",
+     "strand": "B. Sight Word Recognition"
+    },
+    {
+     "col": "AY",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "6",
+     "label": "Recognizes sight words",
+     "strand": "B. Sight Word Recognition"
+    },
+    {
+     "col": "AZ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "7",
+     "label": "Identifies first and last name",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BA",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "8",
+     "label": "Identifies classmates, teachers, family member",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BB",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "9",
+     "label": "Identifies familiar objects at home, in school and in the community",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BC",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "10",
+     "label": "Uses polite greetings and courteous expressions in varied situations",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BD",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "11",
+     "label": "Retells personal experiences to story events",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BE",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "12",
+     "label": "Expresses ideas and feelings using phrases and simple sentences",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BF",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "13",
+     "label": "Orally segment sounds a. syllable b. onset and rime c. phoneme by phoneme",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BG",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "14",
+     "label": "Identifies uppercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BH",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "15",
+     "label": "Identifies lowercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BI",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "16",
+     "label": "Matches upper and lowercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BJ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "17",
+     "label": "Identifies letter sound",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BK",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "18",
+     "label": "Matches letters and their corresponding sounds",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BL",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "19",
+     "label": "Uses a variety of strategies to gain meaning of leveled texts",
+     "strand": "E. Comprehension"
+    },
+    {
+     "col": "BM",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "20",
+     "label": "Uses print and illustrations to make meaning",
+     "strand": "E. Comprehension"
+    },
+    {
+     "col": "BN",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "21",
+     "label": "Demonstrates book handling skills",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BO",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "22",
+     "label": "Distinguishes between letters, words, and sentences",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BP",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "23",
+     "label": "Demonstrates awareness of print (left to right and top to bottom)",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BQ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "24",
+     "label": "Traces/draws/copies shapes, designs, pictures",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BR",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "25",
+     "label": "Traces/copies/writes name, words",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BS",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "26",
+     "label": "Writes uppercase and lowercase letters",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BT",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "27",
+     "label": "Spells sight words",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BU",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "28",
+     "label": "Spells simple words phonetically",
+     "strand": "G. Writing"
+    }
+   ],
+   "optionsBySex": {
+    "male": [
+     "CO",
+     "DV",
+     "BG"
+    ],
+    "female": [
+     "CO",
+     "DV",
+     "GB"
+    ]
+   }
+  },
+  {
+   "id": "term2",
+   "sheet": "TERM 2 SUMMARY",
+   "term": 2,
+   "kind": "ratings",
+   "options": [
+    "CO",
+    "DV",
+    "BG"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 16,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "N",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "1",
+     "label": "Identifies external body parts and their functions"
+    },
+    {
+     "col": "O",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "2",
+     "label": "Identifies ways to care for and protects one’s body"
+    },
+    {
+     "col": "P",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "3",
+     "label": "Demonstrates gross motor skills (locomotor, non-locomotor)"
+    },
+    {
+     "col": "Q",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "4",
+     "label": "Moves body parts as directed"
+    },
+    {
+     "col": "R",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "5",
+     "label": "Demonstrates fine motor skills (tearing, cutting, rolling, molding with playdough)"
+    },
+    {
+     "col": "S",
+     "domain": "II. Socio-emotional Development",
+     "item": "1",
+     "label": "Identifies and expresses feelings in appropriate ways"
+    },
+    {
+     "col": "T",
+     "domain": "II. Socio-emotional Development",
+     "item": "2",
+     "label": "Recognizes and respect feelings of others"
+    },
+    {
+     "col": "U",
+     "domain": "II. Socio-emotional Development",
+     "item": "3",
+     "label": "Expresses needs and preferences"
+    },
+    {
+     "col": "V",
+     "domain": "II. Socio-emotional Development",
+     "item": "4",
+     "label": "Behaves appropriately in different situations"
+    },
+    {
+     "col": "W",
+     "domain": "II. Socio-emotional Development",
+     "item": "5",
+     "label": "Participates in classroom routines and activities"
+    },
+    {
+     "col": "X",
+     "domain": "II. Socio-emotional Development",
+     "item": "6",
+     "label": "Follows classroom and school rules"
+    },
+    {
+     "col": "Y",
+     "domain": "II. Socio-emotional Development",
+     "item": "7",
+     "label": "Fulfills classroom responsibilities"
+    },
+    {
+     "col": "Z",
+     "domain": "III. Cognitive Development",
+     "item": "1",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AA",
+     "domain": "III. Cognitive Development",
+     "item": "2",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AB",
+     "domain": "III. Cognitive Development",
+     "item": "3",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AC",
+     "domain": "III. Cognitive Development",
+     "item": "4",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AD",
+     "domain": "III. Cognitive Development",
+     "item": "5",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AE",
+     "domain": "III. Cognitive Development",
+     "item": "6",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AF",
+     "domain": "III. Cognitive Development",
+     "item": "7",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AG",
+     "domain": "III. Cognitive Development",
+     "item": "8",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AH",
+     "domain": "III. Cognitive Development",
+     "item": "9",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AI",
+     "domain": "III. Cognitive Development",
+     "item": "10",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AJ",
+     "domain": "III. Cognitive Development",
+     "item": "11",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AK",
+     "domain": "III. Cognitive Development",
+     "item": "12",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AL",
+     "domain": "III. Cognitive Development",
+     "item": "13",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AM",
+     "domain": "III. Cognitive Development",
+     "item": "14",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AN",
+     "domain": "III. Cognitive Development",
+     "item": "15",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AO",
+     "domain": "III. Cognitive Development",
+     "item": "16",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AP",
+     "domain": "III. Cognitive Development",
+     "item": "17",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AQ",
+     "domain": "III. Cognitive Development",
+     "item": "18",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AR",
+     "domain": "III. Cognitive Development",
+     "item": "19",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AS",
+     "domain": "III. Cognitive Development",
+     "item": "20",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AT",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "1",
+     "label": "Identifies familiar environmental sound",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AU",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "2",
+     "label": "Recalls what happens first, middle and end in a story",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AV",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "3",
+     "label": "Retells story in sequence",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AW",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "4",
+     "label": "Follows 1-2 step instructions",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AX",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "5",
+     "label": "Recognizes non-decodable words in and out of context automatically",
+     "strand": "B. Sight Word Recognition"
+    },
+    {
+     "col": "AY",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "6",
+     "label": "Recognizes sight words",
+     "strand": "B. Sight Word Recognition"
+    },
+    {
+     "col": "AZ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "7",
+     "label": "Identifies first and last name",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BA",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "8",
+     "label": "Identifies classmates, teachers, family member",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BB",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "9",
+     "label": "Identifies familiar objects at home, in school and in the community",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BC",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "10",
+     "label": "Uses polite greetings and courteous expressions in varied situations",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BD",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "11",
+     "label": "Retells personal experiences to story events",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BE",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "12",
+     "label": "Expresses ideas and feelings using phrases and simple sentences",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BF",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "13",
+     "label": "Orally segment sounds a. syllable b. onset and rime c. phoneme by phoneme",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BG",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "14",
+     "label": "Identifies uppercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BH",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "15",
+     "label": "Identifies lowercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BI",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "16",
+     "label": "Matches upper and lowercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BJ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "17",
+     "label": "Identifies letter sound",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BK",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "18",
+     "label": "Matches letters and their corresponding sounds",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BL",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "19",
+     "label": "Uses a variety of strategies to gain meaning of leveled texts",
+     "strand": "E. Comprehension"
+    },
+    {
+     "col": "BM",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "20",
+     "label": "Uses print and illustrations to make meaning",
+     "strand": "E. Comprehension"
+    },
+    {
+     "col": "BN",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "21",
+     "label": "Demonstrates book handling skills",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BO",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "22",
+     "label": "Distinguishes between letters, words, and sentences",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BP",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "23",
+     "label": "Demonstrates awareness of print (left to right and top to bottom)",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BQ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "24",
+     "label": "Traces/draws/copies shapes, designs, pictures",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BR",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "25",
+     "label": "Traces/copies/writes name, words",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BS",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "26",
+     "label": "Writes uppercase and lowercase letters",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BT",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "27",
+     "label": "Spells sight words",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BU",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "28",
+     "label": "Spells simple words phonetically",
+     "strand": "G. Writing"
+    }
+   ]
+  },
+  {
+   "id": "term3",
+   "sheet": "TERM 3 SUMMARY",
+   "term": 3,
+   "kind": "ratings",
+   "options": [
+    "CO",
+    "DV",
+    "BG"
+   ],
+   "learnerRows": {
+    "male": {
+     "startRow": 16,
+     "endRow": 64
+    },
+    "female": {
+     "startRow": 66,
+     "endRow": 114
+    }
+   },
+   "columns": [
+    {
+     "col": "N",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "1",
+     "label": "Identifies external body parts and their functions"
+    },
+    {
+     "col": "O",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "2",
+     "label": "Identifies ways to care for and protects one’s body"
+    },
+    {
+     "col": "P",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "3",
+     "label": "Demonstrates gross motor skills (locomotor, non-locomotor)"
+    },
+    {
+     "col": "Q",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "4",
+     "label": "Moves body parts as directed"
+    },
+    {
+     "col": "R",
+     "domain": "I. Sensory Perceptual and Motor Development",
+     "item": "5",
+     "label": "Demonstrates fine motor skills (tearing, cutting, rolling, molding with playdough)"
+    },
+    {
+     "col": "S",
+     "domain": "II. Socio-emotional Development",
+     "item": "1",
+     "label": "Identifies and expresses feelings in appropriate ways"
+    },
+    {
+     "col": "T",
+     "domain": "II. Socio-emotional Development",
+     "item": "2",
+     "label": "Recognizes and respect feelings of others"
+    },
+    {
+     "col": "U",
+     "domain": "II. Socio-emotional Development",
+     "item": "3",
+     "label": "Expresses needs and preferences"
+    },
+    {
+     "col": "V",
+     "domain": "II. Socio-emotional Development",
+     "item": "4",
+     "label": "Behaves appropriately in different situations"
+    },
+    {
+     "col": "W",
+     "domain": "II. Socio-emotional Development",
+     "item": "5",
+     "label": "Participates in classroom routines and activities"
+    },
+    {
+     "col": "X",
+     "domain": "II. Socio-emotional Development",
+     "item": "6",
+     "label": "Follows classroom and school rules"
+    },
+    {
+     "col": "Y",
+     "domain": "II. Socio-emotional Development",
+     "item": "7",
+     "label": "Fulfills classroom responsibilities"
+    },
+    {
+     "col": "Z",
+     "domain": "III. Cognitive Development",
+     "item": "1",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AA",
+     "domain": "III. Cognitive Development",
+     "item": "2",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AB",
+     "domain": "III. Cognitive Development",
+     "item": "3",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AC",
+     "domain": "III. Cognitive Development",
+     "item": "4",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AD",
+     "domain": "III. Cognitive Development",
+     "item": "5",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AE",
+     "domain": "III. Cognitive Development",
+     "item": "6",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AF",
+     "domain": "III. Cognitive Development",
+     "item": "7",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AG",
+     "domain": "III. Cognitive Development",
+     "item": "8",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AH",
+     "domain": "III. Cognitive Development",
+     "item": "9",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AI",
+     "domain": "III. Cognitive Development",
+     "item": "10",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AJ",
+     "domain": "III. Cognitive Development",
+     "item": "11",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AK",
+     "domain": "III. Cognitive Development",
+     "item": "12",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AL",
+     "domain": "III. Cognitive Development",
+     "item": "13",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AM",
+     "domain": "III. Cognitive Development",
+     "item": "14",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AN",
+     "domain": "III. Cognitive Development",
+     "item": "15",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AO",
+     "domain": "III. Cognitive Development",
+     "item": "16",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AP",
+     "domain": "III. Cognitive Development",
+     "item": "17",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AQ",
+     "domain": "III. Cognitive Development",
+     "item": "18",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AR",
+     "domain": "III. Cognitive Development",
+     "item": "19",
+     "label": "Identifies attributes of objects (color, shape, size)"
+    },
+    {
+     "col": "AS",
+     "domain": "III. Cognitive Development",
+     "item": "20",
+     "label": "Matches objects based on attributes"
+    },
+    {
+     "col": "AT",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "1",
+     "label": "Identifies familiar environmental sound",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AU",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "2",
+     "label": "Recalls what happens first, middle and end in a story",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AV",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "3",
+     "label": "Retells story in sequence",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AW",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "4",
+     "label": "Follows 1-2 step instructions",
+     "strand": "A. Listening and Viewing"
+    },
+    {
+     "col": "AX",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "5",
+     "label": "Recognizes non-decodable words in and out of context automatically",
+     "strand": "B. Sight Word Recognition"
+    },
+    {
+     "col": "AY",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "6",
+     "label": "Recognizes sight words",
+     "strand": "B. Sight Word Recognition"
+    },
+    {
+     "col": "AZ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "7",
+     "label": "Identifies first and last name",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BA",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "8",
+     "label": "Identifies classmates, teachers, family member",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BB",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "9",
+     "label": "Identifies familiar objects at home, in school and in the community",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BC",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "10",
+     "label": "Uses polite greetings and courteous expressions in varied situations",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BD",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "11",
+     "label": "Retells personal experiences to story events",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BE",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "12",
+     "label": "Expresses ideas and feelings using phrases and simple sentences",
+     "strand": "C. Speaking"
+    },
+    {
+     "col": "BF",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "13",
+     "label": "Orally segment sounds a. syllable b. onset and rime c. phoneme by phoneme",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BG",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "14",
+     "label": "Identifies uppercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BH",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "15",
+     "label": "Identifies lowercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BI",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "16",
+     "label": "Matches upper and lowercase letters",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BJ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "17",
+     "label": "Identifies letter sound",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BK",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "18",
+     "label": "Matches letters and their corresponding sounds",
+     "strand": "D. Reading"
+    },
+    {
+     "col": "BL",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "19",
+     "label": "Uses a variety of strategies to gain meaning of leveled texts",
+     "strand": "E. Comprehension"
+    },
+    {
+     "col": "BM",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "20",
+     "label": "Uses print and illustrations to make meaning",
+     "strand": "E. Comprehension"
+    },
+    {
+     "col": "BN",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "21",
+     "label": "Demonstrates book handling skills",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BO",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "22",
+     "label": "Distinguishes between letters, words, and sentences",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BP",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "23",
+     "label": "Demonstrates awareness of print (left to right and top to bottom)",
+     "strand": "F. Concepts of Print"
+    },
+    {
+     "col": "BQ",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "24",
+     "label": "Traces/draws/copies shapes, designs, pictures",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BR",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "25",
+     "label": "Traces/copies/writes name, words",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BS",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "26",
+     "label": "Writes uppercase and lowercase letters",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BT",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "27",
+     "label": "Spells sight words",
+     "strand": "G. Writing"
+    },
+    {
+     "col": "BU",
+     "domain": "IV. Language, Literacy, and Communication Development",
+     "item": "28",
+     "label": "Spells simple words phonetically",
+     "strand": "G. Writing"
+    }
+   ]
+  }
+ ],
+ "doNotWrite": [
+  {
+   "sheet": "TERM 1 SUMMARY",
+   "ranges": [
+    "A1:M114"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 2 SUMMARY",
+   "ranges": [
+    "A1:M114"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "TERM 3 SUMMARY",
+   "ranges": [
+    "A1:M114"
+   ],
+   "reason": "Headers, formulas and pre-filled sex (M/F)."
+  },
+  {
+   "sheet": "_SF9_LEARNER_LIST",
+   "ranges": [
+    "A1:A100"
+   ],
+   "reason": "Hidden formulas."
+  }
+ ],
+ "issues": [
+  {
+   "id": "KIN-1",
+   "severity": "high",
+   "sheet": "TERM 1–3 SUMMARY",
+   "cells": [
+    "A16:BU114"
+   ],
+   "description": "Input Data has 50 slots per sex, but the term sheets hold 49. Learner 50 (row 60) never appears. Row numbers also skip 30, so match learners by row, not by printed number."
+  },
+  {
+   "id": "KIN-2",
+   "severity": "medium",
+   "sheet": "TERM 1 SUMMARY",
+   "cells": [
+    "N66:BU114"
+   ],
+   "description": "The dropdown for female learners says 'GB' where every other one says 'BG'. It looks like a typo."
+  },
+  {
+   "id": "KIN-3",
+   "severity": "medium",
+   "sheet": "All",
+   "cells": [],
+   "description": "No sheet explains CO, DV or BG. They probably mean Consistent, Developing and Beginning."
+  },
+  {
+   "id": "KIN-4",
+   "severity": "medium",
+   "sheet": "TERM 1–3 SUMMARY",
+   "cells": [
+    "Z12:AS14"
+   ],
+   "description": "The 20 cognitive items share only two descriptions, alternating between odd and even numbers. The item numbers are the only way to tell them apart."
+  },
+  {
+   "id": "KIN-5",
+   "severity": "low",
+   "sheet": "TERM 2 SUMMARY",
+   "cells": [
+    "I51:L114"
+   ],
+   "description": "Ages from row 51 down use different cut-off dates (June 1 and May 31) from the other rows and terms (June 8 and April 8), which are fixed to 2026–2027."
+  }
+ ]
+}

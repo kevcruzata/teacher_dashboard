@@ -462,6 +462,31 @@ def hide_rows(xml, rows):
     return re.sub(r"<row\b[^>]*>", hide, xml)
 
 
+# --- Report cards -------------------------------------------------------------
+
+
+def repair_lookups(xml, corrections):
+    """Point the card's lookups at the right cells, and leave an empty cell empty.
+    Excel shows an empty cell it looks up as 0, which reads as a real 0 on a report card."""
+
+    def repair(match):
+        cell = match[0]
+        found = re.search(r"<f\b[^>]*?(?:/>|>(.*?)</f>)", cell, re.S)
+        if not found:
+            return cell
+        opening = cell.split(">")[0]
+        ref = re.search(r'\br="([A-Z]+\d+)"', opening)[1]
+        formula = escape(corrections[ref]) if ref in corrections else found[1]
+        if not formula or (ref not in corrections and "VLOOKUP(" not in formula):
+            return cell
+        if formula.startswith("VLOOKUP("):
+            formula = f'IF({formula}="","",{formula})'
+        opening = re.sub(r'\st="[^"]*"', "", opening)
+        return f"{opening}><f>{formula}</f></c>"
+
+    return CELL.sub(repair, xml)
+
+
 # --- Cells to workbook --------------------------------------------------------
 
 
@@ -551,13 +576,16 @@ def fill(template_bytes, template_map, payload):
         styles = Styles(source.read("xl/styles.xml").decode("utf-8"))
         patched = {}
         unused = unused_rows(template_map, filler.positions)
+        cards = {card["sheet"]: card["corrections"] for card in template_map.get("cards", [])}
         for path, name in sheets.items():
-            if name in cells or name in alignment or name in unused:
+            if name in cells or name in alignment or name in unused or name in cards:
                 xml = source.read(path).decode("utf-8")
                 rows = unused.get(name, set())
                 if name == template_map["roster"]["sheet"]:
                     rows = unused_roster_rows(xml, template_map, filler.positions)
                 xml = patch_sheet(xml, cells.get(name, {}), alignment.get(name, {}), styles, name)
+                if name in cards:
+                    xml = repair_lookups(xml, cards[name])
                 patched[path] = hide_rows(xml, rows)
         patched["xl/styles.xml"] = styles.to_xml()
         patched["xl/workbook.xml"] = recalculate_on_open(source.read("xl/workbook.xml").decode("utf-8"))

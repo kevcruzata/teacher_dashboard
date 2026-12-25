@@ -31,7 +31,7 @@ const TAB_LABELS = {
   card: "Report card",
   attendance: "Attendance",
   learners: "Learners",
-  export: "Export",
+  export: "Export and print",
 };
 export type TabId = keyof typeof TAB_LABELS;
 export interface TabProps {

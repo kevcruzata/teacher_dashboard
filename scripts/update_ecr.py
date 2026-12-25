@@ -4,6 +4,7 @@ Cell positions come from public/templates/maps/<template>.json; none are written
 Values are patched straight into the sheet XML, so logos, dropdowns and formulas stay
 exactly as they are in the template. The only formatting changed is horizontal alignment:
 scores, ratings and attendance are centered, and Input Data entries are left-aligned.
+Learner rows that nobody uses are hidden.
 Uses the standard library only.
 
     python3 scripts/update_ecr.py payload.json output.xlsx
@@ -416,6 +417,51 @@ class Styles:
         return self.xml[:start] + section + self.xml[end:]
 
 
+# --- Unused rows --------------------------------------------------------------
+
+
+def unused_rows(template_map, positions):
+    """Return {sheet: rows after the last boy and after the last girl}, for every sheet that lists the class."""
+    counts = {sex: sum(1 for listed, _ in positions.values() if listed == sex) for sex in SEXES.values()}
+    unused = {}
+    for listed in template_map["grids"] + template_map.get("computedRosters", []):
+        rows = unused.setdefault(listed["sheet"], set())
+        for sex, block in listed["learnerRows"].items():
+            rows.update(range(block["startRow"] + counts[sex], block["endRow"] + 1))
+    return unused
+
+
+def unused_roster_rows(xml, template_map, positions):
+    """The same for the class list. School details sit beside its first rows, so those rows stay."""
+    roster = template_map["roster"]
+    number_column = min(column_number(column) for column in roster["male"].values()) - 1
+    first, last = roster["rows"]["startRow"], roster["rows"]["endRow"]
+    used = first - 1 + max([index + 1 for _, index in positions.values()], default=0)
+    for row_xml in ROW.findall(xml):
+        row = int(re.search(r'\br="(\d+)"', row_xml)[1])
+        if first <= row <= last:
+            for cell in CELL.findall(row_xml):
+                if re.search(r"<v>|<f|<is>", cell) and column_number(re.search(r'\br="([A-Z]+)', cell)[1]) < number_column:
+                    used = max(used, row)
+    for start_column, start, end in re.findall(r'<mergeCell ref="([A-Z]+)(\d+):[A-Z]+(\d+)"', xml):
+        if column_number(start_column) < number_column and int(start) <= last:
+            used = max(used, min(int(end), last))
+    return set(range(used + 1, last + 1))
+
+
+def hide_rows(xml, rows):
+    """Hide rows instead of deleting them: every formula and the file's layout stay as DepEd made them,
+    and a learner who joins later still has a row. Hidden rows are not printed."""
+
+    def hide(match):
+        opening = match[0]
+        if int(re.search(r'\br="(\d+)"', opening)[1]) not in rows:
+            return opening
+        return re.sub(r'\shidden="[^"]*"', "", opening).replace("<row", '<row hidden="1"', 1)
+
+    return re.sub(r"<row\b[^>]*>", hide, xml)
+
+
 # --- Cells to workbook --------------------------------------------------------
 
 
@@ -504,10 +550,15 @@ def fill(template_bytes, template_map, payload):
         sheets = {path: name for name, path in sheet_paths(source).items()}
         styles = Styles(source.read("xl/styles.xml").decode("utf-8"))
         patched = {}
+        unused = unused_rows(template_map, filler.positions)
         for path, name in sheets.items():
-            if name in cells or name in alignment:
+            if name in cells or name in alignment or name in unused:
                 xml = source.read(path).decode("utf-8")
-                patched[path] = patch_sheet(xml, cells.get(name, {}), alignment.get(name, {}), styles, name)
+                rows = unused.get(name, set())
+                if name == template_map["roster"]["sheet"]:
+                    rows = unused_roster_rows(xml, template_map, filler.positions)
+                xml = patch_sheet(xml, cells.get(name, {}), alignment.get(name, {}), styles, name)
+                patched[path] = hide_rows(xml, rows)
         patched["xl/styles.xml"] = styles.to_xml()
         patched["xl/workbook.xml"] = recalculate_on_open(source.read("xl/workbook.xml").decode("utf-8"))
         for item in source.infolist():

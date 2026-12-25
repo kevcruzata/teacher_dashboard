@@ -1,15 +1,16 @@
 "use client";
 
-import { Check, CircleAlert, Download, FileSpreadsheet } from "lucide-react";
+import { Check, CircleAlert, FileSpreadsheet } from "lucide-react";
 import { useState } from "react";
 import { updateDetails } from "@/src/lib/actions";
 import { buildExport, type FixPlace } from "@/src/lib/export-payload";
 import { exportXlsx, type ExportResponse } from "@/src/lib/export-xlsx";
-import { downloadFile, downloadJson, slug } from "@/src/lib/format";
+import { downloadFile, slug } from "@/src/lib/format";
 import { gradeName } from "@/src/lib/plan";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Badge, Button, Field, Heading, SavedInput, SelectField } from "../ui";
 import { MapStatus } from "./map-status";
+import { PrintSection } from "./print-sheets";
 import type { TabProps } from "./workspace";
 
 const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -86,16 +87,13 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
             <FileSpreadsheet aria-hidden className="size-5" />
             {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
           </Button>
-          <Button className="min-h-13" disabled={!ready} onClick={() => downloadJson(`${filename}-ecr-payload.json`, payload)}>
-            <Download aria-hidden className="size-5" /> Download Export Payload (.json)
-          </Button>
         </div>
         <div role="status" className="mt-3">
           {job === "working" ? (
             <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
           ) : job?.ok ? (
             <>
-              <p>Saved to your downloads. Open it in Excel to see the computed grades.</p>
+              <p>Saved to your downloads. Open it in Excel to see the computed grades. Rows without a learner are hidden. If someone joins later, export again.</p>
               {job.warnings.map((w) => <p key={w} className="mt-1 text-sm text-muted">{w}</p>)}
             </>
           ) : job ? (
@@ -109,6 +107,8 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
         </div>
       </section>
 
+      <div className="space-y-12">
+      <PrintSection data={data} metrics={metrics} map={map} filename={filename} />
       <section id="details-region">
         <Heading title="School details" note="For the front page. They save as you type and carry over to your next class." />
         <div className="grid gap-5 sm:grid-cols-2">
@@ -125,6 +125,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           )}
         </div>
       </section>
+      </div>
     </div>
   );
 }

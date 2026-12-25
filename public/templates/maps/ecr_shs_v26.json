@@ -293,7 +293,13 @@
   "nameFormat": "Last, First Middle",
   "notes": "LRN is required: without it, the learner gets no final grade. Duplicate LRNs are highlighted."
  },
- "grids": [
+ "computedRosters": [
+    {
+      "sheet": "FINAL GRADES",
+      "learnerRows": { "male": { "startRow": 17, "endRow": 66 }, "female": { "startRow": 68, "endRow": 117 } }
+    }
+  ],
+  "grids": [
   {
    "id": "term1",
    "sheet": "Term 1",

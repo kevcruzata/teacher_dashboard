@@ -192,7 +192,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                     </tr>
                   )}
                   <tr>
-                    <th scope="row" className="py-1.5 pl-4 pr-2 font-medium sm:pl-6">
+                    <th scope="row" className="relative py-1.5 pl-4 pr-2 font-medium sm:pl-6">
                       <LearnerLink student={student} />
                       {absences + lates > 0 && (
                         <span className="block text-sm font-normal text-muted sm:hidden">

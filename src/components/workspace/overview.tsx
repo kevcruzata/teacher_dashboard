@@ -129,7 +129,7 @@ function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }
               </h3>
               <ol className="divide-y divide-line">
                 {(all ? g.rows : g.rows.slice(0, FIRST)).map((s) => (
-                  <li key={s.student.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2.5">
+                  <li key={s.student.id} className="trace-row relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-1.5">
                     <LearnerLink student={s.student} className="font-semibold" />
                     <span className="flex flex-wrap gap-1.5">
                       {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}

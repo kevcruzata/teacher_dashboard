@@ -1,7 +1,7 @@
 "use client";
 
 import { ClipboardPaste, Pencil, Plus, Trash2 } from "lucide-react";
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { addStudents, removeStudent, updateStudent, type StudentInput } from "@/src/lib/actions";
 import type { Sex, Student } from "@/src/lib/db";
 import { plural } from "@/src/lib/format";
@@ -44,8 +44,40 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
   const close = () => setOpen(null);
   const chosen = summary?.student.id;
   const table = useRef<HTMLTableElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const clicked = useRef<{ id: string; top: number } | null>(null);
+  const nameOf = (id: string) => table.current?.querySelector<HTMLElement>(`[data-learner="${id}"]`);
+
+  /** Remembers where a row is on screen, so it stays there when the list changes shape. */
+  function hold(id: string) {
+    const top = nameOf(id)?.getBoundingClientRect().top;
+    clicked.current = top === undefined ? null : { id, top };
+  }
+
+  useLayoutEffect(() => {
+    const box = list.current;
+    const held = clicked.current;
+    clicked.current = null;
+    if (!box) return;
+    const row = nameOf(held?.id ?? chosen ?? "");
+    if (!row) return;
+    if (!chosen) {
+      if (held) window.scrollBy({ top: row.getBoundingClientRect().top - held.top, behavior: "instant" });
+      return;
+    }
+    // The page scrolls the progress, so each learner starts from the top of it.
+    const above = box.parentElement!.getBoundingClientRect().top - parseFloat(getComputedStyle(box).top);
+    if (above < 0) window.scrollBy({ top: above, behavior: "instant" });
+    const frame = box.getBoundingClientRect();
+    const target = Math.min(Math.max(held?.top ?? frame.top + frame.height / 2, frame.top + 48), Math.min(frame.bottom, innerHeight) - 96);
+    box.scrollTop += row.getBoundingClientRect().top - target;
+  }, [chosen]);
+
   function closePanel() {
-    table.current?.querySelector<HTMLElement>(`[data-learner="${chosen}"]`)?.focus();
+    if (chosen) {
+      nameOf(chosen)?.focus({ preventScroll: true });
+      hold(chosen);
+    }
     openTab("learners");
   }
   const males = students.filter((s) => s.sex === "M").length;
@@ -85,7 +117,10 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
             if (event.key === "Escape" && summary && !open) closePanel();
           }}
         >
-        <div className="overflow-hidden rounded-lg border border-rule shadow-card bg-surface">
+        <div
+          ref={list}
+          className={`rounded-lg border border-rule shadow-card bg-surface ${summary ? "sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto board:top-6 board:max-h-[calc(100dvh-3rem)]" : "overflow-hidden"}`}
+        >
           <table ref={table} className="ruled w-full text-left">
             <thead className="bg-shade">
               <tr>
@@ -111,6 +146,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
                           // Not for the buttons at the end, or while copying an LRN.
                           if ((event.target as HTMLElement).closest("[data-actions]") || getSelection()?.toString()) return;
                           event.currentTarget.querySelector<HTMLElement>("[data-learner]")?.focus({ preventScroll: true });
+                          hold(s.id);
                           if (s.id === chosen) openTab("learners");
                           else window.history.replaceState(null, "", learnerHref(s));
                         }}
@@ -123,7 +159,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
                           >
                             {s.name}
                           </button>
-                          <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
+                          <span className="mt-0.5 flex flex-col items-start gap-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
                         </th>
                         <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{lrn}</td>
                         {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{born}</td>}
@@ -146,7 +182,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
         {summary && (
           <aside
             id="learner-panel" key={chosen} aria-label={`Progress of ${summary.student.name}`}
-            className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-lg bg-shade p-4 board:top-6 board:max-h-[calc(100dvh-3rem)]"
+            className="rounded-lg bg-shade p-4"
           >
             <LearnerProfile {...props} summary={summary} panel={{ close: closePanel, edit: () => setOpen({ kind: "edit", student: summary.student }) }} />
           </aside>

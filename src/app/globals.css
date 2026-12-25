@@ -320,6 +320,39 @@
   pointer-events: none;
 }
 
+/* The button beside a learner's name. With a mouse it waits for its row. On a touch screen the name itself is tapped. */
+.learner-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (hover: hover) {
+  .learner-link:not(:focus-visible, :is(tr, li):is(:hover, :focus-within) *) {
+    opacity: 0;
+  }
+}
+
+/* The row being edited already has a green name cell. */
+[data-cross] tr:has(:is(input, button):focus) .learner-link {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+@media (hover: none) {
+  .learner-link {
+    width: 1.125rem;
+    background: none !important;
+    color: inherit !important;
+  }
+}
+
 /* Liquid motion. The shapes are in src/lib/liquid.ts. */
 @property --l { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -510,3 +543,5 @@ button, a.pressable {
     animation-duration: 0ms !important;
   }
 }
+
+/* Paper: black on white whatever the theme is, only while 'print-sheets.tsx' has something to print. */

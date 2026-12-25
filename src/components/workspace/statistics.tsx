@@ -204,7 +204,7 @@ function QuizDetail({ part, slot, report: r }: { part: ComponentDef; slot: numbe
             ) : (
               <ul className="mt-1 max-h-44 divide-y divide-line overflow-y-auto pr-1">
                 {r.below.map(({ summary, score }) => (
-                  <li key={summary.student.id} className="flex items-center justify-between gap-3 py-1">
+                  <li key={summary.student.id} className="trace-row relative flex items-center justify-between gap-3 px-2">
                     <LearnerLink student={summary.student} />
                     <Badge tone="coral">{score}</Badge>
                   </li>

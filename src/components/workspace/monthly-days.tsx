@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { setEntries, setEntry, setExtra } from "@/src/lib/actions";
+import { monthlyDays } from "@/src/lib/monthly-days";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Button, Heading } from "../ui";
 import { useCross } from "./cross";
@@ -11,43 +12,21 @@ import { MapStatus } from "./map-status";
 import { ScoreInput } from "./score-input";
 import type { TabProps } from "./workspace";
 
-const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
-
-/** The file has two September columns. Term 1 ends mid-month, so the 1st to 15th counts as Term 1. */
-function columnFor(date: string, keys: string[]) {
-  const [, month, day] = date.split("-").map(Number);
-  const name = Object.keys(MONTHS).find((k) => MONTHS[k] === month);
-  const matches = keys.filter((k) => name && k.startsWith(name));
-  return matches.length > 1 ? matches[day <= 15 ? 0 : 1] : matches[0];
-}
-
 /** Days present per month, for the Grade 1 file's attendance summary. */
 export function MonthlyDays({ data, metrics }: TabProps) {
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
   const { crossProps, crossStyle } = useCross("months");
   const [message, setMessage] = useState("");
   if (!map) return <MapStatus failed={failed} retry={retry} />;
-  const { cls, students, days } = data;
-  const columns = map.grids.find((g) => g.id === "attendance")?.columns ?? [];
-  const classDays = columns.map((c) => {
-    const field = map.fields.find((f) => f.cell === c.classDaysCell && f.prefilled !== undefined);
-    return { id: field?.id ?? c.key, value: Number(cls.extras?.[field?.id ?? ""] ?? field?.prefilled ?? 0) };
-  });
-  const values = new Map(data.entries.filter((e) => e.grid === "attendance").map((e) => [e.studentId, e.values]));
+  const { cls, students } = data;
+  const { columns, classDays, typed, values, counted, recorded } = monthlyDays(data, map);
+  const typedOver = students.flatMap((s) =>
+    recorded.filter((c) => typed.get(s.id)?.[c.key] !== undefined).map((c) => ({ studentId: s.id, key: c.key, value: null })),
+  );
 
-  async function fillFromDaily() {
-    const keys = columns.map((c) => c.key);
-    const recorded = new Set(days.map((d) => columnFor(d.date, keys)).filter(Boolean));
-    const changes = students.flatMap((s) =>
-      [...recorded].map((key) => ({
-        studentId: s.id,
-        key: key!,
-        value: days.filter((d) => columnFor(d.date, keys) === key && (d.marks[s.id] === "P" || d.marks[s.id] === "L")).length,
-      })),
-    );
-    await setEntries(cls.id, "attendance", changes);
-    const names = columns.filter((c) => recorded.has(c.key)).map((c) => c.label);
-    setMessage(`Filled ${names.join(", ")} from your daily marks. Late counts as present.`);
+  async function countFromDaily() {
+    await setEntries(cls.id, "attendance", typedOver);
+    setMessage("Your typed numbers are gone from those months. They follow your daily marks again.");
   }
 
   return (
@@ -55,11 +34,17 @@ export function MonthlyDays({ data, metrics }: TabProps) {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <Heading
           flush title="Days present per month"
-          note="The Grade 1 file needs the number of days each learner was present. Class days come from the official file, so change them only if your calendar differs."
+          note="The Grade 1 file needs the number of days each learner was present. Months with daily marks are counted for you: class days less absences, and late counts as present. Type a number to replace a count. Class days come from the official file, so change them only if your calendar differs."
         />
-        <Button disabled={days.length === 0} onClick={fillFromDaily}>Fill from daily marks</Button>
+        {typedOver.length > 0 && <Button onClick={countFromDaily}>Count {recorded.map((c) => c.label).join(", ")} from daily marks</Button>}
       </div>
       <p role="status" className={message ? "mb-4 rounded-md bg-tint-g px-4 py-3" : ""}>{message}</p>
+      {counted.length > 0 && (
+        <p className="mb-4 text-muted">
+          Counted from daily marks: {counted.map((c) => (c.marked < c.of ? `${c.label} (${c.marked} of ${c.of} class days marked)` : c.label)).join(", ")}.
+          {counted.some((c) => c.marked < c.of) && " Days without marks count as present."}
+        </p>
+      )}
       <div tabIndex={0} role="region" aria-label="Days present per month" className="max-h-[75vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">
         {crossStyle}
         <table {...crossProps} className="border-separate border-spacing-0">

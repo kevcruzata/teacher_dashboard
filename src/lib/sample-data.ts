@@ -3,6 +3,7 @@ import {
 } from "./db";
 import { isoDate } from "./format";
 import { hasColumn, type SlotSet } from "./grading";
+import { columnFor } from "./monthly-days";
 import { planFor } from "./plan";
 import { loadTemplateMap, ratingSections } from "./template-map";
 
@@ -43,6 +44,31 @@ const CLASSES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[]
   },
 ];
 export const SAMPLE_COUNT = CLASSES.length;
+
+/** Grade 1 notes to parents, from the strongest learners to those who need the most help. One pair per term. */
+const NOTES: { above: number; terms: [canDo: string, toImprove: string][] }[] = [
+  {
+    above: 0.85,
+    terms: [
+      ["Reads short sentences aloud and retells a story in the right order.", "Writing full sentences with proper spacing."],
+      ["Reads simple stories with expression and adds numbers up to 50.", "Explaining how an answer was found."],
+    ],
+  },
+  {
+    above: 0.7,
+    terms: [
+      ["Names all the letters and reads two-syllable words.", "Reading short sentences without stopping at each word."],
+      ["Reads short sentences and counts by twos and fives.", "Subtracting numbers without using fingers."],
+    ],
+  },
+  {
+    above: 0,
+    terms: [
+      ["Joins songs and group games, and writes own first name.", "Matching letters to their sounds. Please practice five letters a night."],
+      ["Knows most letter sounds and counts up to 20.", "Reading two-syllable words. Please read together for ten minutes a day."],
+    ],
+  },
+];
 
 /** Small seeded generator, so the demo looks the same every time. */
 function seeded(seed: number) {
@@ -134,8 +160,33 @@ export async function loadSampleClasses(replaceAll = false) {
       }
     }
 
+    const recent = lastSchoolDays(15);
+    if (sample.gradeLevel === 1) {
+      const map = await loadTemplateMap(plan.template);
+      for (const [n, { student, skill, absent }] of learners.entries()) {
+        const add = (grid: string, values: EntryRow["values"]) =>
+          all.entries.push({ id: `${student.id}:${grid}`, classId, studentId: student.id, grid, values });
+        for (const grid of map.grids) {
+          if (grid.kind === "text" && grid.term && grid.term < 3) {
+            const [canDo, toImprove] = NOTES.find((note) => skill >= note.above)!.terms[grid.term - 1];
+            add(grid.id, { canDo, toImprove });
+          }
+          if (grid.kind === "daysPresent") {
+            // Terms 1 and 2. Months that have daily marks are counted from those.
+            const columns = grid.columns!;
+            const marked = new Set(recent.map((date) => columnFor(date, columns.map((c) => c.key))));
+            const earlier = columns.filter((c) => (c.term ?? 1) < 3 && !marked.has(c.key));
+            add(grid.id, Object.fromEntries(earlier.map((c, i) => {
+              const classDays = Number(map.fields.find((f) => f.cell === c.classDaysCell && f.prefilled !== undefined)?.prefilled ?? 0);
+              return [c.key, classDays - Math.round(classDays * absent) - ((n + i) % 6 === 0 ? 1 : 0)];
+            })));
+          }
+        }
+      }
+    }
+
     all.attendance.push(
-      ...lastSchoolDays(15).map((date) => ({
+      ...recent.map((date) => ({
         id: `${classId}:${date}`, classId, date,
         marks: Object.fromEntries(
           learners.map((l): [string, Mark] => [l.student.id, random() < l.absent ? "A" : random() < 0.05 ? "L" : "P"]),

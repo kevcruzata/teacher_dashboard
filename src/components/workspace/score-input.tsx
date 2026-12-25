@@ -78,6 +78,8 @@ export function ScoreInput({
         onBlur={() => {
           setFocused(false);
           setFresh(false);
+          // An emptied cell shows what is saved. That can be a number counted elsewhere, like days present.
+          if (draft?.trim() === "") setDraft(null);
         }}
         onClick={(event) => {
           // The browser moves the cursor after this event, which would drop the mark. The left and right keys place the cursor.

@@ -20,8 +20,11 @@ export function dateLabel(iso: string, style: "short" | "long" = "short"): strin
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-export function downloadJson(filename: string, data: unknown) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+export const downloadJson = (filename: string, data: unknown) =>
+  downloadFile(filename, new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+
+export function downloadFile(filename: string, file: Blob) {
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;

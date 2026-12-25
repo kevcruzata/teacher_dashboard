@@ -7,9 +7,12 @@ import type { ExportDetails } from "@/src/lib/db";
 import {
   buildExport, findOffering, learningAreaOf, LEARNING_AREAS, loadTemplateMap, templateFor, TERM_BLOCKS, type TemplateMap,
 } from "@/src/lib/export-payload";
-import { downloadJson, slug } from "@/src/lib/format";
+import { exportXlsx, type ExportResponse } from "@/src/lib/export-xlsx";
+import { downloadFile, downloadJson, slug } from "@/src/lib/format";
 import type { ClassData } from "@/src/lib/metrics";
 import { Button, Field, inputClass } from "../ui";
+
+const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 export function ExportPanel({ data }: { data: ClassData }) {
   const { cls } = data;
@@ -18,6 +21,7 @@ export function ExportPanel({ data }: { data: ClassData }) {
   const [loaded, setLoaded] = useState<{ template: string; map: TemplateMap } | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [job, setJob] = useState<"working" | ExportResponse | null>(null);
 
   // Region choices are the same in every file, so any map will do until a subject is picked.
   const wanted = template ?? "ecr_2to10_v26_core";
@@ -46,6 +50,17 @@ export function ExportPanel({ data }: { data: ClassData }) {
     : !isShs && !area
       ? ["Choose the official learning area."]
       : (result?.problems ?? []);
+  const ready = !!result && problems.length === 0;
+  const filename = slug(`${cls.subject}-g${cls.gradeLevel}-${cls.section}`);
+
+  async function exportOfficial() {
+    if (!result) return;
+    setJob("working");
+    const response = await exportXlsx(result.payload);
+    if (response.ok) downloadFile(`${filename}-class-record.xlsx`, new Blob([response.file], { type: XLSX_TYPE }));
+    setJob(response);
+  }
+
   const regions = map?.fields.find((f) => f.id === "region")?.options ?? [];
 
   return (
@@ -85,20 +100,31 @@ export function ExportPanel({ data }: { data: ClassData }) {
         {result?.notes.map((n) => <p key={n} className="text-sm text-muted">{n}</p>)}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-start gap-x-3 gap-y-4">
-        <Button
-          variant="primary"
-          disabled={!result || problems.length > 0}
-          onClick={() => result && downloadJson(`${slug(`${cls.subject}-g${cls.gradeLevel}-${cls.section}`)}-ecr-payload.json`, result.payload)}
-        >
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Button variant="primary" disabled={!ready || job === "working"} onClick={exportOfficial}>
+          <FileSpreadsheet className="size-5" />
+          {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
+        </Button>
+        <Button disabled={!ready} onClick={() => result && downloadJson(`${filename}-ecr-payload.json`, result.payload)}>
           <Download className="size-5" /> Download Export Payload (.json)
         </Button>
-        <div>
-          <Button disabled aria-describedby="xlsx-note">
-            <FileSpreadsheet className="size-5" /> Export Official DepEd .xlsx
-          </Button>
-          <p id="xlsx-note" className="mt-1.5 text-sm text-muted">Connects to our Python exporter next.</p>
-        </div>
+      </div>
+      <div role="status" className="mt-3 text-sm text-muted">
+        {job === "working" ? (
+          <p>The first export takes a little longer. Your data stays on this device.</p>
+        ) : job?.ok ? (
+          <>
+            <p>Saved to your downloads. Open it in Excel to see the computed grades.</p>
+            {job.warnings.map((w) => <p key={w} className="mt-1">{w}</p>)}
+          </>
+        ) : job ? (
+          <div className="text-coral">
+            <p>{job.errors.length ? "The official file was not made. Fix these first:" : "The official file could not be made. Check your connection and try again."}</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {job.errors.map((e) => <li key={e}>{e}</li>)}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </section>
   );

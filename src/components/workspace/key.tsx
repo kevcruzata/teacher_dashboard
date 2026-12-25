@@ -1,38 +1,22 @@
-"use client";
-
-import { Eye, EyeOff } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { EXAMS, type ComponentDef } from "@/src/lib/grading";
 import { ratingColor, ratingName } from "@/src/lib/ratings";
-import { useLegend } from "@/src/lib/use-legend";
-import { IconButton } from "../ui";
 import { SOLID } from "./tones";
 
 export type KeyItem = [code: ReactNode, meaning: string];
 
-/** What the codes and colors of a section stand for. It goes last in the section. Each 'id' remembers if it was hidden. */
-export function Legend({ id, items, className = "mt-5 border-t border-line pt-4" }: { id: string; items: KeyItem[]; className?: string }) {
-  const [shown, show] = useLegend(id);
-  const list = useId();
+/** What the codes and colors of a section stand for. It goes last in the section. */
+export function Legend({ items, className = "mt-5 border-t border-line pt-4" }: { items: KeyItem[]; className?: string }) {
   if (items.length === 0) return null;
-  const Icon = shown ? EyeOff : Eye;
   return (
-    <div data-legend={id} className={`flex items-center gap-4 ${className}`}>
-      <IconButton
-        label={shown ? "Hide legend" : "Show legend"} aria-expanded={shown} aria-controls={list} onClick={() => show(!shown)}
-        className="bg-shade text-ink! enabled:hover:bg-shade-hover!"
-      >
-        <Icon aria-hidden className="size-4" />
-      </IconButton>
-      <dl id={list} hidden={!shown} className={shown ? "flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 text-sm" : ""}>
-        {items.map(([code, meaning], i) => (
-          <div key={i} className="flex items-center gap-2">
-            <dt>{code}</dt>
-            <dd>{meaning}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <dl data-legend className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-sm ${className}`}>
+      {items.map(([code, meaning], i) => (
+        <div key={i} className="flex items-center gap-2">
+          <dt>{code}</dt>
+          <dd>{meaning}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

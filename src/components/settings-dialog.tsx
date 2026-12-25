@@ -7,7 +7,6 @@ import { clearAllData } from "@/src/lib/actions";
 import { createBackup, parseBackup, restoreBackup } from "@/src/lib/backup";
 import { downloadJson, isoDate, plural } from "@/src/lib/format";
 import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
-import { showAllLegends } from "@/src/lib/use-legend";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { Badge, Button, Dialog } from "./ui";
 
@@ -22,7 +21,6 @@ function resetDisplay() {
   } catch {
     // Private browsing can block storage. The classes below still change for this visit.
   }
-  showAllLegends();
   const root = document.documentElement.classList;
   root.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
   root.remove("no-board");

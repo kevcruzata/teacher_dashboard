@@ -113,7 +113,7 @@ export function Dashboard() {
             })}
           </div>
           <Legend
-            id="classes" className="mt-4"
+            className="mt-4"
             items={[
               ...(shown.some((c) => c.metrics.gradedCount > 0)
                 ? [...DESCRIPTORS.map((d, i) => swatch(`var(--chart-${i + 1})`, `${d.name}, ${d.range.toLowerCase()}`, "dot")), swatch("var(--ink)", "75, passing", "line")]

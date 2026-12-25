@@ -53,7 +53,7 @@ export function TrendChart({ data }: { data: ClassMetrics["trend"] }) {
           ))}
         </BarChart>
       </Frame>
-      <Legend id="days" items={DAY_MARKS.map((m) => swatch(m.color, m.name))} />
+      <Legend items={DAY_MARKS.map((m) => swatch(m.color, m.name))} />
     </>
   );
 }
@@ -81,7 +81,7 @@ export function ComponentChart({ data }: { data: ClassMetrics["componentAverages
           ))}
         </BarChart>
       </Frame>
-      <Legend id="parts" items={data.map((c) => swatch(COLOR[c.tone], c.label))} />
+      <Legend items={data.map((c) => swatch(COLOR[c.tone], c.label))} />
     </>
   );
 }
@@ -105,7 +105,7 @@ export function GradeTrend({ data }: { data: { name: string; learner: number | n
           <Line dataKey="class" name="Class average" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" dot={{ r: 3, fill: "var(--muted)", strokeWidth: 0 }} {...MOTION} />
         </LineChart>
       </Frame>
-      <Legend id="grade-trend" items={[swatch("var(--accent)", "This learner", "line"), swatch("var(--muted)", "Class average", "dashed"), swatch("var(--coral)", "75, passing", "line")]} />
+      <Legend items={[swatch("var(--accent)", "This learner", "line"), swatch("var(--muted)", "Class average", "dashed"), swatch("var(--coral)", "75, passing", "line")]} />
     </>
   );
 }

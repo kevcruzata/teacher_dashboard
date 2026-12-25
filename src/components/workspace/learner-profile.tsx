@@ -112,7 +112,7 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
                 <MarkedMonth key={month} month={month} marks={new Map(days.map((d) => [d.date, d.mark]))} />
               ))}
             </div>
-            <Legend id="marks" items={Object.values(MARKS).map((m) => swatch(m.color, m.label, "dot"))} />
+            <Legend items={Object.values(MARKS).map((m) => swatch(m.color, m.label, "dot"))} />
           </>
         )}
       </Card>
@@ -225,7 +225,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
                   learner: h.percent === null ? null : Math.round(h.percent), class: h.classPercent === null ? null : Math.round(h.classPercent),
                 }))}
               />
-              <Legend id="score-trend" items={[swatch(COLOR[part.tone], "This learner", "line"), swatch("var(--muted)", "Class average", "dashed"), ...scoreItems([part])]} />
+              <Legend items={[swatch(COLOR[part.tone], "This learner", "line"), swatch("var(--muted)", "Class average", "dashed"), ...scoreItems([part])]} />
           </>
         )}
       </Card>
@@ -311,7 +311,7 @@ function RatingProgress({ data, metrics, summary }: TabProps & { summary: Studen
           </li>
         ))}
       </ul>
-      <Legend id="ratings" items={ratingItems(options)} />
+      <Legend items={ratingItems(options)} />
     </Card>
   );
 }

@@ -92,7 +92,7 @@ export function Calendar({ selected, today, recorded, onSelect, onHide }: {
         })}
       </div>
       <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-t border-line pl-2 pt-3">
-        <Legend id="calendar" className="" items={[swatch("var(--accent)", "Attendance recorded", "dot")]} />
+        <Legend className="" items={[swatch("var(--accent)", "Attendance recorded", "dot")]} />
         <Button disabled={selected === today} onClick={() => onSelect(today)}>Today</Button>
       </div>
     </section>

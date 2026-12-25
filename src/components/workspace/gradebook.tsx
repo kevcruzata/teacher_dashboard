@@ -67,7 +67,7 @@ export function Gradebook(props: TabProps) {
           </div>
           <ScoreTable key={sheet.id} {...props} sheet={sheet.id} name={`Term ${sheet.term}${sheet.area ? `, ${sheet.area}` : ""}`} classId={cls.id} />
           <Legend
-            id="scores" className="mt-4"
+            className="mt-4"
             items={[...scoreItems(plan.components), WEIGHTED, swatch("var(--solid-amber)", "Blank, counts as zero")]}
           />
         </>

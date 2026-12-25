@@ -185,7 +185,7 @@ function RatingSummary({ data, metrics }: TabProps) {
           );
         })}
       </ul>
-      <Legend id="ratings" items={ratingItems(options)} />
+      <Legend items={ratingItems(options)} />
     </Card>
   );
 }

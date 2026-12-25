@@ -187,7 +187,7 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
           </tbody>
         </table>
       </div>
-      <Legend id="ratings" className="mt-4" items={ratingItems(section.options)} />
+      <Legend className="mt-4" items={ratingItems(section.options)} />
     </div>
   );
 }

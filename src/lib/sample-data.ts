@@ -67,7 +67,7 @@ function lastSchoolDays(count: number): string[] {
  * deleted first, in the same step: if anything fails, nothing is lost.
  */
 export async function loadSampleClasses(replaceAll = false) {
-  const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo).map((c) => c.gradeLevel));
+  const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo && !c.deletedAt).map((c) => c.gradeLevel));
   const all = {
     classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
     entries: [] as EntryRow[], attendance: [] as AttendanceDay[],

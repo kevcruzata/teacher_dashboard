@@ -47,7 +47,8 @@ const attendance = (r: Loose) =>
   isObject(r.marks) &&
   Object.values(r.marks).every((m) => m === "P" || m === "A" || m === "L");
 const cls = (r: Loose) =>
-  strings(r, "id", "subject", "section", "schoolYear", "teacher", "createdAt") && Number.isInteger(r.gradeLevel) && isObject(r.details);
+  strings(r, "id", "subject", "section", "schoolYear", "teacher", "createdAt") && Number.isInteger(r.gradeLevel) && isObject(r.details) &&
+  (r.order === undefined || Number.isFinite(r.order)) && (r.deletedAt === undefined || strings(r, "deletedAt"));
 
 const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
   1: {
@@ -72,7 +73,7 @@ function hasOldSlots(v: unknown) {
   return isSlots(v) && ["ww", "pt", "ex"].every((key) => key in (v as Loose));
 }
 
-const NOT_A_BACKUP = "This file is not a Teach backup. Choose a .json file saved with “Export all data”.";
+const NOT_A_BACKUP = "This file is not a Track N Teach backup. Choose a .json file saved with “Export all data”.";
 
 /** Reads a backup file from this or an older version. Throws a message a teacher can act on. */
 export function parseBackup(text: string): Backup {
@@ -83,7 +84,7 @@ export function parseBackup(text: string): Backup {
     throw new Error(NOT_A_BACKUP);
   }
   if (!isObject(file) || file.app !== "teach" || !isObject(file.data)) throw new Error(NOT_A_BACKUP);
-  if (file.version !== 1 && file.version !== 2) throw new Error("This backup was made by a newer version of Teach. Update the app, then try again.");
+  if (file.version !== 1 && file.version !== 2) throw new Error("This backup was made by a newer version of Track N Teach. Update the app, then try again.");
   for (const [table, check] of Object.entries(CHECKS[file.version])) {
     const rows = file.data[table];
     if (!Array.isArray(rows) || !rows.every((row) => isObject(row) && check(row))) {

@@ -2,6 +2,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo } from "react";
+import { byOrder } from "./actions";
 import { db } from "./db";
 import { sortStudents, summarize, type ClassData } from "./metrics";
 
@@ -25,16 +26,28 @@ export function useClassData(id: string) {
   return { data, metrics };
 }
 
+const activeClasses = async () => (await db.classes.toArray()).filter((c) => !c.deletedAt).sort(byOrder);
+
 /** Names only, for the sidebar. */
-export const useClassList = () => useLiveQuery(() => db.classes.orderBy("createdAt").toArray());
+export const useClassList = () => useLiveQuery(activeClasses);
+
+/** Latest first. */
+export const useTrash = () =>
+  useLiveQuery(async () => {
+    const classes = (await db.classes.toArray()).filter((c) => c.deletedAt);
+    classes.sort((a, b) => b.deletedAt!.localeCompare(a.deletedAt!) || byOrder(a, b));
+    return Promise.all(classes.map(async (cls) => ({ cls, learners: await db.students.where("classId").equals(cls.id).count() })));
+  });
+export const useTrashCount = () => useLiveQuery(async () => (await db.classes.toArray()).filter((c) => c.deletedAt).length) ?? 0;
 
 export function useAllClasses() {
   return useLiveQuery(async () => {
-    const [classes, students, hps, scores, days] = await Promise.all([
-      db.classes.orderBy("createdAt").toArray(),
+    const [classes, students, hps, scores, entries, days] = await Promise.all([
+      activeClasses(),
       db.students.toArray(),
       db.terms.toArray(),
       db.scores.toArray(),
+      db.entries.toArray(),
       db.attendance.toArray(),
     ]);
     return classes.map((cls) => {
@@ -42,7 +55,7 @@ export function useAllClasses() {
       return {
         cls,
         metrics: summarize({
-          cls, students: sortStudents(mine(students)), hps: mine(hps), scores: mine(scores), entries: [],
+          cls, students: sortStudents(mine(students)), hps: mine(hps), scores: mine(scores), entries: mine(entries),
           days: mine(days).sort(byDate),
         }),
       };

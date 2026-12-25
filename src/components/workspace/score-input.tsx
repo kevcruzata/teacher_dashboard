@@ -40,6 +40,7 @@ export function ScoreInput({
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
+  const arriving = useRef(false);
   const before = useRef(value);
   const id = useId();
 
@@ -73,6 +74,13 @@ export function ScoreInput({
           event.target.select();
         }}
         onBlur={() => setFocused(false)}
+        onPointerDown={(event) => {
+          arriving.current = document.activeElement !== event.currentTarget;
+        }}
+        onClick={(event) => {
+          // Letting go of the mouse drops the selection made on focus. A second click places the cursor.
+          if (arriving.current) event.currentTarget.select();
+        }}
         onKeyDown={moveInColumn}
         onChange={(event) => {
           const text = event.target.value;
@@ -87,7 +95,7 @@ export function ScoreInput({
         <p
           id={id}
           role="alert"
-          className={`absolute left-1/2 top-full z-20 mt-1 w-44 -translate-x-1/2 rounded-md border border-coral bg-surface px-3 py-2 text-left text-sm font-medium text-coral shadow-md ${focused ? "" : "sr-only"}`}
+          className={`absolute left-1/2 top-full z-20 mt-1 w-44 -translate-x-1/2 rounded-md border border-coral bg-surface px-3 py-2 text-left text-sm font-medium text-coral shadow-float ${focused ? "" : "sr-only"}`}
         >
           {warning} Not saved.
         </p>

@@ -1,22 +1,37 @@
 "use client";
 
-import { Check, CheckCheck, Clock, Minus, Trash2, X } from "lucide-react";
-import { Fragment, useState } from "react";
-import { addAttendanceDay, cycleMark, removeAttendanceDay, setMarks } from "@/src/lib/actions";
+import { CalendarDays, Check, CheckCheck, ChevronLeft, ChevronRight, Clock, Trash2, X } from "lucide-react";
+import { Fragment, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
+import { changeMarks, removeAttendanceDay, toggleMark } from "@/src/lib/actions";
 import type { Mark } from "@/src/lib/db";
-import { dateLabel, isoDate } from "@/src/lib/format";
+import { dateLabel, isoDate, plural } from "@/src/lib/format";
 import { ABSENCE_LIMIT } from "@/src/lib/metrics";
-import { Button, ConfirmDialog, Field, IconButton, inputClass, Segmented } from "../ui";
+import { Button, ConfirmDialog, IconButton, Segmented, trashTone } from "../ui";
+import { Calendar, isWeekend, shiftDate } from "./calendar";
+import { SEX_GROUPS } from "./gradebook";
 import { LearnerLink } from "./learner-link";
 import { MonthlyDays } from "./monthly-days";
+import { SOLID } from "./tones";
 import { NoLearners, type TabProps } from "./workspace";
 
-const MARKS = {
-  P: { label: "Present", icon: Check, className: "bg-accent text-on-accent" },
-  A: { label: "Absent", icon: X, className: "bg-solid-coral text-on-coral" },
-  L: { label: "Late", icon: Clock, className: "bg-solid-amber text-on-amber" },
-  none: { label: "Not marked", icon: Minus, className: "bg-shade text-ink" },
-};
+const MARKS = [
+  { mark: "P", label: "Present", icon: Check, on: "bg-accent text-on-accent" },
+  { mark: "L", label: "Late", icon: Clock, on: "bg-solid-amber text-on-amber" },
+  { mark: "A", label: "Absent", icon: X, on: "bg-solid-coral text-on-coral" },
+] as const;
+
+/** A gap before the totals of all days, which do not belong to the day on screen. */
+const overall = "border-l-8 border-l-canvas";
+
+/** The arrow keys move between the boxes, like in the gradebook. */
+function moveBetweenBoxes(event: KeyboardEvent<HTMLTableSectionElement>) {
+  const [row, column] = ((event.target as HTMLElement).dataset.box ?? "").split(":").map(Number);
+  const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key];
+  if (!step || Number.isNaN(column)) return;
+  event.preventDefault();
+  event.currentTarget.querySelector<HTMLElement>(`[data-box="${row + step[0]}:${column + step[1]}"]`)?.focus();
+}
 
 /** Grade 1 also records days present per month, on its own official sheet. */
 export function Attendance(props: TabProps) {
@@ -37,158 +52,192 @@ export function Attendance(props: TabProps) {
 
 function DailyMarks({ data, metrics, openTab }: TabProps) {
   const today = isoDate(new Date());
-  const [newDate, setNewDate] = useState(today);
+  const { cls, days } = data;
+  const recorded = new Set(days.map((d) => d.date));
   const [chosen, setChosen] = useState<string | null>(null);
-  const [undo, setUndo] = useState<{ dayId: string; marks: Record<string, Mark> } | null>(null);
+  const [calendarOpen, setCalendarOpen] = useState(false); // only matters when there is no room beside the list
+  // The records load in the browser, so this never runs on the server.
+  const [beside, setBeside] = useState(() => {
+    try {
+      return localStorage.getItem("calendar") !== "hidden";
+    } catch {
+      return true;
+    }
+  });
+  const [undo, setUndo] = useState<{ date: string; marks: Record<string, Mark> } | null>(null);
   const [removing, setRemoving] = useState(false);
 
   if (data.students.length === 0) return <NoLearners openTab={openTab} purpose="mark who is present" />;
 
-  const { cls, days } = data;
-  const day = days.find((d) => d.date === chosen) ?? days.at(-1);
-  const count = (mark: Mark) => data.students.filter((s) => day?.marks[s.id] === mark).length;
-  const unmarked = data.students.filter((s) => !day?.marks[s.id]).length;
-  const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(newDate) && newDate <= today;
+  // Opens on today. On a weekend, on the last day that was recorded.
+  const date = chosen ?? (isWeekend(today) ? (days.at(-1)?.date ?? today) : today);
+  const day = days.find((d) => d.date === date);
+  const marks = day?.marks ?? {};
+  const total = data.students.length;
+  const count = (mark: Mark) => data.students.filter((s) => marks[s.id] === mark).length;
+  const unmarked = data.students.filter((s) => !marks[s.id]).length;
+  const fillRest = unmarked > 0 && unmarked < total;
+
+  function choose(next: string) {
+    setChosen(next);
+    setUndo(null);
+    setCalendarOpen(false);
+  }
+  function showBeside(show: boolean) {
+    flushSync(() => setBeside(show));
+    document.getElementById(show ? "hide-calendar" : "show-calendar")?.focus();
+    try {
+      localStorage.setItem("calendar", show ? "shown" : "hidden");
+    } catch {
+      // Private browsing can block storage. It still changes for this visit.
+    }
+  }
+  /** The next school day in one direction. Weekends are skipped unless they were recorded. */
+  function neighbor(step: 1 | -1) {
+    let next = shiftDate(date, step);
+    while (isWeekend(next) && !recorded.has(next)) next = shiftDate(next, step);
+    return next;
+  }
+  const following = neighbor(1);
+  const rows = SEX_GROUPS.flatMap(({ sex }) => metrics.students.filter((s) => s.student.sex === sex));
 
   return (
-    <div>
-      <form
-        className="mb-6 flex flex-wrap items-end gap-3"
-        onSubmit={async (event) => {
-          event.preventDefault();
-          if (!dateOk) return;
-          await addAttendanceDay(cls.id, newDate);
-          setChosen(newDate);
-          setUndo(null);
-        }}
-      >
-        <Field label="Date" className="w-48">
-          {(p) => (
-            <input {...p} type="date" max={today} className={inputClass} value={newDate} onChange={(e) => setNewDate(e.target.value)} />
-          )}
-        </Field>
-        <Button type="submit" variant={day ? "secondary" : "primary"} disabled={!dateOk}>
-          Add Date
-        </Button>
-      </form>
-
-      {!day ? (
-        <p className="rounded-md border border-dashed border-line-strong px-6 py-14 text-center text-muted">
-          No attendance yet. Add a date to start.
-        </p>
-      ) : (
-        <>
-          <div role="group" aria-label="Recorded dates, newest first" className="mb-6 flex gap-2 overflow-x-auto p-1">
-            {[...days].reverse().map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                aria-pressed={d.id === day.id}
-                onClick={() => {
-                  setChosen(d.date);
-                  setUndo(null);
-                }}
-                className={`min-h-11 shrink-0 rounded-md px-3 font-semibold transition-colors duration-150 ${
-                  d.id === day.id ? "bg-accent text-on-accent" : "bg-shade text-ink hover:bg-shade-hover"
-                }`}
-              >
-                {dateLabel(d.date)}
-              </button>
-            ))}
+    <div className="@container">
+      <div className={`grid items-start gap-6 ${beside ? "@4xl:grid-cols-[22rem_minmax(0,1fr)]" : ""}`}>
+        <div className={beside ? "@4xl:sticky @4xl:top-22" : "@4xl:hidden"}>
+          <Button aria-expanded={calendarOpen} onClick={() => setCalendarOpen(!calendarOpen)} className="w-full @4xl:hidden">
+            <CalendarDays aria-hidden className="size-5" /> {calendarOpen ? "Hide calendar" : "Choose a date"}
+          </Button>
+          <div className={calendarOpen ? "mt-3 @4xl:mt-0" : "hidden @4xl:block"}>
+            <Calendar selected={date} today={today} recorded={recorded} onSelect={choose} onHide={() => showBeside(false)} />
           </div>
+        </div>
 
-          <section className="overflow-hidden rounded-lg border border-rule shadow-card bg-surface">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-4 sm:px-6">
-              <div>
-                <h2 className="text-xl font-bold">{dateLabel(day.date, "long")}</h2>
+        <section aria-label="Attendance for the day" className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-line p-4 sm:px-6">
+            <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
+              <IconButton label="Previous school day" className="-ml-2" onClick={() => choose(neighbor(-1))}>
+                <ChevronLeft aria-hidden className="size-5" />
+              </IconButton>
+              <div className="max-sm:text-center">
+                <h2 className="text-xl font-bold">{dateLabel(date, "long")}</h2>
                 <p role="status" className="mt-1 text-sm tabular-nums text-muted">
-                  {count("P")} present, {count("A")} absent, {count("L")} late{unmarked > 0 && `, ${unmarked} not marked`}
+                  {unmarked === total ? "Nothing marked yet" : `${count("P")} present, ${count("L")} late, ${count("A")} absent${unmarked ? `, ${unmarked} not marked` : ""}`}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                {undo?.dayId === day.id ? (
-                  <Button
-                    onClick={async () => {
-                      await setMarks(undo.dayId, undo.marks);
-                      setUndo(null);
-                    }}
-                  >
-                    Undo mark all
-                  </Button>
-                ) : (
-                  <Button
-                    variant="primary"
-                    onClick={async () => {
-                      setUndo({ dayId: day.id, marks: day.marks });
-                      await setMarks(day.id, Object.fromEntries(data.students.map((s) => [s.id, "P" as const])));
-                    }}
-                  >
-                    <CheckCheck aria-hidden className="size-5" /> Mark All Present
-                  </Button>
-                )}
-                <IconButton label={`Remove ${dateLabel(day.date)}`} onClick={() => setRemoving(true)}>
+              <IconButton label="Next school day" className="max-sm:-mr-2" disabled={following > today} onClick={() => choose(following)}>
+                <ChevronRight aria-hidden className="size-5" />
+              </IconButton>
+            </div>
+            <div className="flex items-center gap-2 max-sm:w-full">
+              {!beside && (
+                <Button id="show-calendar" className="hidden! @4xl:inline-flex!" onClick={() => showBeside(true)}>
+                  <CalendarDays aria-hidden className="size-5" /> Show calendar
+                </Button>
+              )}
+              {undo?.date === date ? (
+                <Button
+                  className="max-sm:flex-1"
+                  onClick={async () => {
+                    await changeMarks(cls.id, date, () => undo.marks);
+                    setUndo(null);
+                  }}
+                >
+                  Undo mark all
+                </Button>
+              ) : (
+                <Button
+                  variant="primary" className="max-sm:flex-1"
+                  onClick={async () => {
+                    setUndo({ date, marks });
+                    const present = Object.fromEntries(data.students.map((s) => [s.id, "P" as const]));
+                    await changeMarks(cls.id, date, (now) => (fillRest ? { ...present, ...now } : present));
+                  }}
+                >
+                  <CheckCheck aria-hidden className="size-5" /> {fillRest ? "Mark the rest present" : "Mark all present"}
+                </Button>
+              )}
+              {day && (
+                <IconButton label={`Remove ${dateLabel(date)}`} className={trashTone} onClick={() => setRemoving(true)}>
                   <Trash2 aria-hidden className="size-5" />
                 </IconButton>
-              </div>
+              )}
             </div>
-            <table className="ruled w-full text-left">
-              <thead className="bg-shade">
-                <tr>
-                  <th scope="col" className="py-3 pl-3 pr-2 sm:px-6">Learner</th>
-                  <th scope="col" className="px-1 py-3">Status</th>
-                  <th scope="col" className="py-3 pl-1 pr-3 text-right sm:px-6">Absences</th>
-                  <th scope="col" className="hidden px-6 py-3 text-right sm:table-cell">Lates</th>
-                </tr>
-              </thead>
-              <tbody>
-                {([["Male", "M"], ["Female", "F"]] as const).map(([label, sex]) => {
-                  const rows = metrics.students.filter((s) => s.student.sex === sex);
-                  if (rows.length === 0) return null;
-                  return (
-                    <Fragment key={sex}>
-                      <tr className="bg-sunken">
-                        <th scope="colgroup" colSpan={4} className="px-4 py-1.5 text-sm sm:px-6">
-                          {label} ({rows.length})
-                        </th>
-                      </tr>
-                      {rows.map(({ student, absences, lates, isOftenAbsent }) => {
-                        const mark = MARKS[day.marks[student.id] ?? "none"];
-                        return (
-                          <tr key={student.id} className="border-t border-line">
-                            <th scope="row" className="py-1.5 pl-3 pr-2 font-medium sm:px-6"><LearnerLink student={student} /></th>
-                            <td className="px-1 py-1.5">
-                              <button
-                                type="button"
-                                aria-label={`${student.name}: ${mark.label}. Change status`}
-                                onClick={() => {
-                                  setUndo(null);
-                                  cycleMark(day.id, student.id);
-                                }}
-                                className={`inline-flex min-h-11 w-31 items-center sm:w-34 gap-2 rounded-md px-3 font-semibold transition-[filter] duration-150 hover:brightness-90 ${mark.className}`}
-                              >
-                                <mark.icon aria-hidden className="size-4 shrink-0" /> {mark.label}
-                              </button>
-                            </td>
-                            <td className="px-3 py-1.5 text-right tabular-nums sm:px-6">
-                              <span
-                                title={isOftenAbsent ? `${ABSENCE_LIMIT} or more absences` : undefined}
-                                className={isOftenAbsent ? "rounded bg-solid-amber px-2 py-1 font-bold text-on-amber" : ""}
-                              >
-                                {absences}
-                              </span>
-                            </td>
-                            <td className="hidden px-6 py-1.5 text-right tabular-nums sm:table-cell">{lates}</td>
-                          </tr>
-                        );
-                      })}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
-          </section>
-        </>
-      )}
+          </div>
+          <table className="ruled w-full text-left">
+            <thead className="bg-shade">
+              <tr>
+                <th rowSpan={2} scope="col" className="py-2 pl-4 pr-2 align-bottom sm:pl-6">Learner</th>
+                <th colSpan={3} scope="colgroup" className="px-2 py-2 text-center">This day</th>
+                <th colSpan={2} scope="colgroup" className={`hidden px-4 py-2 text-center sm:table-cell ${overall} ${SOLID.g}`}>
+                  Overall <span className="font-normal">in {plural(days.length, "day")}</span>
+                </th>
+              </tr>
+              <tr className="text-sm">
+                {MARKS.map((m) => <th key={m.mark} scope="col" className="w-14 py-2 text-center sm:w-20">{m.label}</th>)}
+                <th scope="col" className={`hidden w-24 bg-tint-g px-2 py-2 text-center sm:table-cell ${overall}`}>Absences</th>
+                <th scope="col" className="hidden w-24 bg-tint-g px-2 py-2 text-center sm:table-cell">Lates</th>
+              </tr>
+            </thead>
+            <tbody onKeyDown={moveBetweenBoxes}>
+              {rows.map(({ student, absences, lates, isOftenAbsent }, row) => {
+                const group = SEX_GROUPS.find((g) => g.sex === student.sex)!;
+                return (
+                <Fragment key={student.id}>
+                  {student.sex !== rows[row - 1]?.student.sex && (
+                    <tr>
+                      <th scope="colgroup" colSpan={6} className={`px-4 py-2 sm:px-6 ${group.tone}`}>
+                        {group.label} ({rows.filter((r) => r.student.sex === student.sex).length})
+                      </th>
+                    </tr>
+                  )}
+                  <tr>
+                    <th scope="row" className="py-1.5 pl-4 pr-2 font-medium sm:pl-6">
+                      <LearnerLink student={student} />
+                      {absences + lates > 0 && (
+                        <span className="block text-sm font-normal text-muted sm:hidden">
+                          Overall: <span className={isOftenAbsent ? "font-bold text-amber" : ""}>{absences} absent</span>, {lates} late
+                        </span>
+                      )}
+                    </th>
+                    {MARKS.map((m, column) => {
+                      const isOn = marks[student.id] === m.mark;
+                      return (
+                        <td key={m.mark} className="py-1.5 text-center">
+                          <button
+                            type="button" data-box={`${row}:${column}`} aria-pressed={isOn} aria-label={`${student.name}: ${m.label}`}
+                            onClick={() => {
+                              setUndo(null);
+                              toggleMark(cls.id, date, student.id, m.mark);
+                            }}
+                            className={`inline-flex size-11 items-center justify-center rounded-md align-middle font-semibold ${
+                              isOn ? `${m.on} shadow-raised` : "bg-sunken text-muted hover:bg-shade-hover hover:text-ink"
+                            }`}
+                          >
+                            {isOn ? <m.icon aria-hidden className="size-5" strokeWidth={2.75} /> : <span aria-hidden>{m.mark}</span>}
+                          </button>
+                        </td>
+                      );
+                    })}
+                    <td className={`hidden bg-tint-g px-2 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell ${overall}`}>
+                      <span
+                        title={isOftenAbsent ? `${ABSENCE_LIMIT} or more absences` : undefined}
+                        className={isOftenAbsent ? "rounded bg-solid-amber px-2.5 py-1 text-on-amber" : absences ? "" : "font-normal text-muted"}
+                      >
+                        {absences}
+                      </span>
+                    </td>
+                    <td className="hidden bg-tint-g px-2 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell">
+                      <span className={lates ? "" : "font-normal text-muted"}>{lates}</span>
+                    </td>
+                  </tr>
+                </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      </div>
 
       {removing && day && (
         <ConfirmDialog
@@ -198,7 +247,8 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
           onConfirm={async () => {
             await removeAttendanceDay(day.id);
             setRemoving(false);
-            setChosen(null);
+            setChosen(date);
+            setUndo(null);
           }}
         >
           All attendance marks for {dateLabel(day.date, "long")} will be deleted.

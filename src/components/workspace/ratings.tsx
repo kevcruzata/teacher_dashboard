@@ -7,7 +7,7 @@ import { plural } from "@/src/lib/format";
 import { ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Button, Segmented, SelectField } from "../ui";
+import { Button, Heading, Segmented, SelectField } from "../ui";
 import { useCross } from "./cross";
 import { SEX_GROUPS, nameCell } from "./gradebook";
 import { RatingKey } from "./key";
@@ -17,7 +17,7 @@ import { NoLearners, type TabProps } from "./workspace";
 
 const itemName = (c: EntryColumn) => `${c.item}${c.skill ? ` ${c.skill}` : ""}`;
 
-/** Item-by-item ratings for Kinder and Grade 1. Click to step through, or type the first letter. */
+/** Item-by-item ratings for Kinder and Grade 1. Click to select, click again to step through, or type the first letter. */
 export function Ratings({ data, metrics, openTab }: TabProps) {
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
   const [term, setTerm] = useState<Term>(1);
@@ -135,11 +135,13 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
         </div>
       </div>
 
-      <p className="mb-3 text-muted">
-        <span className="font-semibold tabular-nums text-ink">{done} of {all} rated here.</span> Click a cell to step
-        through {section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.
-      </p>
-      <div className="mb-4"><RatingKey options={section.options} /></div>
+      <div className="mb-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <Heading
+          flush title={`${done} of ${all} rated here`}
+          note={`Click a cell to select it, then click again to step through ${section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.`}
+        />
+        <RatingKey options={section.options} />
+      </div>
 
       <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
         {crossStyle}
@@ -167,12 +169,12 @@ export function Ratings({ data, metrics, openTab }: TabProps) {
             </tr>
           </thead>
           <tbody>
-            {SEX_GROUPS.map(({ label, sex }) => {
+            {SEX_GROUPS.map(({ label, sex, tone }) => {
               const rows = data.students.map((student, row) => ({ student, row })).filter(({ student }) => student.sex === sex);
               return rows.length === 0 ? null : [
                 <tr key={sex}>
-                  <th scope="colgroup" className={`${nameCell} bg-sunken! py-1.5 text-sm`}>{label} ({rows.length})</th>
-                  <td colSpan={columns.length} className="border-b border-line bg-sunken" />
+                  <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>{label} ({rows.length})</th>
+                  <td colSpan={columns.length} className={`border-b border-rule ${tone}`} />
                 </tr>,
                 ...rows.map(({ student, row }) => (
                   <RatingRow
@@ -203,6 +205,7 @@ interface RowProps {
 
 const RatingRow = memo(
   function RatingRow({ student, row, columns, grid, options, values, activeColumn, onActive }: RowProps) {
+    const selected = useRef(false);
     return (
       <tr>
         <th scope="row" className={`${nameCell} font-medium`}><LearnerLink student={student} className="line-clamp-2" /></th>
@@ -219,8 +222,15 @@ const RatingRow = memo(
                 aria-label={`${student.name}, item ${itemName(c)}: ${value ? `${value}, ${ratingName(value)}` : "not rated"}`}
                 title={value && ratingName(value)}
                 onFocus={() => onActive(i)}
-                onClick={() => setEntry(student, grid, c.key, options[index + 1] ?? null)}
-                className={`h-11 w-full min-w-13 rounded font-bold ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}
+                onPointerDown={(event) => {
+                  selected.current = document.activeElement === event.currentTarget;
+                }}
+                onClick={(event) => {
+                  // 'detail' is 0 for Enter and Space. A first click only selects the cell.
+                  if (event.detail === 0 || selected.current) setEntry(student, grid, c.key, options[index + 1] ?? null);
+                  else event.currentTarget.focus();
+                }}
+                className={`h-11 w-full min-w-13 rounded font-bold focus:outline-3 focus:outline-offset-1 focus:outline-ink ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}
               >
                 {value ?? "–"}
               </button>

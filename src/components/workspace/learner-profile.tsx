@@ -8,7 +8,7 @@ import { dateLabel, plural } from "@/src/lib/format";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
 import { learnerComponents, scoreHistory } from "@/src/lib/learner-report";
 import { ABSENCE_LIMIT, type StudentSummary } from "@/src/lib/metrics";
-import { ratingColor, ratingName } from "@/src/lib/ratings";
+import { describeCommon, ratingColor, ratingMix, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Badge, Button, Card, Empty, Heading, IconButton, Kpi, Segmented, SelectField } from "../ui";
@@ -44,6 +44,7 @@ export function LearnerProfile({ summary, ...props }: TabProps & { summary: Stud
   const graded = metrics.plan.terms.filter((t) => summary.termGrades[t - 1] !== null);
   const last = graded.at(-1);
   const previous = graded.at(-2);
+  const mix = ratingMix(data.cls.gradeLevel, data.entries.filter((e) => e.studentId === student.id));
   const change = last && previous ? summary.termGrades[last - 1]! - summary.termGrades[previous - 1]! : null;
 
   return (
@@ -86,14 +87,15 @@ export function LearnerProfile({ summary, ...props }: TabProps & { summary: Stud
             />
           </>
         )}
-        <Kpi main={!scored} label="Attendance" value={rate === null ? "–" : `${rate}%`} note={`${attended} of ${plural(days.length, "day")}`} />
+        {mix && <Kpi main label="Most common rating" value={mix.common.join(", ") || "–"} note={describeCommon(mix)} />}
+        <Kpi label="Attendance" value={rate === null ? "–" : `${rate}%`} note={`${attended} of ${plural(days.length, "day")}`} />
         <Kpi label="Absences" value={String(summary.absences)} note={`${plural(summary.lates, "late")}. Flagged at ${ABSENCE_LIMIT} absences.`} />
       </dl>
 
       {scored ? <Progress {...props} summary={summary} /> : <RatingProgress {...props} summary={summary} />}
 
       <Card>
-        <Heading title="Attendance" note={days.length ? "Every recorded day, oldest first" : "No days recorded yet"} />
+        <Heading title="Attendance" note="Every recorded day, oldest first">{days.length === 0 && "No days recorded yet"}</Heading>
         {days.length > 0 && (
           <>
             <ul className="flex flex-wrap gap-1.5">

@@ -8,7 +8,7 @@ import { exportXlsx, type ExportResponse } from "@/src/lib/export-xlsx";
 import { downloadFile, downloadJson, slug } from "@/src/lib/format";
 import { gradeName } from "@/src/lib/plan";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Badge, Button, Field, SavedInput, SelectField } from "../ui";
+import { Badge, Button, Field, Heading, SavedInput, SelectField } from "../ui";
 import { MapStatus } from "./map-status";
 import type { TabProps } from "./workspace";
 
@@ -48,10 +48,10 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   return (
     <div className="grid gap-x-14 gap-y-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section>
-        <h2 className="text-xl font-bold">
-          {ready ? "Ready to export" : `${toFix} of ${checks.length} parts still need something`}
-        </h2>
-        <p className="mb-5 mt-0.5 text-muted">Everything the official {gradeName(cls.gradeLevel)} file asks for.</p>
+        <Heading
+          title={ready ? "Ready to export" : `${toFix} of ${checks.length} parts still need something`}
+          note={`Everything the official ${gradeName(cls.gradeLevel)} file asks for.`}
+        />
         <ul className="divide-y divide-line border-y border-line">
           {checks.map((c) => {
             const fix = fixes[c.place];
@@ -110,8 +110,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
       </section>
 
       <section id="details-region">
-        <h2 className="text-xl font-bold">School details</h2>
-        <p className="mb-5 mt-0.5 text-muted">For the front page. They save as you type and carry over to your next class.</p>
+        <Heading title="School details" note="For the front page. They save as you type and carry over to your next class." />
         <div className="grid gap-5 sm:grid-cols-2">
           <SelectField label="Region" value={cls.details.region} options={regions} onChange={save("region")} />
           <DetailField label="Division" value={cls.details.division} onSave={save("division")} />

@@ -3,6 +3,7 @@ import {
   averageGrade, computeSheetGrade, describe, DESCRIPTORS, PASSING_GRADE, type SheetGrade, type SlotSet,
 } from "./grading";
 import { planFor, type Plan } from "./plan";
+import { ratingMix } from "./ratings";
 
 export const ABSENCE_LIMIT = 3;
 export const ALL_TERMS: Term[] = [1, 2, 3];
@@ -83,6 +84,8 @@ export function summarize(data: ClassData, plan: Plan = planFor(data.cls)) {
     students: summaries,
     gradedCount: grades.length,
     classAverage: average(grades),
+    /** Kinder and Grade 1 have no number average, so they show the most common rating instead. */
+    ratings: ratingMix(data.cls.gradeLevel, data.entries),
     passingRate: grades.length ? (grades.filter((g) => g >= PASSING_GRADE).length / grades.length) * 100 : null,
     /** Late learners still attended. Unmarked learners are left out. */
     attendanceRate: marked ? (trend.reduce((sum, d) => sum + d.attended, 0) / marked) * 100 : null,

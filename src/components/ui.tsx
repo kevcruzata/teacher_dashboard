@@ -2,13 +2,15 @@
 
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { InfoTip } from "./info-tip";
+import { LiquidMark } from "./liquid";
 
 /** Solid and borderless. Emphasis comes from the shade: green, then grey-green, then none. */
 const BUTTONS = {
-  primary: "bg-accent text-on-accent enabled:hover:bg-accent-hover",
+  primary: "bg-accent text-on-accent shadow-raised enabled:hover:bg-accent-hover",
   secondary: "bg-shade text-ink enabled:hover:bg-shade-hover",
   quiet: "text-ink enabled:hover:bg-shade",
-  danger: "bg-solid-coral text-on-coral enabled:hover:brightness-90",
+  danger: "bg-solid-coral text-on-coral shadow-raised enabled:hover:brightness-90",
 };
 
 export function Button({
@@ -19,7 +21,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled ${BUTTONS[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-base font-semibold disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled disabled:shadow-none ${BUTTONS[variant]} ${className}`}
       {...props}
     />
   );
@@ -31,11 +33,14 @@ export function IconButton({ label, className = "", ...props }: ComponentProps<"
       type="button"
       aria-label={label}
       title={label}
-      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-shade hover:text-ink disabled:text-on-disabled ${className}`}
+      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-150 enabled:hover:bg-shade enabled:hover:text-ink disabled:cursor-not-allowed disabled:text-line-strong ${className}`}
       {...props}
     />
   );
 }
+
+/** For an IconButton that moves something to the trash. */
+export const trashTone = "text-coral! enabled:hover:bg-solid-coral! enabled:hover:text-on-coral!";
 
 export const inputClass =
   "min-h-11 w-full rounded-md border border-line-strong bg-canvas px-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus-visible:outline-offset-0 disabled:border-disabled disabled:bg-disabled disabled:text-on-disabled";
@@ -98,7 +103,7 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-lg border border-line bg-surface p-0 text-ink shadow-xl ${className}`}
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-lg border border-line bg-surface p-0 text-ink shadow-float ${className}`}
     >
       <div className="flex items-center justify-between gap-4 border-b border-line py-3 pl-6 pr-3">
         <h2 id={id} className="text-xl font-bold">
@@ -230,15 +235,16 @@ export function Segmented<T extends string | number>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full flex-wrap gap-1 rounded-md bg-shade p-1">
+    <div role="group" aria-label={label} className="relative inline-flex max-w-full flex-wrap gap-1 rounded-md bg-shade p-1">
+      <LiquidMark active="[aria-pressed=true]" watch={value} className="rounded bg-accent shadow-raised" />
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
-          className={`min-h-10 rounded px-4 text-base font-semibold transition-colors duration-150 ${
-            option.value === value ? "bg-accent text-on-accent" : "text-ink hover:bg-shade-hover"
+          className={`relative min-h-10 rounded px-4 text-base font-semibold ${
+            option.value === value ? "text-on-accent" : "text-ink hover:bg-shade-hover"
           }`}
         >
           {option.label}
@@ -264,11 +270,15 @@ export function Kpi({ label, value, note, main }: { label: string; value: string
   );
 }
 
-export function Heading({ title, note, flush }: { title: string; note: string; flush?: boolean }) {
+/** A section title. The note explains it and sits behind an 'i'. Children are facts that stay in view. */
+export function Heading({ title, note, flush, children }: { title: string; note: ReactNode; flush?: boolean; children?: ReactNode }) {
   return (
     <div className={flush ? "" : "mb-5"}>
-      <h2 className="text-xl font-bold">{title}</h2>
-      <p className="mt-0.5 text-muted">{note}</p>
+      <div className="flex items-center gap-0.5">
+        <h2 className="text-xl font-bold">{title}</h2>
+        <InfoTip about={title}>{note}</InfoTip>
+      </div>
+      {children && <p className="mt-0.5 text-muted">{children}</p>}
     </div>
   );
 }

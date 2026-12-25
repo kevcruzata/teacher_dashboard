@@ -25,14 +25,14 @@ export async function addClass(input: ClassInput): Promise<string> {
 }
 
 /** 'input' is complete, so a class that stops being Senior High also loses its old subject details. */
-export const updateClass = (id: string, input: ClassInput) =>
+const updateClass = (id: string, input: ClassInput) =>
   db.classes.where("id").equals(id).modify((c) => {
     Object.assign(c, input);
     if (!input.shs) delete c.shs;
   });
 
 /** Whether changing to this grade and subject would leave recorded scores or ratings behind. */
-export async function wouldLoseRecords(cls: ClassRecord, next: ClassInput): Promise<boolean> {
+async function wouldLoseRecords(cls: ClassRecord, next: ClassInput): Promise<boolean> {
   const [from, to] = [planFor(cls), planFor(next)];
   const sheets = new Set(to.sheets.map((s) => s.id));
   const parts = new Set(to.components.map((c) => c.key));
@@ -62,17 +62,46 @@ export const setExtra = (id: string, field: string, value: string | number | nul
     else c.extras[field] = value;
   });
 
-export const deleteClass = (id: string) =>
-  db.transaction("rw", db.tables, async () => {
-    await db.classes.delete(id);
-    for (const table of [db.students, db.terms, db.scores, db.entries, db.attendance]) {
-      await table.where("classId").equals(id).delete();
-    }
+/** Saves an edit, or returns why it cannot be saved. */
+export async function editClass(cls: ClassRecord, input: ClassInput): Promise<string | void> {
+  if (await wouldLoseRecords(cls, input)) {
+    return "This class already has records that the new grade or subject cannot hold. Add it as a new class instead.";
+  }
+  await updateClass(cls.id, input);
+}
+
+const LAST = Number.MAX_SAFE_INTEGER;
+export const byOrder = (a: ClassRecord, b: ClassRecord) =>
+  (a.order ?? LAST) - (b.order ?? LAST) || a.createdAt.localeCompare(b.createdAt);
+
+/** Puts a class right before or after another one. The two need not be neighbours: a filter may hide some between them. */
+export const moveClass = (id: string, side: "before" | "after", otherId: string) =>
+  db.transaction("rw", db.classes, async () => {
+    const all = (await db.classes.toArray()).sort(byOrder);
+    const moving = all.find((c) => c.id === id);
+    const rest = all.filter((c) => c.id !== id);
+    const at = rest.findIndex((c) => c.id === otherId);
+    if (!moving || at < 0) return;
+    rest.splice(side === "before" ? at : at + 1, 0, moving);
+    await db.classes.bulkPut(rest.map((c, order) => ({ ...c, order })));
   });
 
-export async function deleteDemoClasses() {
-  for (const cls of await db.classes.toArray()) if (cls.isDemo) await deleteClass(cls.id);
-}
+/** The class disappears from the lists but keeps every record. */
+export const trashClasses = (ids: string[]) =>
+  db.classes.where("id").anyOf(ids).modify({ deletedAt: new Date().toISOString() });
+
+export const restoreClasses = (ids: string[]) =>
+  db.classes.where("id").anyOf(ids).modify((c) => {
+    delete c.deletedAt;
+  });
+
+export const deleteForever = (ids: string[]) =>
+  db.transaction("rw", db.tables, async () => {
+    await db.classes.bulkDelete(ids);
+    for (const table of [db.students, db.terms, db.scores, db.entries, db.attendance]) {
+      await table.where("classId").anyOf(ids).delete();
+    }
+  });
 
 // Learners
 
@@ -153,25 +182,25 @@ export const setEntries = (
 
 // Attendance
 
-export const addAttendanceDay = (classId: string, date: string) =>
-  db.transaction("rw", db.attendance, async () => {
-    const id = `${classId}:${date}`;
-    if (!(await db.attendance.get(id))) await db.attendance.add({ id, classId, date, marks: {} });
-  });
-
 export const removeAttendanceDay = (id: string) => db.attendance.delete(id);
 
-const NEXT_MARK: Record<Mark, Mark> = { P: "A", A: "L", L: "P" };
-
-export const cycleMark = (dayId: string, studentId: string) =>
-  db.attendance.where("id").equals(dayId).modify((day) => {
-    const current = day.marks[studentId];
-    day.marks[studentId] = current ? NEXT_MARK[current] : "P";
+/** The day is created with its first mark, and is gone again when no mark is left. */
+export const changeMarks = (classId: string, date: string, change: (marks: Record<string, Mark>) => Record<string, Mark>) =>
+  db.transaction("rw", db.attendance, async () => {
+    const id = `${classId}:${date}`;
+    const marks = change((await db.attendance.get(id))?.marks ?? {});
+    if (Object.keys(marks).length) await db.attendance.put({ id, classId, date, marks });
+    else await db.attendance.delete(id);
   });
 
-export const setMarks = (dayId: string, marks: Record<string, Mark>) => db.attendance.update(dayId, { marks });
+/** Choosing the mark a learner already has takes it away. */
+export const toggleMark = (classId: string, date: string, studentId: string, mark: Mark) =>
+  changeMarks(classId, date, ({ [studentId]: current, ...others }) => (current === mark ? others : { ...others, [studentId]: mark }));
 
 export const clearAllData = () =>
   db.transaction("rw", db.tables, async () => {
     for (const table of db.tables) await table.clear();
   });
+
+/** Waits for every write that is still in progress. Fails if the browser cannot write to its storage. */
+export const confirmSaved = () => db.transaction("rw", db.tables, () => db.classes.count());

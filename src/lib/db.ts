@@ -44,6 +44,10 @@ export interface ClassRecord {
   extras?: Record<string, string | number>;
   isDemo?: boolean;
   createdAt: string;
+  /** Place in the class list. Classes without one come last, oldest first. */
+  order?: number;
+  /** Set while the class is in the trash. */
+  deletedAt?: string;
 }
 
 export interface Student {

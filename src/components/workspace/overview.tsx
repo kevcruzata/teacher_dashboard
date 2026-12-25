@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import type { Term } from "@/src/lib/db";
 import { plural } from "@/src/lib/format";
 import { ABSENCE_LIMIT } from "@/src/lib/metrics";
-import { ratingColor, ratingName } from "@/src/lib/ratings";
+import { describeCommon, ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { GradeLine } from "../grade-line";
@@ -33,7 +33,7 @@ export function Overview(props: TabProps) {
           { label: "Class average", value: metrics.classAverage?.toFixed(1) ?? "–", note: `${gradedCount} of ${students.length} graded` },
           { label: "Passing rate", value: percent(metrics.passingRate), note: "at 75 or higher" },
         ]
-      : [{ label: "Learners", value: String(students.length), note: `${students.filter((s) => s.student.sex === "M").length} male, ${students.filter((s) => s.student.sex === "F").length} female` }]),
+      : [{ label: "Most common rating", value: metrics.ratings?.common.join(", ") || "–", note: metrics.ratings ? describeCommon(metrics.ratings) : "" }, { label: "Learners", value: String(students.length), note: `${students.filter((s) => s.student.sex === "M").length} male, ${students.filter((s) => s.student.sex === "F").length} female` }]),
     { label: "Attendance", value: percent(metrics.attendanceRate), note: `${plural(trend.length, "day")} recorded` },
     { label: "Need attention", value: String(needsAttention.length), note: `${scored ? "below 75 or " : ""}${ABSENCE_LIMIT}+ absences` },
   ];

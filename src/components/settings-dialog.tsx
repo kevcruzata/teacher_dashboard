@@ -17,6 +17,7 @@ function resetDisplay() {
   try {
     localStorage.removeItem("theme");
     localStorage.removeItem("sidebar");
+    localStorage.removeItem("calendar");
   } catch {
     // Private browsing can block storage. The classes below still change for this visit.
   }
@@ -76,7 +77,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
             ? "All data on this device was deleted."
             : pending.kind === "reset"
               ? `Reset done. The ${SAMPLE_COUNT} demo classes are back.`
-            : `Restored ${plural(pending.backup.data.classes.length, "class", "classes")}.`,
+            : `Restored ${plural(pending.backup.data.classes.filter((c) => !c.deletedAt).length, "class", "classes")}.`,
       });
       router.push("/");
     } catch {
@@ -92,7 +93,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         <Row title="Export all data" text="Saves every class, learner, score and attendance record as one .json file.">
           <Button
             onClick={async () => {
-              downloadJson(`teach-backup-${isoDate(new Date())}.json`, await createBackup());
+              downloadJson(`track-n-teach-backup-${isoDate(new Date())}.json`, await createBackup());
               setMessage({ text: "Backup saved. It contains learner names and LRNs, so keep it somewhere private." });
             }}
           >
@@ -121,12 +122,12 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
             <Cloud aria-hidden className="size-4" /> Coming Soon
           </Badge>
         </Row>
-        <Row title="Reset to default" text={`Deletes everything you added, then loads the ${SAMPLE_COUNT} demo classes and the original display settings.`}>
+        <Row title="Reset to default" text={`Deletes everything you added, including the trash, then loads the ${SAMPLE_COUNT} demo classes and the original display settings.`}>
           <Button onClick={() => ask({ kind: "reset" })}>
             <RotateCcw aria-hidden className="size-4" /> Reset to default
           </Button>
         </Row>
-        <Row title="Clear All Local Data" text="For shared computers. Deletes everything in this browser. This cannot be undone.">
+        <Row title="Clear All Local Data" text="For shared computers. Deletes everything in this browser, including the trash. This cannot be undone.">
           <Button variant="danger" onClick={() => ask({ kind: "clear" })}>
             <Trash2 aria-hidden className="size-4" /> Clear All Local Data
           </Button>
@@ -140,7 +141,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
               ? "Delete every class, score and attendance record on this device?"
               : pending.kind === "reset"
                 ? "Delete all your classes and records, and go back to the demo classes? Export a backup first if you may need them."
-                : `Replace everything on this device with this backup (${plural(pending.backup.data.classes.length, "class", "classes")}, ${plural(pending.backup.data.students.length, "learner")})?`}
+                : `Replace everything on this device with this backup (${plural(pending.backup.data.classes.filter((c) => !c.deletedAt).length, "class", "classes")}, ${plural(pending.backup.data.students.length, "learner")})?`}
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <Button variant="danger" disabled={working} onClick={confirm}>

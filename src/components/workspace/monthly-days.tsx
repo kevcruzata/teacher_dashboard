@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { setEntries, setEntry, setExtra } from "@/src/lib/actions";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Button } from "../ui";
+import { Button, Heading } from "../ui";
 import { useCross } from "./cross";
 import { nameCell } from "./gradebook";
 import { LearnerLink } from "./learner-link";
@@ -53,10 +53,10 @@ export function MonthlyDays({ data, metrics }: TabProps) {
   return (
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-2xl text-muted">
-          The Grade 1 file needs the number of days each learner was present. Class days come from the official file, so
-          change them only if your calendar differs.
-        </p>
+        <Heading
+          flush title="Days present per month"
+          note="The Grade 1 file needs the number of days each learner was present. Class days come from the official file, so change them only if your calendar differs."
+        />
         <Button disabled={days.length === 0} onClick={fillFromDaily}>Fill from daily marks</Button>
       </div>
       <p role="status" className={message ? "mb-4 rounded-md bg-tint-g px-4 py-3" : ""}>{message}</p>

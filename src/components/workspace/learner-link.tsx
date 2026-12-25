@@ -18,7 +18,7 @@ export function LearnerLink({ student, className = "" }: { student: Student; cla
         window.history.pushState(null, "", learnerHref(student));
         window.scrollTo(0, 0);
       }}
-      className={`underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:decoration-current ${className}`}
+      className={`underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-current ${className}`}
     >
       {student.name}
     </Link>

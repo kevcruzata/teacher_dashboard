@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { AppShell } from "@/src/components/app-shell";
+import { APP_NAME } from "@/src/components/logo";
 import "./globals.css";
 
 // Made so that 0/O and 1/l/I cannot be confused, which matters when a digit is a grade.
@@ -11,7 +12,7 @@ const atkinson = Atkinson_Hyperlegible_Next({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Teach", template: "%s | Teach" },
+  title: { default: APP_NAME, template: `%s | ${APP_NAME}` },
   description: "Class records, grades and attendance for DepEd teachers, saved on your own device.",
 };
 

@@ -3,14 +3,16 @@
 import { Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, type KeyboardEvent } from "react";
-import { deleteClass, updateClass, wouldLoseRecords } from "@/src/lib/actions";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { editClass, restoreClasses, trashClasses } from "@/src/lib/actions";
 import { schoolYearLabel } from "@/src/lib/format";
 import type { ClassData, ClassMetrics } from "@/src/lib/metrics";
 import { gradeName } from "@/src/lib/plan";
 import { useClassData } from "@/src/lib/use-class-data";
 import { ClassFormDialog } from "../class-form-dialog";
-import { Badge, Button, ConfirmDialog, IconButton, Loading } from "../ui";
+import { APP_NAME } from "../logo";
+import { LiquidMark } from "../liquid";
+import { Badge, Button, ConfirmDialog, IconButton, Loading, trashTone } from "../ui";
 import { Attendance } from "./attendance";
 import { ExportTab } from "./export-tab";
 import { Gradebook } from "./gradebook";
@@ -54,16 +56,17 @@ export function Workspace() {
   const { data, metrics } = useClassData(id);
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
 
-  const title = data ? `${data.cls.subject}, ${data.cls.section} | Teach` : null;
+  const title = data ? `${data.cls.subject}, ${data.cls.section} | ${APP_NAME}` : null;
   useEffect(() => {
     if (title) document.title = title;
   }, [title]);
 
   // On a phone the tabs scroll sideways: keep the open one in view.
+  const tabStrip = useRef<HTMLDivElement>(null);
   const ready = !!data;
   useEffect(() => {
-    const open = document.querySelector<HTMLElement>("[role=tab][aria-selected=true]");
-    const strip = open?.parentElement;
+    const strip = tabStrip.current;
+    const open = strip?.querySelector<HTMLElement>("[aria-selected=true]");
     if (open && strip) strip.scrollLeft = open.offsetLeft - strip.offsetLeft - (strip.clientWidth - open.offsetWidth) / 2;
   }, [requested, ready]);
 
@@ -80,6 +83,16 @@ export function Workspace() {
     );
   }
 
+  if (data.cls.deletedAt) {
+    return (
+      <div className="max-w-xl pt-[12vh]">
+        <h1 className="text-3xl font-extrabold">{data.cls.subject}, {data.cls.section} is in the trash</h1>
+        <p className="mb-6 mt-3 text-lg text-muted">Restore it to see its learners and records again.</p>
+        <Button variant="primary" onClick={() => restoreClasses([id])}>Restore class</Button>
+      </div>
+    );
+  }
+
   const { cls } = data;
   const tabs = tabsFor(cls.gradeLevel);
   const tab = tabs.find((t) => t === requested) ?? "overview";
@@ -91,19 +104,13 @@ export function Workspace() {
     event.preventDefault();
     const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
     openTab(next);
-    document.getElementById(`tab-${next}`)?.focus();
+    event.currentTarget.querySelector<HTMLElement>(`#tab-${next}`)?.focus();
   }
 
   const learner = tab === "learners" && metrics.students.find((s) => s.student.id === params.get("learner"));
   const props: TabProps = { data, metrics, openTab, editClass: () => setDialog("edit") };
   return (
     <>
-      <Link
-        href="/"
-        className="-mt-2 mb-1 inline-flex min-h-11 items-center text-muted underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink board:hidden"
-      >
-        All classes
-      </Link>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl font-extrabold">
@@ -119,18 +126,20 @@ export function Workspace() {
           <IconButton label="Edit class" onClick={() => setDialog("edit")}>
             <Pencil aria-hidden className="size-5" />
           </IconButton>
-          <IconButton label="Delete class" onClick={() => setDialog("delete")}>
+          <IconButton label="Move class to trash" className={trashTone} onClick={() => setDialog("delete")}>
             <Trash2 aria-hidden className="size-5" />
           </IconButton>
         </div>
       </div>
 
       <div
+        ref={tabStrip}
         role="tablist"
         aria-label="Class sections"
         onKeyDown={onTabKey}
-        className="-mx-4 mb-8 mt-5 flex overflow-x-auto border-b-2 border-accent px-4 sm:mx-0 sm:gap-1 sm:px-0"
+        className="relative -mx-4 mb-8 mt-5 flex overflow-x-auto border-b-2 border-accent px-4 sm:mx-0 sm:gap-1 sm:px-0"
       >
+        <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
         {tabs.map((t) => (
           <button
             key={t}
@@ -141,8 +150,8 @@ export function Workspace() {
             aria-controls="tab-panel"
             tabIndex={t === tab ? 0 : -1}
             onClick={() => openTab(t)}
-            className={`min-h-12 whitespace-nowrap px-4 font-semibold transition-colors duration-150 focus-visible:-outline-offset-2 ${
-              t === tab ? "rounded-t-md bg-accent text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
+            className={`relative min-h-12 whitespace-nowrap px-4 font-semibold focus-visible:-outline-offset-2 ${
+              t === tab ? "rounded-t-md text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
             }`}
           >
             {TAB_LABELS[t]}
@@ -167,27 +176,24 @@ export function Workspace() {
           initial={cls}
           onClose={() => setDialog(null)}
           onSave={async (input) => {
-            if (await wouldLoseRecords(cls, input)) {
-              return "This class already has records that the new grade or subject cannot hold. Add it as a new class instead.";
-            }
-            await updateClass(cls.id, input);
-            setDialog(null);
+            const problem = await editClass(cls, input);
+            if (!problem) setDialog(null);
+            return problem;
           }}
         />
       )}
       {dialog === "delete" && (
         <ConfirmDialog
-          title="Delete this class?"
-          confirmLabel="Delete class"
+          title="Move this class to the trash?"
+          confirmLabel="Move to trash"
           onClose={() => setDialog(null)}
           onConfirm={async () => {
             setDialog(null);
-            await deleteClass(cls.id);
+            await trashClasses([cls.id]);
             router.push("/");
           }}
         >
-          {cls.subject}, {cls.section} and all its learners, records and attendance will be deleted from this device.
-          This cannot be undone.
+          {cls.subject}, {cls.section} keeps all its learners and records there. You can restore it from Trash at any time.
         </ConfirmDialog>
       )}
     </>

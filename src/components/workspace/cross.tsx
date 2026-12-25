@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FocusEvent } from "react";
+import { useState, type FocusEvent, type MouseEvent } from "react";
 
 /**
  * Lights up the row and column being edited, like crosshairs. Put 'crossProps' on the table, 'data-c'
@@ -15,6 +15,10 @@ export function useCross(name: string) {
       onFocus: (event: FocusEvent<HTMLTableElement>) =>
         setColumn((event.target as HTMLElement).closest<HTMLElement>("tbody [data-c], thead td[data-c]")?.dataset.c ?? null),
       onBlur: () => setColumn(null),
+      // A row can be taller than its input: a click beside the number counts too.
+      onClick: (event: MouseEvent<HTMLTableElement>) => {
+        if (event.target instanceof HTMLTableCellElement) event.target.querySelector<HTMLInputElement>("input:enabled")?.focus();
+      },
     },
     crossStyle: column && (
       <style>{`@layer base {

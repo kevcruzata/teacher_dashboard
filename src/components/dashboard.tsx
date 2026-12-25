@@ -1,21 +1,27 @@
 "use client";
 
-import { Plus, TriangleAlert } from "lucide-react";
+import { GripVertical, Pencil, Plus, Trash2, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { addClass, deleteDemoClasses } from "@/src/lib/actions";
+import { addClass, editClass, moveClass, restoreClasses, trashClasses } from "@/src/lib/actions";
 import type { ClassRecord } from "@/src/lib/db";
 import { plural, schoolYearLabel } from "@/src/lib/format";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
+import { describeCommon, ratingColor, ratingName, type RatingMix } from "@/src/lib/ratings";
 import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
 import { useAllClasses } from "@/src/lib/use-class-data";
+import { useDragOrder } from "@/src/lib/use-drag-order";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
 import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
-import { Badge, Button, ConfirmDialog, Loading } from "./ui";
+import { InfoTip } from "./info-tip";
+import { Badge, Button, IconButton, Loading, trashTone } from "./ui";
+
+/** One grid for the header and every row. The last column holds the row's buttons. */
+const COLUMNS = "xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_9rem]";
 
 const textButton =
   "min-h-11 text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink";
@@ -26,8 +32,22 @@ export function Dashboard() {
   const levelName = SCHOOL_LEVELS.find((l) => l.id === level)?.label;
   const shown = classes?.filter((c) => !level || levelOf(c.cls.gradeLevel).id === level) ?? [];
   const router = useRouter();
-  const [dialog, setDialog] = useState<"add" | "removeDemo" | null>(null);
+  const [dialog, setDialog] = useState<"add" | ClassRecord | null>(null);
+  const [trashed, setTrashed] = useState<{ ids: string[]; text: string } | null>(null);
+  const [moved, setMoved] = useState("");
   const [sample, setSample] = useState<"idle" | "loading" | "failed">("idle");
+
+  const handleProps = useDragOrder(shown.map((c) => c.cls.id), async (from, to) => {
+    const { cls } = shown[from];
+    await moveClass(cls.id, to < from ? "before" : "after", shown[to].cls.id);
+    setMoved(`${cls.subject}, ${cls.section} is now number ${to + 1} of ${shown.length}.`);
+  });
+
+  async function toTrash(list: ClassRecord[]) {
+    const ids = list.map((c) => c.id);
+    await trashClasses(ids);
+    setTrashed({ ids, text: list.length === 1 ? `${list[0].subject}, ${list[0].section} moved to trash.` : `${plural(list.length, "class", "classes")} moved to trash.` });
+  }
 
   async function loadSamples() {
     setSample("loading");
@@ -44,7 +64,8 @@ export function Dashboard() {
       <Plus aria-hidden className="size-5" /> Add Subject / Class
     </Button>
   );
-  const demos = classes?.filter((c) => c.cls.isDemo).length ?? 0;
+  const demoClasses = (classes ?? []).flatMap((c) => (c.cls.isDemo ? [c.cls] : []));
+  const demos = demoClasses.length;
 
   return (
     <>
@@ -57,7 +78,7 @@ export function Dashboard() {
         <section className="max-w-xl pt-[12vh]">
           <h1 className="text-4xl font-extrabold sm:text-5xl">Start with your first class</h1>
           <p className="mb-8 mt-4 text-lg text-muted">
-            Pick a grade level and an official DepEd subject. Teach sets up the right class record, and everything you
+            Pick a grade level and an official DepEd subject. Track N Teach sets up the right class record, and everything you
             enter stays on this device.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -74,7 +95,12 @@ export function Dashboard() {
       ) : (
         <>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-3xl font-extrabold">{levelName ? `${levelName} classes` : "Your classes"}</h1>
+            <div className="flex items-center gap-1">
+              <h1 className="text-3xl font-extrabold">{levelName ? `${levelName} classes` : "Your classes"}</h1>
+              <InfoTip about="Your classes">
+                Choose a class to open it. Drag the dots to change the order. A class you move to the trash can be restored.
+              </InfoTip>
+            </div>
             {addButton}
           </div>
           {shown.length === 0 && (
@@ -85,14 +111,36 @@ export function Dashboard() {
           <div className={shown.length ? "overflow-hidden rounded-lg border border-line bg-surface shadow-card" : "hidden"}>
           <div
             aria-hidden
-            className="hidden grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_11rem] gap-6 bg-shade px-4 py-2.5 font-semibold xl:grid"
+            className="hidden bg-shade font-semibold xl:flex"
           >
-            <span>Class</span><span>Grades so far</span><span>Average</span><span>Attendance</span><span>Needs attention</span>
+            <div className={`grid flex-1 gap-6 px-4 py-2.5 ${COLUMNS}`}>
+              <span>Class</span><span>Grades so far</span><span>Average</span><span>Attendance</span><span>Needs attention</span>
+            </div>
+            <span className="w-38 py-2.5 text-center">Manage</span>
           </div>
           <ul className="divide-y divide-line">
-            {shown.map(({ cls, metrics }) => (
-              <li key={cls.id}><ClassRow cls={cls} metrics={metrics} /></li>
-            ))}
+            {shown.map(({ cls, metrics }, i) => {
+              const name = `${cls.subject}, ${cls.section}`;
+              return (
+                <li key={cls.id} data-row className="drag-row trace-row bg-surface xl:flex">
+                  <ClassRow cls={cls} metrics={metrics} />
+                  <div className="flex shrink-0 gap-1 px-2 pb-3 xl:w-38 xl:items-center xl:justify-center xl:gap-0 xl:border-l xl:border-line xl:px-0 xl:py-2">
+                    <IconButton
+                      label={`Reorder ${name}. Drag, or press the up and down arrow keys.`} title="Drag to reorder"
+                      className="cursor-grab! touch-none active:cursor-grabbing!" {...handleProps(i, cls.id)}
+                    >
+                      <GripVertical aria-hidden className="size-5" />
+                    </IconButton>
+                    <IconButton label={`Edit ${name}`} title="Edit" onClick={() => setDialog(cls)}>
+                      <Pencil aria-hidden className="size-4" />
+                    </IconButton>
+                    <IconButton label={`Move ${name} to trash`} title="Move to trash" className={trashTone} onClick={() => toTrash([cls])}>
+                      <Trash2 aria-hidden className="size-4" />
+                    </IconButton>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
@@ -103,8 +151,8 @@ export function Dashboard() {
               </button>
             )}
             {demos > 0 && (
-              <button type="button" onClick={() => setDialog("removeDemo")} className={textButton}>
-                Remove demo classes
+              <button type="button" onClick={() => toTrash(demoClasses)} className={textButton}>
+                Move demo classes to trash
               </button>
             )}
             <span role="status" className="text-coral">
@@ -123,19 +171,35 @@ export function Dashboard() {
           }}
         />
       )}
-      {dialog === "removeDemo" && (
-        <ConfirmDialog
-          title={`Remove ${plural(demos, "demo class", "demo classes")}?`}
-          confirmLabel="Remove demo classes"
+      {dialog && dialog !== "add" && (
+        <ClassFormDialog
+          initial={dialog}
           onClose={() => setDialog(null)}
-          onConfirm={async () => {
-            await deleteDemoClasses();
-            setDialog(null);
+          onSave={async (input) => {
+            const problem = await editClass(dialog, input);
+            if (!problem) setDialog(null);
+            return problem;
           }}
-        >
-          Anything you changed in them is deleted too. Your own classes stay.
-        </ConfirmDialog>
+        />
       )}
+      <p role="status" className="sr-only">{moved}</p>
+      <div role="status" className="fixed inset-x-4 bottom-4 z-40 mx-auto w-fit max-w-[calc(100%-2rem)]">
+        {trashed && (
+          <div className="flex items-center gap-2 rounded-lg bg-ink py-2 pl-5 pr-2 text-canvas shadow-float">
+            <span className="min-w-0 font-semibold">{trashed.text}</span>
+            <Button
+              variant="primary" className="ml-3"
+              onClick={async () => {
+                await restoreClasses(trashed.ids);
+                setTrashed(null);
+              }}
+            >
+              Undo
+            </Button>
+            <IconButton label="Dismiss" className="text-canvas! enabled:hover:text-ink!" onClick={() => setTrashed(null)}><X aria-hidden className="size-5" /></IconButton>
+          </div>
+        )}
+      </div>
     </>
   );
 }
@@ -146,7 +210,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
   return (
     <Link
       href={`/class/${cls.id}`}
-      className="grid grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 transition-colors duration-150 hover:bg-sunken sm:px-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_5.5rem_6.5rem_11rem]"
+      className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 ${COLUMNS}`}
     >
       <div className="col-span-2 min-w-0 xl:col-span-1">
         <h2 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">
@@ -163,17 +227,27 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
       <div className="col-span-2 min-w-0 xl:col-span-1">
         {metrics.gradedCount > 0 ? (
           <GradeLineMini metrics={metrics} />
+        ) : metrics.ratings && metrics.ratings.total > 0 ? (
+          <RatingBar mix={metrics.ratings} />
         ) : (
           <p className="text-sm text-muted">
             {metrics.students.length === 0
               ? "Add learners to begin."
               : rated
-                ? "Rated item by item, so there are no number grades."
+                ? "Nothing rated yet."
                 : "Grades appear once every component has a score."}
           </p>
         )}
       </div>
-      <Figure label="Average" value={metrics.classAverage?.toFixed(1) ?? "–"} />
+      {metrics.ratings ? (
+        <div>
+          <p className="text-sm text-muted">Most common</p>
+          <p className="text-2xl font-bold">{metrics.ratings.common.join(", ") || "–"}</p>
+          <p className="text-sm">{metrics.ratings.common.map(ratingName).join(", ")}</p>
+        </div>
+      ) : (
+        <Figure label="Average" value={metrics.classAverage?.toFixed(1) ?? "–"} />
+      )}
       <Figure label="Attendance" value={metrics.attendanceRate === null ? "–" : `${Math.round(metrics.attendanceRate)}%`} />
       <div className="col-span-2 xl:col-span-1">
         {flagged > 0 ? (
@@ -186,6 +260,25 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
         )}
       </div>
     </Link>
+  );
+}
+
+/** The mix of ratings, where other classes have their grade line. */
+function RatingBar({ mix }: { mix: RatingMix }) {
+  return (
+    <div role="img" aria-label={`${describeCommon(mix)}. ${mix.options.map((o, i) => `${ratingName(o)}: ${mix.counts[i]}`).join(", ")}`}>
+      <div className="flex h-7 gap-px overflow-hidden rounded text-sm font-bold">
+        {mix.counts.map((n, i) => n > 0 && (
+          <span
+            key={mix.options[i]} title={`${ratingName(mix.options[i])}: ${n}`} style={{ flex: n }}
+            className={`flex min-w-0 items-center justify-center overflow-hidden ${ratingColor(i, mix.options.length)}`}
+          >
+            {n / mix.total >= 0.1 && mix.options[i]}
+          </span>
+        ))}
+      </div>
+      <p className="mt-1.5 text-sm text-muted">{describeCommon(mix)}</p>
+    </div>
   );
 }
 

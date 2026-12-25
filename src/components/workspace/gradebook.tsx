@@ -7,13 +7,14 @@ import { emptySlots, type Student, type Term } from "@/src/lib/db";
 import {
   columnName, columnShort, describe, hasColumn, PASSING_GRADE, type ComponentDef, type SheetGrade, type SlotSet,
 } from "@/src/lib/grading";
-import { Segmented } from "../ui";
+import { Heading, Segmented } from "../ui";
 import { useCross } from "./cross";
 import { FinalGrades } from "./final-grades";
 import { ScoreKey } from "./key";
 import { LearnerLink } from "./learner-link";
 import { ScoreInput } from "./score-input";
 import { SOLID, TINT } from "./tones";
+import { WideTable } from "./wide-table";
 import { NoLearners, type TabProps } from "./workspace";
 
 const cell = "border-b border-r border-rule px-1 text-center";
@@ -25,8 +26,8 @@ const groupStart = "border-l-8 border-l-canvas";
 const gradeCell = "border-b border-rule bg-tint-g px-1 text-center sm:sticky sm:right-0 sm:border-l-4 sm:border-l-canvas sm:z-10";
 export const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-rule bg-surface px-3 text-left sm:w-60 sm:min-w-60 sm:max-w-60 sm:px-4";
 export const SEX_GROUPS = [
-  { label: "Male", sex: "M" },
-  { label: "Female", sex: "F" },
+  { label: "Male", sex: "M", tone: "bg-male!" },
+  { label: "Female", sex: "F", tone: "bg-female!" },
 ] as const;
 
 export function Gradebook(props: TabProps) {
@@ -58,11 +59,13 @@ export function Gradebook(props: TabProps) {
         <FinalGrades {...props} />
       ) : (
         <>
-          <p className="mb-3 max-w-3xl text-muted">
-            Type the highest possible score to open a column. Scores save as you type. Yellow cells are blank and count as
-            zero, the same as in the DepEd file.
-          </p>
-          <div className="mb-4"><ScoreKey parts={plan.components} weighted /></div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <Heading
+              flush title={`Term ${sheet.term} scores`}
+              note="Type the highest possible score to open a column. Scores save as you type. Yellow cells are blank and count as zero, the same as in the DepEd file."
+            />
+            <ScoreKey parts={plan.components} weighted />
+          </div>
           <ScoreTable key={sheet.id} {...props} sheet={sheet.id} name={`Term ${sheet.term}${sheet.area ? `, ${sheet.area}` : ""}`} classId={cls.id} />
         </>
       )}
@@ -87,12 +90,7 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
   const totalColumns = parts.reduce((sum, c) => sum + slotsOf(c).length + 1, 4);
 
   return (
-      <div
-        tabIndex={0}
-        role="region"
-        aria-label={`${name} scores`}
-        className="max-h-[80vh] overflow-auto overscroll-x-contain rounded-lg border border-rule bg-surface shadow-card"
-      >
+      <WideTable label={`${name} scores`}>
         {crossStyle}
         <table {...crossProps} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-surface">
@@ -174,16 +172,16 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
             </tr>
           </thead>
           <tbody>
-            {SEX_GROUPS.map(({ label, sex }) => {
+            {SEX_GROUPS.map(({ label, sex, tone }) => {
               const rows = metrics.students.filter((s) => s.student.sex === sex);
               if (rows.length === 0) return null;
               return (
                 <Fragment key={sex}>
                   <tr>
-                    <th scope="colgroup" className={`${nameCell} bg-sunken! py-2 text-sm`}>
+                    <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>
                       {label} ({rows.length})
                     </th>
-                    <td colSpan={totalColumns - 1} className="border-b border-line bg-sunken" />
+                    <td colSpan={totalColumns - 1} className={`border-b border-rule ${tone}`} />
                   </tr>
                   {rows.map((s) => (
                     <LearnerRow
@@ -204,7 +202,7 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
         </table>
         {/* Room for a warning under the last row. */}
         <div className="h-16" />
-      </div>
+      </WideTable>
   );
 }
 

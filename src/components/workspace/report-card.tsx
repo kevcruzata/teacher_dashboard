@@ -5,7 +5,7 @@ import { setEntry, setExtra } from "@/src/lib/actions";
 import type { Term } from "@/src/lib/db";
 import { cardDefaults } from "@/src/lib/export-payload";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Field, inputClass, SavedInput, Segmented, SelectField } from "../ui";
+import { Field, Heading, inputClass, SavedInput, Segmented, SelectField } from "../ui";
 import { MapStatus } from "./map-status";
 import { NoLearners, type TabProps } from "./workspace";
 
@@ -36,12 +36,10 @@ export function ReportCard({ data, metrics, openTab }: TabProps) {
   return (
     <div className="space-y-12">
       <section>
-        <h2 className="text-xl font-bold">Headings on the report card</h2>
-        <p className="mb-5 mt-0.5 max-w-3xl text-muted">
-          SF9 is School Form 9, the report card. PACE is the Performance and Competency Evaluation form.
-          These are filled in from your school details. Change any that should read differently on the SF9. Clear a box to go back to
-          the suggested text.
-        </p>
+        <Heading
+          title="Headings on the report card"
+          note="SF9 is School Form 9, the report card. PACE is the Performance and Competency Evaluation form. These are filled in from your school details. Change any that should read differently on the SF9. Clear a box to go back to the suggested text."
+        />
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {["sf9Learner", "paceLearner"].map((id) => (
             <SelectField

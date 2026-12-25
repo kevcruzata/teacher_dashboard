@@ -3,10 +3,11 @@
 import { Fragment } from "react";
 import { setEntry } from "@/src/lib/actions";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
-import { inputClass, SavedInput } from "../ui";
+import { Heading, inputClass, SavedInput } from "../ui";
 import { nameCell, SEX_GROUPS } from "./gradebook";
 import { LearnerLink } from "./learner-link";
 import { SOLID } from "./tones";
+import { WideTable } from "./wide-table";
 import type { TabProps } from "./workspace";
 
 const cell = "border-b border-r border-rule px-3 py-1.5";
@@ -19,11 +20,11 @@ export function FinalGrades({ data, metrics }: TabProps) {
   const remarks = new Map(data.entries.filter((e) => e.grid === "remarks").map((e) => [e.studentId, e.values.remark]));
   return (
     <>
-      <p className="mb-5 max-w-3xl text-muted">
-        A final grade appears once {plan.terms.length === 1 ? "the term has a grade" : `all ${plan.terms.length} terms have a grade`}.
-        {hasRemarks && " Remarks are optional and go to the Final Grades sheet."}
-      </p>
-      <div tabIndex={0} role="region" aria-label="Final grades" className="max-h-[80vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">
+      <Heading
+        title="Final grades"
+        note={`A final grade appears once ${plan.terms.length === 1 ? "the term has a grade" : `all ${plan.terms.length} terms have a grade`}.${hasRemarks ? " Remarks are optional and go to the Final Grades sheet." : ""}`}
+      />
+      <WideTable label="Final grades">
         <table data-cross="final" className="w-full border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-surface">
             <tr>
@@ -35,13 +36,13 @@ export function FinalGrades({ data, metrics }: TabProps) {
             </tr>
           </thead>
           <tbody>
-            {SEX_GROUPS.map(({ label, sex }) => {
+            {SEX_GROUPS.map(({ label, sex, tone }) => {
               const rows = metrics.students.filter((s) => s.student.sex === sex);
               return rows.length === 0 ? null : (
                 <Fragment key={sex}>
                   <tr>
-                    <th scope="colgroup" className={`${nameCell} bg-sunken! py-2 text-sm`}>{label} ({rows.length})</th>
-                    <td colSpan={plan.terms.length + (hasRemarks ? 3 : 2)} className="border-b border-line bg-sunken" />
+                    <th scope="colgroup" className={`${nameCell} ${tone} py-2`}>{label} ({rows.length})</th>
+                    <td colSpan={plan.terms.length + (hasRemarks ? 3 : 2)} className={`border-b border-rule ${tone}`} />
                   </tr>
                   {rows.map((s) => (
                     <tr key={s.student.id}>
@@ -68,7 +69,7 @@ export function FinalGrades({ data, metrics }: TabProps) {
             })}
           </tbody>
         </table>
-      </div>
+      </WideTable>
     </>
   );
 }

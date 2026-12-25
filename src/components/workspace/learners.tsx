@@ -7,7 +7,7 @@ import type { Sex, Student } from "@/src/lib/db";
 import { plural } from "@/src/lib/format";
 import type { ClassData } from "@/src/lib/metrics";
 import type { Plan } from "@/src/lib/plan";
-import { Badge, Button, ConfirmDialog, Dialog, Field, IconButton, inputClass, Segmented } from "../ui";
+import { Badge, Button, ConfirmDialog, Dialog, Field, Heading, IconButton, inputClass, Segmented } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
 import { LearnerLink } from "./learner-link";
 
@@ -35,10 +35,12 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
     <section>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold">{plural(students.length, "learner")}</h2>
-          <p className="mt-0.5 text-muted">
-            Choose a name to see that learner’s progress. {males} male, {students.length - males} female. The official file holds {plan.capacityPerSex} of each.
-          </p>
+          <Heading
+            flush title={plural(students.length, "learner")}
+            note={`Choose a name to see that learner’s progress. The official file holds ${plan.capacityPerSex} male and ${plan.capacityPerSex} female learners.`}
+          >
+            {males} male, {students.length - males} female
+          </Heading>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button variant={students.length ? "secondary" : "primary"} onClick={() => setOpen({ kind: "paste" })}>
@@ -65,11 +67,11 @@ export function Learners({ data, plan }: { data: ClassData; plan: Plan }) {
                 <th scope="col" className="px-2 py-2.5"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
-            {SEX_GROUPS.map(({ label, sex }) => {
+            {SEX_GROUPS.map(({ label, sex, tone }) => {
               const rows = students.filter((s) => s.sex === sex);
               return rows.length === 0 ? null : (
                 <tbody key={sex}>
-                  <tr><th scope="colgroup" colSpan={4} className="bg-sunken px-4 py-1.5 text-sm">{label} ({rows.length})</th></tr>
+                  <tr><th scope="colgroup" colSpan={4} className={`px-4 py-2 ${tone}`}>{label} ({rows.length})</th></tr>
                   {rows.map((s) => {
                     const lrn = missing(s.lrn, plan.needsLrn, "LRN");
                     const born = plan.needsBirthdate && missing(s.birthdate && birthLabel(s.birthdate), true, "birthdate");

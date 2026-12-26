@@ -10,7 +10,7 @@ import { downloadFile, slug, XLSX_TYPE } from "@/src/lib/format";
 import { gradeName } from "@/src/lib/plan";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { InfoTip } from "../info-tip";
-import { Badge, Button, Field, Heading, SavedInput, SelectField } from "../ui";
+import { Badge, Button, Field, Heading, SavedInput, Segmented, SelectField } from "../ui";
 import { MapStatus } from "./map-status";
 import { notesHref } from "./notes";
 import { PrintSection } from "./print-sheets";
@@ -20,6 +20,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const { cls } = data;
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
   const [job, setJob] = useState<"working" | "clean" | ExportResponse | null>(null);
+  const [blankRows, setBlankRows] = useState<"cut" | "keep">("cut");
   if (!map) return <MapStatus failed={failed} retry={retry} />;
 
   const { payload, checks, ready } = buildExport(data, map);
@@ -38,8 +39,8 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
 
   async function exportOfficial() {
     setJob("working");
-    const response = await exportXlsx(payload);
-    if (response.ok) downloadFile(`${filename}-class-record.xlsx`, new Blob([response.file], { type: XLSX_TYPE }));
+    const response = await exportXlsx({ ...payload, keepBlankRows: blankRows === "keep" });
+    if (response.ok) downloadFile(`${filename}-class-record${blankRows === "keep" ? "-all-rows" : ""}.xlsx`, new Blob([response.file], { type: XLSX_TYPE }));
     setJob(response);
   }
 
@@ -88,7 +89,24 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           })}
         </ul>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex items-center gap-1">
+            <h3 className="font-bold">Blank rows in the official file</h3>
+            <InfoTip about="Blank rows in the official file">
+              DepEd’s file has room for more learners than you have. Cut off hides the rows without a learner on every sheet, so
+              they do not print. Keep all leaves every row in place. Your data is the same in both.
+            </InfoTip>
+          </div>
+          <Segmented
+            label="Blank rows in the official file" value={blankRows}
+            options={[{ value: "cut", label: "Cut off" }, { value: "keep", label: "Keep all" }]}
+            onChange={(next) => {
+              setBlankRows(next);
+              if (job !== "working") setJob(null);
+            }}
+          />
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button variant="primary" className="min-h-13 px-6 text-lg" disabled={!ready || job === "working"} onClick={exportOfficial}>
             <FileSpreadsheet aria-hidden className="size-5" />
             {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
@@ -110,7 +128,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
             <p>Saved to your downloads. This is your own copy. Submit the official file to DepEd.</p>
           ) : job?.ok ? (
             <>
-              <p>Saved to your downloads. Open it in Excel to see the computed grades. Rows without a learner are hidden. If someone joins later, export again.</p>
+              <p>Saved to your downloads. Open it in Excel to see the computed grades. {blankRows === "cut" ? "Rows without a learner are hidden. If someone joins later, export again." : "Every blank row is still there."}</p>
               {cls.gradeLevel === 1 && <p className="mt-1">For each learner’s SF9 or PACE, choose the name on that sheet, then print it from Excel.</p>}
               {job.warnings.map((w) => <p key={w} className="mt-1 text-sm text-muted">{w}</p>)}
             </>

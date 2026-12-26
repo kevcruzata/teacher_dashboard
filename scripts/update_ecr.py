@@ -586,7 +586,7 @@ def fill(template_bytes, template_map, payload):
                 xml = patch_sheet(xml, cells.get(name, {}), alignment.get(name, {}), styles, name)
                 if name in cards:
                     xml = repair_lookups(xml, cards[name])
-                patched[path] = hide_rows(xml, rows)
+                patched[path] = xml if payload.get("keepBlankRows") else hide_rows(xml, rows)
         patched["xl/styles.xml"] = styles.to_xml()
         patched["xl/workbook.xml"] = recalculate_on_open(source.read("xl/workbook.xml").decode("utf-8"))
         for item in source.infolist():

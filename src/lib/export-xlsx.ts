@@ -1,5 +1,5 @@
 /** Messages to and from scripts/export-worker.mjs. */
-type ExportRequest = { id: number; payload: { template: string } };
+type ExportRequest = { id: number; payload: { template: string; keepBlankRows?: boolean } };
 export type ExportResponse =
   | { id: number; ok: true; file: Uint8Array<ArrayBuffer>; warnings: string[] }
   /** 'errors' lists payload problems found by the script. Empty = something else went wrong. */

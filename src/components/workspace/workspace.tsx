@@ -140,7 +140,7 @@ export function Workspace() {
       </div>
 
       {/* On a phone only the section tabs stay in view, and what they hold scrolls away. */}
-      <div className="section-tabs mb-4 mt-3 flex flex-wrap items-start gap-x-6 gap-y-3 bg-canvas pb-1.5 pt-2 max-sm:contents sm:-mx-4 sm:px-4">
+      <div className="section-tabs mb-3 mt-3 flex flex-wrap items-start gap-x-6 gap-y-3 bg-canvas pb-1.5 pt-2 max-sm:contents sm:-mx-4 sm:px-4">
         <div ref={tabStrip} className="min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-4 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
           <div
             role="tablist"
@@ -173,7 +173,7 @@ export function Workspace() {
       </div>
 
       <TabToolsPlace value={tools}>
-      <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      <div id="tab-panel" className="blanket" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === "overview" && <Overview {...props} />}
         {tab === "gradebook" && <Gradebook {...props} />}
         {tab === "statistics" && <Statistics {...props} />}

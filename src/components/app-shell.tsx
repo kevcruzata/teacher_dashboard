@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <SidebarTools onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
       </aside>
-      <div className="shell-page min-w-0">
+      <div className="shell-page relative min-h-dvh min-w-0 overflow-clip">
         <Suspense fallback={<div className="h-28 bg-surface lg:h-16 board:hidden" />}>
           <Toolbar onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>

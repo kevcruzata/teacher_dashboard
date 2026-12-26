@@ -96,7 +96,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
             {males} male, {students.length - males} female
           </Heading>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="on-sheet flex flex-wrap gap-3">
           <Button variant={students.length ? "secondary" : "primary"} onClick={() => setOpen({ kind: "paste" })}>
             <ClipboardPaste aria-hidden className="size-4" /> Paste a list
           </Button>

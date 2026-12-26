@@ -52,7 +52,7 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
 
   return (
     <div className={`@container ${panel ? "space-y-4" : "space-y-6"}`}>
-      {!panel && <div className="flex flex-wrap items-end justify-between gap-4">
+      {!panel && <div className="on-sheet flex flex-wrap items-end justify-between gap-4">
         <Button onClick={() => openTab("learners")}>All learners</Button>
         <div className="flex items-end gap-1 max-sm:w-full">
           <IconButton label="Previous learner" disabled={at === 0} onClick={() => go(-1)}><ChevronLeft aria-hidden className="size-5" /></IconButton>

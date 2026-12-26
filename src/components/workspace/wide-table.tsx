@@ -41,7 +41,7 @@ export function WideTable({ label, children }: { label: string; children: ReactN
   return (
     <>
       {scroll.max > 1 && (
-        <div role="group" aria-label="Scroll the columns" className="mb-3 flex items-center gap-3">
+        <div role="group" aria-label="Scroll the columns" className="on-sheet mb-3 flex items-center gap-3">
           <span aria-hidden className="text-sm font-semibold text-muted max-sm:hidden">More columns</span>
           <IconButton label="Scroll left" className={button} disabled={scroll.at <= 0} onClick={() => step(-1)}>
             <ChevronLeft aria-hidden className="size-5" />

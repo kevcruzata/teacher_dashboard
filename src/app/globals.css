@@ -197,6 +197,7 @@
    * Each is as tall as the bar it stands for. A focused cell or a linked section stays clear of all three.
    */
   html {
+    --sheet: color-mix(in srgb, var(--shade) 75%, var(--canvas));
     --toolbar: 3.625rem;
     --class-tabs: 0rem;
     --section-tabs: 4.125rem;
@@ -423,7 +424,7 @@
 
 /* Every button gives a little when pressed, then settles back. */
 button, a.pressable {
-  transition-property: color, background-color, box-shadow, filter, scale, translate;
+  transition-property: color, background-color, box-shadow, filter, opacity, scale, translate;
   transition-duration: 180ms;
   transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -593,12 +594,51 @@ html {
   }
 }
 
-/* What scrolls below the section tabs fades out at their edge. */
+/*
+ * The sheet under a class section. It reaches both sides of the page and its bottom, however narrow the content is:
+ * it is as large as '.shell-page', starts where the section does, and the page cuts off the rest.
+ * Nothing between the two may be positioned. Inside it, the page color is the color of the sheet.
+ */
+.blanket {
+  --canvas: var(--sheet);
+  padding-top: 2rem;
+}
+
+.blanket::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  height: 100%;
+  margin-top: -2rem;
+  border-radius: 2.25rem 2.25rem 0 0;
+  background: var(--sheet);
+  box-shadow: 0 -1px 4px var(--shade-near);
+}
+
+/* Buttons and fields that stand on the sheet itself, not on a card. They are as light as a card, or they would sink into it. */
+.on-sheet {
+  --shade: var(--surface);
+}
+
+.on-sheet select:hover {
+  background-color: var(--sunken);
+}
+
+/* What scrolls below the section tabs fades out at their edge, on the whole width of the page. */
 @media (min-width: 40rem) {
+  .section-tabs::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vw;
+    z-index: -1;
+    background: var(--canvas);
+  }
+
   .section-tabs::after {
     content: "";
     position: absolute;
-    inset: 100% 0 auto;
+    inset: 100% -100vw auto;
     height: 0.75rem;
     background: linear-gradient(var(--canvas), transparent);
     pointer-events: none;

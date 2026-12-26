@@ -521,7 +521,7 @@ html {
   }
 }
 
-.info-tip, .hover-label:popover-open {
+.info-tip, .hover-label:popover-open, .context-menu:popover-open {
   animation: dialog-in 160ms ease-out;
 }
 

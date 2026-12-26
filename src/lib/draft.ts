@@ -32,6 +32,7 @@ let done = 0; // how many of the steps are applied
 let saved = new Map<string, Change>(); // by row: 'before' is the saved row, 'after' the row now
 let quiet = 0;
 let running = false;
+let writing = 0; // edits on their way to the database
 let reverts = 0;
 const replays = new WeakSet<object>();
 
@@ -53,7 +54,8 @@ function tell() {
 export const useDraft = () => useSyncExternalStore(subscribe, () => status, () => FIRST);
 /** Goes up when rows were put back. A field then forgets what was typed in it. */
 export const useReverts = () => useSyncExternalStore(subscribe, () => reverts, () => 0);
-export const isDirty = () => status.dirty;
+/** Also while an edit is still being written, for someone who types and closes right away. */
+export const isDirty = () => status.dirty || (writing > 0 && !status.autosave);
 export const draftPlace = () => ({ classId, place });
 
 // ---- The setting
@@ -165,7 +167,13 @@ function watch(down: DBCore): DBCore {
                 if (!changes) {
                   const list: Change[] = (changes = []);
                   pending.set(trans, list);
-                  (trans as unknown as IDBTransaction).addEventListener("complete", () => record(list));
+                  const edit = trans as unknown as IDBTransaction;
+                  writing++;
+                  edit.addEventListener("complete", () => {
+                    writing--;
+                    record(list);
+                  });
+                  edit.addEventListener("abort", () => void writing--);
                 }
                 ids.forEach((key, i) => {
                   if (!result.failures[i]) changes.push({ table: name, key, before: before[i] as Row, after: after[i] });

@@ -10,6 +10,7 @@ import { paintBrowserBar } from "@/src/lib/app-color";
 import { useClassList } from "@/src/lib/use-class-data";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
+import { ContextMenu } from "./context-menu";
 import { HoverLabel } from "./hover-label";
 import { HoverTrace } from "./hover-trace";
 import { LevelSelect } from "./level-select";
@@ -61,6 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <Suspense><LeaveGuard /></Suspense>
+      <Suspense><ContextMenu onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} /></Suspense>
       <HoverLabel />
       <HoverTrace />
       <Ripple />

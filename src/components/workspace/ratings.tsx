@@ -158,7 +158,7 @@ export function Ratings(props: TabProps) {
 
       <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
         {crossStyle}
-        <table {...crossProps} ref={table} onKeyDown={onKeyDown} className="border-separate border-spacing-0">
+        <table {...crossProps} data-ratings={section.options.join("|")} ref={table} onKeyDown={onKeyDown} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20">
             <tr>
               <th scope="col" className={`${nameCell} bg-shade! py-2`}>Learner</th>
@@ -222,7 +222,7 @@ const RatingRow = memo(
     const selected = useRef(false);
     return (
       <tr>
-        <th scope="row" className={`${nameCell} font-medium`}><LearnerLink student={student} className="line-clamp-2" /></th>
+        <th scope="row" className={`${nameCell} font-medium`}><LearnerLink student={student} /></th>
         {columns.map((c, i) => {
           const value = values[c.key] as string | undefined;
           const index = value ? options.indexOf(value) : -1;

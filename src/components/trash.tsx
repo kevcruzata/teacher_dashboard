@@ -42,7 +42,7 @@ export function Trash() {
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface shadow-card">
           {trash.map(({ cls, learners }) => (
-            <li key={cls.id} className="trace-row flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-4 sm:px-5">
+            <li key={cls.id} data-trashed className="trace-row flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-4 sm:px-5">
               <div className="min-w-0">
                 <h2 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">
                   <span className="min-w-0 break-words">{cls.subject}</span>

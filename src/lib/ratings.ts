@@ -1,4 +1,5 @@
 import type { EntryRow } from "./db";
+import { DESCRIPTORS, describe } from "./grading";
 
 /**
  * What each rating code stands for. A to E are spelled out in the Grade 1 file. The Kinder file never
@@ -17,6 +18,10 @@ const FILLS = [
 /** Highest rating green, lowest coral. Three-step scales skip the in-between colours. */
 export const ratingColor = (index: number, count: number) => FILLS[count === 3 ? [0, 3, 4][index] : index];
 
+/** The color of a number grade, or of an average: the one of its band. None while there is no grade. */
+export const gradeColor = (grade: number | null) =>
+  grade === null ? undefined : FILLS[DESCRIPTORS.findIndex((d) => d.name === describe(grade))];
+
 /** Highest first, by grade level: Kinder and Grade 1. */
 const SCALES: Record<number, string[]> = { 0: ["CO", "DV", "BG"], 1: ["A", "B", "C", "D", "E"] };
 /** These grids hold notes and day counts, not ratings. */
@@ -29,6 +34,10 @@ export interface RatingMix {
   /** The rating given most often. More than one when they tie, none when nothing is rated yet. */
   common: string[];
 }
+
+/** The color of the most common rating, the higher one when two tie. None while nothing is rated. */
+export const mixColor = (mix: RatingMix) =>
+  mix.common.length ? ratingColor(mix.options.indexOf(mix.common[0]), mix.options.length) : undefined;
 
 /** How often each rating was given. null for the grades that have number grades. */
 export function ratingMix(gradeLevel: number, entries: EntryRow[]): RatingMix | null {

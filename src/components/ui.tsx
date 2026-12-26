@@ -283,13 +283,32 @@ export const Card = ({ children, className = "" }: { children: ReactNode; classN
   <section className={`min-w-0 rounded-lg bg-surface px-4 pb-4 pt-2 shadow-card sm:px-6 sm:pb-6 sm:pt-4 ${className}`}>{children}</section>
 );
 
-/** One figure in a 'dl'. 'main' is the most important one on the page. */
-export function Kpi({ label, value, note, main }: { label: string; value: string; note: string; main?: boolean }) {
+export interface Fact {
+  label: string;
+  value: string;
+  note: string;
+  /** The color of the grade or rating it shows. Only for the main one. */
+  tone?: string;
+}
+
+/** The figures of a page or a learner. The first is the one that matters most, so it is wider and larger, and the others stay quiet beside it. */
+export function Facts({ facts: [main, ...others] }: { facts: Fact[] }) {
   return (
-    <div className={`rounded-lg px-4 py-4 shadow-card sm:px-6 ${main ? "bg-accent text-on-accent" : "bg-surface"}`}>
-      <dt className="font-semibold">{label}</dt>
-      <dd className="mt-1 text-4xl font-extrabold tabular-nums">{value}</dd>
-      <dd className={`mt-1 text-sm ${main ? "" : "text-muted"}`}>{note}</dd>
+    <div className="@container">
+      <dl className={`grid grid-cols-2 gap-3 ${others.length === 3 ? "@2xl:grid-cols-[1.75fr_1fr_1fr_1fr]" : "@2xl:grid-cols-[1.75fr_1fr_1fr]"}`}>
+        <div className={`col-span-2 rounded-lg px-4 py-4 shadow-card sm:px-6 @2xl:col-span-1 ${main.tone ?? "bg-surface"}`}>
+          <dt className="font-semibold">{main.label}</dt>
+          <dd className="mt-1 text-5xl font-extrabold tabular-nums">{main.value}</dd>
+          <dd className={`mt-1.5 text-sm ${main.tone ? "" : "text-muted"}`}>{main.note}</dd>
+        </div>
+        {others.map(({ label, value, note }) => (
+          <div key={label} className={`flex flex-col justify-center rounded-lg bg-sunken px-4 py-3 ${others.length === 3 ? "last:col-span-2 @2xl:last:col-span-1" : ""}`}>
+            <dt className="text-sm font-semibold text-muted">{label}</dt>
+            <dd className="mt-0.5 text-2xl font-bold tabular-nums">{value}</dd>
+            <dd className="mt-0.5 text-sm text-muted">{note}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

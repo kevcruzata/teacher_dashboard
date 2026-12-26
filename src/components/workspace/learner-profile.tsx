@@ -9,11 +9,11 @@ import { dateLabel, plural } from "@/src/lib/format";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
 import { learnerComponents, scoreHistory } from "@/src/lib/learner-report";
 import { ABSENCE_LIMIT, type StudentSummary } from "@/src/lib/metrics";
-import { describeCommon, ratingColor, ratingMix, ratingName } from "@/src/lib/ratings";
+import { describeCommon, gradeColor, mixColor, ratingColor, ratingMix, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { Avatar } from "../photo";
-import { Badge, Button, Card, Empty, Heading, IconButton, Kpi, Segmented, SelectField } from "../ui";
+import { Badge, Button, Card, Empty, Heading, Facts, IconButton, Segmented, SelectField } from "../ui";
 import { Legend, ratingItems, scoreItems, swatch } from "./key";
 import { learnerHref } from "./learner-link";
 import { MapStatus } from "./map-status";
@@ -87,24 +87,26 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
         )}
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 @2xl:grid-cols-4">
-        {scored && (
-          <>
-            <Kpi
-              main label={summary.final === null ? "Average so far" : "Final grade"} value={summary.grade === null ? "–" : String(summary.grade)}
-              note={summary.grade === null ? "No complete term yet" : describe(summary.grade)}
-            />
-            <Kpi
-              label={previous ? `Term ${previous} to Term ${last}` : "Change between terms"}
-              value={change === null ? "–" : change > 0 ? `+${change}` : change < 0 ? `−${-change}` : "0"}
-              note={change === null ? "Needs two graded terms" : change > 0 ? "Grade went up" : change < 0 ? "Grade went down" : "Grade stayed the same"}
-            />
-          </>
-        )}
-        {mix && <Kpi main label="Most common rating" value={mix.common.join(", ") || "–"} note={describeCommon(mix)} />}
-        <Kpi label="Attendance" value={rate === null ? "–" : `${rate}%`} note={`${attended} of ${plural(days.length, "day")}`} />
-        <Kpi label="Absences" value={String(summary.absences)} note={`${plural(summary.lates, "late")}. Flagged at ${ABSENCE_LIMIT} absences.`} />
-      </dl>
+      <Facts
+        facts={[
+          ...(scored
+            ? [
+                {
+                  label: summary.final === null ? "Average so far" : "Final grade", value: summary.grade === null ? "–" : String(summary.grade),
+                  note: summary.grade === null ? "No complete term yet" : describe(summary.grade), tone: gradeColor(summary.grade),
+                },
+                {
+                  label: previous ? `Term ${previous} to Term ${last}` : "Change between terms",
+                  value: change === null ? "–" : change > 0 ? `+${change}` : change < 0 ? `−${-change}` : "0",
+                  note: change === null ? "Needs two graded terms" : change > 0 ? "Grade went up" : change < 0 ? "Grade went down" : "Grade stayed the same",
+                },
+              ]
+            : []),
+          ...(mix ? [{ label: "Most common rating", value: mix.common.join(", ") || "–", note: describeCommon(mix), tone: mixColor(mix) }] : []),
+          { label: "Attendance", value: rate === null ? "–" : `${rate}%`, note: `${attended} of ${plural(days.length, "day")}` },
+          { label: "Absences", value: String(summary.absences), note: `${plural(summary.lates, "late")}. Flagged at ${ABSENCE_LIMIT} absences.` },
+        ]}
+      />
 
       {scored ? <Progress {...props} summary={summary} /> : <RatingProgress {...props} summary={summary} />}
 

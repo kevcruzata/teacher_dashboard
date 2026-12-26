@@ -5,11 +5,12 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import type { Term } from "@/src/lib/db";
 import { monthLabel, plural } from "@/src/lib/format";
 import { ABSENCE_LIMIT, priorityOf, type StudentSummary } from "@/src/lib/metrics";
-import { describeCommon, ratingColor, ratingName } from "@/src/lib/ratings";
+import { describe } from "@/src/lib/grading";
+import { describeCommon, gradeColor, mixColor, ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { GradeLine } from "../grade-line";
-import { Badge, Button, Card, Count, Empty, Heading, inputClass, Kpi, Segmented } from "../ui";
+import { Badge, Button, Card, Count, Empty, type Fact, Facts, Heading, inputClass, Segmented } from "../ui";
 import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
@@ -27,22 +28,22 @@ export function Overview(props: TabProps) {
 
   const { gradedCount, needsAttention, trend, componentAverages, students, plan } = metrics;
   const scored = plan.kind === "scores";
-  const facts = [
+  // Rounded as it is shown, so the color never contradicts the number.
+  const average = metrics.classAverage === null ? null : Number(metrics.classAverage.toFixed(1));
+  const facts: Fact[] = [
     ...(scored
       ? [
-          { label: "Class average", value: metrics.classAverage?.toFixed(1) ?? "–", note: `${gradedCount} of ${students.length} graded` },
+          { label: "Class average", value: average?.toFixed(1) ?? "–", tone: gradeColor(average), note: `${average === null ? "" : `${describe(average)}, `}${gradedCount} of ${students.length} graded` },
           { label: "Passing rate", value: percent(metrics.passingRate), note: "at 75 or higher" },
         ]
-      : [{ label: "Most common rating", value: metrics.ratings?.common.join(", ") || "–", note: metrics.ratings ? describeCommon(metrics.ratings) : "" }, { label: "Learners", value: String(students.length), note: `${students.filter((s) => s.student.sex === "M").length} male, ${students.filter((s) => s.student.sex === "F").length} female` }]),
+      : [{ label: "Most common rating", value: metrics.ratings?.common.join(", ") || "–", tone: metrics.ratings ? mixColor(metrics.ratings) : undefined, note: metrics.ratings ? describeCommon(metrics.ratings) : "" }, { label: "Learners", value: String(students.length), note: `${students.filter((s) => s.student.sex === "M").length} male, ${students.filter((s) => s.student.sex === "F").length} female` }]),
     { label: "Attendance", value: percent(metrics.attendanceRate), note: `${plural(trend.length, "day")} recorded` },
     { label: "Need attention", value: String(needsAttention.length), note: `${scored ? "below 75 or " : ""}${ABSENCE_LIMIT}+ absences` },
   ];
 
   return (
     <div className="space-y-6">
-      <dl className={`grid grid-cols-2 gap-4 ${facts.length === 4 ? "xl:grid-cols-4" : "sm:grid-cols-3"}`}>
-        {facts.map((f, i) => <Kpi key={f.label} main={i === 0} {...f} />)}
-      </dl>
+      <Facts facts={facts} />
 
       <Attention list={needsAttention} scored={scored} />
 

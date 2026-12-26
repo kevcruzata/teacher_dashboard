@@ -2,7 +2,7 @@
 
 import {
   Check, ClipboardPaste, Copy, Eraser, FolderOpen, LineChart, type LucideIcon, Moon, Pencil, Plus, Redo2, RotateCcw,
-  Save, Settings, SquareArrowOutUpRight, Sun, Trash2, Undo2, X,
+  Save, Settings, SquarePlus, Sun, Trash2, Undo2, X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -10,8 +10,9 @@ import { editClass, trashClasses } from "@/src/lib/actions";
 import type { ClassRecord } from "@/src/lib/db";
 import { immediately, useDraft } from "@/src/lib/draft";
 import { ratingName } from "@/src/lib/ratings";
+import { openTab, useTabs } from "@/src/lib/tabs";
 import { ClassFormDialog } from "./class-form-dialog";
-import { askToLeave } from "./leave-guard";
+import { closeClass } from "./leave-guard";
 import { toggleTheme, useTools, type NoteState } from "./toolbar";
 import { ConfirmDialog } from "./ui";
 
@@ -36,8 +37,9 @@ function fill(input: HTMLInputElement, text: string) {
  */
 export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => void; onSettings: () => void; noteState: NoteState }) {
   const router = useRouter();
-  const { classes, inClass, openId, known, save, step, say } = useTools(noteState);
+  const { classes, openId, known, save, step, say } = useTools(noteState);
   const { canUndo, canRedo, dirty } = useDraft();
+  const tabs = useTabs();
   const [menu, setMenu] = useState<Menu | null>(null);
   const [asking, setAsking] = useState<{ kind: "edit" | "trash"; cls: ClassRecord } | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -113,7 +115,7 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
     const go = (tab?: string) => () => {
       const address = tab ? `${href}?tab=${tab}` : href;
       if (cls.id === openId) window.history.replaceState(null, "", address);
-      else askToLeave(() => router.push(address));
+      else router.push(address);
     };
     const marks = cls.gradeLevel > 1 ? { label: "Open gradebook", run: go("gradebook") } : { label: "Open ratings", run: go("ratings") };
     const [, edit, trash] = row?.querySelectorAll<HTMLElement>("button") ?? []; // the first one drags the row
@@ -122,7 +124,13 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
         title: `${cls.subject}, ${cls.section}`,
         items: [
           { label: "Open class", icon: FolderOpen, run: go() },
-          { label: "Open in a new tab", icon: SquareArrowOutUpRight, run: () => window.open(href, "_blank", "noopener") },
+          ...(tabs.some((t) => t.id === cls.id) ? [] : [{
+            label: "Open in a new tab", icon: SquarePlus,
+            run: () => {
+              openTab(cls.id);
+              say({ kind: "done", text: `${cls.subject} is open in a tab` });
+            },
+          }]),
         ],
       },
       { items: [marks, { label: "Open attendance", run: go("attendance") }, { label: "Open learners", run: go("learners") }, { label: "Open export", run: go("export") }] },
@@ -154,7 +162,7 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
       {
         items: [
           ...(cls ? [{ label: "Edit class", icon: Pencil, run: () => setAsking({ kind: "edit" as const, cls }) }] : []),
-          ...(inClass ? [{ label: "Close class", icon: X, run: () => askToLeave(() => router.push("/")) }] : []),
+          ...(cls ? [{ label: "Close class", icon: X, run: () => void closeClass(openId) }] : []),
           { label: "Add class", icon: Plus, run: onAdd },
         ],
       },
@@ -187,7 +195,24 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
     }
     const id = (row?.querySelector("a[href^='/class/']") ?? target.closest("a[href^='/class/']"))?.getAttribute("href")?.split(/[/?]/)[2];
     const cls = classes?.find((c) => c.id === id);
-    return cls ? classGroups(cls, row?.matches("[data-row]") ? row : null) : pageGroups();
+    if (!cls) return pageGroups();
+    if (!target.closest("[data-tab]")) return classGroups(cls, row?.matches("[data-row]") ? row : null);
+    const others = tabs.filter((t) => t.id !== cls.id);
+    return [
+      {
+        title: `${cls.subject}, ${cls.section}`,
+        items: [
+          { label: "Close tab", icon: X, run: () => void closeClass(cls.id) },
+          {
+            label: "Close other tabs", disabled: others.length === 0,
+            run: async () => {
+              for (const t of others) if (!(await closeClass(t.id))) return;
+            },
+          },
+        ],
+      },
+      ...classGroups(cls, null).slice(1),
+    ];
   }
 
   const onMenu = useEffectEvent((event: MouseEvent) => {

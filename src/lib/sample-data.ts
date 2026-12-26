@@ -2,7 +2,7 @@ import { inClass } from "./enrollment";
 import {
   db, newId, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type Mark, type ScoreRow, type Sex, type Student,
 } from "./db";
-import { immediately, resetDraft } from "./draft";
+import { immediately, resetDrafts } from "./draft";
 import { isoDate } from "./format";
 import { CERTIFICATE, transferKey } from "./export-payload";
 import { hasColumn, PASSING_GRADE, type SlotSet } from "./grading";
@@ -232,5 +232,5 @@ export async function loadSampleClasses({ replaceAll = false, only }: { replaceA
     if (replaceAll) for (const table of db.tables) await table.clear();
     for (const [name, rows] of Object.entries(all)) await db.table(name).bulkAdd(rows);
   }));
-  if (replaceAll) await resetDraft();
+  if (replaceAll) await resetDrafts();
 }

@@ -1,7 +1,8 @@
 import {
   db, emptySlots, newId, type ClassRecord, type Mark, type SchoolDetails, type Sex, type Student,
 } from "./db";
-import { draftPlace, immediately, resetDraft, saveDraft } from "./draft";
+import { closeDraft, immediately, resetDrafts, saveDraft } from "./draft";
+import { removeTabs } from "./tabs";
 import type { ComponentDef, SlotSet } from "./grading";
 import { planFor, type Plan } from "./plan";
 
@@ -89,9 +90,12 @@ export const moveClass = (id: string, side: "before" | "after", otherId: string)
 
 /** The class disappears from the lists but keeps every record. */
 export async function trashClasses(ids: string[]) {
-  const { classId } = draftPlace();
-  if (classId && ids.includes(classId)) await saveDraft(); // the class keeps what was typed in it
+  for (const id of ids) {
+    await saveDraft(id); // the class keeps what was typed in it
+    closeDraft(id);
+  }
   await immediately(() => db.classes.where("id").anyOf(ids).modify({ deletedAt: new Date().toISOString() }));
+  removeTabs(ids);
 }
 
 export const restoreClasses = (ids: string[]) =>
@@ -205,5 +209,5 @@ export async function clearAllData() {
   await immediately(() => db.transaction("rw", db.tables, async () => {
     for (const table of db.tables) await table.clear();
   }));
-  await resetDraft();
+  await resetDrafts();
 }

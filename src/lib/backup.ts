@@ -1,5 +1,5 @@
 import { db, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type ScoreRow, type Student } from "./db";
-import { immediately, resetDraft } from "./draft";
+import { immediately, resetDrafts } from "./draft";
 import { MAX_LOGOS, type SchoolTemplate } from "./letterhead";
 import { migrateV1, type V1Data } from "./migrate";
 
@@ -129,5 +129,5 @@ export async function restoreBackup({ data }: Backup) {
       await db.table(name).bulkAdd(rows);
     }
   }));
-  await resetDraft();
+  await resetDrafts();
 }

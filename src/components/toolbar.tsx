@@ -11,7 +11,7 @@ import { saveDraft, travel, useDraft } from "@/src/lib/draft";
 import { slideSidebar, spreadFrom } from "@/src/lib/liquid";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { useClassList, useTrashCount } from "@/src/lib/use-class-data";
-import { askToLeave } from "./leave-guard";
+import { closeClass } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 
 export function toggleTheme(button: Element) {
@@ -70,7 +70,7 @@ export function useTools([note, setNote]: NoteState) {
       return;
     }
     try {
-      await saveDraft();
+      await saveDraft(openId);
       const time = new Date().toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" });
       say({ kind: "saved", text: `All changes saved, ${time}` });
     } catch {
@@ -136,7 +136,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
   function open(id: string) {
     // Stay on the same tab. A class without that tab opens its overview.
     const tab = inClass && new URLSearchParams(window.location.search).get("tab");
-    askToLeave(() => router.push(id ? `/class/${id}${tab ? `?tab=${tab}` : ""}` : "/"));
+    router.push(id ? `/class/${id}${tab ? `?tab=${tab}` : ""}` : "/");
   }
 
   return (
@@ -224,7 +224,7 @@ function UndoRedo({ tools: { step }, words }: { tools: Tools; words?: boolean })
   ));
 }
 
-function SaveAndClose({ tools: { known, save, pathname }, words }: { tools: Tools; words?: boolean }) {
+function SaveAndClose({ tools: { known, save, openId, pathname }, words }: { tools: Tools; words?: boolean }) {
   const { dirty } = useDraft();
   const saved = !dirty;
   const word = words ? "" : "max-sm:sr-only"; // a phone has room for the icons only
@@ -239,7 +239,11 @@ function SaveAndClose({ tools: { known, save, pathname }, words }: { tools: Tool
           <span className={word}>{saved ? "Saved" : "Save"}</span>
         </button>
       )}
-      {pathname !== "/" && (
+      {known ? (
+        <button type="button" onClick={() => closeClass(openId)} title="Close this class" className={`${solid} bg-shade text-ink hover:bg-shade-hover`}>
+          <X aria-hidden className="size-4" /> <span className={word}>Close</span>
+        </button>
+      ) : pathname !== "/" && (
         <Link href="/" title="Close and go to all classes" className={`${solid} bg-shade text-ink hover:bg-shade-hover`}>
           <X aria-hidden className="size-4" /> <span className={word}>Close</span>
         </Link>

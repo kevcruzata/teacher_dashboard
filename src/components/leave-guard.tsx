@@ -4,20 +4,20 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useState } from "react";
 import { db } from "@/src/lib/db";
 import {
-  discardDraft, draftPlace, findLeftovers, isDirty, openDraft, saveDraft, settleLeftovers, type UnsavedRow,
+  anyDirty, closeDraft, discardDraft, findLeftovers, isDirty, saveDraft, settleLeftovers, tell, type UnsavedRow,
 } from "@/src/lib/draft";
 import { plural } from "@/src/lib/format";
+import { openTabs, removeTabs, tabHref } from "@/src/lib/tabs";
 import { Button, Dialog } from "./ui";
 
-interface Leaving { name: string; go: () => void; stay?: () => void }
-let ask: ((go: () => void) => void) | null = null;
+interface Leaving { id: string; name: string; answer: (closed: boolean) => void }
+let close: ((id: string) => Promise<boolean>) | null = null;
 
-/** Runs 'go', but asks first when the open class has changes that are not saved. */
-export const askToLeave = (go: () => void) => (ask && isDirty() ? ask(go) : go());
+/** Closes the tab of a class, but asks first when it has changes that are not saved. False when the teacher keeps editing. */
+export const closeClass = async (id: string) => (close ? close(id) : false);
 
-const classIn = (path: string) => (path.startsWith("/class/") ? path.split("/")[2] : null);
-async function nameOf(id: string | null) {
-  const cls = id ? await db.classes.get(id) : undefined;
+async function nameOf(id: string) {
+  const cls = await db.classes.get(id);
   return cls ? `${cls.subject}, ${cls.section}` : "this class";
 }
 
@@ -30,40 +30,34 @@ export function LeaveGuard() {
   const [working, setWorking] = useState(false);
   const [problem, setProblem] = useState("");
 
-  const open = useEffectEvent((go: () => void, stay?: () => void) => {
-    nameOf(draftPlace().classId).then((name) => {
-      setProblem("");
-      setLeaving({ name, go, stay });
-    });
-  });
+  // Undo, redo and Save are about the class on screen.
+  useEffect(tell, [pathname]);
 
-  // The page changed. Links ask before that, but the browser's back button does not.
-  const arrived = useEffectEvent((path: string) => {
-    const [from, to] = [draftPlace(), classIn(path)];
-    if (from.classId === to) return;
-    if (isDirty()) open(() => openDraft(to), () => router.push(from.place));
-    else openDraft(to);
-  });
-  useEffect(() => arrived(pathname), [pathname]);
-
-  const onClick = useEffectEvent((event: MouseEvent) => {
-    const link = (event.target as Element).closest?.<HTMLAnchorElement>("a[href]");
-    if (!link || !isDirty() || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (link.target || link.hasAttribute("download") || link.origin !== window.location.origin || link.pathname === window.location.pathname) return;
-    event.preventDefault();
-    event.stopPropagation();
-    open(() => router.push(link.pathname + link.search));
+  /** On to the tab beside it, or to all classes when it was the last one. */
+  function finishClosing(id: string) {
+    const tabs = openTabs();
+    const at = tabs.findIndex((t) => t.id === id);
+    const next = tabs[at + 1] ?? tabs[at - 1];
+    closeDraft(id);
+    removeTabs([id]);
+    if (pathname === `/class/${id}`) router.push(next ? tabHref(next) : "/");
+  }
+  const start = useEffectEvent(async (id: string) => {
+    if (!isDirty(id)) {
+      finishClosing(id);
+      return true;
+    }
+    const name = await nameOf(id);
+    setProblem("");
+    return new Promise<boolean>((answer) => setLeaving({ id, name, answer }));
   });
   useEffect(() => {
-    ask = (go) => open(go);
-    const click = (event: MouseEvent) => onClick(event);
+    close = (id) => start(id);
     // Browsers show their own words here.
-    const unload = (event: BeforeUnloadEvent) => isDirty() && event.preventDefault();
-    document.addEventListener("click", click, true);
+    const unload = (event: BeforeUnloadEvent) => anyDirty() && event.preventDefault();
     window.addEventListener("beforeunload", unload);
     return () => {
-      ask = null;
-      document.removeEventListener("click", click, true);
+      close = null;
       window.removeEventListener("beforeunload", unload);
     };
   }, []);
@@ -109,11 +103,12 @@ export function LeaveGuard() {
   if (!leaving) return null;
   const stay = () => {
     setLeaving(null);
-    leaving.stay?.();
+    leaving.answer(false);
   };
   const go = () => {
     setLeaving(null);
-    leaving.go();
+    finishClosing(leaving.id);
+    leaving.answer(true);
   };
   return (
     <Dialog title="Save your changes?" onClose={stay} className="max-w-md">
@@ -121,8 +116,8 @@ export function LeaveGuard() {
       {problem && <p role="alert" className="mt-3 text-coral">{problem}</p>}
       <div className="mt-6 flex flex-wrap justify-end gap-3">
         <Button className="sm:mr-auto" disabled={working} onClick={stay}>Keep editing</Button>
-        <Button variant="danger" disabled={working} onClick={() => run(discardDraft, go)}>Don’t save</Button>
-        <Button variant="primary" disabled={working} onClick={() => run(saveDraft, go)}>Save</Button>
+        <Button variant="danger" disabled={working} onClick={() => run(() => discardDraft(leaving.id), go)}>Don’t save</Button>
+        <Button variant="primary" disabled={working} onClick={() => run(() => saveDraft(leaving.id), go)}>Save</Button>
       </div>
     </Dialog>
   );

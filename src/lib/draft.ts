@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 import { db } from "./db";
 
 /**
- * Undo, redo and saving for the open class.
+ * Undo, redo and saving, for every open class on its own.
  *
  * Edits are written to the database at once, so every page shows them. This file remembers how each changed
  * row looked when it was last saved. Saving forgets that, and not saving puts those rows back. The same rows are
@@ -25,11 +25,19 @@ const TYPING = 1500; // ms. Letters typed in one field within this time are one 
 const session = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16)).join("");
 const lockName = (id: string) => `track-n-teach-${id}`;
 
-let classId: string | null = null;
-let place = ""; // the page of the last edit, to go back to
-let steps: Step[] = [];
-let done = 0; // how many of the steps are applied
-let saved = new Map<string, Change>(); // by row: 'before' is the saved row, 'after' the row now
+interface Draft {
+  steps: Step[];
+  done: number; // how many of the steps are applied
+  saved: Map<string, Change>; // by row: 'before' is the saved row, 'after' the row now
+}
+const drafts = new Map<string, Draft>(); // by class
+const EMPTY: Draft = { steps: [], done: 0, saved: new Map() };
+/** The class on screen. Read from the address, so it is right from the first moment of a page. */
+const here = () => (typeof window !== "undefined" && /^\/class\/([^/]+)/.exec(window.location.pathname)?.[1]) || null;
+function draftOf(id: string) {
+  if (!drafts.has(id)) drafts.set(id, { steps: [], done: 0, saved: new Map() });
+  return drafts.get(id)!;
+}
 let quiet = 0;
 let running = false;
 let writing = 0; // edits on their way to the database
@@ -38,25 +46,29 @@ const replays = new WeakSet<object>();
 
 // ---- What the page shows
 
-interface Status { canUndo: boolean; canRedo: boolean; dirty: boolean; autosave: boolean }
-const FIRST: Status = { canUndo: false, canRedo: false, dirty: false, autosave: false };
+/** The first three are about the class on screen. 'unsaved' lists every open class with changes. */
+interface Status { canUndo: boolean; canRedo: boolean; dirty: boolean; unsaved: string[]; autosave: boolean }
+const FIRST: Status = { canUndo: false, canRedo: false, dirty: false, unsaved: [], autosave: false };
 let status = FIRST;
 const listeners = new Set<() => void>();
 const subscribe = (tell: () => void) => {
   listeners.add(tell);
   return () => void listeners.delete(tell);
 };
-function tell() {
-  const dirty = [...saved.values()].some((c) => !same(c.before, c.after));
-  status = { canUndo: done > 0, canRedo: done < steps.length, dirty, autosave: autosaves() };
+/** Also needed after going to another class. */
+export function tell() {
+  const id = here();
+  const { steps, done } = drafts.get(id ?? "") ?? EMPTY;
+  const unsaved = [...drafts].filter(([, d]) => [...d.saved.values()].some((c) => !same(c.before, c.after))).map(([key]) => key);
+  status = { canUndo: done > 0, canRedo: done < steps.length, dirty: unsaved.includes(id ?? ""), unsaved, autosave: autosaves() };
   listeners.forEach((l) => l());
 }
 export const useDraft = () => useSyncExternalStore(subscribe, () => status, () => FIRST);
 /** Goes up when rows were put back. A field then forgets what was typed in it. */
 export const useReverts = () => useSyncExternalStore(subscribe, () => reverts, () => 0);
 /** Also while an edit is still being written, for someone who types and closes right away. */
-export const isDirty = () => status.dirty || (writing > 0 && !status.autosave);
-export const draftPlace = () => ({ classId, place });
+export const isDirty = (id: string) => status.unsaved.includes(id) || (writing > 0 && id === here() && !status.autosave);
+export const anyDirty = () => status.unsaved.length > 0 || (writing > 0 && !status.autosave);
 
 // ---- The setting
 
@@ -78,7 +90,7 @@ export async function setAutosave(on: boolean) {
     // Private browsing can block storage. The choice still holds for this visit.
   }
   tell();
-  if (on) await saveDraft();
+  if (on) for (const id of drafts.keys()) await saveDraft(id);
 }
 
 // ---- Watching the database
@@ -112,33 +124,47 @@ function tidy(changes: Change[]) {
   return [...rows.values()].filter((c) => !same(c.before, c.after));
 }
 
-function track(changes: Change[]) {
+function track(classId: string, changes: Change[]) {
   if (autosaves()) return;
+  const { saved } = draftOf(classId);
   const time = Date.now();
   const fresh: UnsavedRow[] = [];
   for (const c of changes) {
     const known = saved.get(rowId(c));
     saved.set(rowId(c), known ? { ...known, after: c.after } : c);
-    if (!known) fresh.push({ id: `${session}:${rowId(c)}`, session, classId: classId!, table: c.table, key: c.key, time, row: c.before ?? null });
+    if (!known) fresh.push({ id: `${session}:${classId}:${rowId(c)}`, session, classId, table: c.table, key: c.key, time, row: c.before ?? null });
   }
   if (fresh.length) db.unsaved.bulkPut(fresh).catch(() => {}); // only a safety net. The edit itself is written
 }
 
-function record(all: Change[]) {
+function record(classId: string, all: Change[]) {
   const changes = tidy(all);
-  if (!classId || changes.length === 0) return;
-  place = window.location.pathname + window.location.search;
+  if (changes.length === 0) return;
+  const draft = draftOf(classId);
   const step: Step = { changes, time: Date.now() };
-  const last = steps[done - 1];
-  steps = steps.slice(0, done);
+  const last = draft.steps[draft.done - 1];
+  draft.steps = draft.steps.slice(0, draft.done);
   if (last && step.time - last.time < TYPING && changes[0].table !== "attendance" && fieldsOf(last) === fieldsOf(step)) {
-    steps[done - 1] = { time: step.time, changes: tidy([...last.changes, ...changes]) };
+    draft.steps[draft.done - 1] = { time: step.time, changes: tidy([...last.changes, ...changes]) };
   } else {
-    steps = [...steps, step].slice(-MOST_STEPS);
+    draft.steps = [...draft.steps, step].slice(-MOST_STEPS);
   }
-  done = steps.length;
-  track(changes);
+  draft.done = draft.steps.length;
+  track(classId, changes);
   tell();
+}
+
+/** A class was edited, moved or trashed from outside. Those fields are saved, so its draft must not bring the old ones back. */
+function rebase(changes: Change[]) {
+  for (const { table, key, before, after } of changes) {
+    const draft = drafts.get(key);
+    if (!draft || !before || !after) continue;
+    const newer = Object.keys({ ...before, ...after }).filter((k) => !same(before[k], after[k]));
+    const update = (row: Row) => row && { ...row, ...Object.fromEntries(newer.map((k) => [k, after[k]])) };
+    const fix = (c: Change) => (rowId(c) === rowId({ table, key }) ? { ...c, before: update(c.before), after: update(c.after) } : c);
+    draft.steps = draft.steps.map((step) => ({ ...step, changes: step.changes.map(fix) }));
+    draft.saved = new Map([...draft.saved].map(([id, c]) => [id, fix(c)]));
+  }
 }
 
 function watch(down: DBCore): DBCore {
@@ -153,7 +179,8 @@ function watch(down: DBCore): DBCore {
         ...table,
         mutate(req: DBCoreMutateRequest) {
           const { trans } = req;
-          if (!classId || quiet || replays.has(trans)) return table.mutate(req);
+          const classId = quiet ? null : here();
+          if (replays.has(trans) || (!classId && (name !== "classes" || drafts.size === 0))) return table.mutate(req);
           const keys =
             req.type === "deleteRange"
               ? table.query({ trans, values: false, query: { index: table.schema.primaryKey, range: req.range } }).then((r) => r.result as string[])
@@ -171,7 +198,8 @@ function watch(down: DBCore): DBCore {
                   writing++;
                   edit.addEventListener("complete", () => {
                     writing--;
-                    record(list);
+                    if (classId) record(classId, list);
+                    else rebase(list);
                   });
                   edit.addEventListener("abort", () => void writing--);
                 }
@@ -204,7 +232,8 @@ export async function immediately<T>(work: () => PromiseLike<T>): Promise<T> {
 /** Waits for every write that is still in progress. Fails if the browser cannot write to its storage. */
 const settle = () => db.transaction("rw", db.tables, () => db.classes.count());
 
-const forget = () => db.unsaved.where("session").equals(session).delete();
+/** Of one class, or of all. */
+const forget = (id?: string) => db.unsaved.where("session").equals(session).and((r) => !id || r.classId === id).delete();
 
 /** Writes rows without making a new step. */
 const put = (rows: { table: string; key: string; row: Row | null }[]) =>
@@ -216,39 +245,53 @@ const put = (rows: { table: string; key: string; row: Row | null }[]) =>
     }
   });
 
-export async function saveDraft() {
+export async function saveDraft(id: string) {
   await settle();
-  saved = new Map();
-  await forget();
+  const draft = drafts.get(id);
+  if (draft) draft.saved = new Map();
+  await forget(id);
   tell();
 }
 
-/** Puts everything back to how it was last saved. */
-export async function discardDraft() {
+/** Puts a class back to how it was last saved. */
+export async function discardDraft(id: string) {
   await settle();
-  await put([...saved.values()].map((c) => ({ table: c.table, key: c.key, row: c.before })));
-  saved = new Map();
-  steps = [];
-  done = 0;
+  const rows: { table: string; key: string; row: Row }[] = [];
+  for (const { table, key, before, after } of drafts.get(id)?.saved.values() ?? []) {
+    // All classes share the template. If another one changed it later, it is no longer this one's to put back.
+    if (table === "settings" && !same(await db.table(table).get(key), after)) continue;
+    rows.push({ table, key, row: before });
+  }
+  await put(rows);
+  drafts.delete(id);
   reverts++;
-  await forget();
+  await forget(id);
+  tell();
+}
+
+/** The class was closed, so its undo steps go. */
+export function closeDraft(id: string) {
+  drafts.delete(id);
+  forget(id).catch(() => {}); // rows that were changed and then undone
   tell();
 }
 
 /** One step back or forward. Returns what it was about, or nothing when there is no such step. */
 export async function travel(way: "undo" | "redo"): Promise<string | undefined> {
-  if (running) return;
+  const id = here();
+  if (running || !id) return;
   running = true;
   try {
     await settle(); // what was just typed is a step too
-    const step = way === "undo" ? steps[done - 1] : steps[done];
+    const draft = draftOf(id);
+    const step = draft.steps[way === "undo" ? draft.done - 1 : draft.done];
     if (!step) return;
     const changes = step.changes.map((c) => (way === "undo" ? { ...c, before: c.after, after: c.before } : c));
     await put(changes.map((c) => ({ table: c.table, key: c.key, row: c.after })));
-    done += way === "undo" ? -1 : 1;
+    draft.done += way === "undo" ? -1 : 1;
     step.time = 0; // typing after this is a new step
     reverts++;
-    track(changes);
+    track(id, changes);
     tell();
     return NAMES[Object.keys(NAMES).find((name) => changes.some((c) => c.table === name))!];
   } finally {
@@ -256,21 +299,12 @@ export async function travel(way: "undo" | "redo"): Promise<string | undefined> 
   }
 }
 
-/** Starts over for another class, or for none. */
-export function openDraft(id: string | null) {
-  classId = id;
-  steps = [];
-  done = 0;
-  saved = new Map();
-  forget().catch(() => {}); // rows that were changed and then undone
-  tell();
-}
-
 /** After all data was replaced there is nothing to go back to. */
-export async function resetDraft() {
+export async function resetDrafts() {
+  drafts.clear();
   reverts++;
-  openDraft(classId);
   await forget();
+  tell();
 }
 
 // ---- After the browser closed with unsaved changes

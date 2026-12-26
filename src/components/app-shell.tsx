@@ -10,11 +10,12 @@ import { paintBrowserBar } from "@/src/lib/app-color";
 import { useClassList } from "@/src/lib/use-class-data";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
+import { ClassTabs } from "./class-tabs";
 import { ContextMenu } from "./context-menu";
 import { HoverLabel } from "./hover-label";
 import { HoverTrace } from "./hover-trace";
 import { LevelSelect } from "./level-select";
-import { askToLeave, LeaveGuard } from "./leave-guard";
+import { LeaveGuard } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 import { LiquidMark } from "./liquid";
 import { Ripple } from "./ripple";
@@ -26,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [dialog, setDialog] = useState<"settings" | "add" | null>(null);
   const noteState: NoteState = useState<NoteState[0]>(null);
-  const add = () => askToLeave(() => setDialog("add"));
+  const add = () => setDialog("add");
   useEffect(paintBrowserBar, []);
 
   return (
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Suspense fallback={<div className="h-28 bg-surface lg:h-16 board:hidden" />}>
           <Toolbar onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
+        <Suspense><ClassTabs /></Suspense>
         <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] lg:max-w-[110rem] board:max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 sm:pointer-fine:pr-4 board:pt-8">
           {children}
         </main>

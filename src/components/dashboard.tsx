@@ -62,6 +62,7 @@ export function Dashboard() {
 
   const demoClasses = (classes ?? []).flatMap((c) => (c.cls.isDemo ? [c.cls] : []));
   const demos = demoClasses.length;
+  const manyYears = new Set(classes?.map((c) => c.cls.schoolYear)).size > 1; // else every row would repeat the same one
   const haveDemos = new Set(demoClasses.map(sampleKey));
   const demosLeft = SAMPLES.some((s) => !haveDemos.has(sampleKey(s)));
 
@@ -112,7 +113,7 @@ export function Dashboard() {
             <div className="flex min-h-13 items-center gap-1">
               <h1 className="text-3xl font-extrabold">{levelName ? `${levelName} classes` : "Your classes"}</h1>
               <InfoTip about="Your classes">
-                Choose a class to open it. Drag the dots to change the order within a school level. A class you move to the trash can be restored.
+                Choose a class to open it. Drag the dots to change the order within a school level. For Kinder and Grade 1, the average is the most common rating. A class you move to the trash can be restored.
               </InfoTip>
             </div>
             {addButtons}
@@ -126,7 +127,7 @@ export function Dashboard() {
             {SCHOOL_LEVELS.map((l) => {
               const rows = shown.filter((c) => levelOf(c.cls.gradeLevel).id === l.id);
               return rows.length > 0 && (
-                <LevelGroup key={l.id} label={l.label} classes={rows} onEdit={setDialog} onTrash={(cls) => toTrash([cls])} onMoved={setMoved} />
+                <LevelGroup key={l.id} label={l.label} classes={rows} withYear={manyYears} onEdit={setDialog} onTrash={(cls) => toTrash([cls])} onMoved={setMoved} />
               );
             })}
           </div>
@@ -186,9 +187,10 @@ export function Dashboard() {
 }
 
 /** The classes of one school level. They are put in order among themselves. */
-function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
+function LevelGroup({ label, classes, withYear, onEdit, onTrash, onMoved }: {
   label: string;
   classes: { cls: ClassRecord; metrics: ClassMetrics }[];
+  withYear: boolean;
   onEdit: (cls: ClassRecord) => void;
   onTrash: (cls: ClassRecord) => void;
   onMoved: (text: string) => void;
@@ -214,7 +216,7 @@ function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
           const name = `${cls.subject}, ${cls.section}`;
           return (
             <li key={cls.id} data-row className="drag-row trace-row relative bg-surface">
-              <ClassRow cls={cls} metrics={metrics} />
+              <ClassRow cls={cls} metrics={metrics} withYear={withYear} />
               <div className="row-tools absolute bottom-2 right-2 flex xl:inset-y-0 xl:right-4 xl:items-center">
                 <IconButton
                   label={`Move ${name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder"
@@ -237,7 +239,7 @@ function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
   );
 }
 
-function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics }) {
+function ClassRow({ cls, metrics, withYear }: { cls: ClassRecord; metrics: ClassMetrics; withYear: boolean }) {
   const flagged = metrics.needsAttention.length;
   const rated = metrics.plan.kind === "ratings";
   return (
@@ -253,7 +255,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
         <p className="mt-0.5 text-muted">
           {gradeName(cls.gradeLevel)}, {cls.section}
           <span className="block text-sm">
-            {plural(metrics.students.length, "learner")}, SY&nbsp;{schoolYearLabel(cls.schoolYear)}
+            {plural(metrics.students.length, "learner")}{withYear && <>, SY&nbsp;{schoolYearLabel(cls.schoolYear)}</>}
           </span>
         </p>
       </div>
@@ -274,7 +276,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
       </div>
       {metrics.ratings ? (
         <div>
-          <p className="text-sm text-muted">Most common</p>
+          <p className="sr-only">Most common rating</p>
           <p className="text-2xl font-bold">{metrics.ratings.common.join(", ") || "–"}</p>
           <p className="text-sm">{metrics.ratings.common.map(ratingName).join(", ")}</p>
         </div>
@@ -310,7 +312,6 @@ function RatingBar({ mix }: { mix: RatingMix }) {
           </span>
         ))}
       </div>
-      <p className="mt-1.5 text-sm text-muted">{describeCommon(mix)}</p>
     </div>
   );
 }

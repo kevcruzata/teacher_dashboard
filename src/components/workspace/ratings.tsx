@@ -201,9 +201,7 @@ export function Ratings(props: TabProps) {
                 </button>
               ))}
             </>
-          ) : (
-            <span>Every learner is rated in this item.</span>
-          )}
+          ) : null}
           {rated.length > 0 && (
             <Button data-delete-column className="ml-auto" onClick={() => setDeleting(true)}>
               <Trash2 aria-hidden className="size-4" /> Delete {plural(rated.length, "rating")}

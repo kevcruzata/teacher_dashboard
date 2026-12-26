@@ -155,9 +155,9 @@ function QuizDetail({ picker, part, slot, report: r }: { picker: ReactNode; part
       reading={r.reading.slice(2).join(" ")} // the first two lines repeat the figures below
       figures={[
         { label: "Average", value: `${Math.round(r.mps)}%`, note: `${one(r.mean)} out of ${r.max}` },
-        { label: "Passing", value: `${r.passing} of ${r.count}`, note: `${Math.round((r.passing / r.count) * 100)}% of those scored` },
-        { label: "Middle score", value: one(r.median), note: `out of ${r.max}` },
-        { label: "Lowest to highest", value: `${r.lowest}–${r.highest}`, note: `out of ${r.max}` },
+        { label: "Passing", value: `${r.passing} of ${r.count}`, note: `${Math.round((r.passing / r.count) * 100)}%` },
+        { label: "Middle score", value: one(r.median) },
+        { label: "Lowest to highest", value: `${r.lowest}–${r.highest}` },
       ]}
       bars={r.bins.map((n, i) => ({ range: range(i), n }))} barsLabel="Learners per score range" color={SOLID[part.tone]}
       mean={r.mean} meanAt={r.mps}
@@ -220,7 +220,7 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
   title: string; note: string; reading: string;
   /** A dropdown that shows the title and changes it. */
   picker?: ReactNode;
-  figures: { label: string; value: string; note: string }[];
+  figures: { label: string; value: string; note?: string }[];
   bars: { range: string; n: number }[]; barsLabel: string; color: string;
   mean: number;
   /** Where the average is on the graph, from 0 to 100. */

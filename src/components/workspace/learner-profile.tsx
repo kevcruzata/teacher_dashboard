@@ -8,7 +8,7 @@ import { enrollmentNotes } from "@/src/lib/enrollment";
 import { dateLabel, plural } from "@/src/lib/format";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
 import { learnerComponents, scoreHistory } from "@/src/lib/learner-report";
-import { ABSENCE_LIMIT, type StudentSummary } from "@/src/lib/metrics";
+import { type StudentSummary } from "@/src/lib/metrics";
 import { describeCommon, gradeColor, mixColor, ratingColor, ratingMix, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
@@ -98,13 +98,13 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
                 {
                   label: previous ? `Term ${previous} to Term ${last}` : "Change between terms",
                   value: change === null ? "–" : change > 0 ? `+${change}` : change < 0 ? `−${-change}` : "0",
-                  note: change === null ? "Needs two graded terms" : change > 0 ? "Grade went up" : change < 0 ? "Grade went down" : "Grade stayed the same",
+                  note: change === null ? "Needs two graded terms" : change > 0 ? "Went up" : change < 0 ? "Went down" : "No change",
                 },
               ]
             : []),
           ...(mix ? [{ label: "Most common rating", value: mix.common.join(", ") || "–", note: describeCommon(mix), tone: mixColor(mix) }] : []),
           { label: "Attendance", value: rate === null ? "–" : `${rate}%`, note: `${attended} of ${plural(days.length, "day")}` },
-          { label: "Absences", value: String(summary.absences), note: `${plural(summary.lates, "late")}. Flagged at ${ABSENCE_LIMIT} absences.` },
+          { label: "Absences", value: String(summary.absences), note: plural(summary.lates, "late") },
         ]}
       />
 

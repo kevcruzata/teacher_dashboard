@@ -82,7 +82,6 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
     }
     openTab("learners");
   }
-  const males = students.filter((s) => s.sex === "M").length;
   const missing = (value: string | undefined, required: boolean, label: string) =>
     value || (required ? <Badge tone="amber">Add {label}</Badge> : <span className="text-muted">None</span>);
 
@@ -93,9 +92,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
           <Heading
             flush title={plural(students.length, "learner")}
             note={`Click a row to see how that learner is doing. The official file holds ${plan.capacityPerSex} male and ${plan.capacityPerSex} female learners.`}
-          >
-            {males} male, {students.length - males} female
-          </Heading>
+          />
         </div>
         <div className="on-sheet flex flex-wrap gap-3">
           <Button variant={students.length ? "secondary" : "primary"} onClick={() => setOpen({ kind: "paste" })}>

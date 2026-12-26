@@ -32,12 +32,12 @@ function resetDisplay() {
   setAutosave(false);
 }
 
-function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+function Row({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md bg-sunken px-4 py-3">
       <div className="min-w-0 flex-1 basis-44">
         <h3 className="font-semibold">{title}</h3>
-        <p className="mt-0.5 text-sm text-muted">{text}</p>
+        {text && <p className="mt-0.5 text-sm text-muted">{text}</p>}
       </div>
       {children}
     </li>
@@ -101,7 +101,7 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
         <li className="rounded-md bg-sunken px-4 pb-1.5 pt-3">
           <ColorChoice label="App color" value={color} onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))} />
         </li>
-        <Row title="Autosave" text="Saves every change at once. When off, you press Save, and closing a class asks first.">
+        <Row title="Autosave" text="Off: you press Save, and closing a class asks first.">
           <button
             type="button" role="switch" aria-checked={autosave} aria-label="Autosave" onClick={() => setAutosave(!autosave)}
             className="group inline-flex min-h-11 items-center gap-3 rounded-md px-1 font-semibold"
@@ -112,12 +112,12 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
             <span aria-hidden className="w-7 text-left">{autosave ? "On" : "Off"}</span>
           </button>
         </Row>
-        <Row title="Profiles" text="Teachers on this device, each with their own classes.">
+        <Row title="Profiles" text="Each teacher has their own classes.">
           <Button onClick={onProfile}>
             <UserRound aria-hidden className="size-4" /> Open profiles
           </Button>
         </Row>
-        <Row title="Google Drive backup" text="Will save backups to your own Drive.">
+        <Row title="Google Drive backup">
           <Badge tone="neutral">
             <Cloud aria-hidden className="size-4" /> Coming Soon
           </Badge>

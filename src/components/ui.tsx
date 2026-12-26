@@ -62,15 +62,17 @@ export function Field({
   children: (props: { id: string; "aria-describedby"?: string; "aria-invalid"?: boolean }) => ReactNode;
 }) {
   const id = useId();
-  const note = error ?? hint;
+  const optional = hint === "Optional"; // one word, so it stands beside the label
+  const note = error ?? (optional ? undefined : hint);
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block font-semibold">
-        {label}
-      </label>
-      {children({ id, "aria-describedby": note ? `${id}-note` : undefined, "aria-invalid": error ? true : undefined })}
+      <div className="mb-2 flex items-baseline justify-between gap-2">
+        <label htmlFor={id} className="font-semibold">{label}</label>
+        {optional && <span id={`${id}-note`} className="text-sm text-muted">Optional</span>}
+      </div>
+      {children({ id, "aria-describedby": note || optional ? `${id}-note` : undefined, "aria-invalid": error ? true : undefined })}
       {note && (
-        <p id={`${id}-note`} className={`mt-1.5 text-sm ${error ? "text-coral" : "text-muted"}`}>
+        <p id={optional ? undefined : `${id}-note`} className={`mt-1.5 text-sm ${error ? "text-coral" : "text-muted"}`}>
           {note}
         </p>
       )}
@@ -286,7 +288,7 @@ export const Card = ({ children, className = "" }: { children: ReactNode; classN
 export interface Fact {
   label: string;
   value: string;
-  note: string;
+  note?: string;
   /** The color of the grade or rating it shows. Only for the main one. */
   tone?: string;
 }
@@ -308,7 +310,7 @@ export function Facts({ facts: [main, ...others], side }: { facts: Fact[]; side?
           <div key={label} className={`${side ? "xl:max-h-32 xl:flex-1" : ""} flex flex-col justify-center rounded-lg bg-sunken px-4 py-2.5 ${others.length === 3 ? "last:col-span-2 @2xl:last:col-span-1" : ""}`}>
             <dt className="text-sm font-semibold text-muted">{label}</dt>
             <dd className="mt-0.5 text-2xl font-bold tabular-nums">{value}</dd>
-            <dd className="mt-0.5 text-sm text-muted">{note}</dd>
+            {note && <dd className="mt-0.5 text-sm text-muted">{note}</dd>}
           </div>
         ))}
       </dl>

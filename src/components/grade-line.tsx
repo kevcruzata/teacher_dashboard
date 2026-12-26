@@ -97,6 +97,7 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
               <button
                 key={b.name}
                 type="button"
+                title={`${b.name}: ${b.range.toLowerCase()}`}
                 aria-pressed={open === b.name}
                 disabled={count === 0}
                 onClick={() => setOpen(open === b.name ? null : b.name)}
@@ -106,8 +107,7 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
                 <span className="flex flex-1 items-baseline justify-between gap-2 @xs:block">
                   <span className="block font-semibold">{b.name}</span>
                   <span className="block text-sm tabular-nums">
-                    {plural(count, "learner")}<span className="@md:hidden">, </span>
-                    <span className="whitespace-nowrap @md:block">{b.range.toLowerCase()}</span>
+                    {plural(count, "learner")}
                   </span>
                 </span>
               </button>

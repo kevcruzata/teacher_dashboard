@@ -34,11 +34,11 @@ export function Overview(props: TabProps) {
     ...(scored
       ? [
           { label: "Class average", value: average?.toFixed(1) ?? "–", tone: gradeColor(average), note: `${average === null ? "" : `${describe(average)}\n`}${gradedCount} of ${students.length} graded` },
-          { label: "Passing rate", value: percent(metrics.passingRate), note: "at 75 or higher" },
+          { label: "Passing rate", value: percent(metrics.passingRate) },
         ]
-      : [{ label: "Most common rating", value: metrics.ratings?.common.join(", ") || "–", tone: metrics.ratings ? mixColor(metrics.ratings) : undefined, note: metrics.ratings ? describeCommon(metrics.ratings).replace(", ", "\n") : "" }, { label: "Learners", value: String(students.length), note: `${students.filter((s) => s.student.sex === "M").length} male, ${students.filter((s) => s.student.sex === "F").length} female` }]),
-    { label: "Attendance", value: percent(metrics.attendanceRate), note: `${plural(trend.length, "day")} recorded` },
-    { label: "Need attention", value: String(needsAttention.length), note: `${scored ? "below 75 or " : ""}${ABSENCE_LIMIT}+ absences` },
+      : [{ label: "Most common rating", value: metrics.ratings?.common.join(", ") || "–", tone: metrics.ratings ? mixColor(metrics.ratings) : undefined, note: metrics.ratings ? describeCommon(metrics.ratings).replace(", ", "\n") : "" }, { label: "Learners", value: String(students.length) }]),
+    { label: "Attendance", value: percent(metrics.attendanceRate) },
+    { label: "Need attention", value: String(needsAttention.length) },
   ];
 
   return (
@@ -121,9 +121,9 @@ function AttendanceRecord({ trend }: { trend: TabProps["metrics"]["trend"] }) {
 }
 
 const PRIORITIES = [
-  { level: 1, name: "Urgent", why: `Below 75, ${ABSENCE_LIMIT}+ absences`, tone: "bg-solid-coral text-on-coral" },
-  { level: 2, name: "High priority", why: "Below 75", tone: "bg-solid-amber text-on-amber" },
-  { level: 3, name: "Watch", why: `${ABSENCE_LIMIT}+ absences`, tone: "bg-shade text-ink" },
+  { level: 1, name: "Urgent", tone: "bg-solid-coral text-on-coral" },
+  { level: 2, name: "High priority", tone: "bg-solid-amber text-on-amber" },
+  { level: 3, name: "Watch", tone: "bg-shade text-ink" },
 ];
 
 /** The learners to help first, most urgent at the top. A long list scrolls, so it never makes its row taller. */
@@ -135,7 +135,7 @@ function Attention({ list, scored, started }: { list: StudentSummary[]; scored: 
         <Heading
           flush title="Who needs attention first"
           note={scored
-            ? `Learners below 75 who also have ${ABSENCE_LIMIT} or more absences come first, then the other grades below 75, then absences alone. The lowest grade is at the top.`
+            ? `Urgent: below 75 with ${ABSENCE_LIMIT} or more absences. High priority: below 75. Watch: ${ABSENCE_LIMIT} or more absences. The lowest grade is at the top.`
             : `Learners with ${ABSENCE_LIMIT} or more absences. The most absences are at the top.`}
         />
       </div>
@@ -154,9 +154,8 @@ function Attention({ list, scored, started }: { list: StudentSummary[]; scored: 
           <div className="cut-y grid max-h-112 items-start gap-3 overflow-y-auto @xl:grid-cols-2 @3xl:grid-cols-3 xl:absolute xl:inset-y-0 xl:left-0 xl:right-0 xl:max-h-none xl:content-start">
             {groups.map((g) => (
               <section key={g.level} aria-label={g.name} className="min-w-0 overflow-clip rounded-md border border-rule">
-                <h3 className={`flex items-center gap-2 px-4 py-2.5 @3xl:min-h-15 @4xl:min-h-0 ${g.tone}`}>
-                  <span className="font-bold">{g.name}</span>
-                  <span className="min-w-0 flex-1 text-sm">{g.why}</span>
+                <h3 className={`flex items-center gap-2 px-4 py-2.5 ${g.tone}`}>
+                  <span className="min-w-0 flex-1 font-bold">{g.name}</span>
                   <Count n={g.rows.length} />
                 </h3>
                 <ol className="divide-y divide-line">

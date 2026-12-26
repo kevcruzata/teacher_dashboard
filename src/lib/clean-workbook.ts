@@ -26,9 +26,9 @@ const line: Style = { border: true };
 const INK = "1C211E";
 const stylesOf = (color: string) => ({
   heading: { align: "center", color: INK },
-  headingBold: { align: "center", color: INK, bold: true, size: 13 },
-  title: { bold: true, size: 18, color, align: "center" },
-  part: { bold: true, size: 12, color: INK, align: "center" },
+  headingBold: { align: "center", color: INK, bold: true, size: 12 },
+  title: { bold: true, size: 16, color, align: "center" },
+  part: { bold: true, size: 11, color: INK, align: "center" },
   fact: { ...line, align: "left", wrap: true },
   note: { color: "56625A" },
   label: { bold: true },

@@ -717,6 +717,7 @@ html {
   border-radius: var(--radius-sm);
   background: #fff;
   color: #000;
+  font-family: Arial, Helvetica, sans-serif; /* as in the Excel file */
   font-size: 0.6rem;
   line-height: 1.25;
 }

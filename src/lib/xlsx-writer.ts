@@ -51,7 +51,10 @@ export interface SheetSpec {
   footer?: string;
 }
 
-/** The default font is 7 pixels per digit, and a point is 4/3 of a pixel. */
+/** Arial 10 is as wide as the usual Calibri 11, so the same text fits. */
+const FONT = "Arial";
+const FONT_SIZE = 10;
+/** That font is 7 pixels per digit, and a point is 4/3 of a pixel. */
 export const COLUMN_PIXELS = 7;
 const DEFAULT_HEIGHT = 18;
 const PREVIEW_STRETCH = 1.17; // measured in macOS Quick Look
@@ -75,7 +78,7 @@ const escape = (text: string) =>
 /** Gives every different style a number, as the file format wants. */
 function styleBook() {
   const lists = {
-    fonts: ['<font><sz val="11"/><color rgb="FF1C211E"/><name val="Calibri"/><family val="2"/></font>'],
+    fonts: [`<font><sz val="${FONT_SIZE}"/><color rgb="FF1C211E"/><name val="${FONT}"/><family val="2"/></font>`],
     fills: ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'],
     borders: ["<border><left/><right/><top/><bottom/><diagonal/></border>"],
     formats: [] as string[],
@@ -88,7 +91,7 @@ function styleBook() {
     const key = JSON.stringify(s);
     let id = known.get(key);
     if (id === undefined) {
-      const font = add(lists.fonts, `<font>${s.bold ? "<b/>" : ""}<sz val="${s.size ?? 11}"/><color rgb="FF${s.color ?? "1C211E"}"/><name val="Calibri"/><family val="2"/></font>`);
+      const font = add(lists.fonts, `<font>${s.bold ? "<b/>" : ""}<sz val="${s.size ?? FONT_SIZE}"/><color rgb="FF${s.color ?? "1C211E"}"/><name val="${FONT}"/><family val="2"/></font>`);
       const fill = s.fill ? add(lists.fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
       const side = (name: string) => `<${name} style="thin"><color rgb="FFC3CDC6"/></${name}>`;
       const sides = s.border === "top" ? '<left/><right/><top style="thin"><color rgb="FF1C211E"/></top><bottom/>' : ["left", "right", "top", "bottom"].map(side).join("");
@@ -118,8 +121,8 @@ function cellXml(ref: string, cell: Cell, style: number) {
   if (typeof v === "number") return `<c r="${ref}" s="${style}">${formula}<v>${v}</v></c>`;
   if (f) return `<c r="${ref}" s="${style}" t="str">${formula}<v>${escape(v ?? "")}</v></c>`;
   if (cell.label) {
-    const run = (look: string, text: string) => `<r><rPr>${look}<rFont val="Calibri"/><family val="2"/></rPr><t xml:space="preserve">${escape(text)}</t></r>`;
-    return `<c r="${ref}" s="${style}" t="inlineStr"><is>${run('<sz val="8"/><color rgb="FF56625A"/>', `${cell.label}\n`)}${run('<b/><sz val="11"/><color rgb="FF1C211E"/>', v ?? "")}</is></c>`;
+    const run = (look: string, text: string) => `<r><rPr>${look}<rFont val="${FONT}"/><family val="2"/></rPr><t xml:space="preserve">${escape(text)}</t></r>`;
+    return `<c r="${ref}" s="${style}" t="inlineStr"><is>${run('<sz val="8"/><color rgb="FF56625A"/>', `${cell.label}\n`)}${run(`<b/><sz val="${FONT_SIZE}"/><color rgb="FF1C211E"/>`, v ?? "")}</is></c>`;
   }
   if (v) return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${escape(v)}</t></is></c>`;
   return `<c r="${ref}" s="${style}"/>`;
@@ -176,7 +179,7 @@ function sheetXml(sheet: SheetSpec, first: boolean, styleOf: (s?: Style) => numb
     (merges.length ? `<mergeCells count="${merges.length}">${merges.map((m) => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : "") +
     '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
     `<pageSetup paperSize="9" orientation="${sheet.portrait ? "portrait" : "landscape"}" fitToWidth="1" fitToHeight="0"/>` +
-    (sheet.footer ? `<headerFooter><oddFooter>${escape(`&L&8${sheet.footer.replace(/&/g, "&&")}&R&8Page &P of &N`)}</oddFooter></headerFooter>` : "") +
+    (sheet.footer ? `<headerFooter><oddFooter>${escape(`&L&"${FONT},Regular"&8${sheet.footer.replace(/&/g, "&&")}&R&"${FONT},Regular"&8Page &P of &N`)}</oddFooter></headerFooter>` : "") +
     (sheet.textNumbers ? `<ignoredErrors><ignoredError sqref="${sheet.textNumbers}" numberStoredAsText="1"/></ignoredErrors>` : "") +
     (sheet.pictures?.length ? '<drawing r:id="rId1"/>' : "") +
     "</worksheet>";

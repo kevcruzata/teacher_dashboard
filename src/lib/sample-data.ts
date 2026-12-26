@@ -2,9 +2,11 @@ import {
   db, newId, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type Mark, type ScoreRow, type Sex, type Student,
 } from "./db";
 import { isoDate } from "./format";
-import { hasColumn, type SlotSet } from "./grading";
+import { CERTIFICATE, transferKey } from "./export-payload";
+import { hasColumn, PASSING_GRADE, type SlotSet } from "./grading";
+import { summarize } from "./metrics";
 import { planFor } from "./plan";
-import { loadTemplateMap, ratingSections } from "./template-map";
+import { loadTemplateMap, OTHER_ELECTIVE, ratingSections } from "./template-map";
 
 /** Made-up learners. Skill is the usual share of points earned; absent is how often they miss class. */
 const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
@@ -17,8 +19,8 @@ const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
   ["Peña, Faith Ramos", "F", 0.89, 0], ["Quizon, Mara", "F", 0.3, 0.05],
 ];
 
-/** One class for every grade. Together they use all 7 official files. */
-const CLASSES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[] = [
+/** One class for every grade, and an elective that is not in DepEd's list. Together they use all 7 official files. */
+export const SAMPLES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[] = [
   { subject: "Kindergarten", gradeLevel: 0, section: "Sunflower" },
   { subject: "All learning areas", gradeLevel: 1, section: "Mabini" },
   { subject: "Makabansa", gradeLevel: 2, section: "Bonifacio" },
@@ -35,6 +37,10 @@ const CLASSES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[]
     shs: { category: "SSHS - CORE", cluster: "CORE", terms: 3, weights: [20, 50, 30], examSplit: [30, 30, 40] },
   },
   {
+    subject: "Community Journalism", gradeLevel: 12, section: "Emerald",
+    shs: { category: "SSHS - ACADEMIC", cluster: OTHER_ELECTIVE, terms: 3, units: 3, weights: [20, 60, 20], examSplit: [30, 30, 40] },
+  },
+  {
     subject: "Creative Composition 1", gradeLevel: 12, section: "Ruby",
     shs: {
       category: "SSHS - ACADEMIC", cluster: "ARTS, SOCIAL SCIENCES, AND HUMANITIES", terms: 1, termBlock: "FIRST TERM",
@@ -42,7 +48,9 @@ const CLASSES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[]
     },
   },
 ];
-export const SAMPLE_COUNT = CLASSES.length;
+export const SAMPLE_COUNT = SAMPLES.length;
+/** Which demo a class is. */
+export const sampleKey = (c: Pick<ClassRecord, "gradeLevel" | "subject">) => `${c.gradeLevel}|${c.subject}`;
 
 /** Grade 1 notes to parents, from the strongest learners to those who need the most help. One pair per term. */
 const NOTES: { above: number; terms: [canDo: string, toImprove: string][] }[] = [
@@ -98,28 +106,31 @@ function schoolDays(): string[] {
 }
 
 /**
- * Adds a demo class for every grade that does not have one yet. With 'replaceAll', every saved record is
- * deleted first, in the same step: if anything fails, nothing is lost.
+ * Adds the demo classes that are not there yet, or only the one named by 'only' (a 'sampleKey'). Everything a
+ * teacher can fill in is filled in. With 'replaceAll', every saved record is deleted first, in the same step:
+ * if anything fails, nothing is lost.
  */
-export async function loadSampleClasses(replaceAll = false) {
-  const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo && !c.deletedAt).map((c) => c.gradeLevel));
+export async function loadSampleClasses({ replaceAll = false, only }: { replaceAll?: boolean; only?: string } = {}) {
+  const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo && !c.deletedAt).map(sampleKey));
   const all = {
     classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
     entries: [] as EntryRow[], attendance: [] as AttendanceDay[],
   };
-  for (const [i, sample] of CLASSES.entries()) {
-    if (have.has(sample.gradeLevel)) continue;
+  for (const [i, sample] of SAMPLES.entries()) {
+    const key = sampleKey(sample);
+    if (have.has(key) || (only && only !== key)) continue;
     const random = seeded(15 + i);
     const classId = newId();
     const plan = planFor(sample);
-    all.classes.push({
+    const cls: ClassRecord = {
       ...sample, id: classId, schoolYear: "2026-2027", teacher: "Sample Teacher", isDemo: true,
       createdAt: new Date(Date.now() + i).toISOString(),
       details: {
         region: "Region V", division: "Sample Division", schoolId: "123456", schoolName: "Sample School",
-        ...(sample.gradeLevel <= 1 && { municipality: "Sample City", district: "Sample District", schoolHead: "Sample Principal" }),
+        municipality: "Sample City", district: "Sample District", schoolHead: "Sample Principal",
       },
-    });
+    };
+    all.classes.push(cls);
 
     const learners = LEARNERS.map(([name, sex, skill, absent], n) => ({
       skill, absent,
@@ -135,12 +146,11 @@ export async function loadSampleClasses(replaceAll = false) {
     const earned = (skill: number) => Math.min(1, Math.max(0.1, skill + (random() - 0.5) * 0.16));
 
     for (const { id: sheet, term } of plan.sheets) {
-      // Term 3 has just started: one column each, and no exams yet.
+      // Every column the official file has.
       const hps: SlotSet = Object.fromEntries(
         plan.components.map((c) => {
-          const points = c.shares ? [30, 30, 50] : c.short.startsWith("W") ? [20, 15, 25] : [50, 40];
-          const used = term < 3 ? points : c.shares ? [] : points.slice(0, 1);
-          return [c.key, Array.from({ length: c.columns }, (_, slot) => (hasColumn(c, slot) ? (used[slot] ?? null) : null))];
+          const points = c.shares ? [30, 30, 50] : c.short.startsWith("W") ? [20, 15, 25, 10, 30] : [50, 40, 30];
+          return [c.key, Array.from({ length: c.maxColumns }, (_, slot) => (hasColumn(c, slot) ? points[slot % points.length] : null))];
         }),
       );
       all.terms.push({ id: `${classId}:${sheet}`, classId, sheet, hps });
@@ -168,7 +178,25 @@ export async function loadSampleClasses(replaceAll = false) {
       }
     }
 
+    // The remark on the Final Grades sheet. Senior High's is a formula.
+    if (plan.kind === "scores" && sample.gradeLevel <= 10) {
+      const mine = <T extends { classId: string }>(rows: T[]) => rows.filter((r) => r.classId === classId);
+      const data = { cls, students: learners.map((l) => l.student), hps: mine(all.terms), scores: mine(all.scores), entries: [], days: [] };
+      for (const { student, final } of summarize(data, plan).students) {
+        if (final === null) continue;
+        const remark = final >= PASSING_GRADE ? "Passed" : "Failed";
+        all.entries.push({ id: `${student.id}:remarks`, classId, studentId: student.id, grid: "remarks", values: { remark } });
+      }
+    }
+
     if (sample.gradeLevel === 1) {
+      // The transfer certificate on the SF9. One learner moved to another school.
+      const moved = learners.find((l) => l.student.name === "Domingo, Rafael Cruz")!.student.id;
+      cls.extras = {
+        [CERTIFICATE.admittedTo]: "Grade 1", [CERTIFICATE.eligibleFor]: "Grade 2",
+        [transferKey(moved, "school")]: "Sample North Elementary School", [transferKey(moved, "date")]: "2027-06-14",
+        [transferKey(moved, "schoolHead")]: "Sample North Principal",
+      };
       for (const grid of (await loadTemplateMap(plan.template)).grids) {
         if (grid.kind !== "text" || !grid.term) continue;
         for (const { student, skill } of learners) {

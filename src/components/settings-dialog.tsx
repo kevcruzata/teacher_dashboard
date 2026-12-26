@@ -66,7 +66,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
     try {
       if (pending.kind === "clear") await clearAllData();
       else if (pending.kind === "reset") {
-        await loadSampleClasses(true);
+        await loadSampleClasses({ replaceAll: true });
         resetDisplay();
         setLevel(null);
       }

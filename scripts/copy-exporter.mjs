@@ -14,5 +14,5 @@ const runtime = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_s
 await mkdir(target, { recursive: true });
 await Promise.all([
   ...runtime.map((name) => copyFile(join(root, "node_modules", "pyodide", name), join(target, name))),
-  ...["export-worker.mjs", "update_ecr.py"].map((name) => copyFile(join(root, "scripts", name), join(target, name))),
+  ...["export-worker.mjs", "update_ecr.py", "sf2.py"].map((name) => copyFile(join(root, "scripts", name), join(target, name))),
 ]);

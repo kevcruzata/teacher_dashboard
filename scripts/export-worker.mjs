@@ -7,14 +7,18 @@
  */
 import { loadPyodide } from "./pyodide.mjs";
 
+const SCRIPTS = ["update_ecr.py", "sf2.py"];
+
 const BRIDGE = `
 import json, sys
 sys.path.insert(0, ".")
-import update_ecr
+import sf2, update_ecr
 
 def export(template, template_map, payload):
     try:
-        data, report = update_ecr.fill(template.to_bytes(), json.loads(template_map), json.loads(payload))
+        template_map = json.loads(template_map)
+        form = sf2 if template_map.get("form") == "SF2" else update_ecr
+        data, report = form.fill(template.to_bytes(), template_map, json.loads(payload))
         return data, json.dumps({"warnings": report["warnings"]})
     except update_ecr.PayloadError as error:
         return None, json.dumps({"errors": error.errors})
@@ -29,11 +33,11 @@ async function get(path) {
 }
 
 async function startPython() {
-  const [python, script] = await Promise.all([
+  const [python, ...scripts] = await Promise.all([
     loadPyodide({ indexURL: new URL("./", import.meta.url).href }),
-    get("/exporter/update_ecr.py").then((r) => r.text()),
+    ...SCRIPTS.map((name) => get(`/exporter/${name}`).then((r) => r.text())),
   ]);
-  python.FS.writeFile("update_ecr.py", script);
+  SCRIPTS.forEach((name, i) => python.FS.writeFile(name, scripts[i]));
   return python.runPython(BRIDGE);
 }
 

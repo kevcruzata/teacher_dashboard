@@ -15,6 +15,7 @@ import { TransferCertificate } from "./certificate";
 import { MapStatus } from "./map-status";
 import { notesHref } from "./notes";
 import { PrintSection } from "./print-sheets";
+import { Sf2Export } from "./sf2-export";
 import type { TabProps } from "./workspace";
 
 export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
@@ -74,7 +75,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               <DetailField label="Division" hint={hint("division")} value={cls.details.division} onSave={save("division")} />
               <DetailField label="School ID" hint={hint("schoolId")} value={cls.details.schoolId} numeric onSave={save("schoolId")} />
               <DetailField label="School name" hint={hint("schoolName")} value={cls.details.schoolName} onSave={save("schoolName")} />
-              {cls.gradeLevel <= 10 && <DetailField label="School head" value={cls.details.schoolHead} hint="Optional" onSave={save("schoolHead")} />}
+              <DetailField label="School head" value={cls.details.schoolHead} hint="Optional" onSave={save("schoolHead")} />
               {early && (
                 <>
                   <DetailField label="City or municipality" value={cls.details.municipality} hint={cls.gradeLevel === 1 ? hint("municipality") : "Optional"} onSave={save("municipality")} />
@@ -128,7 +129,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               <h3 className="font-bold">Blank rows in the official file</h3>
               <InfoTip about="Blank rows in the official file">
                 DepEd’s file has room for more learners than you have. Cut off hides the rows without a learner on every sheet, so
-                they do not print. Keep all leaves every row in place. Your data is the same in both.
+                they do not print. Keep all leaves every row in place. Your data is the same in both. The SF2 follows this choice too.
               </InfoTip>
             </div>
             <Segmented
@@ -175,6 +176,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               </div>
             ) : null}
           </div>
+          <Sf2Export data={data} filename={filename} keepBlankRows={blankRows === "keep"} locked={locked} onOpenAttendance={fixes.attendance.go} />
         </Card>
         <PrintSection data={data} metrics={metrics} map={map} filename={filename} locked={locked} />
       </div>

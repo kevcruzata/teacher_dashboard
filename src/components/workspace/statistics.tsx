@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Term } from "@/src/lib/db";
-import { columnName, columnShort, hasColumn, PASSING_GRADE, type ComponentDef } from "@/src/lib/grading";
+import { columnName, hasColumn, PASSING_GRADE, type ComponentDef } from "@/src/lib/grading";
 import type { StudentSummary } from "@/src/lib/metrics";
 import { describeNumbers, one, reportQuiz, type QuizReport } from "@/src/lib/stats";
-import { Badge, Card, Count, Heading, Segmented } from "../ui";
+import { InfoTip } from "../info-tip";
+import { Badge, Card, Count, Heading, inputClass, Segmented } from "../ui";
 import { LearnerLink } from "./learner-link";
+import { TabTools } from "./tab-tools";
 import { SOLID, TINT } from "./tones";
 import { NoLearners, type TabProps } from "./workspace";
 
@@ -28,7 +30,7 @@ export function Statistics(props: TabProps) {
   if (view === "final") {
     return (
       <div className="space-y-4">
-        {terms}
+        <TabTools>{terms}</TabTools>
         <FinalDetail {...props} />
         <GradeStatistics {...props} />
       </div>
@@ -54,53 +56,42 @@ export function Statistics(props: TabProps) {
   );
   const quiz = quizzes.find((q) => q.id === chosenQuiz) ?? quizzes[0];
 
+  const picker = quiz && (
+    <select
+      aria-label="Quiz, task or exam" className={`${inputClass} font-bold sm:w-72 sm:text-lg`}
+      value={quiz.id} onChange={(e) => setQuiz(e.target.value)}
+    >
+      {/* Every column of the class record. The ones without scores stay visible but cannot be chosen. */}
+      {plan.components.map((part) => (
+        <optgroup key={part.key} label={part.label}>
+          {Array.from({ length: Math.max(part.shares?.length ?? part.columns, hps[part.key]?.length ?? 0) }, (_, i) => i)
+            .filter((slot) => hasColumn(part, slot))
+            .map((slot) => {
+              const id = `${part.key}${slot}`;
+              const used = quizzes.some((q) => q.id === id);
+              return <option key={id} value={id} disabled={!used}>{columnName(part, slot)}{used ? "" : ", no scores yet"}</option>;
+            })}
+        </optgroup>
+      ))}
+    </select>
+  );
+
   return (
     <div className="space-y-4">
       <section>
-        <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <TabTools>
           {terms}
           {sheet.area && (
             <Segmented label="Sheet" options={areas.map((s) => ({ value: s.area!, label: s.area! }))} value={sheet.area} onChange={setArea} />
           )}
-            <div role="group" aria-label="Quiz, task or exam" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {/* Every column of the class record. The ones without scores stay visible but cannot be chosen. */}
-              {plan.components.map((part) => {
-                const slots = Array.from({ length: Math.max(part.shares?.length ?? part.columns, hps[part.key]?.length ?? 0) }, (_, i) => i)
-                  .filter((slot) => hasColumn(part, slot));
-                return (
-                  <div key={part.key} className="flex flex-wrap items-center gap-1">
-                    <span className="mr-1 text-sm font-semibold text-muted">{part.label}</span>
-                    {slots.map((slot) => {
-                      const id = `${part.key}${slot}`;
-                      const used = quizzes.some((q) => q.id === id);
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          disabled={!used}
-                          aria-pressed={id === quiz?.id}
-                          title={`${columnName(part, slot)}${used ? "" : ": no scores yet"}`}
-                          onClick={() => setQuiz(id)}
-                          className={`min-h-11 min-w-12 rounded-md px-2.5 font-semibold disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled ${
-                            id === quiz?.id ? "bg-accent text-on-accent shadow-raised" : "bg-shade text-ink enabled:hover:bg-shade-hover"
-                          }`}
-                        >
-                          {columnShort(part, slot)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-        </div>
+        </TabTools>
         {!quiz ? (
           <div className="max-w-lg py-4">
             <h2 className="text-2xl font-bold">No scores in Term {term} yet</h2>
             <p className="mt-2 text-lg text-muted">Enter one quiz in the gradebook to see its average, spread and what they mean.</p>
           </div>
         ) : (
-          <QuizDetail part={quiz.part} slot={quiz.slot} report={quiz.report} />
+          <QuizDetail picker={picker} part={quiz.part} slot={quiz.slot} report={quiz.report} />
         )}
       </section>
 
@@ -151,7 +142,7 @@ export function Statistics(props: TabProps) {
   );
 }
 
-function QuizDetail({ part, slot, report: r }: { part: ComponentDef; slot: number; report: QuizReport }) {
+function QuizDetail({ picker, part, slot, report: r }: { picker: ReactNode; part: ComponentDef; slot: number; report: QuizReport }) {
   const range = (i: number) => {
     const low = Math.ceil((i * r.max) / 10);
     const high = i === 9 ? r.max : Math.ceil(((i + 1) * r.max) / 10) - 1;
@@ -159,7 +150,7 @@ function QuizDetail({ part, slot, report: r }: { part: ComponentDef; slot: numbe
   };
   return (
     <Spread
-      title={columnName(part, slot)}
+      title={columnName(part, slot)} picker={picker}
       note="The bars count the learners in each score range. Half the class scored above the middle score, half below. A score passes when its percent becomes 75 or higher on the DepEd table. Blank scores are left out."
       reading={r.reading.slice(2).join(" ")} // the first two lines repeat the figures below
       figures={[
@@ -225,8 +216,10 @@ function FinalDetail({ metrics }: TabProps) {
 }
 
 /** How a set of scores or grades is spread over the class. */
-function Spread({ title, note, reading, figures, bars, barsLabel, color, mean, meanAt, below, allPassed, missing, missingLabel }: {
+function Spread({ title, picker, note, reading, figures, bars, barsLabel, color, mean, meanAt, below, allPassed, missing, missingLabel }: {
   title: string; note: string; reading: string;
+  /** A dropdown that shows the title and changes it. */
+  picker?: ReactNode;
   figures: { label: string; value: string; note: string }[];
   bars: { range: string; n: number }[]; barsLabel: string; color: string;
   mean: number;
@@ -239,7 +232,13 @@ function Spread({ title, note, reading, figures, bars, barsLabel, color, mean, m
   return (
     <Card>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        <Heading flush title={title} note={note} />
+        {picker ? (
+          <div className="flex items-center gap-0.5 max-sm:w-full">
+            <h2 className="sr-only">{title}</h2>
+            {picker}
+            <InfoTip about={title}>{note}</InfoTip>
+          </div>
+        ) : <Heading flush title={title} note={note} />}
         {reading && <p className="rounded-md bg-tint-g px-4 py-2 font-semibold">{reading}</p>}
       </div>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-line py-3 lg:grid-cols-4">

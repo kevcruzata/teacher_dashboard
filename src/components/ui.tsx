@@ -257,7 +257,7 @@ export function Segmented<T extends string | number>({
           type="button"
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
-          className={`relative min-h-10 rounded px-4 text-base font-semibold ${
+          className={`relative min-h-10 rounded px-4 max-sm:px-3 text-base font-semibold ${
             option.value === value ? "text-on-accent" : "text-ink hover:bg-shade-hover"
           }`}
         >

@@ -21,6 +21,7 @@ import { Learners, useRoomForPanel } from "./learners";
 import { Overview } from "./overview";
 import { Ratings } from "./ratings";
 import { Statistics } from "./statistics";
+import { TabToolsPlace } from "./tab-tools";
 
 const TAB_LABELS = {
   overview: "Overview",
@@ -52,6 +53,7 @@ export function Workspace() {
   const { data, metrics } = useClassData(id);
   const beside = useRoomForPanel();
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
+  const [tools, setTools] = useState<HTMLElement | null>(null);
 
   const title = data ? `${data.cls.subject}, ${data.cls.section} | ${APP_NAME}` : null;
   useEffect(() => {
@@ -129,8 +131,8 @@ export function Workspace() {
         </div>
       </div>
 
-      <div className="relative -mx-4 mb-8 mt-5 sm:mx-0">
-        <div ref={tabStrip} className="overflow-x-auto">
+      <div className="mb-6 mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
+        <div ref={tabStrip} className="-mx-4 min-w-0 flex-auto overflow-x-auto max-sm:basis-full sm:mx-0">
           <div
             role="tablist"
             aria-label="Class sections"
@@ -158,8 +160,11 @@ export function Workspace() {
             <span aria-hidden className="tab-shadow" />
           </div>
         </div>
+        {/* The open section puts its own tabs here. They go below the section tabs where there is no room. */}
+        <div ref={setTools} className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-3 empty:hidden" />
       </div>
 
+      <TabToolsPlace value={tools}>
       <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === "overview" && <Overview {...props} />}
         {tab === "gradebook" && <Gradebook {...props} />}
@@ -170,6 +175,7 @@ export function Workspace() {
         {tab === "learners" && (beside || !learner) && <Learners {...props} summary={learner || undefined} />}
         {tab === "export" && <ExportTab {...props} />}
       </div>
+      </TabToolsPlace>
 
       {dialog === "edit" && (
         <ClassFormDialog

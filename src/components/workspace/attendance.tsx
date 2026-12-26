@@ -13,6 +13,7 @@ import { Calendar, isWeekend, shiftDate } from "./calendar";
 import { SEX_GROUPS } from "./gradebook";
 import { LearnerLink } from "./learner-link";
 import { MonthlyDays } from "./monthly-days";
+import { TabTools } from "./tab-tools";
 import { SOLID } from "./tones";
 import { NoLearners, type TabProps } from "./workspace";
 
@@ -47,12 +48,12 @@ export function Attendance(props: TabProps) {
   if (props.data.cls.gradeLevel !== 1 || props.data.students.length === 0) return <DailyMarks {...props} />;
   return (
     <>
-      <div className="mb-6">
+      <TabTools>
         <Segmented
           label="Attendance view" value={view} onChange={setView}
           options={[{ value: "daily", label: "Daily marks" }, { value: "monthly", label: "Monthly totals" }]}
         />
-      </div>
+      </TabTools>
       {view === "daily" ? <DailyMarks {...props} /> : <MonthlyDays {...props} />}
     </>
   );

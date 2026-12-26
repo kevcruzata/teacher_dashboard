@@ -7,6 +7,7 @@ import type { TemplateMap } from "@/src/lib/template-map";
 import { Count, Field, Heading, inputClass, SavedInput, Segmented } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
 import { LearnerLink } from "./learner-link";
+import { TabTools } from "./tab-tools";
 import type { TabProps } from "./workspace";
 
 export const notesHref = (classId: string) => `/class/${classId}?tab=ratings&view=notes`;
@@ -30,10 +31,10 @@ export function Notes({ data, metrics, map, view, term, onTerm }: TabProps & {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-end gap-x-5 gap-y-4">
+      <TabTools>
         {view}
         <Segmented label="Term" options={metrics.plan.terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term} onChange={onTerm} />
-      </div>
+      </TabTools>
       <div className="mb-4">
         <Heading
           flush title={`${written} of ${data.students.length} learners have both notes`}

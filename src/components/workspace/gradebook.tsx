@@ -13,6 +13,7 @@ import { FinalGrades } from "./final-grades";
 import { Legend, scoreItems, swatch, WEIGHTED } from "./key";
 import { LearnerLink } from "./learner-link";
 import { ScoreInput } from "./score-input";
+import { TabTools } from "./tab-tools";
 import { SOLID, TINT } from "./tones";
 import { WideTable } from "./wide-table";
 import { NoLearners, type TabProps } from "./workspace";
@@ -44,7 +45,7 @@ export function Gradebook(props: TabProps) {
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <TabTools>
         <Segmented<Term | "final">
           label="Term"
           options={[...plan.terms.map((t) => ({ value: t, label: `Term ${t}` })), { value: "final" as const, label: "Final" }]}
@@ -54,7 +55,7 @@ export function Gradebook(props: TabProps) {
         {areas.length > 0 && sheet && (
           <Segmented label="Sheet" options={areas.map((s) => ({ value: s.area!, label: s.area! }))} value={sheet.area!} onChange={setArea} />
         )}
-      </div>
+      </TabTools>
       {!sheet ? (
         <FinalGrades {...props} />
       ) : (

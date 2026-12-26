@@ -15,6 +15,7 @@ import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
 import { Notes, notesHref } from "./notes";
+import { TabTools } from "./tab-tools";
 import { NoLearners, type TabProps } from "./workspace";
 
 const itemName = (c: EntryColumn) => `${c.item}${c.skill ? ` ${c.skill}` : ""}`;
@@ -91,12 +92,14 @@ export function Ratings(props: TabProps) {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-end gap-x-5 gap-y-4">
+      <TabTools>
         {view}
         <Segmented
           label="Term" options={metrics.plan.terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term}
           onChange={(t) => { setTerm(t); reset(); }}
         />
+      </TabTools>
+      <div className="mb-5 flex flex-wrap items-end gap-x-5 gap-y-4">
         <SelectField
           label="Learning area" className="w-full sm:w-96" value={section.area} options={sections.map((s) => s.area)}
           onChange={(a) => { setArea(a); setDomain(null); reset(); }}

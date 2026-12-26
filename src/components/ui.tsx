@@ -117,7 +117,7 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] scroll-pt-20 overflow-y-auto overscroll-contain rounded-lg bg-surface p-0 text-ink shadow-float ${className}`}
+      className={`fade-below m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] scroll-pt-20 overflow-y-auto overscroll-contain rounded-lg bg-surface p-0 text-ink shadow-float ${className}`}
     >
       {/* Stays in view, so a long dialog can be closed from anywhere. */}
       <div className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-surface py-3 shadow-edge pl-6 pr-3">

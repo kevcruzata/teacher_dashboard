@@ -96,7 +96,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
       </div>
 
       <div className="min-w-0 xl:sticky xl:top-[calc(var(--pinned)+1rem)]">
-        <Card className="xl:max-h-[calc(100dvh-var(--pinned)-2rem)] xl:overflow-y-auto">
+        <Card className="fade-below xl:max-h-[calc(100dvh-var(--pinned)-2rem)] xl:overflow-y-auto">
           <Heading
             title={ready ? "Ready to export" : locked ? "Export" : `${toFix} of ${checks.length} parts still need something`}
             note={`Everything the official ${gradeName(cls.gradeLevel)} file asks for.`}

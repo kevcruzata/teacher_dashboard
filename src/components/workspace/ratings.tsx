@@ -166,7 +166,7 @@ export function Ratings(props: TabProps) {
       </div>
       <Legend className="mt-4" items={ratingItems(section.options)} />
       {/* Stays in the corner, so the item that is being rated can be read from any row. */}
-      <div className="rated-item fixed inset-x-4 bottom-4 z-24 rounded-lg bg-surface p-4 shadow-float sm:left-auto sm:w-96" aria-live="polite">
+      <div className="fixed inset-x-4 bottom-4 z-24 rounded-lg bg-surface p-4 shadow-float sm:left-auto sm:w-96" aria-live="polite">
         <div className="flex items-start gap-2">
           <p className="min-w-0 flex-1 font-bold">
             {itemName(item)}. {item.label}
@@ -281,7 +281,7 @@ const RatingRow = memo(
                 onClick={(event) => {
                   // 'detail' is 0 for Enter and Space. A first click only selects the cell.
                   if (event.detail === 0 || selected.current) setEntry(student, grid, c.key, options[index + 1] ?? null);
-                  else event.currentTarget.focus();
+                  else event.currentTarget.focus({ preventScroll: true });
                 }}
                 className={`h-11 w-full min-w-13 scroll-mb-54 rounded font-bold focus:outline-3 focus:outline-offset-1 focus:outline-ink ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}
               >

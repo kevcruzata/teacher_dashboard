@@ -305,7 +305,7 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
       {menu && (
         <div
           key={`${menu.x}:${menu.y}`} ref={box} popover="manual" role="menu" aria-label={title ?? "Options"} tabIndex={-1} onKeyDown={onKeyDown}
-          className="context-menu fixed inset-auto m-0 max-h-[calc(100dvh-1rem)] w-64 overflow-y-auto rounded-md bg-surface p-1.5 text-ink shadow-float focus:outline-none"
+          className="context-menu fade-below fixed inset-auto m-0 max-h-[calc(100dvh-1rem)] w-64 overflow-y-auto rounded-md bg-surface p-1.5 text-ink shadow-float focus:outline-none"
         >
           {menu.groups.map((group, g) => (
             <div key={g} role="group" aria-label={group.title} className={g > 0 ? "-mx-1.5 mt-1.5 border-t-4 border-sunken px-1.5 pt-1.5" : ""}>

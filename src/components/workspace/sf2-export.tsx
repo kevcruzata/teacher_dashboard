@@ -32,8 +32,8 @@ export function Sf2Export({ data, filename, keepBlankRows, locked, onOpenAttenda
       <div className="flex items-center gap-1">
         <h3 id="sf2-heading" className="text-lg font-bold">Monthly attendance, School Form 2 (SF2)</h3>
         <InfoTip about="School Form 2">
-          One sheet for each month with recorded attendance. An x is absent and a half-shaded box is late. Late enrollment,
-          drop outs and transfers in are not kept in this app, so type those on the sheet. The totals update by themselves.
+          One sheet for each month with recorded attendance. An x is absent and a half-shaded box is late. For late
+          enrollment, drop outs and transfers, edit that learner in the Learners tab first.
         </InfoTip>
       </div>
       <p className="mt-1 text-muted">

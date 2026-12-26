@@ -1,3 +1,4 @@
+import { inClass } from "./enrollment";
 import { transferKey } from "./export-payload";
 import type { ClassData } from "./metrics";
 
@@ -19,10 +20,12 @@ export function buildSf2({ cls, students, days }: ClassData) {
       section: cls.section,
       teacher: cls.teacher,
       learners: students.map((s) => {
+        // A Grade 1 transfer may be written on the certificate only.
         const date = answer(transferKey(s.id, "date"));
-        return { name: s.name, sex: s.sex, ...(date && { transfer: { date, school: answer(transferKey(s.id, "school")) } }) };
+        const left = s.left ?? (date ? { how: "transfer", date, school: answer(transferKey(s.id, "school")) } : undefined);
+        return { name: s.name, sex: s.sex, joined: s.joined, left };
       }),
-      days: recorded.map((d) => ({ date: d.date, marks: students.map((s) => d.marks[s.id] ?? null) })),
+      days: recorded.map((d) => ({ date: d.date, marks: students.map((s) => d.marks[s.id] ?? (inClass(s, d.date) ? null : "N")) })),
     },
   };
 }

@@ -43,7 +43,7 @@ A blank score counts as zero once that column has an HPS. This is how the DepEd 
 - Each class day goes under its own weekday. If a month has weekend classes, its days are listed one after another.
 - `x` is absent, `▀` (upper half shaded) is late, `–` is a learner with no mark that day. Totals are formulas that count these codes.
 - The form has 21 male and 25 female rows. Rows are added when a class has more.
-- Late enrolment, drop outs and transfers in are not kept in the app and stay blank. Transfers out come from the Grade 1 transfer certificates that have a date.
+- Late enrolment, drop outs and transfers come from each learner’s details. A learner is listed from the month they joined, and stays listed with a remark after leaving. A Grade 1 transfer may also come from a dated transfer certificate.
 
 ## Open questions
 

@@ -5,8 +5,11 @@ public/templates/maps/sf2_monthly_attendance.json.
 
 Payload:
     schoolId, schoolName, schoolHead, schoolYear, gradeLevel, section, teacher
-    learners   [{name, sex: "M" | "F", transfer?: {date: "YYYY-MM-DD", school}}], in the order to list them
-    days       [{date: "YYYY-MM-DD", marks: one of "P" "L" "A" None for each learner}]
+    learners   [{name, sex: "M" | "F", joined?, left?}], in the order to list them
+               joined  {how: "late" | "transfer", date: the first day in class, school?}
+               left    {how: "dropped" | "transfer", date: the last day in class, school?, reason?}
+    days       [{date: "YYYY-MM-DD", marks: one of "P" "L" "A" None for each learner,
+               or "N" when not in the class that day}]
     keepBlankRows  leave rows without a learner in view
 """
 
@@ -192,12 +195,40 @@ def longest_absence(marks):
     return longest
 
 
-def month_cells(payload, layout, days):
+def remark(learner, month_start, month_end):
+    """Leaving is noted from then on. Joining is noted in its own month."""
+    joined, left = learner.get("joined"), learner.get("left")
+    lines = []
+    if joined and month_start <= joined["date"] <= month_end:
+        school = f" from {joined['school']}" if joined.get("school") else ""
+        lines.append("Late enrollment" if joined["how"] == "late" else f"Transferred in{school}")
+    if left and left["date"] <= month_end:
+        if left["how"] == "dropped":
+            lines.append("Dropped out" + (f": {left['reason']}" if left.get("reason") else ""))
+        else:
+            lines.append("Transferred out" + (f" to {left['school']}" if left.get("school") else ""))
+    return "; ".join(lines)
+
+
+def listed_learners(payload, days):
+    """{sex: [(place in the class list, learner)]} of everyone who had joined by the end of the month."""
+    end = f"{days[0][0]:%Y-%m}-31"
+    return {
+        sex: [
+            (n, learner) for n, learner in enumerate(payload["learners"])
+            if learner["sex"] == letter
+            and (not learner.get("joined") or learner["joined"]["date"] <= end or any(marks[n] in ("P", "L", "A") for _, marks in days))
+        ]
+        for letter, sex in SEX.items()
+    }
+
+
+def month_cells(payload, layout, days, listed_by_sex):
     """Everything to write on the sheet of one month."""
     codes, columns, learner_columns = layout["codes"], layout["days"]["columns"], layout["learnerColumns"]
     dates = [date for date, _ in days]
     title = f"{MONTHS[dates[0].month - 1]} {dates[0].year}"
-    month_end = (dates[0].replace(day=28) + datetime.timedelta(4)).replace(day=1) - datetime.timedelta(1)
+    month_start, month_end = f"{dates[0]:%Y-%m}-01", f"{dates[0]:%Y-%m}-31"  # compared as text
     column_of = day_columns(dates, layout["days"])
     cells = {}
 
@@ -214,11 +245,11 @@ def month_cells(payload, layout, days):
     totals = {}  # {sex: {name: number}}, for the summary
     present_by_day = {}
     span = lambda row, last=None: f"{columns[0]}{row}:{columns[-1]}{last or row}"
-    for letter, sex in SEX.items():
+    for sex, listed in listed_by_sex.items():
         block = layout["learnerRows"][sex]
         start, end, total_row = block["startRow"], block["endRow"], block["totalRow"]
-        absent_sum = tardy_sum = five = left = left_now = 0
-        listed = [(n, learner) for n, learner in enumerate(payload["learners"]) if learner["sex"] == letter]
+        absent_sum = tardy_sum = five = 0
+        moves = {"joined": 0, "leftBefore": 0, "lateEnrolment": 0, "transferredIn": 0, "dropOut": 0, "transferredOut": 0}
         present = {date: 0 for date in dates}
         for row, (n, learner) in enumerate(listed, start):
             marks = [day[n] for _, day in days]
@@ -226,7 +257,7 @@ def month_cells(payload, layout, days):
             put(f"{learner_columns['name']}{row}", learner["name"], "left")
             for date, mark in zip(dates, marks):
                 present[date] += mark in ("P", "L")
-                code = {"A": codes["absent"], "L": codes["tardy"], None: codes["unmarked"]}.get(mark)
+                code = {"A": codes["absent"], "L": codes["tardy"], None: codes["unmarked"], "N": codes["unmarked"]}.get(mark)
                 put(f"{column_of[date]}{row}", code, "center", "top" if mark == "L" else "center")
             absent, tardy = marks.count("A"), marks.count("L")
             absent_sum, tardy_sum = absent_sum + absent, tardy_sum + tardy
@@ -234,14 +265,18 @@ def month_cells(payload, layout, days):
             put(f"{learner_columns['absent']}{row}", Formula(f'COUNTIF({span(row)},"{codes["absent"]}")', absent))
             put(f"{learner_columns['tardy']}{row}", Formula(
                 f'COUNTIF({span(row)},"{codes["tardy"]}")+COUNTIF({span(row)},"{codes["cutting"]}")', tardy))
-            transfer = learner.get("transfer")
-            if transfer:
-                when = datetime.date.fromisoformat(transfer["date"])
-                if when <= month_end:
-                    left += 1
-                    left_now += (when.year, when.month) == (month_end.year, month_end.month)
-                    school = f" to {transfer['school']}" if transfer.get("school") else ""
-                    put(f"{learner_columns['remarks']}{row}", f"Transferred out{school}", "left")
+            note = remark(learner, month_start, month_end)
+            if note:
+                put(f"{learner_columns['remarks']}{row}", note, "left")
+            joined, left = learner.get("joined"), learner.get("left")
+            if joined:
+                moves["joined"] += 1  # so not in the enrolment of June
+                if month_start <= joined["date"] <= month_end:
+                    moves["lateEnrolment" if joined["how"] == "late" else "transferredIn"] += 1
+            if left and left["date"] < month_start:
+                moves["leftBefore"] += 1
+            elif left and left["date"] <= month_end:
+                moves["dropOut" if left["how"] == "dropped" else "transferredOut"] += 1
         names = f"{learner_columns['name']}{start}:{learner_columns['name']}{end}"
         for date, column in column_of.items():
             box = f"{column}{start}:{column}{end}"
@@ -251,7 +286,7 @@ def month_cells(payload, layout, days):
             column = learner_columns[key]
             put(f"{column}{total_row}", Formula(f"SUM({column}{start}:{column}{end})", result), number_format=0)
         totals[sex] = {
-            "names": names, "row": total_row, "count": len(listed), "left": left, "leftNow": left_now, "five": five,
+            "names": names, "row": total_row, "count": len(listed), **moves, "five": five,
             "present": sum(present.values()), "absent": absent_sum, "tardy": tardy_sum,
         }
         present_by_day[sex] = present
@@ -270,30 +305,29 @@ def month_cells(payload, layout, days):
     date_row = layout["days"]["dateRow"]
     put(days_cell, Formula(f"COUNT({span(date_row)})", len(dates)))
 
-    all_totals = {key: male[key] + female[key] for key in ("count", "left", "present")}
+    all_totals = {key: male[key] + female[key] for key in male if key not in ("names", "row")}
+    less = lambda number: f"-{number}" if number else ""
     for sex, column in summary["columns"].items():
         at = lambda key: f"{column}{rows[key]}"
-        both = lambda key: f"{summary['columns']['male']}{rows[key]}:{summary['columns']['female']}{rows[key]}"
         is_total = sex == "total"
         own = all_totals if is_total else totals[sex]
-        registered = own["count"] - own["left"]
+        enrolled = own["count"] - own["joined"]
+        registered = own["count"] - own["leftBefore"] - own["dropOut"] - own["transferredOut"]
         average = own["present"] / len(dates)
-        if is_total:
-            put(at("enrolment"), Formula(f"SUM({both('enrolment')})", own["count"]))
-            put(at("registered"), Formula(f"SUM({both('registered')})", registered))
-            put(at("fiveConsecutiveAbsences"), Formula(f"SUM({both('fiveConsecutiveAbsences')})", male["five"] + female["five"]), number_format=0)
-            left_now = male["leftNow"] + female["leftNow"]
-            # Blank until the teacher types a number beside it.
-            for key in ("lateEnrolment", "dropOut", "transferredOut", "transferredIn"):
-                result = left_now if key == "transferredOut" and left_now else ""
-                put(at(key), Formula(f'IF(COUNT({both(key)})=0,"",SUM({both(key)}))', result))
-        else:
-            put(at("enrolment"), Formula(f"COUNTA({own['names']})", own["count"]))
-            put(at("registered"), Formula(f"COUNTA({own['names']})" + (f"-{own['left']}" if own["left"] else ""), registered))
-            put(at("fiveConsecutiveAbsences"), own["five"], number_format=0)
-            put(at("transferredOut"), own["leftNow"] or None)
+        counted = {
+            "enrolment": enrolled, "registered": registered, "fiveConsecutiveAbsences": own["five"],
+            **{key: own[key] for key in ("lateEnrolment", "transferredIn", "dropOut", "transferredOut")},
+        }
+        for key, number in counted.items():
+            if is_total:
+                number = Formula(f"{summary['columns']['male']}{rows[key]}+{summary['columns']['female']}{rows[key]}", number)
+            elif key == "enrolment":
+                number = Formula(f"COUNTA({own['names']}){less(own['joined'])}", number)
+            elif key == "registered":  # follows the numbers below it if the teacher corrects them
+                number = Formula(f"COUNTA({own['names']}){less(own['leftBefore'])}-{at('dropOut')}-{at('transferredOut')}", number)
+            put(at(key), number, number_format=0)
         rate = lambda top, bottom, result: Formula(f'IF({bottom}=0,"",{top}/{bottom})', result)
-        put(at("enrolmentRate"), rate(at("registered"), at("enrolment"), registered / own["count"] if own["count"] else ""), number_format=9)
+        put(at("enrolmentRate"), rate(at("registered"), at("enrolment"), registered / enrolled if enrolled else ""), number_format=9)
         put(at("averageDailyAttendance"), rate(f"SUM({span(combined if is_total else own['row'])})", days_cell, average), number_format=2)
         put(at("attendanceRate"), rate(at("averageDailyAttendance"), at("registered"), average / registered if registered else ""), number_format=9)
 
@@ -317,7 +351,7 @@ def check(payload):
             errors.append("Every learner needs a name and a sex.")
             break
     for day in payload.get("days", []):
-        if len(day["marks"]) != len(payload["learners"]) or not {*day["marks"]} <= {"P", "L", "A", None}:
+        if len(day["marks"]) != len(payload["learners"]) or not {*day["marks"]} <= {"P", "L", "A", "N", None}:
             errors.append(f"The marks of {day['date']} do not match the class list.")
     if errors:
         raise PayloadError(errors)
@@ -360,10 +394,6 @@ def fill(template_bytes, layout, payload):
     xml = re.sub(r"<selection\b[^>]*/>", '<selection activeCell="A1" sqref="A1"/>', xml)
     teacher_row = re.search(r"\d+", layout["signatures"]["teacher"][0])[0]  # too low for a name as DepEd made it
     xml = re.sub(rf'(<row r="{teacher_row}"[^>]*?\sht=")[^"]*', r"\g<1>15", xml)
-    if not payload.get("keepBlankRows"):
-        xml = hide_rows(xml, {
-            row for sex, block in layout["learnerRows"].items() for row in range(block["startRow"] + counts[sex], block["endRow"] + 1)
-        })
     parts[drawing_path] = drawing.encode("utf-8")
 
     styles = Styles(text("xl/styles.xml"))
@@ -375,9 +405,15 @@ def fill(template_bytes, layout, payload):
     same_font = {columns["male"]: columns["female"], columns["total"]: columns["female"]}
     titles = []
     for n, days in enumerate(months, 1):
-        title, cells = month_cells(payload, layout, days)
+        listed = listed_learners(payload, days)
+        title, cells = month_cells(payload, layout, days, listed)
         titles.append(title)
         sheet = write_cells(xml, cells, alignments, layout["codes"]["tardy"], same_font)
+        if not payload.get("keepBlankRows"):
+            sheet = hide_rows(sheet, {
+                row for sex, block in layout["learnerRows"].items()
+                for row in range(block["startRow"] + len(listed[sex]), block["endRow"] + 1)
+            })
         if n > 1:
             sheet = re.sub(r'\stabSelected="1"', "", sheet)
         path = copy_name(sheet_path, n)

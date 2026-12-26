@@ -116,7 +116,7 @@ export function Ratings(props: TabProps) {
         />
       </div>
 
-      <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
+      <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="slim-bar max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
         {crossStyle}
         <table {...crossProps} data-ratings={section.options.join("|")} ref={table} onKeyDown={onKeyDown} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20">

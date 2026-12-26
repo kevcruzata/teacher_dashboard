@@ -47,7 +47,7 @@ export function MonthlyDays({ data, metrics }: TabProps) {
           </>}
         </p>
       )}
-      <div tabIndex={0} role="region" aria-label="Days present per month" className="max-h-[75vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">
+      <div tabIndex={0} role="region" aria-label="Days present per month" className="slim-bar max-h-[75vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">
         {crossStyle}
         <table {...crossProps} className="border-separate border-spacing-0">
           <thead className="sticky top-0 z-20 bg-shade">

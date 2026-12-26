@@ -45,7 +45,7 @@ export function ClassTabs() {
   return (
     <nav aria-label="Open classes" className="class-tabs relative z-26 bg-surface shadow-below">
       <span aria-hidden className="inner-corner hidden board:block" />
-      <ul ref={strip} className="board-scroll cut-x [--cut-gap:0.5rem] [--cut-height:3.5rem] [--cut-side:0.5rem] [--cut-top:0.5rem] flex gap-2 overflow-x-auto px-4 py-2 sm:px-8 sm:pointer-fine:pr-4">
+      <ul ref={strip} className="board-scroll cut-x h-18 overflow-y-hidden [--cut-height:3.5rem] [--cut-side:0.5rem] [--cut-top:0.5rem] flex items-start gap-2 overflow-x-auto px-4 pt-2 sm:px-8">
         {shown.map(({ tab, cls }) => {
           const isOpen = tab.id === openId;
           const name = `${cls.subject}, ${gradeName(cls.gradeLevel)} ${cls.section}`;

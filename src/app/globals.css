@@ -200,7 +200,6 @@
    * Each is as tall as the bar it stands for. A focused cell or a linked section stays clear of all three.
    */
   html {
-    overflow-y: scroll; /* always the same room for the scrollbar, on short pages too */
     --sheet: color-mix(in srgb, var(--shade) 75%, var(--canvas));
     --toolbar: 3.625rem;
     --class-tabs: 0rem;
@@ -485,13 +484,12 @@ button, a.pressable {
   cursor: grab;
 }
 
-/* Every scrollbar is always in view and fills up like a progress bar: what is behind you is filled, what is left shows the page. */
+/* A scrollbar fills up like a progress bar: what is behind you is filled, what is left shows the page. */
 :root {
   --bar-size: 1rem;
   --bar-line: 0.25rem; /* empty room on both sides of the bar */
   --bar-track: transparent;
-  --bar-fill: var(--accent);
-  --bar-grip: var(--accent-hover);
+  --bar-ink: var(--accent);
 }
 
 @media (pointer: coarse) {
@@ -503,12 +501,30 @@ button, a.pressable {
 
 /* Quieter in the sidebar, so the page keeps the attention. */
 .board-scroll {
-  --bar-fill: var(--line-strong);
-  --bar-grip: var(--line-strong);
+  --bar-ink: var(--line-strong);
 }
 
-html {
-  scrollbar-gutter: stable;
+/* Hidden until its box moves, then see-through, and solid while the mouse drags it. See 'scroll-bars.tsx'. */
+*:not([data-scrolling]) {
+  --bar-fill: transparent;
+  --bar-grip: transparent;
+}
+
+[data-scrolling] {
+  /* Mixed with the page instead of see-through, as the two parts of the bar overlap. */
+  --bar-fill: color-mix(in srgb, var(--bar-ink) var(--bar-strength), var(--canvas));
+  --bar-grip: var(--bar-fill);
+  --bar-strength: 55%;
+}
+
+[data-scrolling="held"] {
+  --bar-strength: 100%;
+}
+
+/* Beside a table there is less room to spare. */
+.slim-bar {
+  --bar-size: 0.75rem;
+  --bar-line: 0.1875rem;
 }
 
 ::-webkit-scrollbar {
@@ -516,10 +532,42 @@ html {
   height: var(--bar-size);
 }
 
-/* Nothing of the page lies behind its own scrollbar, so the strip continues the colors beside it: the bar with the tabs, the page, then the sheet. */
+/* The page has no scrollbar of its own: every browser gives that a strip that cuts the page off. This one lies over the page. */
+html {
+  scrollbar-width: none;
+}
+
 :is(html, body)::-webkit-scrollbar { /* Chrome asks the body for it */
-  --bars: calc(var(--toolbar) + var(--class-tabs));
-  background: linear-gradient(var(--surface) var(--bars), var(--canvas) 0 var(--sheet-top, 100vh), var(--sheet) 0);
+  display: none;
+}
+
+.page-bar {
+  position: fixed;
+  inset-block: 0.75rem;
+  right: 0;
+  z-index: 40;
+  width: 1rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+html[data-scrolling] .page-bar {
+  opacity: 0.55;
+  pointer-events: auto;
+}
+
+html[data-scrolling="held"] .page-bar {
+  opacity: 1;
+}
+
+.page-bar span {
+  display: block;
+  height: var(--reach, 0%);
+  min-height: 2.5rem;
+  margin-inline: 0.25rem;
+  border-radius: 1rem;
+  background: var(--accent);
 }
 
 ::-webkit-scrollbar-corner {
@@ -619,7 +667,6 @@ html {
     radial-gradient(circle at 1px 1px, var(--corner)) var(--corner-br),
     linear-gradient(#000 0 0) var(--across),
     linear-gradient(#000 0 0) var(--down),
-    var(--under),
     linear-gradient(#000 0 0) var(--bar);
   mask-repeat: no-repeat;
 }
@@ -634,23 +681,22 @@ html {
   --corner-br: right var(--cut-right) bottom 0 / var(--tile) var(--tile);
   --across: 0 var(--r) / 100% calc(100% - 2 * var(--r));
   --down: calc(var(--cut-left) + var(--r)) 0 / calc(100% - var(--cut-left) - var(--cut-right) - 2 * var(--r)) 100%;
-  --under: linear-gradient(transparent 0 0) 0 0 / 0 0;
   --bar: right 0 top 0 / var(--cut-right) 100%;
 
-  @media (pointer: fine) {
-    --cut-right: var(--bar-size);
-    scrollbar-gutter: stable;
+  /* The strip is always there, also beside a short list. It stands in the margin, so the list keeps its width. */
+  @supports selector(::-webkit-scrollbar) {
+    @media (pointer: fine) {
+      --cut-right: var(--bar-size);
+      margin-right: calc(-1 * var(--bar-size));
+      overflow-y: scroll;
+    }
   }
 }
 
-/* The scrollbar of a list shows while the list moves. See 'scroll-bars.tsx'. */
-.cut-y:not([data-scrolling]) {
-  --bar-fill: transparent;
-  --bar-grip: transparent;
-}
-
-/* Scrolls sideways. '--cut-top' and '--cut-height' say where the tabs stand in it, '--cut-side' how far from its ends they are cut, '--cut-gap' the room under them. */
+/* Scrolls sideways. '--cut-top' and '--cut-height' say where the tabs stand in it, '--cut-side' how far from its ends they are cut. */
 .cut-x {
+  --bar-size: 0.5rem; /* it fits in the room under the tabs, so nothing moves when there are too many */
+  --bar-line: 0.125rem;
   --cut-end: calc(var(--cut-top) + var(--cut-height));
   --corner-tl: left var(--cut-side) top var(--cut-top) / var(--tile) var(--tile);
   --corner-tr: right var(--cut-side) top var(--cut-top) / var(--tile) var(--tile);
@@ -658,9 +704,7 @@ html {
   --corner-br: right var(--cut-side) top calc(var(--cut-end) - var(--tile)) / var(--tile) var(--tile);
   --across: var(--cut-side) calc(var(--cut-top) + var(--r)) / calc(100% - 2 * var(--cut-side)) calc(var(--cut-height) - 2 * var(--r));
   --down: calc(var(--cut-side) + var(--r)) 0 / calc(100% - 2 * var(--cut-side) - 2 * var(--r)) var(--cut-end);
-  /* The shadows of the tabs. They fade out at the ends, where a tab is cut. */
-  --under: linear-gradient(to right, transparent var(--r), #000 2.5rem calc(100% - 2.5rem), transparent calc(100% - var(--r))) 0 var(--cut-end) / 100% var(--cut-gap);
-  --bar: 0 calc(var(--cut-end) + var(--cut-gap)) / 100% 100%;
+  --bar: 0 var(--cut-end) / 100% 100%;
 }
 
 /* A learner's dot dropping onto the grade line. It waits unseen for its turn. */

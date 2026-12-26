@@ -245,7 +245,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
         {shown.length === 0 ? (
           <Empty>No scores in Term {term} yet.</Empty>
         ) : (
-          <div tabIndex={0} role="region" aria-label={`Scores in Term ${term}`} className="overflow-x-auto rounded-md border border-rule">
+          <div tabIndex={0} role="region" aria-label={`Scores in Term ${term}`} className="slim-bar overflow-x-auto rounded-md border border-rule">
             <table className="ruled w-full min-w-[30rem] text-left tabular-nums">
               <thead>
                 <tr className="bg-shade">

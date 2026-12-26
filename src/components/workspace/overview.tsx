@@ -151,7 +151,7 @@ function Attention({ list, scored, started }: { list: StudentSummary[]; scored: 
       ) : (
         <div className="relative @container xl:min-h-80 xl:flex-1">
           {/* Across the page there is always room for three, so one or two tables keep the same size. */}
-          <div className="cut-y grid max-h-112 items-start gap-3 overflow-y-auto pointer-fine:-mr-4 @xl:grid-cols-2 @3xl:grid-cols-3 xl:absolute xl:inset-y-0 xl:left-0 xl:right-0 xl:max-h-none xl:content-start">
+          <div className="cut-y grid max-h-112 items-start gap-3 overflow-y-auto @xl:grid-cols-2 @3xl:grid-cols-3 xl:absolute xl:inset-y-0 xl:left-0 xl:right-0 xl:max-h-none xl:content-start">
             {groups.map((g) => (
               <section key={g.level} aria-label={g.name} className="min-w-0 overflow-clip rounded-md border border-rule">
                 <h3 className={`flex items-center gap-2 px-4 py-2.5 @3xl:min-h-15 @4xl:min-h-0 ${g.tone}`}>

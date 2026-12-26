@@ -101,7 +101,7 @@ export function Statistics(props: TabProps) {
             title={`Every score column in Term ${term}${sheet.area ? `, ${sheet.area}` : ""}`}
             note="Compare the averages to see which quiz, task or exam was hardest"
           />
-          <div tabIndex={0} role="region" aria-label="Score columns compared" className="overflow-x-auto rounded-md border border-rule bg-surface">
+          <div tabIndex={0} role="region" aria-label="Score columns compared" className="slim-bar overflow-x-auto rounded-md border border-rule bg-surface">
             <table className="ruled w-full min-w-[46rem] text-left tabular-nums">
               <thead>
                 <tr className="bg-shade">
@@ -285,7 +285,7 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
             {below.length === 0 ? (
               <p className="mt-1 text-muted">{allPassed}</p>
             ) : (
-              <ul className="mt-1 banded cut-y max-h-44 overflow-y-auto pointer-fine:-mr-4">
+              <ul className="mt-1 banded cut-y max-h-44 overflow-y-auto">
                 {below.map(({ summary, value }) => (
                   <li key={summary.student.id} className="trace-row relative flex items-center justify-between gap-3 py-0.5">
                     <LearnerLink student={summary.student} />
@@ -325,7 +325,7 @@ function GradeStatistics({ metrics, term }: TabProps & { term?: Term }) {
   return (
     <Card>
       <Heading title={term ? `Grades in Term ${term}` : "Grades by term"} note="Transmuted grades, from 60 to 100, for the class and by sex" />
-      <div tabIndex={0} role="region" aria-label="Grade statistics" className="overflow-x-auto rounded-md border border-rule bg-surface">
+      <div tabIndex={0} role="region" aria-label="Grade statistics" className="slim-bar overflow-x-auto rounded-md border border-rule bg-surface">
         <table className="ruled w-full min-w-[42rem] text-left tabular-nums">
           <thead>
             <tr className="bg-shade">

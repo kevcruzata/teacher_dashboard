@@ -91,7 +91,8 @@ export function Ratings(props: TabProps) {
   if (view && showNotes) return <Notes {...props} map={map} view={view} term={term} onTerm={(t) => { setTerm(t); reset(); }} />;
 
   return (
-    <div>
+    // The room at the end lets the last rows and the legend scroll clear of the floating card.
+    <div className="pb-36">
       <TabTools>
         {view}
         <Segmented
@@ -99,63 +100,23 @@ export function Ratings(props: TabProps) {
           onChange={(t) => { setTerm(t); reset(); }}
         />
       </TabTools>
-      <div className="on-sheet mb-6 flex flex-wrap items-end gap-x-4 gap-y-4">
-        <SelectField
-          label="Learning area" className="w-full sm:w-96" value={section.area} options={sections.map((s) => s.area)}
-          onChange={(a) => { setArea(a); setDomain(null); reset(); }}
-        />
-        {split && (
-          <SelectField
-            label="Skill group" className="w-full sm:w-72" value={domain} options={domains}
-            onChange={(d) => { setDomain(d); reset(); }}
-          />
-        )}
-      </div>
-
-      <div className="mb-4 rounded-md bg-surface px-4 py-3 shadow-card sm:px-6" aria-live="polite">
-        <p className="text-lg font-bold">
-          {itemName(item)}. {item.label}
-          {item.subLabel && <span className="font-medium">{" "}{item.subLabel}</span>}
-        </p>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {undo?.key === item.key ? (
-            <Button
-              onClick={async () => {
-                await setEntries(data.cls.id, undo.grid, undo.ids.map((studentId) => ({ studentId, key: undo.key, value: null })));
-                setUndo(null);
-              }}
-            >
-              Undo {plural(undo.ids.length, "rating")}
-            </Button>
-          ) : blanks.length > 0 ? (
-            <>
-              <span className="mr-1">Rate the {plural(blanks.length, "blank")} in this item:</span>
-              {section.options.map((o, i) => (
-                <button
-                  key={o}
-                  type="button"
-                  onClick={async () => {
-                    const ids = blanks.map((s) => s.id);
-                    await setEntries(data.cls.id, section.grid, ids.map((studentId) => ({ studentId, key: item.key, value: o })));
-                    setUndo({ grid: section.grid, key: item.key, ids });
-                  }}
-                  className={`min-h-11 min-w-12 rounded-md px-3 font-bold transition-[filter] duration-150 hover:brightness-90 ${ratingColor(i, section.options.length)}`}
-                >
-                  {o} <span className="font-medium">{ratingName(o)}</span>
-                </button>
-              ))}
-            </>
-          ) : (
-            <span>Every learner is rated in this item.</span>
-          )}
-        </div>
-      </div>
-
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <Heading
           flush title={`${done} of ${all} rated here`}
           note={`Click a cell to select it, then click again to step through ${section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.`}
         />
+        <div className="on-sheet flex flex-wrap items-end gap-4 max-sm:w-full sm:ml-auto">
+          <SelectField
+            label="Learning area" className="w-full sm:w-72" value={section.area} options={sections.map((s) => s.area)}
+            onChange={(a) => { setArea(a); setDomain(null); reset(); }}
+          />
+          {split && (
+            <SelectField
+              label="Skill group" className="w-full sm:w-72 xl:w-96" value={domain} options={domains}
+              onChange={(d) => { setDomain(d); reset(); }}
+            />
+          )}
+        </div>
       </div>
 
       <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
@@ -204,6 +165,47 @@ export function Ratings(props: TabProps) {
         </table>
       </div>
       <Legend className="mt-4" items={ratingItems(section.options)} />
+      {/* Stays in the corner, so the item that is being rated can be read from any row. */}
+      <div className="fixed inset-x-4 bottom-4 z-24 rounded-lg bg-surface p-4 shadow-float sm:left-auto sm:w-96" aria-live="polite">
+        <p className="font-bold">
+          {itemName(item)}. {item.label}
+          {item.subLabel && <span className="font-medium">{" "}{item.subLabel}</span>}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {undo?.key === item.key ? (
+            <Button
+              onClick={async () => {
+                await setEntries(data.cls.id, undo.grid, undo.ids.map((studentId) => ({ studentId, key: undo.key, value: null })));
+                setUndo(null);
+              }}
+            >
+              Undo {plural(undo.ids.length, "rating")}
+            </Button>
+          ) : blanks.length > 0 ? (
+            <>
+              <span className="w-full">Rate the {plural(blanks.length, "blank")} in this item:</span>
+              {section.options.map((o, i) => (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={async () => {
+                    const ids = blanks.map((s) => s.id);
+                    await setEntries(data.cls.id, section.grid, ids.map((studentId) => ({ studentId, key: item.key, value: o })));
+                    setUndo({ grid: section.grid, key: item.key, ids });
+                  }}
+                  aria-label={`${o}, ${ratingName(o)}`}
+                  data-label={ratingName(o)}
+                  className={`min-h-11 min-w-12 rounded-md px-2 font-bold transition-[filter] duration-150 hover:brightness-90 ${ratingColor(i, section.options.length)}`}
+                >
+                  {o}
+                </button>
+              ))}
+            </>
+          ) : (
+            <span>Every learner is rated in this item.</span>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -246,7 +248,7 @@ const RatingRow = memo(
                   if (event.detail === 0 || selected.current) setEntry(student, grid, c.key, options[index + 1] ?? null);
                   else event.currentTarget.focus();
                 }}
-                className={`h-11 w-full min-w-13 rounded font-bold focus:outline-3 focus:outline-offset-1 focus:outline-ink ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}
+                className={`h-11 w-full min-w-13 scroll-mb-54 rounded font-bold focus:outline-3 focus:outline-offset-1 focus:outline-ink ${index >= 0 ? ratingColor(index, options.length) : "bg-shade text-muted hover:bg-shade-hover"}`}
               >
                 {value ?? "–"}
               </button>

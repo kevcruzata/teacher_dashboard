@@ -74,12 +74,14 @@ const GAP = 8;
 const SMALLEST_SCALE = 65;
 /** What fits across a wide A4 page at that size, in digits. A little room is left, as printers differ. */
 const PAGE_WIDTH = 210;
+/** Score sheets stay together a little longer: a usual term, at 55% or more, is easier to follow on one page. */
+const SCORES_WIDTH = 265;
 
 /** The first and last column of each printed page, counted from the first column after the names. One page when all of it fits. */
-function pagesOf(columns: Column[], widths: number[]): [first: number, last: number][] {
+function pagesOf(columns: Column[], widths: number[], onePage: number): [first: number, last: number][] {
   const names = widths[0] + widths[1];
   const width = (from: number, to: number) => widths.slice(from + 2, to + 3).reduce((sum, w) => sum + w, names);
-  if (!columns[0]?.keep || width(0, columns.length - 1) <= PAGE_WIDTH) return [[0, columns.length - 1]];
+  if (!columns[0]?.keep || width(0, columns.length - 1) <= onePage) return [[0, columns.length - 1]];
   const split = (room: number) => {
     const pages: [number, number][] = [];
     let first = 0;
@@ -257,7 +259,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
   function learnerSheet(name: string, title: string, columns: Column[], topLabel?: string, below: Cell[][] = [], signed = true) {
     const isList = name === DETAILS;
     const widths = fillWidth([6, 32, ...columns.map((c) => c.width ?? 8)]);
-    const pages = pagesOf(columns, widths);
+    const pages = pagesOf(columns, widths, topLabel ? SCORES_WIDTH : PAGE_WIDTH);
     const starts = new Set(pages.map(([first]) => first));
     // The heading and the signatures stay on the first printed page.
     const headWidths = pages.length > 1 ? widths.slice(0, pages[0][1] + 3) : widths;
@@ -359,7 +361,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
       const result = (s: Student) => summaries.get(s.id)!.sheets[sheet.id].components[c.key];
       const range = (row: number) => `${at(first, row)}:${at(last, row)}`;
       for (const { max, slot } of slots) {
-        columns.push({ group, head: columnShort(c, slot), top: { v: max, s: S.top }, cell: (s) => ({ v: scoreOf(s, slot), s: S.cell }) });
+        columns.push({ group, keep: c.key, head: columnShort(c, slot), top: { v: max, s: S.top }, cell: (s) => ({ v: scoreOf(s, slot), s: S.cell }) });
       }
       const any = (s: Student) => slots.some(({ slot }) => scoreOf(s, slot) !== null);
       if (c.shares) {
@@ -367,7 +369,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
           const col = columns.length + 2;
           const share = c.shares![slot];
           columns.push({
-            group, head: `WS ${EXAMS[slot].short}`, width: 9, top: { v: share, s: S.top },
+            group, keep: c.key, head: `WS ${EXAMS[slot].short}`, width: 9, top: { v: share, s: S.top },
             cell: (s, row) => {
               const score = scoreOf(s, slot);
               const value = score === null ? null : (score / max) * share;
@@ -380,7 +382,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
         });
       } else {
         columns.push({
-          group, head: "Total", top: { v: slots.reduce((n, x) => n + x.max, 0), f: `SUM(${range(topRow)})`, s: S.top },
+          group, keep: c.key, head: "Total", top: { v: slots.reduce((n, x) => n + x.max, 0), f: `SUM(${range(topRow)})`, s: S.top },
           cell: (s, row) => ({
             v: any(s) ? slots.reduce((n, { slot }) => n + (scoreOf(s, slot) ?? 0), 0) : null,
             f: `IF(COUNT(${range(row)})=0,"",SUM(${range(row)}))`, s: S.sum,
@@ -390,7 +392,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
       const ps = columns.length + 2;
       const before = ps - 1;
       columns.push({
-        group, head: "PS", top: { v: 100, s: S.top },
+        group, keep: c.key, head: "PS", top: { v: 100, s: S.top },
         cell: (s, row) => ({
           v: result(s)?.percentage ?? null, s: decimals(S.sum),
           f: c.shares
@@ -399,7 +401,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
         }),
       });
       columns.push({
-        group, head: "WS", top: { v: c.weight / 100, s: percent(S.top) },
+        group, keep: c.key, head: "WS", top: { v: c.weight / 100, s: percent(S.top) },
         cell: (s, row) => ({ v: result(s)?.weighted ?? null, s: decimals(S.sum), f: `IF(${at(ps, row)}="","",${round(`${at(ps, row)}*${at(ps + 1, `$${topRow}`)}`)})` }),
       });
       weighted.push(ps + 1);
@@ -410,17 +412,17 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
       const of = (s: Student) => summaries.get(s.id)!.sheets[sheet.id];
       columns.push(
         {
-          head: "Initial grade", width: 13,
+          head: "Initial grade", width: 13, keep: "grade",
           cell: (s, row) => {
             const all = weighted.map((w) => at(w, row)).join(",");
             return { v: of(s).initial, f: `IF(COUNT(${all})<${weighted.length},"",SUM(${all}))`, s: decimals(S.sum) };
           },
         },
         {
-          head: "Term grade", width: 12,
+          head: "Term grade", width: 12, keep: "grade",
           cell: (s, row) => ({ v: of(s).grade, f: `IF(${at(initial, row)}="","",${scale.lookup(`ROUND(${at(initial, row)},8)`, "A", "B", TRANSMUTATION_TABLE.length)})`, s: S.grade }),
         },
-        scale.descriptorColumn(initial + 1, (s) => of(s).grade),
+        { ...scale.descriptorColumn(initial + 1, (s) => of(s).grade), keep: "grade" },
       );
     }
     const name = `Term ${sheet.term}${sheet.area ? ` ${sheet.area}` : ""}`;

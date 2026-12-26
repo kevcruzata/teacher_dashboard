@@ -42,7 +42,7 @@ export function LeaveGuard() {
     const at = tabs.findIndex((t) => t.id === id);
     const next = tabs[at + 1] ?? tabs[at - 1];
     closeDraft(id);
-    void slideTabOut(id);
+    slideTabOut(id);
     if (pathname === `/class/${id}`) router.push(next ? tabHref(next) : "/");
   }
   const start = useEffectEvent(async (id: string) => {

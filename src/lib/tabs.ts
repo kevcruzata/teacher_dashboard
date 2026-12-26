@@ -50,28 +50,35 @@ export function openTab(id: string, search?: string) {
   write(now ? read().map((t) => (t === now ? { id, search: search! } : t)) : [...read(), { id, search: search ?? "" }]);
 }
 
-/** Slides a tab down behind the edge of the strip while the others move up beside it, then takes it off the list. */
-export async function slideTabOut(id: string) {
-  if (closing.has(id)) return;
-  closing.add(id);
+/**
+ * Takes a tab off the list once it had the time to slide down, while the others move up beside it.
+ * The slide is only for show: the tab also goes when the browser cannot play it, and a second click removes it at once.
+ */
+export function slideTabOut(id: string) {
   const tab = document.querySelector<HTMLElement>(`[data-tab="${id}"]`);
-  if (tab && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const width = `${tab.offsetWidth}px`;
-    tab.inert = true;
-    const slide = tab.animate({ translate: ["0 0", "0 120%"] }, { duration: 200, easing: "ease-in", fill: "forwards" });
-    const shrink = tab.animate(
-      [{ minWidth: width, maxWidth: width, marginRight: "0" }, { minWidth: "0", maxWidth: "0", marginRight: "-0.5rem" }],
-      { delay: 140, duration: 180, easing: "ease-out", fill: "both" },
-    );
-    // The tab goes away on time, also where the browser holds the animation back.
-    await Promise.race([Promise.allSettled([slide.finished, shrink.finished]), new Promise((done) => setTimeout(done, 600))]);
-    if (!closing.has(id)) {
-      slide.cancel();
-      shrink.cancel();
-      tab.inert = false;
-    }
+  if (closing.has(id) || !tab || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    closing.delete(id);
+    removeTabs([id]);
+    return;
   }
-  if (closing.delete(id)) removeTabs([id]);
+  closing.add(id);
+  const played: Animation[] = [];
+  try {
+    const width = `${tab.offsetWidth}px`;
+    played.push(
+      tab.animate({ translate: ["0 0", "0 120%"] }, { duration: 200, easing: "ease-in", fill: "forwards" }),
+      tab.animate(
+        [{ minWidth: width, maxWidth: width, marginRight: "0" }, { minWidth: "0", maxWidth: "0", marginRight: "-0.5rem" }],
+        { delay: 140, duration: 180, easing: "ease-out", fill: "both" },
+      ),
+    );
+  } catch {
+    // Without the slide the tab just disappears.
+  }
+  setTimeout(() => {
+    if (closing.delete(id)) removeTabs([id]);
+    else played.forEach((a) => a.cancel()); // opened again in the meantime
+  }, 320);
 }
 
 export const removeTabs = (ids: string[]) => {

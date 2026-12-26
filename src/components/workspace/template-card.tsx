@@ -27,6 +27,13 @@ export function TemplateCard({ template, head, data, sheets }: {
   const skip = template.skip ?? [];
   const include = (name: string, on: boolean) =>
     changeTemplate((t) => ({ ...t, skip: on ? t.skip?.filter((n) => n !== name) : [...new Set([...(t.skip ?? []), name])] }));
+  const everySheet = !sheets.some((name) => skip.includes(name));
+  /** Only the sheets of this class. A choice made for another grade stays. */
+  const includeAll = (on: boolean) =>
+    changeTemplate((t) => {
+      const others = (t.skip ?? []).filter((name) => !sheets.includes(name));
+      return { ...t, skip: on ? others : [...others, ...sheets] };
+    });
   return (
     <Card>
       <Heading title="Your template" note="What your own Excel file looks like and which sheets it has. Set it once for all your classes. It stays on this device and is part of your backup. The official DepEd file keeps DepEd’s own look." />
@@ -59,6 +66,7 @@ export function TemplateCard({ template, head, data, sheets }: {
         <fieldset className="mt-6">
           <legend className="text-lg font-bold">Sheets in the file</legend>
           <p className="text-muted">Grades that come from a sheet you leave out stay, as plain numbers instead of formulas.</p>
+          <Button className="mt-3" onClick={() => includeAll(!everySheet)}>{everySheet ? "Unselect all" : "Select all"}</Button>
           <div className="mt-2 grid gap-x-5 sm:grid-cols-2">
             {sheets.map((name) => (
               <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3">

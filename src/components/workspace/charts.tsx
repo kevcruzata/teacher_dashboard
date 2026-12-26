@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import {
-  Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { dateLabel, monthLabel } from "@/src/lib/format";
 import type { ClassMetrics } from "@/src/lib/metrics";
@@ -112,18 +112,36 @@ export function GradeTrend({ data }: { data: { name: string; learner: number | n
   );
 }
 
+/** One soft color per term, in the order of the terms. */
+const TERM_BANDS = ["var(--chart-2)", "var(--chart-4)", "var(--chart-3)"];
+
+/** Score after score. The color behind them shows the term, so the names under them stay short. */
 export function ScoreTrend({ data, tone }: {
-  data: { id: string; name: string; full: string; learner: number | null; class: number | null }[];
+  data: { term: number; name: string; full: string; learner: number | null; class: number | null }[];
   tone: keyof typeof COLOR;
 }) {
-  const names = new Map(data.map((d) => [d.id, d]));
+  const rows = data.map((d, at) => ({ ...d, at }));
+  const terms = [...new Set(data.map((d) => d.term))].map((term) => {
+    const mine = rows.filter((r) => r.term === term);
+    return { term, from: mine[0].at - 0.5, to: mine.at(-1)!.at + 0.5 };
+  });
   return (
     <Frame>
-      <LineChart accessibilityLayer={false} data={data} margin={{ left: -20, right: 24, top: 24, bottom: 0 }}>
+      <LineChart accessibilityLayer={false} data={rows} margin={{ left: -20, right: 0, top: 26, bottom: 0 }}>
+        {terms.map(({ term, from, to }) => (
+          <ReferenceArea
+            key={term} x1={from} x2={to} fill={TERM_BANDS[(term - 1) % TERM_BANDS.length]} fillOpacity={0.12} stroke="var(--surface)" strokeWidth={3}
+            label={{ value: `Term ${term}`, position: "top", ...valueLabel }}
+          />
+        ))}
         <CartesianGrid vertical={false} stroke="var(--line)" />
-        <XAxis dataKey="id" tickFormatter={(id: string) => names.get(id)?.name ?? ""} padding={{ left: 24, right: 24 }} minTickGap={12} {...axis} />
-        <YAxis domain={[0, 100]} {...axis} axisLine={false} />
-        <Tooltip {...tooltip} labelFormatter={(id) => names.get(String(id))?.full} formatter={(value) => `${value}%`} />
+        <XAxis
+          dataKey="at" type="number" domain={[-0.5, rows.length - 0.5]} ticks={rows.map((r) => r.at)}
+          tickFormatter={(at: number) => rows[at]?.name ?? ""} minTickGap={8} {...axis}
+        />
+        {/* The room above 100 is for the number of a perfect score. */}
+        <YAxis domain={[0, 115]} ticks={[0, 25, 50, 75, 100]} {...axis} axisLine={false} />
+        <Tooltip {...tooltip} labelFormatter={(at) => rows[Number(at)]?.full} formatter={(value) => `${value}%`} />
         <Line connectNulls dataKey="learner" name="This learner" stroke={COLOR[tone]} strokeWidth={3} dot={{ r: 6, fill: COLOR[tone], strokeWidth: 0 }} {...MOTION}>
           <LabelList dataKey="learner" position="top" offset={12} style={valueLabel} />
         </Line>

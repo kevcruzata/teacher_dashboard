@@ -224,7 +224,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
               <ScoreTrend
                 tone={part.tone}
                 data={line.map((h) => ({
-                  id: h.id, name: `T${h.term} ${h.short}`, full: `Term ${h.term}, ${h.area ? `${h.area}, ` : ""}${h.name}`,
+                  term: h.term, name: h.short, full: `Term ${h.term}, ${h.area ? `${h.area}, ` : ""}${h.name}`,
                   learner: h.percent === null ? null : Math.round(h.percent), class: h.classPercent === null ? null : Math.round(h.classPercent),
                 }))}
               />

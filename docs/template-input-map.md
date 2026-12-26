@@ -36,6 +36,15 @@ The script changes only the mapped cells inside the workbook's XML, so logos, dr
 
 A blank score counts as zero once that column has an HPS. This is how the DepEd formulas work.
 
+## School Form 2 (monthly attendance)
+
+`scripts/sf2.py` fills `SF2_monthly_attendance.xlsx` from the marks in the app, using [sf2_monthly_attendance.json](../public/templates/maps/sf2_monthly_attendance.json). The template has one blank sheet, so the script copies it once for each month with recorded attendance.
+
+- Each class day goes under its own weekday. If a month has weekend classes, its days are listed one after another.
+- `x` is absent, `▀` (upper half shaded) is late, `–` is a learner with no mark that day. Totals are formulas that count these codes.
+- The form has 21 male and 25 female rows. Rows are added when a class has more.
+- Late enrolment, drop outs and transfers in are not kept in the app and stay blank. Transfers out come from the Grade 1 transfer certificates that have a date.
+
 ## Open questions
 
 These need an answer from you or DepEd:

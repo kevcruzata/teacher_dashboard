@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { setEntry } from "@/src/lib/actions";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
 import { Count, Heading, inputClass, SavedInput } from "../ui";
@@ -12,6 +12,38 @@ import type { TabProps } from "./workspace";
 
 const cell = "border-b border-r border-rule px-3 py-1.5";
 const grade = (value: number | null) => (value !== null && value < PASSING_GRADE ? "text-coral" : "");
+
+const REMARKS = ["Passed", "Failed", "Incomplete", "Transferred out", "Dropped out"];
+const OTHERS = "others";
+
+/** The usual remarks in a list. 'Others' makes room beside it for the teacher's own words. */
+function RemarkField({ name, value, onSave }: { name: string; value: string; onSave: (value: string) => void }) {
+  const [writing, setWriting] = useState(false);
+  const own = writing || (value !== "" && !REMARKS.includes(value));
+  return (
+    <div className="flex w-76 gap-2">
+      <select
+        aria-label={`Remark for ${name}`} value={own ? OTHERS : value}
+        className={`${inputClass} ${own ? "w-29! shrink-0" : ""}`}
+        onChange={(event) => {
+          const isOwn = event.target.value === OTHERS;
+          setWriting(isOwn);
+          onSave(isOwn ? "" : event.target.value);
+        }}
+      >
+        <option value="">No remark</option>
+        {REMARKS.map((remark) => <option key={remark}>{remark}</option>)}
+        <option value={OTHERS}>Others</option>
+      </select>
+      {own && (
+        // Left empty, it goes back to the list.
+        <div className="min-w-0 flex-1" onBlur={() => setWriting(false)}>
+          <SavedInput aria-label={`Own remark for ${name}`} placeholder="Write a remark" autoFocus={writing} value={value} onSave={onSave} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** The same numbers as the Final Grades sheet, plus its only input: the remark (Grades 2 to 10). */
 export function FinalGrades({ data, metrics }: TabProps) {
@@ -54,10 +86,8 @@ export function FinalGrades({ data, metrics }: TabProps) {
                       <td className={`${cell} bg-tint-g`}>{s.final === null ? "" : describe(s.final)}</td>
                       {hasRemarks && (
                         <td className={`${cell} border-l-8 border-l-canvas`}>
-                          <SavedInput
-                            aria-label={`Remark for ${s.student.name}`}
-                            className={`${inputClass} min-w-52`}
-                            value={String(remarks.get(s.student.id) ?? "")}
+                          <RemarkField
+                            name={s.student.name} value={String(remarks.get(s.student.id) ?? "")}
                             onSave={(value) => setEntry(s.student, "remarks", "remark", value)}
                           />
                         </td>

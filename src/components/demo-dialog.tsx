@@ -61,8 +61,8 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
                   <p className="text-sm tabular-nums">{samples.length - left.length} of {samples.length} added</p>
                 </div>
                 {samples.length > 1 && left.length > 0 && (
-                  <Button variant="quiet" className="shrink-0 bg-surface" aria-disabled={!!adding} aria-label={`Add all ${label} demo classes`} onClick={() => add(id, left, `${label}: ${demos(left.length)} added.`)}>
-                    {adding === id ? "Adding…" : left.length === samples.length ? `Add all ${left.length}` : `Add the other ${left.length}`}
+                  <Button variant="quiet" className="shrink-0 bg-surface" aria-disabled={!!adding} aria-label={`Add ${left.length === samples.length ? "all" : "other"} ${left.length} ${label} demo classes`} onClick={() => add(id, left, `${label}: ${demos(left.length)} added.`)}>
+                    <Plus aria-hidden className={`size-4 ${adding === id ? "motion-safe:animate-pulse" : ""}`} /> {left.length === samples.length ? "All" : "Other"} {left.length}
                   </Button>
                 )}
               </div>
@@ -84,10 +84,11 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
                       {/* The same button stays after adding, so the keyboard focus is not lost. */}
                       <Button
                         aria-label={added ? `${name}: added` : `Add ${name}`} aria-disabled={added || !!adding}
-                        className={`min-w-24 shrink-0 ${added ? "cursor-default bg-transparent! text-accent!" : ""}`}
+                        data-label={added ? "Added" : "Add"}
+                        className={`size-11 shrink-0 px-0! ${added ? "cursor-default bg-transparent! text-accent!" : ""}`}
                         onClick={() => !added && add(key, [s], `${name} added.`)}
                       >
-                        {added ? <><Check aria-hidden className="size-4" /> Added</> : adding === key ? "Adding…" : <><Plus aria-hidden className="size-4" /> Add</>}
+                        {added ? <Check aria-hidden className="size-5" /> : <Plus aria-hidden className={`size-5 ${adding === key ? "motion-safe:animate-pulse" : ""}`} />}
                       </Button>
                     </li>
                   );

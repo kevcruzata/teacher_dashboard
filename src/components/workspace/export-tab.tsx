@@ -101,7 +101,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
             note={`Everything the official ${gradeName(cls.gradeLevel)} file asks for.`}
           />
           {locked && <DetailsFirst missing={details.problems[0]} onGo={fixes.details.go} />}
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="banded">
             {checks.filter((c) => c.place !== "details").map((c) => {
               const fix = fixes[c.place];
               const blocked = c.problems.length > 0;

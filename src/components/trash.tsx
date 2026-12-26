@@ -40,7 +40,7 @@ export function Trash() {
       {trash.length === 0 ? (
         <p className="rounded-lg bg-sunken px-5 py-10 text-lg text-muted">The trash is empty. Classes you move here can be restored.</p>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface shadow-card">
+        <ul className="banded rounded-lg bg-surface p-2 shadow-card">
           {trash.map(({ cls, learners }) => (
             <li key={cls.id} data-trashed className="trace-row flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-4 sm:px-5">
               <div className="min-w-0">

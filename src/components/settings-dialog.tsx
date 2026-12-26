@@ -34,7 +34,7 @@ function resetDisplay() {
 
 function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 first:pt-0">
+    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
       <div className="min-w-0 flex-1 basis-56">
         <h3 className="font-semibold">{title}</h3>
         <p className="mt-0.5 text-sm text-muted">{text}</p>
@@ -98,10 +98,10 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="Settings and backup" onClose={onClose}>
       <ColorChoice
-        label="App color" value={color} className="mb-4 border-b border-line pb-4"
+        label="App color" value={color} className="mb-5"
         onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
       />
-      <ul className="divide-y divide-line">
+      <ul className="banded">
         <Row title="Autosave" text="On: every change is saved at once. Off: you press Save, and closing a class asks what to do with the changes.">
           <button
             type="button" role="switch" aria-checked={autosave} aria-label="Autosave" onClick={() => setAutosave(!autosave)}

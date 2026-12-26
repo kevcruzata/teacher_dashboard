@@ -6,7 +6,7 @@ import { SOLID } from "./tones";
 export type KeyItem = [code: ReactNode, meaning: string];
 
 /** What the codes and colors of a section stand for. It goes last in the section. */
-export function Legend({ items, className = "mt-5 border-t border-line pt-4" }: { items: KeyItem[]; className?: string }) {
+export function Legend({ items, className = "mt-6" }: { items: KeyItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (
     <dl data-legend className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-sm ${className}`}>
@@ -29,9 +29,9 @@ export interface LegendGroup {
 export function LegendGroups({ groups, className = "" }: { groups: LegendGroup[]; className?: string }) {
   if (groups.length === 0) return null;
   return (
-    <div data-legend className={`divide-y divide-line rounded-lg bg-surface px-4 shadow-card xl:px-5 ${className}`}>
+    <div data-legend className={`rounded-lg bg-surface px-4 py-2 shadow-card xl:px-5 ${className}`}>
       {groups.map(({ title, items }) => (
-        <div key={title} className="py-4 lg:grid lg:grid-cols-[7.5rem_minmax(0,1fr)] lg:items-center lg:gap-x-4">
+        <div key={title} className="py-3 lg:grid lg:grid-cols-[7.5rem_minmax(0,1fr)] lg:items-center lg:gap-x-4">
           <h3 className="font-bold max-lg:mb-3">{title}</h3>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
             {items.map(({ code, name, detail }) => (

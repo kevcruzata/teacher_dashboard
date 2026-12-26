@@ -126,7 +126,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
         </div>
 
         <section aria-label="Attendance for the day" className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-line p-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4 sm:px-6">
             <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
               <IconButton label="Previous school day" className="-ml-2" onClick={() => choose(neighbor(-1))}>
                 <ChevronLeft aria-hidden className="size-5" />

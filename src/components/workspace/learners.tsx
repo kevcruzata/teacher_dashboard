@@ -107,7 +107,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
       </div>
 
       {students.length === 0 ? (
-        <p className="rounded-md border border-dashed border-line-strong px-5 py-10 text-lg text-muted">
+        <p className="rounded-md bg-sunken px-5 py-10 text-lg text-muted">
           Paste your class list to add everyone at once{plan.needsBirthdate ? ", with LRNs and birthdates on the same lines" : plan.needsLrn ? ", with LRNs on the same lines" : ""}.
         </p>
       ) : (
@@ -281,7 +281,7 @@ function LearnerDialog({
           <p className="mb-1.5 font-semibold">Sex</p>
           <Segmented label="Sex" options={SEXES} value={form.sex} onChange={(sex) => setForm({ ...form, sex })} />
         </div>
-        <fieldset className="grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+        <fieldset className="grid gap-5 pt-3 sm:grid-cols-2">
           <legend className="sr-only">Enrollment</legend>
           <SelectField
             label="Joined the class" className={joined.how ? "" : "sm:col-span-2"} value={joined.how || "start"}

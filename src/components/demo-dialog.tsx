@@ -66,8 +66,7 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
                   </Button>
                 )}
               </div>
-              {/* The lines come from the gaps, so an odd last class leaves no stray border. */}
-              <ul className="grid gap-px bg-line sm:grid-cols-2">
+              <ul className="grid gap-2 p-2 sm:grid-cols-2">
                 {samples.map((s, i) => {
                   const key = sampleKey(s);
                   const added = have.has(key);
@@ -75,7 +74,7 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
                   return (
                     <li
                       key={key}
-                      className={`flex min-h-17 items-center justify-between gap-3 bg-surface px-4 py-2.5 ${i === samples.length - 1 && i % 2 === 0 ? "sm:col-span-2" : ""}`}
+                      className={`flex min-h-17 items-center justify-between gap-3 rounded-md bg-sunken px-4 py-2.5 ${i === samples.length - 1 && i % 2 === 0 ? "sm:col-span-2" : ""}`}
                     >
                       <div className="min-w-0">
                         <p className="font-semibold leading-snug">{s.subject}</p>

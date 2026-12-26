@@ -45,7 +45,7 @@ export function IconButton({ label, text = label, className = "", ...props }: Co
 export const trashTone = "text-coral! enabled:hover:bg-solid-coral! enabled:hover:text-on-coral!";
 
 export const inputClass =
-  "min-h-11 w-full rounded-md border border-line-strong bg-canvas px-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus-visible:outline-offset-0 disabled:border-disabled disabled:bg-disabled disabled:text-on-disabled";
+  "min-h-11 w-full rounded-md bg-field px-3 text-base text-ink shadow-field transition-colors placeholder:text-muted hover:bg-shade focus-visible:outline-offset-0 disabled:bg-disabled disabled:shadow-none disabled:text-on-disabled";
 
 /** A label tied to one control. The child receives the id, so clicking the label focuses it. */
 export function Field({
@@ -105,10 +105,10 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] scroll-pt-20 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] rounded-lg border border-line bg-surface p-0 text-ink shadow-float ${className}`}
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] scroll-pt-20 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] rounded-lg bg-surface p-0 text-ink shadow-float ${className}`}
     >
       {/* Stays in view, so a long dialog can be closed from anywhere. */}
-      <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-line bg-surface py-3 pl-6 pr-3">
+      <div className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-surface py-3 shadow-edge pl-6 pr-3">
         <h2 id={id} className="text-xl font-bold">
           {title}
         </h2>

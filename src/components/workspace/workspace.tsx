@@ -124,7 +124,7 @@ export function Workspace() {
             <span className="min-w-0 break-words">{cls.subject}</span>
             {cls.isDemo && <Badge tone="neutral">Demo</Badge>}
           </h1>
-          <p className="text-sm text-muted sm:border-l sm:border-line-strong sm:pl-4">
+          <p className="text-sm text-muted">
             <span className="font-semibold text-ink">{gradeName(cls.gradeLevel)}, {cls.section}</span>
             <span className="block">{cls.teacher}, SY&nbsp;{schoolYearLabel(cls.schoolYear)}</span>
           </p>
@@ -140,15 +140,15 @@ export function Workspace() {
       </div>
 
       {/* On a phone only the section tabs stay in view, and what they hold scrolls away. */}
-      <div className="section-tabs mb-4 mt-3 flex flex-wrap items-end gap-x-6 gap-y-3 bg-canvas py-2 max-sm:contents sm:-mx-4 sm:px-4">
+      <div className="section-tabs mb-4 mt-3 flex flex-wrap items-start gap-x-6 gap-y-3 bg-canvas pb-1.5 pt-2 max-sm:contents sm:-mx-4 sm:px-4">
         <div ref={tabStrip} className="min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-4 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
           <div
             role="tablist"
             aria-label="Class sections"
             onKeyDown={onTabKey}
-            className="relative flex w-max min-w-full gap-1 border-b-2 border-accent px-4 sm:px-0"
+            className="relative flex w-max min-w-full gap-1.5 px-4 pb-1 sm:px-0"
           >
-            <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
+            <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-md bg-accent shadow-raised" />
             {tabs.map((t) => (
               <button
                 key={t}
@@ -159,14 +159,13 @@ export function Workspace() {
                 aria-controls="tab-panel"
                 tabIndex={t === tab ? 0 : -1}
                 onClick={() => openTab(t)}
-                className={`relative min-h-12 whitespace-nowrap rounded-t-md border border-b-0 px-4 font-semibold focus-visible:-outline-offset-2 ${
-                  t === tab ? "border-transparent text-on-accent" : "border-rule text-muted hover:bg-shade hover:text-ink"
+                className={`relative min-h-12 whitespace-nowrap rounded-md px-4 font-semibold focus-visible:-outline-offset-2 ${
+                  t === tab ? "text-on-accent" : "bg-field text-muted shadow-raised hover:bg-shade hover:text-ink"
                 }`}
               >
                 {TAB_LABELS[t]}
               </button>
             ))}
-            <span aria-hidden className="tab-shadow" />
           </div>
         </div>
         {/* The open section puts its own tabs here. They go below the section tabs where there is no room. */}

@@ -207,7 +207,7 @@ function RatingSummary({ data, metrics }: TabProps) {
                 <p className="text-sm tabular-nums text-muted">{Math.floor((done / all) * 100)}% rated</p>
               </div>
               {done === 0 ? (
-                <p className="h-8 rounded border border-dashed border-line-strong px-3 text-sm leading-8 text-muted">No ratings yet</p>
+                <p className="h-8 rounded bg-sunken px-3 text-sm leading-8 text-muted">No ratings yet</p>
               ) : (
                 <div className="flex h-8 gap-px overflow-hidden rounded" role="img" aria-label={s.options.map((o, i) => `${ratingName(o)}: ${Math.round((counts[i] / done) * 100)}%`).join(", ")}>
                   {counts.map((n, i) => n > 0 && <span key={s.options[i]} title={`${ratingName(s.options[i])}: ${n}`} className={ratingColor(i, s.options.length)} style={{ flex: n }} />)}

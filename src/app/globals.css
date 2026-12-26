@@ -131,6 +131,8 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
+  /* What can be filled in or chosen: between the card and a button. */
+  --color-field: color-mix(in srgb, var(--shade) 55%, var(--surface));
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
@@ -180,6 +182,9 @@
   --shadow-raised: 0 1px 2px var(--shade-near), 0 3px 8px -3px var(--shade-far);
   --shadow-card: 0 1px 2px var(--shade-near), 0 12px 28px -16px var(--shade-far);
   /* The header and the sidebar over the page. */
+  --shadow-field: inset 0 1px 2px var(--shade-near);
+  --shadow-edge: 0 14px 18px -16px var(--shade-far);
+  --shadow-above: 0 -14px 24px -20px var(--shade-far);
   --shadow-below: 0 1px 3px var(--shade-near), 0 14px 28px -18px var(--shade-far);
   --shadow-beside: 1px 0 3px var(--shade-near), 14px 0 28px -18px var(--shade-far);
   --shadow-float: 0 2px 6px var(--shade-near), 0 24px 56px -16px var(--shade-far);
@@ -192,7 +197,7 @@
    * Each is as tall as the bar it stands for. A focused cell or a linked section stays clear of all three.
    */
   html {
-    --toolbar: 3.6875rem;
+    --toolbar: 3.625rem;
     --class-tabs: 0rem;
     --section-tabs: 4.125rem;
     --pinned: calc(var(--toolbar) + var(--class-tabs) + var(--section-tabs));
@@ -202,11 +207,11 @@
   @media (min-width: 64rem) {
     html {
       --toolbar: 0rem;
-      --class-tabs: 4.6875rem;
+      --class-tabs: 4.5rem;
     }
 
     html.no-board {
-      --toolbar: 4.0625rem;
+      --toolbar: 4rem;
     }
   }
 
@@ -326,13 +331,14 @@
   }
 }
 
-/* The page's shadow on the tabs, so they look tucked under it. */
-.tab-shadow {
-  position: absolute;
-  inset: auto 0 0;
-  height: 0.625rem;
-  background: linear-gradient(to top, var(--shade-far), var(--shade-near) 45%, transparent);
-  pointer-events: none;
+/* A list that is not a table: every other row is shaded, in place of lines. */
+.banded > * {
+  padding-inline: 0.75rem;
+  border-radius: var(--radius);
+}
+
+.banded > :nth-child(odd) {
+  background: var(--sunken);
 }
 
 /* The button beside a learner's name. With a mouse it waits for its row. On a touch screen, or where there is no room, the name itself is the link. */
@@ -796,9 +802,9 @@ html {
 .sheet-preview {
   overflow: hidden;
   padding: 1.25rem;
-  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: #fff;
+  box-shadow: var(--shadow-raised), 0 0 0.75rem var(--shade-near);
   color: #000;
   font-family: Arial, Helvetica, sans-serif; /* as in the Excel file */
   font-size: 0.6rem;

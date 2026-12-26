@@ -140,7 +140,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
   }
 
   return (
-    <header className="shell-bar sticky -top-12.5 z-30 border-b border-line bg-surface text-ink shadow-below has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
+    <header className="shell-bar sticky -top-12.5 z-30 bg-surface text-ink shadow-below has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
       <div className="flex flex-wrap items-center gap-x-2 px-4 max-[26rem]:gap-x-0 max-[26rem]:px-2.5 sm:px-8 lg:h-16 lg:flex-nowrap">
         <div data-first-row className="mr-auto flex h-14 items-center lg:mr-2">
           <button
@@ -195,7 +195,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
 export function SidebarTools({ onSettings, noteState }: { onSettings: () => void; noteState: NoteState }) {
   const tools = useTools(noteState);
   return (
-    <div className="shrink-0 space-y-2 border-t border-line p-4">
+    <div className="relative z-10 shrink-0 space-y-2 p-4 shadow-above">
       {tools.known && <div className="flex gap-2 *:flex-1"><UndoRedo tools={tools} words /></div>}
       {tools.pathname !== "/" && <div className="flex gap-2 *:flex-1"><SaveAndClose tools={tools} words /></div>}
       <div className="-ml-3 flex items-center justify-between"><Utilities tools={tools} onSettings={onSettings} /></div>
@@ -217,7 +217,7 @@ function UndoRedo({ tools: { step }, words }: { tools: Tools; words?: boolean })
     <button
       key={way} type="button" disabled={!can} onClick={() => step(way)} aria-label={label} data-label={words ? undefined : label}
       title={words ? (way === "undo" ? "Undo (Ctrl or Cmd + Z)" : "Redo (Ctrl or Cmd + Shift + Z)") : undefined}
-      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold text-ink disabled:cursor-not-allowed disabled:text-line-strong enabled:hover:bg-shade ${words ? "border border-line" : ""}`}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold text-ink disabled:cursor-not-allowed disabled:text-line-strong enabled:hover:bg-shade ${words ? "bg-sunken" : ""}`}
     >
       <Icon aria-hidden className={words ? "size-4" : "size-5"} /> {words && label}
     </button>

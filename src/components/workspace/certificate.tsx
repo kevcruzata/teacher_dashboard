@@ -32,7 +32,7 @@ export function TransferCertificate({ data: { cls, students } }: { data: ClassDa
         {input(CERTIFICATE.admittedTo, "Admitted to grade", "On every learner’s card")}
         {input(CERTIFICATE.eligibleFor, "Eligible for admission to grade", "On every learner’s card")}
       </div>
-      <h3 className="mt-6 border-t border-line pt-5 text-lg font-bold">Cancellation of eligibility to transfer</h3>
+      <h3 className="mt-8 text-lg font-bold">Cancellation of eligibility to transfer</h3>
       <p className="mt-1 text-muted">
         Only for a learner who was admitted in another school. It shows on that learner’s card alone.
         {moved.length > 0 && ` Filled in for ${plural(moved.length, "learner")}: ${moved.map((s) => s.name).join("; ")}.`}

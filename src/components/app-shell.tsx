@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col border-r border-line bg-surface text-ink shadow-beside board:flex">
+      <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col bg-surface text-ink shadow-beside board:flex">
         <div className="flex h-20 shrink-0 items-center justify-between pl-4 pr-1.5">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
             <LogoMark />
@@ -111,12 +111,11 @@ function ClassNav({ onAdd }: { onAdd: () => void }) {
         <Plus aria-hidden className="size-5" strokeWidth={2.75} /> Add class
       </button>
       <div className="mb-4">
-        <LevelSelect id="level-board" labelClass="text-muted" className="border border-line-strong bg-canvas text-ink hover:border-ink" />
+        <LevelSelect id="level-board" labelClass="text-muted" className="bg-field text-ink shadow-field hover:bg-shade" />
       </div>
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${link(pathname === "/")} flex min-h-11 items-center font-semibold`}>
         All classes
       </Link>
-      <div className="mt-2 border-t border-line" />
       {/* The scrollbar stands in the side margin, so the rows have a width of their own: with or without it, they end where the buttons do. */}
       <ul ref={list} className="board-scroll relative -ml-1 -mr-4 min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain py-2 pl-1">
         <LiquidMark as="li" active="[aria-current=page]" watch={`${pathname}:${classes?.map((c) => c.id)}`} className="rounded-md bg-shade" />

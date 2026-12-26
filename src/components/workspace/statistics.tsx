@@ -241,7 +241,7 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
         ) : <Heading flush title={title} note={note} />}
         {reading && <p className="rounded-md bg-tint-g px-4 py-2 font-semibold">{reading}</p>}
       </div>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-line py-3 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-3 rounded-md bg-sunken px-4 py-3 lg:grid-cols-4">
         {figures.map((f) => (
           <div key={f.label}>
             <dt className="text-sm font-semibold text-muted">{f.label}</dt>
@@ -285,9 +285,9 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
             {below.length === 0 ? (
               <p className="mt-1 text-muted">{allPassed}</p>
             ) : (
-              <ul className="mt-1 max-h-44 divide-y divide-line overflow-y-auto pr-1">
+              <ul className="mt-1 banded max-h-44 overflow-y-auto pr-1">
                 {below.map(({ summary, value }) => (
-                  <li key={summary.student.id} className="trace-row relative flex items-center justify-between gap-3 px-2">
+                  <li key={summary.student.id} className="trace-row relative flex items-center justify-between gap-3 py-0.5">
                     <LearnerLink student={summary.student} />
                     <Badge tone="coral">{value}</Badge>
                   </li>

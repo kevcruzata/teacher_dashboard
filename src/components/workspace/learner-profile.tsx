@@ -286,7 +286,7 @@ function RatingProgress({ data, metrics, summary }: TabProps & { summary: Studen
   return (
     <Card>
       <Heading title="Ratings by term" note="How many skills got each rating, from highest to lowest" />
-      <ul className="divide-y divide-line">
+      <ul className="banded">
         {areas.map((area) => (
           <li key={area} className="grid gap-x-6 gap-y-2 py-4 md:grid-cols-[14rem_minmax(0,1fr)]">
             <h3 className="font-bold">{area}</h3>

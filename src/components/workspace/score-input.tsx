@@ -116,7 +116,7 @@ export function ScoreInput({
         <p
           id={id}
           role="alert"
-          className={`absolute left-1/2 top-full z-20 mt-1 w-44 -translate-x-1/2 rounded-md border border-coral bg-surface px-3 py-2 text-left text-sm font-medium text-coral shadow-float ${focused ? "" : "sr-only"}`}
+          className={`absolute left-1/2 top-full z-20 mt-1 w-44 -translate-x-1/2 rounded-md bg-coral-soft px-3 py-2 text-left text-sm font-medium text-coral shadow-float ${focused ? "" : "sr-only"}`}
         >
           {warning} Not saved.
         </p>

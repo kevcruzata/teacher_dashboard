@@ -118,10 +118,10 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
         >
         <div
           ref={list}
-          className={`rounded-lg border border-rule shadow-card bg-surface ${summary ? "sticky top-[calc(var(--pinned)+1rem)] max-h-[calc(100dvh-var(--pinned)-2rem)] overflow-y-auto" : "overflow-clip"}`}
+          className={summary ? "cut-y sticky top-[calc(var(--pinned)+1rem)] max-h-[calc(100dvh-var(--pinned)-2rem)] overflow-y-auto" : undefined}
         >
           {/* Cuts off the buttons that wait beside their row, so the list never scrolls sideways. */}
-          <div className="overflow-clip">
+          <div className={`overflow-clip border border-rule bg-surface ${summary ? "rounded-md" : "rounded-lg shadow-card"}`}>
             <table ref={table} className="ruled w-full text-left">
               <thead className="bg-shade">
                 <tr>

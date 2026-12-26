@@ -26,6 +26,8 @@ export interface StudentSummary {
   grade: number | null;
   /** The official final grade. null until every term taught has a grade. */
   final: number | null;
+  /** Marked present. Late learners are in 'lates'. */
+  presents: number;
   absences: number;
   lates: number;
   isFailing: boolean;
@@ -68,6 +70,7 @@ export function summarize(data: ClassData, plan: Plan = planFor(data.cls)) {
     return {
       student, sheets, termGrades, grade, absences,
       final: taught.length > 0 && taught.every((g) => g !== null) ? grade : null,
+      presents: days.filter((d) => d.marks[student.id] === "P").length,
       lates: days.filter((d) => d.marks[student.id] === "L").length,
       isFailing: grade !== null && grade < PASSING_GRADE,
       isOftenAbsent: absences >= ABSENCE_LIMIT,

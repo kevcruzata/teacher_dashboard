@@ -23,7 +23,8 @@ const MARKS = [
 ] as const;
 
 /** A gap before the totals of all days, which do not belong to the day on screen. */
-const overall = "border-l-8 border-l-canvas";
+// Half of the gap comes out of the column on each side, so those two are wider.
+const overall = "border-l-24 border-l-canvas";
 
 /** The arrow keys move between the boxes, like in the gradebook. */
 function moveBetweenBoxes(event: KeyboardEvent<HTMLTableSectionElement>) {
@@ -179,34 +180,38 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
               <tr>
                 <th rowSpan={2} scope="col" className="py-2 pl-4 pr-2 align-bottom sm:pl-6">Learner</th>
                 <th colSpan={3} scope="colgroup" className="px-2 py-2 text-center">This day</th>
-                <th colSpan={2} scope="colgroup" className={`hidden px-4 py-2 text-center sm:table-cell ${overall} ${SOLID.g}`}>
+                <th colSpan={3} scope="colgroup" className={`hidden px-4 py-2 text-center sm:table-cell ${overall} ${SOLID.g}`}>
                   Overall <span className="font-normal">in {plural(days.length, "day")}</span>
                 </th>
               </tr>
               <tr className="text-sm">
-                {MARKS.map((m) => <th key={m.mark} scope="col" className="w-14 py-2 text-center sm:w-20">{m.label}</th>)}
-                <th scope="col" className={`hidden w-24 bg-tint-g px-2 py-2 text-center sm:table-cell ${overall}`}>Absences</th>
-                <th scope="col" className="hidden w-24 bg-tint-g px-2 py-2 text-center sm:table-cell">Lates</th>
+                {MARKS.map((m, i) => (
+                  <th key={m.mark} scope="col" className={`w-14 py-2 text-center ${i === 2 ? "sm:w-19 @6xl:w-23" : "sm:w-16 @6xl:w-20"}`}>{m.label}</th>
+                ))}
+                {MARKS.map((m, i) => (
+                  <th key={m.mark} scope="col" className={`hidden bg-tint-g px-1 py-2 text-center sm:table-cell ${i === 0 ? `w-19 @6xl:w-23 ${overall}` : "w-16 @6xl:w-20"}`}>{m.label}</th>
+                ))}
               </tr>
             </thead>
             <tbody onKeyDown={moveBetweenBoxes}>
-              {rows.map(({ student, absences, lates, isOftenAbsent }, row) => {
+              {rows.map(({ student, presents, absences, lates, isOftenAbsent }, row) => {
                 const group = SEX_GROUPS.find((g) => g.sex === student.sex)!;
                 return (
                 <Fragment key={student.id}>
                   {student.sex !== rows[row - 1]?.student.sex && (
                     <tr>
-                      <th scope="colgroup" colSpan={6} className={`px-4 py-2 sm:px-6 ${group.tone}`}>
+                      <th scope="colgroup" colSpan={4} className={`px-4 py-2 sm:px-6 ${group.tone}`}>
                         {group.label} <Count n={rows.filter((r) => r.student.sex === student.sex).length} />
                       </th>
+                      <td colSpan={3} className={`hidden sm:table-cell ${overall} ${group.tone}`} />
                     </tr>
                   )}
                   <tr>
                     <th scope="row" className="relative py-1.5 pl-4 pr-2 font-medium sm:pl-6">
                       <LearnerLink student={student} />
-                      {absences + lates > 0 && (
+                      {presents + absences + lates > 0 && (
                         <span className="block text-sm font-normal text-muted sm:hidden">
-                          Overall: <span className={isOftenAbsent ? "font-bold text-amber" : ""}>{absences} absent</span>, {lates} late
+                          Overall: {presents} present, {lates} late, <span className={isOftenAbsent ? "font-bold text-amber" : ""}>{absences} absent</span>
                         </span>
                       )}
                     </th>
@@ -237,16 +242,19 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                         </td>
                       );
                     })}
-                    <td className={`hidden bg-tint-g px-2 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell ${overall}`}>
+                    <td className={`hidden bg-tint-g px-1 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell ${overall}`}>
+                      <span className={presents ? "" : "font-normal text-muted"}>{presents}</span>
+                    </td>
+                    <td className="hidden bg-tint-g px-1 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell">
+                      <span className={lates ? "" : "font-normal text-muted"}>{lates}</span>
+                    </td>
+                    <td className="hidden bg-tint-g px-1 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell">
                       <span
                         title={isOftenAbsent ? `${ABSENCE_LIMIT} or more absences` : undefined}
                         className={isOftenAbsent ? "rounded bg-solid-amber px-2.5 py-1 text-on-amber" : absences ? "" : "font-normal text-muted"}
                       >
                         {absences}
                       </span>
-                    </td>
-                    <td className="hidden bg-tint-g px-2 py-1.5 text-center text-lg font-bold tabular-nums sm:table-cell">
-                      <span className={lates ? "" : "font-normal text-muted"}>{lates}</span>
                     </td>
                   </tr>
                 </Fragment>

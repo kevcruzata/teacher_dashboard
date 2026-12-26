@@ -302,7 +302,7 @@ export function Facts({ facts: [main, ...others], side }: { facts: Fact[]; side?
         <div className={`col-span-2 rounded-lg px-4 py-4 shadow-card sm:px-6 @2xl:col-span-1 ${side ? "xl:px-4 xl:py-3" : ""} ${main.tone ?? "bg-surface"}`}>
           <dt className="font-semibold">{main.label}</dt>
           <dd className="mt-1 text-5xl font-extrabold tabular-nums">{main.value}</dd>
-          <dd className={`mt-1.5 text-sm ${main.tone ? "" : "text-muted"}`}>{main.note}</dd>
+          <dd className={`mt-1.5 whitespace-pre-line text-sm ${main.tone ? "" : "text-muted"}`}>{main.note}</dd>
         </div>
         {others.map(({ label, value, note }) => (
           <div key={label} className={`${side ? "xl:max-h-32 xl:flex-1" : ""} flex flex-col justify-center rounded-lg bg-sunken px-4 py-2.5 ${others.length === 3 ? "last:col-span-2 @2xl:last:col-span-1" : ""}`}>

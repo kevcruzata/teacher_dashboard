@@ -2,6 +2,7 @@ import { db, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, t
 import { immediately, resetDrafts } from "./draft";
 import { MAX_LOGOS, type SchoolTemplate } from "./letterhead";
 import { migrateV1, type V1Data } from "./migrate";
+import { SCHOOL_FIELDS, type TeacherProfile } from "./profile";
 
 interface Tables {
   classes: ClassRecord[];
@@ -10,8 +11,8 @@ interface Tables {
   scores: ScoreRow[];
   entries: EntryRow[];
   attendance: AttendanceDay[];
-  /** The school's template. Backups made before it existed do not have it. */
-  settings?: SchoolTemplate[];
+  /** The school's template and the teacher's profile. Older backups do not have them. */
+  settings?: (SchoolTemplate | TeacherProfile)[];
 }
 export interface Backup {
   app: "teach";
@@ -68,6 +69,8 @@ const template = (r: Loose) =>
   (r.skip === undefined || (Array.isArray(r.skip) && r.skip.every((name) => typeof name === "string"))) &&
   [r.left, r.right].every((side) => Array.isArray(side) && side.length <= MAX_LOGOS && side.every(logo)) &&
   Array.isArray(r.lines) && r.lines.every((l) => isObject(l) && strings(l, "id", "text"));
+const profile = (r: Loose) =>
+  r.id === "profile" && strings(r, "teacher") && SCHOOL_FIELDS.every((key) => r[key] === undefined || typeof r[key] === "string");
 
 const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
   1: {
@@ -86,7 +89,7 @@ const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
       strings(r, "id", "classId", "studentId", "grid") && isObject(r.values) &&
       Object.values(r.values).every((v) => typeof v === "string" || Number.isFinite(v)),
     attendance,
-    settings: template,
+    settings: (r) => template(r) || profile(r),
   },
 };
 function hasOldSlots(v: unknown) {

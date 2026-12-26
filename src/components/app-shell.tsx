@@ -18,6 +18,7 @@ import { LevelSelect } from "./level-select";
 import { LeaveGuard } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 import { LiquidMark } from "./liquid";
+import { ProfileDialog } from "./profile-dialog";
 import { Ripple } from "./ripple";
 import { SettingsDialog } from "./settings-dialog";
 import { boardButton, showSidebar, SidebarTools, Toolbar, type NoteState } from "./toolbar";
@@ -25,7 +26,7 @@ import { boardButton, showSidebar, SidebarTools, Toolbar, type NoteState } from 
 /** The sidebar is for wide screens. When it is hidden, or there is no room for it, the toolbar has the same controls. */
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [dialog, setDialog] = useState<"settings" | "add" | null>(null);
+  const [dialog, setDialog] = useState<"settings" | "add" | "profile" | null>(null);
   const noteState: NoteState = useState<NoteState[0]>(null);
   const add = () => setDialog("add");
   useEffect(paintBrowserBar, []);
@@ -51,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <Suspense>
           <ClassNav onAdd={add} />
-          <SidebarTools onSettings={() => setDialog("settings")} noteState={noteState} />
+          <SidebarTools onProfile={() => setDialog("profile")} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
       </aside>
       <div className="shell-page relative min-h-dvh min-w-0 overflow-clip">
@@ -68,7 +69,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <HoverLabel />
       <HoverTrace />
       <Ripple />
-      {dialog === "settings" && <SettingsDialog onClose={() => setDialog(null)} />}
+      {dialog === "settings" && <SettingsDialog onClose={() => setDialog(null)} onProfile={() => setDialog("profile")} />}
+      {dialog === "profile" && <ProfileDialog onClose={() => setDialog(null)} />}
       {dialog === "add" && (
         <ClassFormDialog
           onClose={() => setDialog(null)}

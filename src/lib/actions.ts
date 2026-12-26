@@ -5,22 +5,19 @@ import { closeDraft, immediately, resetDrafts, saveDraft } from "./draft";
 import { removeTabs } from "./tabs";
 import type { ComponentDef, SlotSet } from "./grading";
 import { planFor, type Plan } from "./plan";
+import { getProfile, latestClass, startingDetails } from "./profile";
 
 /** Every write to the database goes through here. */
 
 export type ClassInput = Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "schoolYear" | "teacher" | "shs">;
 
-const SCHOOL_FIELDS = ["region", "division", "schoolId", "schoolName", "schoolHead", "municipality", "district"] as const;
-
 export async function addClass(input: ClassInput): Promise<string> {
   const id = newId();
   // Ask the browser not to clear this data when storage runs low. Fine if it says no.
   navigator.storage?.persist?.().catch(() => {});
-  await immediately(() => db.transaction("rw", db.classes, async () => {
-    // Reuse the school details from the teacher's latest class, so they are typed only once.
-    const latest = (await db.classes.orderBy("createdAt").reverse().toArray()).find((c) => !c.isDemo);
-    const details: SchoolDetails = {};
-    for (const key of SCHOOL_FIELDS) if (latest?.details[key]) details[key] = latest.details[key];
+  await immediately(() => db.transaction("rw", db.classes, db.settings, async () => {
+    // The school details come from the profile or the latest class, so they are typed only once.
+    const details = startingDetails(await getProfile(), (await latestClass())?.details);
     await db.classes.add({ ...input, id, details, createdAt: new Date().toISOString() });
   }));
   return id;

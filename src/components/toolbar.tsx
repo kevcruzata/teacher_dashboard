@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, X } from "lucide-react";
+import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent } from "react";
@@ -10,6 +10,7 @@ import { downloadJson, isoDate } from "@/src/lib/format";
 import { saveDraft, travel, useDraft } from "@/src/lib/draft";
 import { slideSidebar, spreadFrom } from "@/src/lib/liquid";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
+import { useProfile } from "@/src/lib/profile";
 import { useClassList, useTrashCount } from "@/src/lib/use-class-data";
 import { closeClass } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
@@ -192,12 +193,25 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
 }
 
 /** The same controls at the foot of the sidebar. */
-export function SidebarTools({ onSettings, noteState }: { onSettings: () => void; noteState: NoteState }) {
+export function SidebarTools({ onProfile, onSettings, noteState }: { onProfile: () => void; onSettings: () => void; noteState: NoteState }) {
   const tools = useTools(noteState);
+  const profile = useProfile();
   return (
     <div className="relative z-10 shrink-0 space-y-2 p-4 shadow-above">
       {tools.known && <div className="flex gap-2 *:flex-1"><UndoRedo tools={tools} words /></div>}
       {tools.pathname !== "/" && <div className="flex gap-2 *:flex-1"><SaveAndClose tools={tools} words /></div>}
+      <button
+        type="button" onClick={onProfile}
+        className="-mx-2 flex min-h-14 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 text-left transition-colors duration-150 hover:bg-shade"
+      >
+        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-sunken"><UserRound className="size-5" /></span>
+        <span className="min-w-0">
+          <span className="block truncate font-semibold text-ink">{profile?.teacher || "Your profile"}</span>
+          <span className="block truncate text-sm text-muted">
+            {profile === undefined ? "\u00a0" : profile?.teacher ? profile.schoolName || "Your profile" : "Add name and school"}
+          </span>
+        </span>
+      </button>
       <div className="-ml-3 flex items-center justify-between"><Utilities tools={tools} onSettings={onSettings} /></div>
       <SavedLine className="text-center" />
       <Status tools={tools} className="fixed left-64 right-0 top-3 px-4" />

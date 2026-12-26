@@ -5,6 +5,7 @@ import type { ClassInput } from "@/src/lib/actions";
 import type { ShsSubject } from "@/src/lib/db";
 import { SCHOOL_YEARS, schoolYearLabel } from "@/src/lib/format";
 import { EXAMS } from "@/src/lib/grading";
+import { useProfile } from "@/src/lib/profile";
 import { gradeName, levelOf, planFor, SCHOOL_LEVELS, SUBJECTS, TERM_BLOCKS } from "@/src/lib/plan";
 import { loadTemplateMap, OTHER_ELECTIVE, type CatalogSubject } from "@/src/lib/template-map";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
@@ -44,8 +45,12 @@ export function ClassFormDialog({
   );
   const [termBlock, setTermBlock] = useState(shs?.termBlock ?? "");
   const [form, setForm] = useState({
-    section: initial?.section ?? "", schoolYear: initial?.schoolYear ?? SCHOOL_YEARS[0], teacher: initial?.teacher ?? "",
+    section: initial?.section ?? "", schoolYear: initial?.schoolYear ?? SCHOOL_YEARS[0], teacher: initial?.teacher,
   });
+  // Until the teacher types here, a new class takes the name in the profile.
+  const profile = useProfile();
+  const fromProfile = form.teacher === undefined && !!profile?.teacher;
+  const teacher = form.teacher ?? profile?.teacher ?? "";
   const [elective, setElective] = useState({
     name: shs?.cluster === OTHER_ELECTIVE ? (initial?.subject ?? "") : "",
     terms: String(shs?.terms ?? 3),
@@ -107,7 +112,7 @@ export function ClassFormDialog({
     subject: level !== null && level > 1 && (isShs ? !picked && !isElective : !SUBJECTS[subject]) && "Choose a subject.",
     termBlock: isShs && (!!picked || isElective) && terms < 3 && !blocks.includes(termBlock) && "Choose a term.",
     section: !form.section.trim() && "Enter the section.",
-    teacher: !form.teacher.trim() && "Enter a name.",
+    teacher: !teacher.trim() && "Enter a name.",
     ...(isElective && {
       electiveName: !elective.name.trim() && "Enter the subject name.",
       units: !(number(elective.units) > 0) && "Enter the units.",
@@ -131,7 +136,7 @@ export function ClassFormDialog({
     const message = await onSave({
       gradeLevel: level,
       subject: FIXED_SUBJECT[level] ?? (isElective ? elective.name.trim() : (picked?.subject ?? subject)),
-      section: form.section.trim(), schoolYear: form.schoolYear, teacher: form.teacher.trim(), shs: buildShs(),
+      section: form.section.trim(), schoolYear: form.schoolYear, teacher: teacher.trim(), shs: buildShs(),
     });
     if (message) {
       setRefused(message);
@@ -140,7 +145,7 @@ export function ClassFormDialog({
   }
 
   const text = (key: "section" | "teacher") => ({
-    name: key, autoComplete: "off", className: inputClass, value: form[key],
+    name: key, autoComplete: "off", className: inputClass, value: key === "teacher" ? teacher : form[key],
     onChange: (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value }),
   });
   const percents = (key: "weights" | "split", labels: string[]) => {
@@ -271,7 +276,7 @@ export function ClassFormDialog({
             label="School year" value={form.schoolYear} options={SCHOOL_YEARS.map((y) => ({ value: y, label: schoolYearLabel(y) }))}
             onChange={(schoolYear) => setForm({ ...form, schoolYear })}
           />
-          <Field label={level !== null && level <= 1 ? "Adviser" : "Teacher"} className="sm:col-span-2" hint="As it should appear on the class record" error={error("teacher")}>
+          <Field label={level !== null && level <= 1 ? "Adviser" : "Teacher"} className="sm:col-span-2" hint={fromProfile ? "From your profile. What you type here is for this class only." : "As it should appear on the class record"} error={error("teacher")}>
             {(p) => <input {...p} {...text("teacher")} placeholder="Dela Cruz, Maria Santos…" />}
           </Field>
         </div>

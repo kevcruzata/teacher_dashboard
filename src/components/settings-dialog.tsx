@@ -1,6 +1,6 @@
 "use client";
 
-import { Cloud, Download, RotateCcw, Trash2, Upload } from "lucide-react";
+import { Cloud, Download, RotateCcw, Trash2, Upload, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { clearAllData } from "@/src/lib/actions";
@@ -44,7 +44,7 @@ function Row({ title, text, children }: { title: string; text: string; children:
   );
 }
 
-export function SettingsDialog({ onClose }: { onClose: () => void }) {
+export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; onProfile: () => void }) {
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -102,6 +102,11 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
       />
       <ul className="banded">
+        <Row title="Your profile" text="Your name and school. New classes are filled in with them.">
+          <Button onClick={onProfile}>
+            <UserRound aria-hidden className="size-4" /> Edit profile
+          </Button>
+        </Row>
         <Row title="Autosave" text="On: every change is saved at once. Off: you press Save, and closing a class asks what to do with the changes.">
           <button
             type="button" role="switch" aria-checked={autosave} aria-label="Autosave" onClick={() => setAutosave(!autosave)}

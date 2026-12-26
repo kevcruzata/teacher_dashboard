@@ -114,11 +114,11 @@ function schoolDays(): string[] {
 }
 
 /**
- * Adds the demo classes that are not there yet, or only the one named by 'only' (a 'sampleKey'). Everything a
+ * Adds the demo classes that are not there yet, or only those named in 'only' ('sampleKey's). Everything a
  * teacher can fill in is filled in. With 'replaceAll', every saved record is deleted first, in the same step:
  * if anything fails, nothing is lost.
  */
-export async function loadSampleClasses({ replaceAll = false, only }: { replaceAll?: boolean; only?: string } = {}) {
+export async function loadSampleClasses({ replaceAll = false, only }: { replaceAll?: boolean; only?: string[] } = {}) {
   const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo && !c.deletedAt).map(sampleKey));
   const all = {
     classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
@@ -126,7 +126,7 @@ export async function loadSampleClasses({ replaceAll = false, only }: { replaceA
   };
   for (const [i, sample] of SAMPLES.entries()) {
     const key = sampleKey(sample);
-    if (have.has(key) || (only && only !== key)) continue;
+    if (have.has(key) || (only && !only.includes(key))) continue;
     const random = seeded(15 + i);
     const classId = newId();
     const plan = planFor(sample);

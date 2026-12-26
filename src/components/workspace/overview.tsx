@@ -10,13 +10,13 @@ import { describeCommon, gradeColor, mixColor, ratingColor, ratingName } from "@
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { GradeLine } from "../grade-line";
-import { Badge, Button, Card, Count, Empty, type Fact, Facts, Heading, inputClass, Segmented } from "../ui";
+import { Badge, Card, Count, Empty, type Fact, Facts, Heading, inputClass, Segmented } from "../ui";
 import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
 import { NoLearners, type TabProps } from "./workspace";
 
-const chartLoading = () => <div className="h-64" />;
+const chartLoading = () => <div className="min-h-44 flex-1" />;
 const TrendChart = dynamic(() => import("./charts").then((m) => m.TrendChart), { ssr: false, loading: chartLoading });
 const ComponentChart = dynamic(() => import("./charts").then((m) => m.ComponentChart), { ssr: false, loading: chartLoading });
 
@@ -42,30 +42,29 @@ export function Overview(props: TabProps) {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-6 xl:grid-cols-[14rem_minmax(0,1fr)]">
+    <div className="space-y-4">
+      <div className="grid gap-4 xl:grid-cols-[12rem_20rem_minmax(0,1fr)]">
         <Facts side facts={facts} />
-        <Attention list={needsAttention} scored={scored} />
+        <Attention list={needsAttention} scored={scored} started={gradedCount > 0 || trend.length > 0} />
+        {scored ? (
+          <Card>
+            <Heading title="Where every learner stands" note="One dot per learner, by average grade so far. Choose a level to see names." />
+            {gradedCount === 0 ? (
+              <Empty>No grades yet. They appear once a learner has a score in {plan.components.map((c) => c.label.toLowerCase()).join(", ")}.</Empty>
+            ) : (
+              <GradeLine metrics={metrics} />
+            )}
+          </Card>
+        ) : (
+          <RatingSummary {...props} />
+        )}
       </div>
 
-      {scored ? (
-        <Card>
-          <Heading title="Where every learner stands" note="One dot per learner, by average grade so far. Choose a level to see names." />
-          {gradedCount === 0 ? (
-            <Empty>No grades yet. They appear once a learner has a score in {plan.components.map((c) => c.label.toLowerCase()).join(", ")}.</Empty>
-          ) : (
-            <GradeLine metrics={metrics} />
-          )}
-        </Card>
-      ) : (
-        <RatingSummary {...props} />
-      )}
-
-      <div className={`grid gap-6 ${scored ? "xl:grid-cols-2" : ""}`}>
+      <div className={`grid gap-4 ${scored ? "lg:grid-cols-2" : ""}`}>
         <AttendanceRecord trend={trend} />
 
         {scored && (
-          <Card>
+          <Card className="flex flex-col">
             <Heading title="Which part is harder" note="Average percentage score for each component, by term" />
             {componentAverages.every((c) => c.terms.every((t) => t === null)) ? (
               <Empty>Enter scores to compare the components.</Empty>
@@ -97,28 +96,28 @@ function AttendanceRecord({ trend }: { trend: TabProps["metrics"]["trend"] }) {
   const bars = month === "all" ? months.map((m) => ({ date: m, ...sums(trend.filter((d) => d.date.startsWith(m))) })) : days;
   const { present, late, absent } = sums(days);
   return (
-    <Card>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+    <Card className="flex flex-col">
+      <div className="@container mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <Heading flush title="Attendance record" note="Learners present, late and absent on each recorded day of the month. All months adds up the days of each month." />
         {months.length > 0 && (
-          <select aria-label="Month" className={`${inputClass} sm:w-48`} value={month} onChange={(e) => setChosen(e.target.value)}>
+          <select aria-label="Month" className={`${inputClass} sm:w-44`} value={month} onChange={(e) => setChosen(e.target.value)}>
             {months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
             <option value="all">All months</option>
           </select>
+        )}
+        {trend.length > 0 && (
+          <p className="basis-full tabular-nums @3xl:order-1 @3xl:flex-1 @3xl:basis-0">
+            <strong>{percent(((present + late) / (present + late + absent)) * 100)} attendance</strong>{" "}
+            <span className="text-muted">over {plural(days.length, "day")}: {present} present, {late} late, {absent} absent</span>
+          </p>
         )}
       </div>
       {trend.length === 0 ? (
         <Empty>Mark attendance for a date to start this graph.</Empty>
       ) : (
-        <>
-          <p className="mb-4 tabular-nums">
-            <strong>{percent(((present + late) / (present + late + absent)) * 100)} attendance</strong>{" "}
-            <span className="text-muted">over {plural(days.length, "day")}: {present} present, {late} late, {absent} absent</span>
-          </p>
           <Chart summary={bars.map((d) => `${month === "all" ? monthLabel(d.date) : d.date}: ${d.present} present, ${d.late} late, ${d.absent} absent`).join("; ")}>
             <TrendChart data={bars} />
           </Chart>
-        </>
       )}
     </Card>
   );
@@ -129,40 +128,43 @@ const PRIORITIES = [
   { level: 2, name: "High priority", why: "Below 75", tone: "bg-solid-amber text-on-amber" },
   { level: 3, name: "Watch", why: `${ABSENCE_LIMIT}+ absences`, tone: "bg-shade text-ink" },
 ];
-const FIRST = 5;
 
-/** The learners to help first, most urgent on the left and at the top. */
-function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }) {
-  const [all, setAll] = useState(false);
+/** The learners to help first, most urgent at the top. A long list scrolls, so it never makes its row taller. */
+function Attention({ list, scored, started }: { list: StudentSummary[]; scored: boolean; started: boolean }) {
   const groups = PRIORITIES.map((p) => ({ ...p, rows: list.filter((s) => priorityOf(s) === p.level) })).filter((g) => g.rows.length > 0);
-  const longest = Math.max(0, ...groups.map((g) => g.rows.length));
   return (
-    <Card>
-      <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
+    <Card className="flex flex-col xl:px-4 xl:pb-4">
+      <div className="mb-3">
         <Heading
           flush title="Who needs attention first"
           note={scored
             ? `Learners below 75 who also have ${ABSENCE_LIMIT} or more absences come first, then the other grades below 75, then absences alone. The lowest grade is at the top.`
             : `Learners with ${ABSENCE_LIMIT} or more absences. The most absences are at the top.`}
         />
-        {longest > FIRST && <Button aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${list.length}`}</Button>}
       </div>
       {groups.length === 0 ? (
-        <Empty>No learners are flagged right now.</Empty>
+        <div className="flex flex-1 flex-col justify-center rounded-md bg-sunken px-6 py-8">
+          <p className="text-lg font-bold">{started ? "Everyone is on track" : "Nothing recorded yet"}</p>
+          <p className="mt-1 text-muted">
+            {started
+              ? `No learner ${scored ? "is below 75 or " : ""}has ${ABSENCE_LIMIT} or more absences.`
+              : `Learners ${scored ? "below 75 or " : ""}with ${ABSENCE_LIMIT} or more absences will be listed here.`}
+          </p>
+        </div>
       ) : (
-        <div className="@container">
-          {/* Always room for three, so one or two tables keep the same size. */}
-          <div className="grid items-start gap-4 @xl:grid-cols-2 @3xl:grid-cols-3">
+        <div className="relative @container xl:min-h-80 xl:flex-1">
+          {/* Across the page there is always room for three, so one or two tables keep the same size. */}
+          <div className="grid max-h-112 items-start gap-3 overflow-y-auto @xl:grid-cols-2 @3xl:grid-cols-3 xl:absolute xl:inset-0 xl:max-h-none xl:content-start">
             {groups.map((g) => (
-              <section key={g.level} aria-label={g.name} className="min-w-0 overflow-hidden rounded-md border border-rule">
-                <h3 className={`flex items-center gap-2 px-4 py-2.5 @3xl:min-h-15 @4xl:min-h-0 ${g.tone}`}>
+              <section key={g.level} aria-label={g.name} className="min-w-0 overflow-clip rounded-md border border-rule">
+                <h3 className={`sticky top-0 z-10 flex items-center gap-2 px-4 py-2.5 @3xl:min-h-15 @4xl:min-h-0 ${g.tone}`}>
                   <span className="font-bold">{g.name}</span>
                   <span className="min-w-0 flex-1 text-sm">{g.why}</span>
                   <Count n={g.rows.length} />
                 </h3>
                 <ol className="divide-y divide-line">
-                  {(all ? g.rows : g.rows.slice(0, FIRST)).map((s) => (
-                    <li key={s.student.id} className="trace-row relative flex px-4 py-3">
+                  {g.rows.map((s) => (
+                    <li key={s.student.id} className="trace-row relative flex px-4 py-2">
                       <LearnerLink student={s.student} className="font-semibold">
                         <span className="flex gap-1.5 overflow-hidden *:shrink-0">
                           {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
@@ -172,7 +174,6 @@ function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }
                     </li>
                   ))}
                 </ol>
-                {!all && g.rows.length > FIRST && <p className="border-t border-line px-4 py-2 text-sm text-muted">{g.rows.length - FIRST} more</p>}
               </section>
             ))}
           </div>
@@ -193,28 +194,28 @@ function RatingSummary({ data, metrics }: TabProps) {
   const options = sections[0]?.options ?? [];
   // Every term side by side where the card is wide enough. Otherwise only the chosen one shows.
   const side = terms.length > 1;
-  const columns = side ? "@3xl:grid-cols-[13rem_repeat(var(--terms),minmax(0,1fr))]" : "@xl:grid-cols-[16rem_minmax(0,1fr)]";
+  const columns = side ? "@[22rem]:grid-cols-[repeat(var(--terms),minmax(0,1fr))] @lg:grid-cols-[8.5rem_repeat(var(--terms),minmax(0,1fr))]" : "@xl:grid-cols-[16rem_minmax(0,1fr)]";
   return (
-    <Card>
-      <div className="@container" style={{ "--terms": terms.length } as CSSProperties}>
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-          <Heading title="Ratings by learning area" note="Share of all ratings given, from highest to lowest" flush />
+    <Card className="flex flex-col">
+      <div className="@container flex flex-1 flex-col" style={{ "--terms": terms.length } as CSSProperties}>
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+          <Heading title="Ratings by learning area" note="Share of all ratings given, from highest to lowest. While a learning area is unfinished, the share rated so far is under its bar." flush />
           {side && (
-            <div className="@3xl:hidden">
+            <div className="@[22rem]:hidden">
               <Segmented label="Term" options={terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term} onChange={setTerm} />
             </div>
           )}
         </div>
         {side && (
-          <div aria-hidden className={`mb-3 hidden gap-x-6 font-semibold @3xl:grid ${columns}`}>
-            <span />
+          <div aria-hidden className={`mb-2 hidden gap-x-3 font-semibold @[22rem]:grid ${columns}`}>
+            <span className="hidden @lg:block" />
             {terms.map((t) => <span key={t}>Term {t}</span>)}
           </div>
         )}
-        <ul className="space-y-4">
+        <ul className="flex flex-1 flex-col justify-between gap-3">
           {[...new Set(sections.map((s) => s.area))].map((area) => (
-            <li key={area} className={`grid gap-x-6 gap-y-1.5 ${columns}`}>
-              <h3 className="font-semibold @xl:leading-8">{area}</h3>
+            <li key={area} className={`grid items-center gap-x-3 gap-y-1 ${columns}`}>
+              <h3 className={`text-sm font-semibold ${side ? "col-span-full @lg:col-span-1" : ""}`}>{area}</h3>
               {terms.map((t) => {
                 const s = sections.find((x) => x.area === area && x.term === t);
                 const counts = (s?.options ?? []).map((o) =>
@@ -223,7 +224,7 @@ function RatingSummary({ data, metrics }: TabProps) {
                 const done = counts.reduce((a, b) => a + b, 0);
                 const all = (s?.columns.length ?? 0) * data.students.length;
                 return (
-                  <div key={t} className={side && t !== term ? "hidden @3xl:block" : ""}>
+                  <div key={t} className={side && t !== term ? "hidden @[22rem]:block" : ""}>
                     {!s || done === 0 ? (
                       <p className="h-8 rounded bg-sunken px-3 text-sm leading-8 text-muted">{s ? "No ratings yet" : "Not taught"}</p>
                     ) : (
@@ -234,14 +235,14 @@ function RatingSummary({ data, metrics }: TabProps) {
                         {counts.map((n, i) => n > 0 && <span key={s.options[i]} title={`${ratingName(s.options[i])}: ${n}`} className={ratingColor(i, s.options.length)} style={{ flex: n }} />)}
                       </div>
                     )}
-                    {s && <p className="mt-1 text-sm tabular-nums text-muted">{Math.floor((done / all) * 100)}% rated</p>}
+                    {s && done > 0 && done < all && <p className="mt-1 text-sm tabular-nums text-muted">{Math.floor((done / all) * 100)}% rated</p>}
                   </div>
                 );
               })}
             </li>
           ))}
         </ul>
-        <Legend items={ratingItems(options)} />
+        <Legend items={ratingItems(options)} className="mt-4" />
       </div>
     </Card>
   );

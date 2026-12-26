@@ -22,10 +22,10 @@ const tooltip = {
 // Drawn at once: an entrance animation would hide the data again after every score change.
 const MOTION = { isAnimationActive: false };
 
-/** The drawing. Screen readers get the same facts as text beside it. */
-function Frame({ children }: { children: ReactNode }) {
+/** The drawing. Screen readers get the same facts as text beside it. With 'fill' it takes the height its card has left. */
+function Frame({ children, fill }: { children: ReactNode; fill?: boolean }) {
   return (
-    <div aria-hidden="true" className="h-64">
+    <div aria-hidden="true" className={fill ? "relative min-h-44 flex-1 *:absolute *:inset-0" : "h-64"}>
       <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 256 }}>
         {children}
       </ResponsiveContainer>
@@ -44,7 +44,7 @@ export function TrendChart({ data }: { data: Omit<ClassMetrics["trend"][number],
   const label = (d: string, style: "short" | "long") => (d.length === 7 ? monthLabel(d, style) : dateLabel(d, style));
   return (
     <>
-      <Frame>
+      <Frame fill>
         <BarChart accessibilityLayer={false} data={data} margin={{ left: -24, right: 0, top: 8, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--line)" />
           <XAxis dataKey="date" tickFormatter={(d: string) => label(d, "short")} minTickGap={24} {...axis} />
@@ -55,7 +55,7 @@ export function TrendChart({ data }: { data: Omit<ClassMetrics["trend"][number],
           ))}
         </BarChart>
       </Frame>
-      <Legend items={DAY_MARKS.map((m) => swatch(m.color, m.name))} />
+      <Legend items={DAY_MARKS.map((m) => swatch(m.color, m.name))} className="mt-3" />
     </>
   );
 }
@@ -70,7 +70,7 @@ export function ComponentChart({ data }: { data: ClassMetrics["componentAverages
     }));
   return (
     <>
-      <Frame>
+      <Frame fill>
         <BarChart accessibilityLayer={false} data={rows} margin={{ left: -20, right: 0, top: 20, bottom: 0 }} barGap={3} barCategoryGap="22%">
           <CartesianGrid vertical={false} stroke="var(--line)" />
           <XAxis dataKey="name" interval={0} {...axis} />
@@ -83,7 +83,7 @@ export function ComponentChart({ data }: { data: ClassMetrics["componentAverages
           ))}
         </BarChart>
       </Frame>
-      <Legend items={data.map((c) => swatch(COLOR[c.tone], c.label))} />
+      <Legend items={data.map((c) => swatch(COLOR[c.tone], c.label))} className="mt-3" />
     </>
   );
 }

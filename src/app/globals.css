@@ -314,7 +314,7 @@
 /* The page's shadow on the tabs, so they look tucked under it. */
 .tab-shadow {
   position: absolute;
-  inset: auto 0 2px;
+  inset: auto 0 0;
   height: 0.625rem;
   background: linear-gradient(to top, var(--shade-far), var(--shade-near) 45%, transparent);
   pointer-events: none;
@@ -391,7 +391,7 @@ button, a.pressable {
   }
 }
 
-/* The slider above a wide table, and the table's own scrollbar, which is always visible and easy to grab. */
+/* The slider above a wide table. It fills up like the scrollbars. */
 .column-slider {
   appearance: none;
   height: 2.75rem;
@@ -402,13 +402,13 @@ button, a.pressable {
 .column-slider::-webkit-slider-runnable-track {
   height: 0.75rem;
   border-radius: 0.375rem;
-  background: var(--shade);
+  background: linear-gradient(to right, var(--accent) calc(2.75rem + (100% - 5.5rem) * var(--at)), var(--shade) 0);
 }
 
 .column-slider::-moz-range-track {
   height: 0.75rem;
   border-radius: 0.375rem;
-  background: var(--shade);
+  background: linear-gradient(to right, var(--accent) calc(2.75rem + (100% - 5.5rem) * var(--at)), var(--shade) 0);
 }
 
 .column-slider::-webkit-slider-thumb {
@@ -431,19 +431,80 @@ button, a.pressable {
   cursor: grab;
 }
 
-.wide-table::-webkit-scrollbar {
-  width: 0.875rem;
-  height: 0.875rem;
+/* Every scrollbar is always in view and fills up like a progress bar: what is behind you is filled, what is left is not. */
+:root {
+  --bar-size: 1rem;
+  --bar-line: 0.25rem; /* empty room on both sides of the bar */
+  --bar-track: var(--shade);
+  --bar-fill: var(--accent);
+  --bar-grip: var(--accent-hover);
 }
 
-.wide-table::-webkit-scrollbar-track, .wide-table::-webkit-scrollbar-corner {
-  background: var(--sunken);
+@media (pointer: coarse) {
+  :root {
+    --bar-size: 0.75rem;
+    --bar-line: 0.1875rem;
+  }
 }
 
-.wide-table::-webkit-scrollbar-thumb {
-  border: 3px solid var(--sunken);
-  border-radius: 0.5rem;
-  background: var(--line-strong);
+.board-scroll {
+  --bar-track: var(--board-raised);
+  --bar-fill: var(--board-muted);
+  --bar-grip: var(--board-ink);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+::-webkit-scrollbar {
+  width: var(--bar-size);
+  height: var(--bar-size);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track, ::-webkit-scrollbar-track-piece:start, ::-webkit-scrollbar-thumb {
+  border: 0 solid transparent;
+  background: var(--bar-track) padding-box;
+}
+
+::-webkit-scrollbar-track:vertical, ::-webkit-scrollbar-track-piece:vertical:start, ::-webkit-scrollbar-thumb:vertical {
+  border-width: 0 var(--bar-line);
+  border-radius: var(--bar-size) / calc(var(--bar-size) / 4);
+}
+
+::-webkit-scrollbar-track:horizontal, ::-webkit-scrollbar-track-piece:horizontal:start, ::-webkit-scrollbar-thumb:horizontal {
+  border-width: var(--bar-line) 0;
+  border-radius: calc(var(--bar-size) / 4) / var(--bar-size);
+}
+
+/* Clear of the round corners. */
+::-webkit-scrollbar-track:vertical {
+  margin-block: 0.75rem;
+}
+
+::-webkit-scrollbar-track:horizontal {
+  margin-inline: 0.75rem;
+}
+
+::-webkit-scrollbar-track-piece:start {
+  background-color: var(--bar-fill);
+}
+
+::-webkit-scrollbar-thumb {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  background-color: var(--bar-grip);
+}
+
+/* Firefox has no fill, only the two colors. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--bar-grip) var(--bar-track);
+  }
 }
 
 .info-tip, .hover-label:popover-open {
@@ -567,6 +628,7 @@ button, a.pressable {
 @media print {
   html, body {
     background: #fff !important;
+    scrollbar-gutter: auto;
   }
 
   .shell-board, .shell-bar, .hover-label, body:has(> .print-root) > :not(.print-root) {

@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Suspense fallback={<div className="h-28 bg-board lg:h-16 board:hidden" />}>
           <Toolbar onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
-        <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] lg:max-w-[110rem] board:max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 board:pt-8">
+        <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] lg:max-w-[110rem] board:max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 sm:pointer-fine:pr-4 board:pt-8">
           {children}
         </main>
       </div>
@@ -108,7 +108,7 @@ function ClassNav({ onAdd }: { onAdd: () => void }) {
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${link(pathname === "/")} flex min-h-11 items-center font-semibold`}>
         All classes
       </Link>
-      <ul ref={list} className="relative mt-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain border-t border-board-line p-0.5 pt-2">
+      <ul ref={list} className="board-scroll relative -mr-2 mt-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain border-t border-board-line p-0.5 pt-2">
         <LiquidMark as="li" active="[aria-current=page]" watch={`${pathname}:${classes?.map((c) => c.id)}`} className="rounded-md bg-board-raised" />
         {classes?.map((c) => {
           const active = pathname === `/class/${c.id}`;

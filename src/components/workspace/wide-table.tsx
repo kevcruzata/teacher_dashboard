@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { IconButton } from "../ui";
 
 const button = "bg-shade! text-ink! enabled:hover:bg-shade-hover! disabled:bg-disabled! disabled:text-on-disabled!";
@@ -50,7 +50,7 @@ export function WideTable({ label, children }: { label: string; children: ReactN
             type="range" aria-label="Scroll position of the columns" min={0} max={scroll.max} value={Math.min(scroll.at, scroll.max)}
             aria-valuetext={`${Math.round((scroll.at / scroll.max) * 100)}% to the right`}
             onChange={(event) => box.current?.scrollTo({ left: Number(event.target.value) })}
-            className="column-slider min-w-0 flex-1"
+            style={{ "--at": scroll.at / scroll.max } as CSSProperties} className="column-slider min-w-0 flex-1"
           />
           <IconButton label="Scroll right" className={button} disabled={scroll.at >= scroll.max - 1} onClick={() => step(1)}>
             <ChevronRight aria-hidden className="size-5" />

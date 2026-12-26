@@ -130,33 +130,34 @@ export function Workspace() {
       </div>
 
       <div className="relative -mx-4 mb-8 mt-5 sm:mx-0">
-        <div
-          ref={tabStrip}
-          role="tablist"
-          aria-label="Class sections"
-          onKeyDown={onTabKey}
-          className="relative flex overflow-x-auto border-b-2 border-accent px-4 sm:gap-1 sm:px-0"
-        >
-          <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
-          {tabs.map((t) => (
-            <button
-              key={t}
-              id={`tab-${t}`}
-              type="button"
-              role="tab"
-              aria-selected={t === tab}
-              aria-controls="tab-panel"
-              tabIndex={t === tab ? 0 : -1}
-              onClick={() => openTab(t)}
-              className={`relative min-h-12 whitespace-nowrap px-4 font-semibold focus-visible:-outline-offset-2 ${
-                t === tab ? "rounded-t-md text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
-              }`}
-            >
-              {TAB_LABELS[t]}
-            </button>
-          ))}
+        <div ref={tabStrip} className="overflow-x-auto">
+          <div
+            role="tablist"
+            aria-label="Class sections"
+            onKeyDown={onTabKey}
+            className="relative flex w-max min-w-full border-b-2 border-accent px-4 sm:gap-1 sm:px-0"
+          >
+            <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
+            {tabs.map((t) => (
+              <button
+                key={t}
+                id={`tab-${t}`}
+                type="button"
+                role="tab"
+                aria-selected={t === tab}
+                aria-controls="tab-panel"
+                tabIndex={t === tab ? 0 : -1}
+                onClick={() => openTab(t)}
+                className={`relative min-h-12 whitespace-nowrap px-4 font-semibold focus-visible:-outline-offset-2 ${
+                  t === tab ? "rounded-t-md text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
+                }`}
+              >
+                {TAB_LABELS[t]}
+              </button>
+            ))}
+            <span aria-hidden className="tab-shadow" />
+          </div>
         </div>
-        <span aria-hidden className="tab-shadow" />
       </div>
 
       <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>

@@ -34,8 +34,8 @@ function resetDisplay() {
 
 function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
-      <div className="min-w-0 flex-1 basis-56">
+    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md bg-sunken px-4 py-3">
+      <div className="min-w-0 flex-1 basis-44">
         <h3 className="font-semibold">{title}</h3>
         <p className="mt-0.5 text-sm text-muted">{text}</p>
       </div>
@@ -96,18 +96,12 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
   }
 
   return (
-    <Dialog title="Settings and backup" onClose={onClose}>
-      <ColorChoice
-        label="App color" value={color} className="mb-6"
-        onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
-      />
-      <ul className="banded">
-        <Row title="Profiles" text="The teachers who use this device, each with a name, a school and classes of their own.">
-          <Button onClick={onProfile}>
-            <UserRound aria-hidden className="size-4" /> Open profiles
-          </Button>
-        </Row>
-        <Row title="Autosave" text="On: every change is saved at once. Off: you press Save, and closing a class asks what to do with the changes.">
+    <Dialog title="Settings and backup" onClose={onClose} className="max-w-lg md:max-w-4xl">
+      <ul className="grid gap-2 md:grid-cols-2">
+        <li className="rounded-md bg-sunken px-4 pb-1.5 pt-3">
+          <ColorChoice label="App color" value={color} onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))} />
+        </li>
+        <Row title="Autosave" text="Saves every change at once. When off, you press Save, and closing a class asks first.">
           <button
             type="button" role="switch" aria-checked={autosave} aria-label="Autosave" onClick={() => setAutosave(!autosave)}
             className="group inline-flex min-h-11 items-center gap-3 rounded-md px-1 font-semibold"
@@ -118,7 +112,17 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
             <span aria-hidden className="w-7 text-left">{autosave ? "On" : "Off"}</span>
           </button>
         </Row>
-        <Row title="Export all data" text="Saves every class, learner, score and attendance record as one .json file.">
+        <Row title="Profiles" text="Teachers on this device, each with their own classes.">
+          <Button onClick={onProfile}>
+            <UserRound aria-hidden className="size-4" /> Open profiles
+          </Button>
+        </Row>
+        <Row title="Google Drive backup" text="Will save backups to your own Drive.">
+          <Badge tone="neutral">
+            <Cloud aria-hidden className="size-4" /> Coming Soon
+          </Badge>
+        </Row>
+        <Row title="Export all data" text="Saves all classes and records as one .json file.">
           <Button
             onClick={async () => {
               downloadJson(`track-n-teach-backup-${isoDate(new Date())}.json`, await createBackup());
@@ -128,7 +132,7 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
             <Download aria-hidden className="size-4" /> Export
           </Button>
         </Row>
-        <Row title="Import a backup" text="Replaces everything on this device with the contents of a backup file.">
+        <Row title="Import a backup" text="Replaces everything on this device with a backup file.">
           <Button onClick={() => fileInput.current?.click()}>
             <Upload aria-hidden className="size-4" /> Choose file
           </Button>
@@ -145,19 +149,14 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
             }}
           />
         </Row>
-        <Row title="Google Drive backup" text="Will save backups to your own Drive.">
-          <Badge tone="neutral">
-            <Cloud aria-hidden className="size-4" /> Coming Soon
-          </Badge>
-        </Row>
-        <Row title="Reset to default" text={`Deletes everything you added, including the trash, then loads the ${SAMPLE_COUNT} demo classes and the original display settings.`}>
-          <Button onClick={() => ask({ kind: "reset" })}>
-            <RotateCcw aria-hidden className="size-4" /> Reset to default
+        <Row title="Reset to default" text={`Deletes everything you added and the trash, then brings back the ${SAMPLE_COUNT} demo classes and the first display settings.`}>
+          <Button aria-label="Reset to default" onClick={() => ask({ kind: "reset" })}>
+            <RotateCcw aria-hidden className="size-4" /> Reset
           </Button>
         </Row>
-        <Row title="Clear All Local Data" text="For shared computers. Deletes everything in this browser, including the trash. This cannot be undone.">
+        <Row title="Clear All Local Data" text="For shared computers. Deletes everything in this browser and the trash. This cannot be undone.">
           <Button variant="danger" onClick={() => ask({ kind: "clear" })}>
-            <Trash2 aria-hidden className="size-4" /> Clear All Local Data
+            <Trash2 aria-hidden className="size-4" /> Clear data
           </Button>
         </Row>
       </ul>

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import type { Term } from "@/src/lib/db";
 import { monthLabel, plural } from "@/src/lib/format";
 import { ABSENCE_LIMIT, priorityOf, type StudentSummary } from "@/src/lib/metrics";
@@ -40,7 +40,7 @@ export function Overview(props: TabProps) {
 
   return (
     <div className="space-y-6">
-      <dl className={`grid grid-cols-2 gap-3 sm:gap-4 ${facts.length === 4 ? "xl:grid-cols-4" : "sm:grid-cols-3"}`}>
+      <dl className={`grid grid-cols-2 gap-4 ${facts.length === 4 ? "xl:grid-cols-4" : "sm:grid-cols-3"}`}>
         {facts.map((f, i) => <Kpi key={f.label} main={i === 0} {...f} />)}
       </dl>
 
@@ -96,7 +96,7 @@ function AttendanceRecord({ trend }: { trend: TabProps["metrics"]["trend"] }) {
   const { present, late, absent } = sums(days);
   return (
     <Card>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <Heading flush title="Attendance record" note="Learners present, late and absent on each recorded day of the month. All months adds up the days of each month." />
         {months.length > 0 && (
           <select aria-label="Month" className={`${inputClass} sm:w-48`} value={month} onChange={(e) => setChosen(e.target.value)}>
@@ -185,40 +185,62 @@ function RatingSummary({ data, metrics }: TabProps) {
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
   const [term, setTerm] = useState<Term>(1);
   if (!map) return <MapStatus failed={failed} retry={retry} />;
+  const { terms } = metrics.plan;
   const entries = new Map(data.entries.map((row) => [row.id, row.values]));
-  const sections = ratingSections(map).filter((s) => s.term === term);
+  const sections = ratingSections(map);
   const options = sections[0]?.options ?? [];
+  // Every term side by side where the card is wide enough. Otherwise only the chosen one shows.
+  const side = terms.length > 1;
+  const columns = side ? "@3xl:grid-cols-[13rem_repeat(var(--terms),minmax(0,1fr))]" : "@xl:grid-cols-[16rem_minmax(0,1fr)]";
   return (
     <Card>
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <Heading title="Ratings by learning area" note="Share of all ratings given, from highest to lowest" flush />
-        <Segmented label="Term" options={metrics.plan.terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term} onChange={setTerm} />
-      </div>
-      <ul className="space-y-4">
-        {sections.map((s) => {
-          const counts = s.options.map((o) =>
-            data.students.reduce((sum, st) => sum + s.columns.filter((c) => entries.get(`${st.id}:${s.grid}`)?.[c.key] === o).length, 0),
-          );
-          const done = counts.reduce((a, b) => a + b, 0);
-          const all = s.columns.length * data.students.length;
-          return (
-            <li key={s.area} className="grid gap-x-6 gap-y-1.5 md:grid-cols-[16rem_minmax(0,1fr)] md:items-center">
-              <div>
-                <h3 className="font-semibold">{s.area}</h3>
-                <p className="text-sm tabular-nums text-muted">{Math.floor((done / all) * 100)}% rated</p>
-              </div>
-              {done === 0 ? (
-                <p className="h-8 rounded bg-sunken px-3 text-sm leading-8 text-muted">No ratings yet</p>
-              ) : (
-                <div className="flex h-8 gap-px overflow-hidden rounded" role="img" aria-label={s.options.map((o, i) => `${ratingName(o)}: ${Math.round((counts[i] / done) * 100)}%`).join(", ")}>
-                  {counts.map((n, i) => n > 0 && <span key={s.options[i]} title={`${ratingName(s.options[i])}: ${n}`} className={ratingColor(i, s.options.length)} style={{ flex: n }} />)}
-                </div>
-              )}
+      <div className="@container" style={{ "--terms": terms.length } as CSSProperties}>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <Heading title="Ratings by learning area" note="Share of all ratings given, from highest to lowest" flush />
+          {side && (
+            <div className="@3xl:hidden">
+              <Segmented label="Term" options={terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term} onChange={setTerm} />
+            </div>
+          )}
+        </div>
+        {side && (
+          <div aria-hidden className={`mb-3 hidden gap-x-6 font-semibold @3xl:grid ${columns}`}>
+            <span />
+            {terms.map((t) => <span key={t}>Term {t}</span>)}
+          </div>
+        )}
+        <ul className="space-y-4">
+          {[...new Set(sections.map((s) => s.area))].map((area) => (
+            <li key={area} className={`grid gap-x-6 gap-y-1.5 ${columns}`}>
+              <h3 className="font-semibold @xl:leading-8">{area}</h3>
+              {terms.map((t) => {
+                const s = sections.find((x) => x.area === area && x.term === t);
+                const counts = (s?.options ?? []).map((o) =>
+                  data.students.reduce((sum, st) => sum + s!.columns.filter((c) => entries.get(`${st.id}:${s!.grid}`)?.[c.key] === o).length, 0),
+                );
+                const done = counts.reduce((a, b) => a + b, 0);
+                const all = (s?.columns.length ?? 0) * data.students.length;
+                return (
+                  <div key={t} className={side && t !== term ? "hidden @3xl:block" : ""}>
+                    {!s || done === 0 ? (
+                      <p className="h-8 rounded bg-sunken px-3 text-sm leading-8 text-muted">{s ? "No ratings yet" : "Not taught"}</p>
+                    ) : (
+                      <div
+                        className="flex h-8 gap-px overflow-hidden rounded" role="img"
+                        aria-label={`Term ${t}. ${s.options.map((o, i) => `${ratingName(o)}: ${Math.round((counts[i] / done) * 100)}%`).join(", ")}`}
+                      >
+                        {counts.map((n, i) => n > 0 && <span key={s.options[i]} title={`${ratingName(s.options[i])}: ${n}`} className={ratingColor(i, s.options.length)} style={{ flex: n }} />)}
+                      </div>
+                    )}
+                    {s && <p className="mt-1 text-sm tabular-nums text-muted">{Math.floor((done / all) * 100)}% rated</p>}
+                  </div>
+                );
+              })}
             </li>
-          );
-        })}
-      </ul>
-      <Legend items={ratingItems(options)} />
+          ))}
+        </ul>
+        <Legend items={ratingItems(options)} />
+      </div>
     </Card>
   );
 }

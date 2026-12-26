@@ -140,7 +140,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
   }
 
   return (
-    <header className="shell-bar sticky -top-12.5 z-30 border-b border-line bg-surface text-ink has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
+    <header className="shell-bar sticky -top-12.5 z-30 border-b border-line bg-surface text-ink shadow-below has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
       <div className="flex flex-wrap items-center gap-x-2 px-4 max-[26rem]:gap-x-0 max-[26rem]:px-2.5 sm:px-8 lg:h-16 lg:flex-nowrap">
         <div data-first-row className="mr-auto flex h-14 items-center lg:mr-2">
           <button

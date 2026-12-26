@@ -108,15 +108,15 @@ export function Workspace() {
   const props: TabProps = { data, metrics, openTab, editClass: () => setDialog("edit") };
   return (
     <>
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
+      <div className="flex items-center justify-between gap-4 max-sm:items-start">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl font-extrabold">
             <span className="min-w-0 break-words">{cls.subject}</span>
             {cls.isDemo && <Badge tone="neutral">Demo</Badge>}
           </h1>
-          <p className="mt-1 text-muted">
-            {gradeName(cls.gradeLevel)}, {cls.section}
-            <span className="block text-sm">{cls.teacher}, SY&nbsp;{schoolYearLabel(cls.schoolYear)}</span>
+          <p className="text-sm text-muted sm:border-l sm:border-line-strong sm:pl-4">
+            <span className="font-semibold text-ink">{gradeName(cls.gradeLevel)}, {cls.section}</span>
+            <span className="block">{cls.teacher}, SY&nbsp;{schoolYearLabel(cls.schoolYear)}</span>
           </p>
         </div>
         <div className="flex">
@@ -135,7 +135,7 @@ export function Workspace() {
             role="tablist"
             aria-label="Class sections"
             onKeyDown={onTabKey}
-            className="relative flex w-max min-w-full border-b-2 border-accent px-4 sm:gap-1 sm:px-0"
+            className="relative flex w-max min-w-full gap-1 border-b-2 border-accent px-4 sm:px-0"
           >
             <LiquidMark active="[aria-selected=true]" watch={`${cls.id}:${tab}`} className="rounded-t-md bg-accent" />
             {tabs.map((t) => (
@@ -148,8 +148,8 @@ export function Workspace() {
                 aria-controls="tab-panel"
                 tabIndex={t === tab ? 0 : -1}
                 onClick={() => openTab(t)}
-                className={`relative min-h-12 whitespace-nowrap px-4 font-semibold focus-visible:-outline-offset-2 ${
-                  t === tab ? "rounded-t-md text-on-accent" : "rounded-t-md text-muted hover:bg-shade hover:text-ink"
+                className={`relative min-h-12 whitespace-nowrap rounded-t-md border border-b-0 px-4 font-semibold focus-visible:-outline-offset-2 ${
+                  t === tab ? "border-transparent text-on-accent" : "border-rule text-muted hover:bg-shade hover:text-ink"
                 }`}
               >
                 {TAB_LABELS[t]}

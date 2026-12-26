@@ -43,8 +43,8 @@ export function ClassTabs() {
 
   if (count === 0) return null;
   return (
-    <nav aria-label="Open classes" className="border-b border-line bg-surface">
-      <ul ref={strip} className="board-scroll flex gap-1 overflow-x-auto px-4 py-1.5 sm:px-8 sm:pointer-fine:pr-4">
+    <nav aria-label="Open classes" className="relative z-10 border-b border-line bg-surface shadow-below">
+      <ul ref={strip} className="board-scroll flex gap-2 overflow-x-auto px-4 py-2 sm:px-8 sm:pointer-fine:pr-4">
         {shown.map(({ tab, cls }) => {
           const isOpen = tab.id === openId;
           const name = `${cls.subject}, ${gradeName(cls.gradeLevel)} ${cls.section}`;
@@ -57,8 +57,8 @@ export function ClassTabs() {
                 event.preventDefault(); // the middle button closes a tab, as in a browser
                 closeClass(tab.id);
               }}
-              className={`relative flex min-w-40 max-w-60 flex-1 items-center rounded-md transition-colors duration-150 ${
-                isOpen ? "bg-shade text-ink" : "text-muted hover:bg-shade hover:text-ink"
+              className={`relative flex min-w-40 max-w-60 flex-1 items-center rounded-md border transition-colors duration-150 ${
+                isOpen ? "border-accent bg-shade text-ink shadow-raised" : "border-rule bg-canvas text-muted hover:border-line-strong hover:bg-shade hover:text-ink"
               }`}
             >
               <Link

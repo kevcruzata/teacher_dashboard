@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col border-r border-line bg-surface text-ink board:flex">
+      <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col border-r border-line bg-surface text-ink shadow-beside board:flex">
         <div className="flex h-20 shrink-0 items-center justify-between pl-4 pr-1.5">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
             <LogoMark />

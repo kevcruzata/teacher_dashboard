@@ -11,10 +11,13 @@ import { openTabs, slideTabOut, tabHref } from "@/src/lib/tabs";
 import { Button, Dialog } from "./ui";
 
 interface Leaving { id: string; name: string; answer: (closed: boolean) => void }
-let close: ((id: string) => Promise<boolean>) | null = null;
+const ASK = "close-class";
+interface Ask { id: string; answer: (closed: boolean) => void }
 
 /** Closes the tab of a class, but asks first when it has changes that are not saved. False when the teacher keeps editing. */
-export const closeClass = async (id: string) => (close ? close(id) : false);
+export const closeClass = (id: string) =>
+  // An event, because it still arrives when either side was replaced by a newer version while the page was open.
+  new Promise<boolean>((answer) => void window.dispatchEvent(new CustomEvent<Ask>(ASK, { detail: { id, answer } })));
 
 async function nameOf(id: string) {
   const cls = await db.classes.get(id);
@@ -52,12 +55,16 @@ export function LeaveGuard() {
     return new Promise<boolean>((answer) => setLeaving({ id, name, answer }));
   });
   useEffect(() => {
-    close = (id) => start(id);
+    const asked = (event: Event) => {
+      const { id, answer } = (event as CustomEvent<Ask>).detail;
+      void start(id).then(answer);
+    };
+    window.addEventListener(ASK, asked);
     // Browsers show their own words here.
     const unload = (event: BeforeUnloadEvent) => anyDirty() && event.preventDefault();
     window.addEventListener("beforeunload", unload);
     return () => {
-      close = null;
+      window.removeEventListener(ASK, asked);
       window.removeEventListener("beforeunload", unload);
     };
   }, []);

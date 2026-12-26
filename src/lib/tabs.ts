@@ -63,7 +63,8 @@ export async function slideTabOut(id: string) {
       [{ minWidth: width, maxWidth: width, marginRight: "0" }, { minWidth: "0", maxWidth: "0", marginRight: "-0.5rem" }],
       { delay: 140, duration: 180, easing: "ease-out", fill: "both" },
     );
-    await Promise.allSettled([slide.finished, shrink.finished]);
+    // The tab goes away on time, also where the browser holds the animation back.
+    await Promise.race([Promise.allSettled([slide.finished, shrink.finished]), new Promise((done) => setTimeout(done, 600))]);
     if (!closing.has(id)) {
       slide.cancel();
       shrink.cancel();

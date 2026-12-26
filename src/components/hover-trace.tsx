@@ -25,7 +25,7 @@ function columnOf(cell: HTMLTableCellElement, table: HTMLTableElement) {
 
 /**
  * Traces the column under the mouse in the grading tables, the ones with 'data-cross'. Lists only show
- * the row. The row is plain CSS (globals.css). It sets an
+ * the row, and so do the names in a grading table. The row is plain CSS (globals.css). It sets an
  * attribute that React does not manage, so no table redraws while the mouse moves.
  */
 export function HoverTrace() {
@@ -38,7 +38,7 @@ export function HoverTrace() {
       if (cell === last) return;
       last = cell;
       const table = cell?.closest("table");
-      const next = cell && table ? columnOf(cell, table) : [];
+      const next = cell?.tagName === "TD" && table ? columnOf(cell, table) : [];
       for (const c of lit) if (!next.includes(c as HTMLTableCellElement)) delete c.dataset.trace;
       for (const c of next) c.dataset.trace = "";
       lit = next;

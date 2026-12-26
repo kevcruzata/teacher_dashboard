@@ -215,12 +215,11 @@ function Utilities({ tools: { backUp, pathname }, onSettings }: { tools: Tools; 
       </button>
       <Link
         href="/trash" aria-current={pathname === "/trash" ? "page" : undefined}
-        className={`${solid} relative ml-1 bg-solid-coral text-on-coral hover:brightness-90`}
+        className={`${solid} ml-1 min-w-11 bg-board-trash text-on-board-trash hover:brightness-90`} data-label="Trash"
       >
-        <Trash2 aria-hidden className="size-4" /> <span className="max-[21.5rem]:sr-only">Trash</span>
+        <Trash2 aria-hidden className="size-5" /><span className="sr-only">Trash</span>
         {trashed > 0 && (
-          // On the corner, so the button keeps its width whatever the count is.
-          <span className="absolute -right-2 -top-2.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-board-ink px-1.5 text-xs font-bold tabular-nums text-board shadow-raised">
+          <span className="tabular-nums">
             {trashed > 99 ? "99+" : trashed}<span className="sr-only"> {trashed === 1 ? "class" : "classes"}</span>
           </span>
         )}

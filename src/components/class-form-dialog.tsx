@@ -17,11 +17,12 @@ const keyOf = (s: { category: string; cluster: string; subject: string }) => [s.
 const number = (text: string) => (/^\d{1,3}(\.\d+)?$/.test(text.trim()) ? Number(text) : NaN);
 const total = (texts: string[]) => texts.reduce((sum, t) => sum + number(t), 0);
 
-/** "SCIENCE, TECHNOLOGY AND CREATIVE ARTS" is hard to scan in a long list. */
-const sentence = (text: string) => {
-  const t = text.trim().toLowerCase().replace(/\bict\b/, "ICT");
-  return t.charAt(0).toUpperCase() + t.slice(1);
-};
+const SMALL_WORDS = new Set(["a", "and", "for", "in", "of", "or", "the", "to"]);
+
+/** "SCIENCE, TECHNOLOGY AND CREATIVE ARTS" is hard to scan in a long list. Small words like 'of' stay lowercase. */
+const titleCase = (text: string) =>
+  text.trim().toLowerCase().replace(/[a-z]+/g, (word, at) =>
+    word === "ict" ? "ICT" : at > 0 && SMALL_WORDS.has(word) ? word : word[0].toUpperCase() + word.slice(1));
 
 /** Everything the official file asks about the class itself. Used for adding and editing. */
 export function ClassFormDialog({
@@ -213,13 +214,13 @@ export function ClassFormDialog({
               label="Subject"
               className="sm:col-span-2"
               error={catalog === "failed" ? "The subject list did not load. Check your connection, then choose the grade again." : error("subject")}
-              hint={picked ? sentence(picked.cluster) : Array.isArray(catalog) ? "The official list for this grade, grouped by cluster. Type to jump to a name." : "Loading the official list…"}
+              hint={picked ? titleCase(picked.cluster) : Array.isArray(catalog) ? "The official list for this grade, grouped by cluster. Type to jump to a name." : "Loading the official list…"}
             >
               {(p) => (
                 <select {...p} disabled={!offered.length} className={inputClass} value={picked || isElective ? subject : ""} onChange={(e) => setSubject(e.target.value)}>
                   <option value="" disabled>Choose…</option>
                   {clusters.map((c) => (
-                    <optgroup key={c} label={sentence(c.split("|")[1])}>
+                    <optgroup key={c} label={titleCase(c.split("|")[1])}>
                       {offered.filter((s) => `${s.category}|${s.cluster}` === c).map((s) => <option key={keyOf(s)} value={keyOf(s)}>{s.subject}</option>)}
                     </optgroup>
                   ))}

@@ -26,8 +26,8 @@ export type SchoolLevel = "kinder" | "elementary" | "junior" | "senior";
 export const SCHOOL_LEVELS: { id: SchoolLevel; label: string; grades: number[] }[] = [
   { id: "kinder", label: "Kinder", grades: [KINDER] },
   { id: "elementary", label: "Elementary", grades: [1, 2, 3, 4, 5, 6] },
-  { id: "junior", label: "Junior high school", grades: [7, 8, 9, 10] },
-  { id: "senior", label: "Senior high school", grades: [11, 12] },
+  { id: "junior", label: "Junior High School", grades: [7, 8, 9, 10] },
+  { id: "senior", label: "Senior High School", grades: [11, 12] },
 ];
 export const levelOf = (grade: number) => SCHOOL_LEVELS.find((l) => l.grades.includes(grade))!;
 export const gradeName = (level: number) => (level === KINDER ? "Kinder" : `Grade ${level}`);

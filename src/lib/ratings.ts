@@ -11,8 +11,8 @@ const NAMES: Record<string, string> = {
 export const ratingName = (code: string) => NAMES[code] ?? code;
 
 const FILLS = [
-  "bg-band-1 text-on-accent", "bg-band-2 text-white dark:text-on-part", "bg-band-3 text-on-amber",
-  "bg-band-4 text-on-amber", "bg-band-5 text-on-coral",
+  "bg-band-1 text-white dark:text-on-part", "bg-band-2 text-white dark:text-on-part", "bg-band-3 text-white dark:text-on-part",
+  "bg-band-4 text-white dark:text-on-part", "bg-band-5 text-on-coral",
 ];
 /** Highest rating green, lowest coral. Three-step scales skip the in-between colours. */
 export const ratingColor = (index: number, count: number) => FILLS[count === 3 ? [0, 3, 4][index] : index];

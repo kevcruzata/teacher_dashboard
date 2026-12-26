@@ -38,7 +38,7 @@ function scalesOf(classes: { cls: ClassRecord; metrics: ClassMetrics }[]): Legen
     return options ? [{ title: gradeName(grade), items: ratingItems(options).map(([code, name]) => ({ code, name })) }] : [];
   });
   if (!classes.some((c) => c.metrics.gradedCount > 0)) return ratings;
-  const bands = DESCRIPTORS.map((d, i) => ({ code: swatch(`var(--chart-${i + 1})`, "", "dot")[0], name: d.name, detail: d.range }));
+  const bands = DESCRIPTORS.map((d, i) => ({ code: swatch(`var(--band-${i + 1})`, "", "dot")[0], name: d.name, detail: d.range }));
   return [...ratings, { title: "Grades 2 to 12", items: [...bands, { code: swatch("var(--ink)", "", "line")[0], name: "Passing", detail: "75" }] }];
 }
 

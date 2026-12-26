@@ -61,6 +61,12 @@
   --chart-3: #3695a4;
   --chart-4: #c37d0c;
   --chart-5: #c4452f;
+  /* From the highest rating to the lowest. White letters stand on them, so two are deeper than in a chart. */
+  --band-1: var(--chart-1);
+  --band-2: var(--chart-2);
+  --band-3: #1f7d8c;
+  --band-4: #a96300;
+  --band-5: var(--chart-5);
   --mark-seal: #24492f;
   --mark-pages: #fbf8ee;
   --mark-sun: #f0b63c;
@@ -116,6 +122,8 @@
   --chart-3: #5fc4d1;
   --chart-4: #e9b44c;
   --chart-5: #ee7f69;
+  --band-3: var(--chart-3);
+  --band-4: var(--chart-4);
   --mark-seal: #3a7048;
 }
 
@@ -160,11 +168,11 @@
   --color-tint-p: var(--tint-p);
   --color-tint-e: var(--tint-e);
   --color-tint-g: var(--tint-g);
-  --color-band-1: var(--chart-1);
-  --color-band-2: var(--chart-2);
-  --color-band-3: var(--chart-3);
-  --color-band-4: var(--chart-4);
-  --color-band-5: var(--chart-5);
+  --color-band-1: var(--band-1);
+  --color-band-2: var(--band-2);
+  --color-band-3: var(--band-3);
+  --color-band-4: var(--band-4);
+  --color-band-5: var(--band-5);
   --color-rule: var(--rule);
   --color-male: var(--male);
   --color-female: var(--female);

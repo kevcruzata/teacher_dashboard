@@ -44,7 +44,7 @@ export interface TabProps {
 
 const tabsFor = (level: number): TabId[] =>
   level > 1
-    ? ["overview", "gradebook", "statistics", "attendance", "learners", "export"]
+    ? ["overview", "gradebook", "attendance", "statistics", "learners", "export"]
     : ["overview", "ratings", "attendance", "learners", "export"];
 
 export function Workspace() {
@@ -157,7 +157,7 @@ export function Workspace() {
 
       {/* On a phone only the section tabs stay in view, and what they hold scrolls away. */}
       <div className="section-tabs mb-3 mt-3 flex flex-wrap items-start gap-x-6 gap-y-3 bg-canvas pb-1.5 pt-2 max-sm:contents sm:-mx-4 sm:px-4">
-        <div ref={tabStrip} className="cut-x -mb-1 h-14 overflow-y-hidden max-sm:h-16 [--cut-height:3rem] [--cut-side:0rem] [--cut-top:0rem] max-sm:[--cut-side:0.5rem] max-sm:[--cut-top:0.5rem] min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-3 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
+        <div ref={tabStrip} className="cut-x -mb-1 h-14 overflow-y-hidden max-sm:h-16 min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-3 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
           <div
             role="tablist"
             aria-label="Class sections"

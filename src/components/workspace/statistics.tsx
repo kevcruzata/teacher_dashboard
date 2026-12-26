@@ -7,6 +7,7 @@ import type { StudentSummary } from "@/src/lib/metrics";
 import { describeNumbers, one, reportQuiz, type QuizReport } from "@/src/lib/stats";
 import { InfoTip } from "../info-tip";
 import { Badge, Card, Count, Heading, inputClass, Segmented } from "../ui";
+import { AttendanceRecord, PartsCompared } from "./class-charts";
 import { LearnerLink } from "./learner-link";
 import { TabTools } from "./tab-tools";
 import { SOLID, TINT } from "./tones";
@@ -27,11 +28,19 @@ export function Statistics(props: TabProps) {
       options={[...plan.terms.map((t) => ({ value: t, label: `Term ${t}` })), { value: "final" as const, label: "Final" }]}
     />
   );
+  // About the whole year, so they are the same in every term.
+  const year = (
+    <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+      <AttendanceRecord trend={metrics.trend} />
+      <PartsCompared componentAverages={metrics.componentAverages} />
+    </div>
+  );
   if (view === "final") {
     return (
       <div className="space-y-6">
         <TabTools>{terms}</TabTools>
         <FinalDetail {...props} />
+        {year}
         <GradeStatistics {...props} />
       </div>
     );
@@ -94,6 +103,8 @@ export function Statistics(props: TabProps) {
           <QuizDetail picker={picker} part={quiz.part} slot={quiz.slot} report={quiz.report} />
         )}
       </section>
+
+      {year}
 
       {quizzes.length > 0 && (
         <Card>

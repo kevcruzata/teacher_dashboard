@@ -12,7 +12,7 @@ interface Tables {
   scores: ScoreRow[];
   entries: EntryRow[];
   attendance: AttendanceDay[];
-  /** The school's template and the teacher profiles. Older backups do not have them. */
+  /** The templates and the teacher profiles. Older backups do not have them. */
   settings?: (SchoolTemplate | TeacherProfile)[];
 }
 export interface Backup {
@@ -66,7 +66,7 @@ const logo = (v: unknown) =>
   isObject(v) && strings(v, "id", "name", "src") && /^data:image\/png;base64,[\w+/=]+$/.test(v.src as string) &&
   [v.width, v.height].every((n) => Number.isFinite(n) && (n as number) > 0);
 const template = (r: Loose) =>
-  r.id === "template" && strings(r, "title", "color") && typeof r.signatures === "boolean" &&
+  /^template(:|$)/.test(String(r.id)) && strings(r, "title", "color") && typeof r.signatures === "boolean" &&
   (r.skip === undefined || (Array.isArray(r.skip) && r.skip.every((name) => typeof name === "string"))) &&
   [r.left, r.right].every((side) => Array.isArray(side) && side.length <= MAX_LOGOS && side.every(logo)) &&
   Array.isArray(r.lines) && r.lines.every((l) => isObject(l) && strings(l, "id", "text"));

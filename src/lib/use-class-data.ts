@@ -4,7 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo } from "react";
 import { byOrder } from "./actions";
 import { db } from "./db";
-import { DEFAULT_TEMPLATE } from "./letterhead";
+import { getTemplate } from "./letterhead";
 import { myClasses } from "./profile";
 import { sortStudents, summarize, type ClassData } from "./metrics";
 
@@ -28,8 +28,8 @@ export function useClassData(id: string) {
   return { data, metrics };
 }
 
-/** The school's template. undefined = loading. */
-export const useTemplate = () => useLiveQuery(async () => (await db.settings.get("template")) ?? DEFAULT_TEMPLATE, []);
+/** The template of the profile in use. undefined = loading. */
+export const useTemplate = () => useLiveQuery(getTemplate, []);
 
 /** Only those of the profile in use, like every list here. */
 const activeClasses = async () => (await myClasses()).filter((c) => !c.deletedAt).sort(byOrder);

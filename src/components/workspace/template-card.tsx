@@ -36,7 +36,7 @@ export function TemplateCard({ template, head, data, sheets }: {
     });
   return (
     <Card>
-      <Heading title="Your template" note="What your own Excel file looks like and which sheets it has. Set it once for all your classes. It stays on this device and is part of your backup. The official DepEd file keeps DepEd’s own look." />
+      <Heading title="Your template" note="What your own Excel file looks like and which sheets it has. Set it once for all your classes. Every profile has its own. It stays on this device and is part of your backup. The official DepEd file keeps DepEd’s own look." />
 
       <div role="img" aria-label={`Preview: ${head.title}, with ${head.left.length} logos on the left and ${head.right.length} on the right`} className="sheet-preview">
         <SchoolSheet head={head} students={data.students} />

@@ -2,6 +2,7 @@ import { COLORS, type ColorId } from "./colors";
 import { db, newId, type ClassRecord, type SchoolDetails } from "./db";
 import { schoolYearLabel } from "./format";
 import { gradeName } from "./plan";
+import { getProfiles, templateKey } from "./profile";
 
 /** The school's own look for the Excel copy: logos, heading, title and color. One for all classes. */
 
@@ -22,7 +23,7 @@ export interface HeadLine {
   hidden?: boolean;
 }
 export interface SchoolTemplate {
-  id: "template";
+  id: string; // see templateKey in profile.ts
   left: Logo[];
   right: Logo[];
   lines: HeadLine[];
@@ -55,9 +56,15 @@ export const LINE_LABELS: Record<string, string> = {
   republic: "Country", deped: "Department", region: "Region", division: "Division", school: "School name", address: "Address",
 };
 
+/** The template of the profile in use. */
+export async function getTemplate(): Promise<SchoolTemplate> {
+  const id = templateKey((await getProfiles()).current?.id);
+  return { ...((await db.settings.get(id)) ?? DEFAULT_TEMPLATE), id };
+}
+
 export const changeTemplate = (change: (template: SchoolTemplate) => SchoolTemplate) =>
   db.transaction("rw", db.settings, async () => {
-    await db.settings.put(change((await db.settings.get("template")) ?? DEFAULT_TEMPLATE));
+    await db.settings.put(change(await getTemplate()));
   });
 
 /** What a line says when nothing is typed: the school details of this class. */

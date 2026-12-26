@@ -109,7 +109,7 @@ function RemoveProfile({ profile, others, classes, onCancel, onClose, onRemoved 
   return (
     <Dialog title={`Remove ${nameOf(profile)}?`} onClose={onClose}>
       <p className="mb-6 text-muted">
-        The name, photo and school details are deleted. {classes > 0 ? `The ${plural(classes, "class", "classes")} and all records are kept, and move` : "Anything in the trash moves"} to the profile you choose.
+        The name, photo, school details and export template are deleted. {classes > 0 ? `The ${plural(classes, "class", "classes")} and all records are kept, and move` : "Anything in the trash moves"} to the profile you choose.
       </p>
       <SelectField label="Move to" value={heir} options={others.map((p) => ({ value: p.id, label: nameOf(p) }))} onChange={setHeir} />
       <div className="mt-8 flex justify-end gap-3">

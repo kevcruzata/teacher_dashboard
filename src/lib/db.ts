@@ -134,6 +134,15 @@ class TeachDatabase extends Dexie {
       });
     this.version(3).stores({ settings: "id" });
     this.version(4).stores({ unsaved: "id, session" });
+    // Profiles used to share one template. Each gets a copy, so they can differ from now on.
+    this.version(5).stores({}).upgrade(async (tx) => {
+      const settings = tx.table("settings");
+      const shared = await settings.get("template");
+      if (!shared) return;
+      for (const key of await settings.where("id").startsWith("profile:").primaryKeys()) {
+        await settings.put({ ...shared, id: String(key).replace("profile", "template") });
+      }
+    });
   }
 }
 

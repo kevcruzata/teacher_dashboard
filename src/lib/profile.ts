@@ -1,6 +1,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, newId, type ClassRecord, type SchoolDetails } from "./db";
 import { immediately } from "./draft";
+import { getTemplate } from "./letterhead";
 
 export const SCHOOL_FIELDS = ["region", "division", "schoolId", "schoolName", "schoolHead", "municipality", "district"] as const;
 
@@ -15,8 +16,10 @@ export interface TeacherProfile extends SchoolDetails {
 }
 export type ProfileInput = Omit<TeacherProfile, "id" | "createdAt" | "usedAt">;
 
-/** Profiles are rows of the settings, beside the school's template. */
+/** Profiles are rows of the settings, beside their templates. */
 const FIRST = "profile";
+/** The key of a profile's export template. The first profile has the one from before there were profiles. */
+export const templateKey = (profile = FIRST) => profile.replace(FIRST, "template");
 const table = () => db.table<TeacherProfile, string>("settings");
 const now = () => new Date().toISOString();
 
@@ -51,9 +54,14 @@ export async function myClasses(): Promise<ClassRecord[]> {
 export const saveProfile = (input: ProfileInput, id?: string) =>
   immediately(() => db.transaction("rw", db.settings, async () => {
     const old = id ? await table().get(id) : undefined;
-    const isFirst = (await getProfiles()).all.length === 0;
+    const { all } = await getProfiles();
+    const next = old?.id ?? (all.length ? `${FIRST}:${newId()}` : FIRST);
+    if (!old && all.length) {
+      // Probably the same school, so the new teacher starts with a copy of the template and its logos.
+      await db.settings.put({ ...(await getTemplate()), id: templateKey(next) });
+    }
     await table().put({
-      ...input, id: old?.id ?? (isFirst ? FIRST : `${FIRST}:${newId()}`), createdAt: old ? old.createdAt : now(), usedAt: old ? old.usedAt : now(),
+      ...input, id: next, createdAt: old ? old.createdAt : now(), usedAt: old ? old.usedAt : now(),
     });
   }));
 
@@ -65,7 +73,7 @@ export const removeProfile = (id: string, heir: string) =>
     const profiles = await getProfiles();
     const classes = (await db.classes.toArray()).filter((c) => ownerOf(c, profiles)?.id === id);
     await db.classes.bulkPut(classes.map((c) => ({ ...c, profile: heir })));
-    await table().delete(id);
+    await db.settings.bulkDelete([id, templateKey(id)]);
     if (profiles.current?.id === id) await table().update(heir, { usedAt: now() });
   }));
 

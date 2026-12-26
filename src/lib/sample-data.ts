@@ -3,19 +3,18 @@ import {
 } from "./db";
 import { isoDate } from "./format";
 import { hasColumn, type SlotSet } from "./grading";
-import { columnFor } from "./monthly-days";
 import { planFor } from "./plan";
 import { loadTemplateMap, ratingSections } from "./template-map";
 
 /** Made-up learners. Skill is the usual share of points earned; absent is how often they miss class. */
 const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
-  ["Abad, Marco", "M", 0.9, 0], ["Bautista, Joel Reyes", "M", 0.82, 0.02], ["Castro, Paolo", "M", 0.74, 0.05],
-  ["Domingo, Rafael Cruz", "M", 0.55, 0.25], ["Estrada, Nico", "M", 0.79, 0], ["Flores, Andres Lim", "M", 0.95, 0],
-  ["Guevarra, Luis", "M", 0.68, 0.04], ["Herrera, Miguel Tan", "M", 0.86, 0.03], ["Ilagan, Enzo", "M", 0.73, 0.3],
-  ["Javier, Carlo", "M", 0.77, 0], ["Aquino, Bea Santos", "F", 0.97, 0], ["Corpuz, Hannah", "F", 0.88, 0.02],
-  ["Dizon, Ella", "F", 0.81, 0], ["Fajardo, Carla", "F", 0.6, 0.08], ["Garcia, Ana", "F", 0.92, 0],
-  ["Lopez, Diana Cruz", "F", 0.76, 0.03], ["Mendoza, Kyla", "F", 0.84, 0], ["Navarro, Trisha", "F", 0.71, 0.05],
-  ["Peña, Faith Ramos", "F", 0.89, 0], ["Quizon, Mara", "F", 0.3, 0.1],
+  ["Abad, Marco", "M", 0.9, 0], ["Bautista, Joel Reyes", "M", 0.82, 0.005], ["Castro, Paolo", "M", 0.74, 0.01],
+  ["Domingo, Rafael Cruz", "M", 0.55, 0.08], ["Estrada, Nico", "M", 0.79, 0], ["Flores, Andres Lim", "M", 0.95, 0],
+  ["Guevarra, Luis", "M", 0.68, 0.01], ["Herrera, Miguel Tan", "M", 0.86, 0.005], ["Ilagan, Enzo", "M", 0.73, 0.1],
+  ["Javier, Carlo", "M", 0.77, 0], ["Aquino, Bea Santos", "F", 0.97, 0], ["Corpuz, Hannah", "F", 0.88, 0.005],
+  ["Dizon, Ella", "F", 0.81, 0], ["Fajardo, Carla", "F", 0.6, 0.03], ["Garcia, Ana", "F", 0.92, 0],
+  ["Lopez, Diana Cruz", "F", 0.76, 0.005], ["Mendoza, Kyla", "F", 0.84, 0], ["Navarro, Trisha", "F", 0.71, 0.01],
+  ["Peña, Faith Ramos", "F", 0.89, 0], ["Quizon, Mara", "F", 0.3, 0.05],
 ];
 
 /** One class for every grade. Together they use all 7 official files. */
@@ -52,6 +51,7 @@ const NOTES: { above: number; terms: [canDo: string, toImprove: string][] }[] = 
     terms: [
       ["Reads short sentences aloud and retells a story in the right order.", "Writing full sentences with proper spacing."],
       ["Reads simple stories with expression and adds numbers up to 50.", "Explaining how an answer was found."],
+      ["Reads a short story alone and answers questions about it.", "Writing a short paragraph about one idea."],
     ],
   },
   {
@@ -59,6 +59,7 @@ const NOTES: { above: number; terms: [canDo: string, toImprove: string][] }[] = 
     terms: [
       ["Names all the letters and reads two-syllable words.", "Reading short sentences without stopping at each word."],
       ["Reads short sentences and counts by twos and fives.", "Subtracting numbers without using fingers."],
+      ["Reads simple stories and subtracts numbers up to 20.", "Reading aloud with expression."],
     ],
   },
   {
@@ -66,6 +67,7 @@ const NOTES: { above: number; terms: [canDo: string, toImprove: string][] }[] = 
     terms: [
       ["Joins songs and group games, and writes own first name.", "Matching letters to their sounds. Please practice five letters a night."],
       ["Knows most letter sounds and counts up to 20.", "Reading two-syllable words. Please read together for ten minutes a day."],
+      ["Reads two-syllable words and adds numbers up to 20.", "Reading short sentences. Please keep reading together every day."],
     ],
   },
 ];
@@ -78,12 +80,19 @@ function seeded(seed: number) {
   };
 }
 
-function lastSchoolDays(count: number): string[] {
+/** Weekdays without classes in SY 2026-2027. Without them, every month has the class days printed in the Grade 1 file. */
+const NO_CLASSES = new Set([
+  "2026-06-12", "2026-08-21", "2026-08-31", "2026-11-02", "2026-11-30", "2026-12-08", "2027-03-25", "2027-03-26",
+]);
+
+/** The whole school year: June 8 to December 18, then January 4 to April 8. */
+function schoolDays(): string[] {
   const days: string[] = [];
-  const day = new Date();
-  while (days.length < count) {
-    if (day.getDay() !== 0 && day.getDay() !== 6) days.unshift(isoDate(day));
-    day.setDate(day.getDate() - 1);
+  for (const [from, to] of [["2026-06-08", "2026-12-18"], ["2027-01-04", "2027-04-08"]]) {
+    const [y, m, d] = from.split("-").map(Number);
+    for (const day = new Date(y, m - 1, d); isoDate(day) <= to; day.setDate(day.getDate() + 1)) {
+      if (day.getDay() !== 0 && day.getDay() !== 6 && !NO_CLASSES.has(isoDate(day))) days.push(isoDate(day));
+    }
   }
   return days;
 }
@@ -147,7 +156,6 @@ export async function loadSampleClasses(replaceAll = false) {
 
     if (plan.kind === "ratings") {
       for (const section of ratingSections(await loadTemplateMap(plan.template))) {
-        if (section.term > 2) continue;
         for (const [n, { student, skill }] of learners.entries()) {
           const id = `${student.id}:${section.grid}`;
           let row = all.entries.find((e) => e.id === id);
@@ -160,36 +168,21 @@ export async function loadSampleClasses(replaceAll = false) {
       }
     }
 
-    const recent = lastSchoolDays(15);
     if (sample.gradeLevel === 1) {
-      const map = await loadTemplateMap(plan.template);
-      for (const [n, { student, skill, absent }] of learners.entries()) {
-        const add = (grid: string, values: EntryRow["values"]) =>
-          all.entries.push({ id: `${student.id}:${grid}`, classId, studentId: student.id, grid, values });
-        for (const grid of map.grids) {
-          if (grid.kind === "text" && grid.term && grid.term < 3) {
-            const [canDo, toImprove] = NOTES.find((note) => skill >= note.above)!.terms[grid.term - 1];
-            add(grid.id, { canDo, toImprove });
-          }
-          if (grid.kind === "daysPresent") {
-            // Terms 1 and 2. Months that have daily marks are counted from those.
-            const columns = grid.columns!;
-            const marked = new Set(recent.map((date) => columnFor(date, columns.map((c) => c.key))));
-            const earlier = columns.filter((c) => (c.term ?? 1) < 3 && !marked.has(c.key));
-            add(grid.id, Object.fromEntries(earlier.map((c, i) => {
-              const classDays = Number(map.fields.find((f) => f.cell === c.classDaysCell && f.prefilled !== undefined)?.prefilled ?? 0);
-              return [c.key, classDays - Math.round(classDays * absent) - ((n + i) % 6 === 0 ? 1 : 0)];
-            })));
-          }
+      for (const grid of (await loadTemplateMap(plan.template)).grids) {
+        if (grid.kind !== "text" || !grid.term) continue;
+        for (const { student, skill } of learners) {
+          const [canDo, toImprove] = NOTES.find((note) => skill >= note.above)!.terms[grid.term - 1];
+          all.entries.push({ id: `${student.id}:${grid.id}`, classId, studentId: student.id, grid: grid.id, values: { canDo, toImprove } });
         }
       }
     }
 
     all.attendance.push(
-      ...recent.map((date) => ({
+      ...schoolDays().map((date) => ({
         id: `${classId}:${date}`, classId, date,
         marks: Object.fromEntries(
-          learners.map((l): [string, Mark] => [l.student.id, random() < l.absent ? "A" : random() < 0.05 ? "L" : "P"]),
+          learners.map((l): [string, Mark] => [l.student.id, random() < l.absent ? "A" : random() < 0.02 ? "L" : "P"]),
         ),
       })),
     );

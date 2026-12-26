@@ -46,7 +46,11 @@ export function Overview(props: TabProps) {
       <div className="grid gap-4 xl:grid-cols-[12rem_20rem_minmax(0,1fr)]">
         <Facts side facts={facts} />
         <Attention list={needsAttention} scored={scored} started={gradedCount > 0 || trend.length > 0} />
-        {scored ? (
+        {scored ? <AttendanceRecord trend={trend} /> : <RatingSummary {...props} />}
+      </div>
+
+      {scored ? (
+        <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
           <Card className="flex flex-col">
             <Heading title="Where every learner stands" note="One dot per learner, by average grade so far. Choose a level to see names." />
             {gradedCount === 0 ? (
@@ -55,15 +59,6 @@ export function Overview(props: TabProps) {
               <div className="flex flex-1 flex-col justify-center"><GradeLine metrics={metrics} /></div>
             )}
           </Card>
-        ) : (
-          <RatingSummary {...props} />
-        )}
-      </div>
-
-      <div className={`grid gap-4 ${scored ? "lg:grid-cols-2" : ""}`}>
-        <AttendanceRecord trend={trend} />
-
-        {scored && (
           <Card className="flex flex-col">
             <Heading title="Which part is harder" note="Average percentage score for each component, by term" />
             {componentAverages.every((c) => c.terms.every((t) => t === null)) ? (
@@ -78,8 +73,10 @@ export function Overview(props: TabProps) {
               </Chart>
             )}
           </Card>
-        )}
-      </div>
+        </div>
+      ) : (
+        <AttendanceRecord trend={trend} />
+      )}
     </div>
   );
 }
@@ -154,7 +151,7 @@ function Attention({ list, scored, started }: { list: StudentSummary[]; scored: 
       ) : (
         <div className="relative @container xl:min-h-80 xl:flex-1">
           {/* Across the page there is always room for three, so one or two tables keep the same size. */}
-          <div className="grid max-h-112 items-start gap-3 overflow-y-auto @xl:grid-cols-2 @3xl:grid-cols-3 xl:absolute xl:inset-y-0 xl:left-0 xl:-right-4 xl:max-h-none xl:[scrollbar-gutter:stable] xl:content-start">
+          <div className="cut-y grid max-h-112 items-start gap-3 overflow-y-auto pointer-fine:-mr-4 @xl:grid-cols-2 @3xl:grid-cols-3 xl:absolute xl:inset-y-0 xl:left-0 xl:right-0 xl:max-h-none xl:content-start">
             {groups.map((g) => (
               <section key={g.level} aria-label={g.name} className="min-w-0 overflow-clip rounded-md border border-rule">
                 <h3 className={`flex items-center gap-2 px-4 py-2.5 @3xl:min-h-15 @4xl:min-h-0 ${g.tone}`}>

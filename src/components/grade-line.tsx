@@ -90,7 +90,7 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
       </div>
 
       <div className="@container mt-6">
-        <div className="grid gap-x-3 gap-y-1 @xs:grid-cols-2 @2xl:grid-cols-5">
+        <div className="grid gap-2 @xs:grid-cols-2 @md:grid-cols-3 @3xl:grid-cols-5">
           {BANDS.map((b) => {
             const count = metrics.distribution.find((d) => d.name === b.name)!.learners.length;
             return (
@@ -100,14 +100,14 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
                 aria-pressed={open === b.name}
                 disabled={count === 0}
                 onClick={() => setOpen(open === b.name ? null : b.name)}
-                className="flex min-h-11 items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors duration-150 enabled:hover:bg-shade aria-pressed:bg-accent aria-pressed:text-on-accent @xs:items-start"
+                className="flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150 enabled:not-aria-pressed:hover:bg-shade aria-pressed:bg-accent aria-pressed:text-on-accent @xs:items-start"
               >
                 <span aria-hidden className={`size-3 shrink-0 rounded-full @xs:mt-1.5 ${count ? FILL[b.name] : "bg-shade"}`} />
                 <span className="flex flex-1 items-baseline justify-between gap-2 @xs:block">
                   <span className="block font-semibold">{b.name}</span>
                   <span className="block text-sm tabular-nums">
-                    {plural(count, "learner")}<span className="@2xl:hidden">, </span>
-                    <span className="whitespace-nowrap @2xl:block">{b.range.toLowerCase()}</span>
+                    {plural(count, "learner")}<span className="@md:hidden">, </span>
+                    <span className="whitespace-nowrap @md:block">{b.range.toLowerCase()}</span>
                   </span>
                 </span>
               </button>

@@ -20,6 +20,7 @@ import { ClassFormDialog } from "./class-form-dialog";
 import { DemoDialog } from "./demo-dialog";
 import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
+import { LogoMark } from "./logo";
 import { InfoTip } from "./info-tip";
 import { Avatar } from "./photo";
 import { Badge, Button, Count, IconButton, Loading, trashTone } from "./ui";
@@ -80,6 +81,10 @@ export function Dashboard() {
 
   return (
     <>
+      {/* A watermark behind the page. It stays in the corner while the classes scroll over it. */}
+      <div aria-hidden className="pointer-events-none fixed -bottom-[6vmin] -right-[6vmin] -z-1 opacity-12">
+        <LogoMark className="size-[70vmin]" />
+      </div>
       {profiles?.current && profiles.all.length > 1 && (
         <p className="mb-4 flex min-w-0 items-center gap-3 font-semibold board:hidden">
           <Avatar name={profiles.current.teacher} photo={profiles.current.photo} />

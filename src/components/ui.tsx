@@ -149,7 +149,7 @@ export function ConfirmDialog({
 const TONES = {
   amber: "bg-solid-amber text-on-amber",
   coral: "bg-solid-coral text-on-coral",
-  green: "bg-accent text-on-accent",
+  green: "bg-part-g text-on-part", // good news stays green, whatever the color of the app is
   neutral: "bg-shade text-ink",
 };
 

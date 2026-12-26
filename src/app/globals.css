@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 /* A wide screen with the sidebar showing. Without it, the shell is a slim top bar. */
@@ -48,6 +49,8 @@
   --on-amber: #2a1d00;
   --solid-coral: #b53a28;
   --on-coral: #ffffff;
+  --board-trash: var(--solid-coral);
+  --on-board-trash: var(--on-coral);
   --part-w: #2a5f8f;
   --part-w2: #1b4468;
   --part-p: #a4540c;
@@ -149,6 +152,8 @@
   --color-board-line: var(--board-line);
   --color-board-ink: var(--board-ink);
   --color-board-muted: var(--board-muted);
+  --color-board-trash: var(--board-trash);
+  --color-on-board-trash: var(--on-board-trash);
   --color-shade: var(--shade);
   --color-shade-hover: var(--shade-hover);
   --color-disabled: var(--disabled);
@@ -716,7 +721,7 @@ html {
   line-height: 1.25;
 }
 
-.template-color {
+.color-circle {
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -725,7 +730,7 @@ html {
   border-radius: 50%;
 }
 
-.template-color span {
+.color-circle span {
   width: 1.75rem;
   height: 1.75rem;
   border: 2px solid var(--surface);
@@ -733,15 +738,15 @@ html {
   box-shadow: 0 0 0 1px var(--line-strong);
 }
 
-.template-color:hover span {
+.color-circle:hover span {
   box-shadow: 0 0 0 2px var(--line-strong);
 }
 
-.template-color:has(:checked) span {
+.color-circle:has(:checked) span {
   box-shadow: 0 0 0 3px var(--ink);
 }
 
-.template-color:has(:focus-visible) {
+.color-circle:has(:focus-visible) {
   outline: 3px solid var(--ink);
 }
 

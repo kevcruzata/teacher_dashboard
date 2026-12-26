@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 /** Runs before the first paint, so the theme and a hidden sidebar never flash. */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark");if(localStorage.getItem("sidebar")==="hidden")document.documentElement.classList.add("no-board")}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark");var c=localStorage.getItem("color");if(c)document.documentElement.dataset.color=c;if(localStorage.getItem("sidebar")==="hidden")document.documentElement.classList.add("no-board")}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

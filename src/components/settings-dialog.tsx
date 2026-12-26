@@ -4,10 +4,13 @@ import { Cloud, Download, RotateCcw, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { clearAllData } from "@/src/lib/actions";
+import { setAppColor, useAppColor } from "@/src/lib/app-color";
 import { createBackup, parseBackup, restoreBackup } from "@/src/lib/backup";
 import { downloadJson, isoDate, plural } from "@/src/lib/format";
 import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
+import { spreadFrom } from "@/src/lib/liquid";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
+import { ColorChoice } from "./color-choice";
 import { Badge, Button, Dialog } from "./ui";
 
 type Pending = { kind: "clear" } | { kind: "reset" } | { kind: "restore"; backup: ReturnType<typeof parseBackup> };
@@ -24,6 +27,7 @@ function resetDisplay() {
   const root = document.documentElement.classList;
   root.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
   root.remove("no-board");
+  setAppColor("green");
 }
 
 function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
@@ -43,6 +47,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [working, setWorking] = useState(false);
+  const color = useAppColor();
   const [, setLevel] = useSchoolLevel();
   const [message, setMessage] = useState<{ text: string; isError?: boolean } | null>(null);
 
@@ -89,6 +94,10 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <Dialog title="Settings and backup" onClose={onClose}>
+      <ColorChoice
+        label="App color" value={color} className="mb-4 border-b border-line pb-4"
+        onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
+      />
       <ul className="divide-y divide-line">
         <Row title="Export all data" text="Saves every class, learner, score and attendance record as one .json file.">
           <Button

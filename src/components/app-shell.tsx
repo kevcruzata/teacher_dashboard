@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { addClass } from "@/src/lib/actions";
 import { gradeName, levelOf } from "@/src/lib/plan";
+import { paintBrowserBar } from "@/src/lib/app-color";
 import { useClassList } from "@/src/lib/use-class-data";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [dialog, setDialog] = useState<"settings" | "add" | null>(null);
   const noteState: NoteState = useState<NoteState[0]>(null);
   const add = () => setDialog("add");
+  useEffect(paintBrowserBar, []);
 
   return (
     <div className="min-h-dvh board:grid board:grid-cols-[16rem_minmax(0,1fr)]">

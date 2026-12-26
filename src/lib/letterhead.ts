@@ -1,3 +1,4 @@
+import { COLORS, type ColorId } from "./colors";
 import { db, newId, type ClassRecord, type SchoolDetails } from "./db";
 import { schoolYearLabel } from "./format";
 import { gradeName } from "./plan";
@@ -35,16 +36,6 @@ export type Side = "left" | "right";
 
 export const MAX_LOGOS = 3;
 export const MAX_LINES = 8;
-
-/** All dark enough for white text, also on a black and white printer. */
-export const COLORS = [
-  { id: "green", name: "Hunter green", hex: "355E3B" },
-  { id: "navy", name: "Navy blue", hex: "1F3A5F" },
-  { id: "maroon", name: "Maroon", hex: "7A2B34" },
-  { id: "brown", name: "Brown", hex: "6B4423" },
-  { id: "gray", name: "Dark gray", hex: "3D4349" },
-] as const;
-export type ColorId = (typeof COLORS)[number]["id"];
 
 export const DEFAULT_TEMPLATE: SchoolTemplate = {
   id: "template", left: [], right: [], title: "Class Record", color: "green", signatures: true,

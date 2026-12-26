@@ -4,11 +4,12 @@ import { Eye, EyeOff, GripVertical, ImagePlus, Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { newId, type SchoolDetails } from "@/src/lib/db";
 import {
-  changeTemplate, COLORS, isBuiltIn, LINE_LABELS, lineDefault, LOGO_TYPES, MAX_LINES, MAX_LOGOS, readLogo,
+  changeTemplate, isBuiltIn, LINE_LABELS, lineDefault, LOGO_TYPES, MAX_LINES, MAX_LOGOS, readLogo,
   type HeadLine, type Letterhead, type SchoolTemplate, type Side,
 } from "@/src/lib/letterhead";
 import type { ClassData } from "@/src/lib/metrics";
 import { useDragOrder } from "@/src/lib/use-drag-order";
+import { ColorChoice } from "../color-choice";
 import { Button, Card, Field, Heading, IconButton, inputClass, SavedInput } from "../ui";
 import { SchoolSheet } from "./school-head";
 
@@ -47,17 +48,7 @@ export function TemplateCard({ template, head, data, sheets }: {
         <Field label="Document title">
           {(p) => <SavedInput {...p} maxLength={80} value={template.title} onSave={(title) => changeTemplate((t) => ({ ...t, title }))} />}
         </Field>
-        <fieldset>
-          <legend className="mb-1.5 font-semibold">Color: {COLORS.find((c) => c.id === template.color)?.name}</legend>
-          <div className="flex flex-wrap gap-1">
-            {COLORS.map((c) => (
-              <label key={c.id} className="template-color" title={c.name}>
-                <input type="radio" name="template-color" className="sr-only" aria-label={c.name} checked={template.color === c.id} onChange={() => changeTemplate((t) => ({ ...t, color: c.id }))} />
-                <span aria-hidden style={{ background: `#${c.hex}` }} />
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <ColorChoice label="Color" value={template.color} onChange={(color) => changeTemplate((t) => ({ ...t, color }))} />
       </div>
       <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3">
         <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={template.signatures} onChange={(e) => { const signatures = e.target.checked; changeTemplate((t) => ({ ...t, signatures })); }} />

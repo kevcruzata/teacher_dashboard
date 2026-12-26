@@ -17,7 +17,7 @@ import { SOLID } from "./tones";
 import { NoLearners, type TabProps } from "./workspace";
 
 const MARKS = [
-  { mark: "P", label: "Present", icon: Check, on: "bg-accent text-on-accent" },
+  { mark: "P", label: "Present", icon: Check, on: "bg-part-g text-on-part" },
   { mark: "L", label: "Late", icon: Clock, on: "bg-solid-amber text-on-amber" },
   { mark: "A", label: "Absent", icon: X, on: "bg-solid-coral text-on-coral" },
 ] as const;

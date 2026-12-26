@@ -1,0 +1,229 @@
+/*
+ * The other colors a teacher can choose for the app, the same as for the Excel template. Each is the hunter green set
+ * in 'globals.css' turned to another hue with the same lightness (OKLCH), so contrast stays the same.
+ * Subjects, grades, marks and warnings keep their own colors, so they mean the same in every theme.
+ */
+
+:root[data-color="navy"] {
+  --canvas: #f2f5f9;
+  --surface: #f9fbfd;
+  --sunken: #eaeff5;
+  --line: #dce2eb;
+  --line-strong: #828d9c;
+  --rule: #bdc7d5;
+  --cross: #cddbef;
+  --accent-soft: #e0e8f2;
+  --ink: #1c222a;
+  --muted: #545f6e;
+  --shade: #d8e0ec;
+  --shade-hover: #c8d2e1;
+  --disabled: #e2e7ef;
+  --on-disabled: #68717f;
+  --on-accent: #f9fbfd;
+  --board: #1f3a5f;
+  --board-raised: #0f2440;
+  --board-line: #365279;
+  --board-ink: #f4f7fb;
+  --board-muted: #d4deed;
+  --accent: #1f3a5f;
+  --accent-hover: #132947;
+  --trace: rgb(31 58 95 / 0.13);
+  --shade-near: rgb(29 43 62 / 0.07);
+  --shade-far: rgb(29 43 62 / 0.26);
+}
+
+:root.dark[data-color="navy"] {
+  --canvas: #101418;
+  --surface: #191e25;
+  --sunken: #13171d;
+  --line: #29323e;
+  --line-strong: #657489;
+  --rule: #3a4553;
+  --cross: #26374e;
+  --accent-soft: #263345;
+  --ink: #e9edf4;
+  --muted: #97a3b5;
+  --shade: #2e3744;
+  --shade-hover: #3d4958;
+  --disabled: #21272f;
+  --on-disabled: #8894a4;
+  --on-accent: #101418;
+  --board: #1f3a5f;
+  --board-raised: #0f2440;
+  --board-line: #365279;
+  --board-ink: #f4f7fb;
+  --board-muted: #d4deed;
+  --accent: #93b9ee;
+  --accent-hover: #accdf9;
+  --trace: rgb(147 185 238 / 0.15);
+}
+
+:root[data-color="maroon"] {
+  --canvas: #f9f3f3;
+  --surface: #fdfafa;
+  --sunken: #f5ecec;
+  --line: #eadede;
+  --line-strong: #9b8686;
+  --rule: #d4c0c0;
+  --cross: #eed2d3;
+  --accent-soft: #f1e3e3;
+  --ink: #291e1e;
+  --muted: #6d5859;
+  --shade: #ebdbdb;
+  --shade-hover: #e1cbcc;
+  --disabled: #efe4e4;
+  --on-disabled: #7e6b6c;
+  --on-accent: #fdfafa;
+  --board: #7a2b34;
+  --board-raised: #571b22;
+  --board-line: #97454c;
+  --board-ink: #fbf5f5;
+  --board-muted: #edd7d8;
+  --accent: #7a2b34;
+  --accent-hover: #5f1f27;
+  --trace: rgb(122 43 52 / 0.13);
+  --shade-near: rgb(60 34 35 / 0.07);
+  --shade-far: rgb(60 34 35 / 0.26);
+  --board-trash: #f3b9ac;
+  --on-board-trash: #4a140c;
+}
+
+:root.dark[data-color="maroon"] {
+  --canvas: #181112;
+  --surface: #251b1b;
+  --sunken: #1d1415;
+  --line: #3d2c2d;
+  --line-strong: #886a6b;
+  --rule: #523e3f;
+  --cross: #4b2c2d;
+  --accent-soft: #432a2b;
+  --ink: #f4eaea;
+  --muted: #b49b9c;
+  --shade: #433232;
+  --shade-hover: #574142;
+  --disabled: #2e2323;
+  --on-disabled: #a38c8c;
+  --on-accent: #181112;
+  --board: #7a2b34;
+  --board-raised: #571b22;
+  --board-line: #97454c;
+  --board-ink: #fbf5f5;
+  --board-muted: #edd7d8;
+  --accent: #e9a1a3;
+  --accent-hover: #f6b8ba;
+  --trace: rgb(233 161 163 / 0.15);
+  --board-trash: #f3b9ac;
+  --on-board-trash: #4a140c;
+}
+
+:root[data-color="brown"] {
+  --canvas: #f8f4f1;
+  --surface: #fcfaf9;
+  --sunken: #f3ede8;
+  --line: #e9dfd9;
+  --line-strong: #98897d;
+  --rule: #d1c3b8;
+  --cross: #ead6c6;
+  --accent-soft: #efe5dd;
+  --ink: #281f19;
+  --muted: #6a5b4f;
+  --shade: #e9ddd4;
+  --shade-hover: #decec2;
+  --disabled: #ede5e0;
+  --on-disabled: #7b6e63;
+  --on-accent: #fcfaf9;
+  --board: #6b4423;
+  --board-raised: #4d2f16;
+  --board-line: #865d3c;
+  --board-ink: #faf6f3;
+  --board-muted: #eadace;
+  --accent: #6b4423;
+  --accent-hover: #543419;
+  --trace: rgb(107 68 35 / 0.13);
+  --shade-near: rgb(57 37 21 / 0.07);
+  --shade-far: rgb(57 37 21 / 0.26);
+  --board-trash: #f3b9ac;
+  --on-board-trash: #4a140c;
+}
+
+:root.dark[data-color="brown"] {
+  --canvas: #17120f;
+  --surface: #231c16;
+  --sunken: #1c1510;
+  --line: #3b2e25;
+  --line-strong: #846e5d;
+  --rule: #504135;
+  --cross: #48301d;
+  --accent-soft: #412e1e;
+  --ink: #f2ebe6;
+  --muted: #b19e91;
+  --shade: #41342a;
+  --shade-hover: #544438;
+  --disabled: #2d241e;
+  --on-disabled: #a08f82;
+  --on-accent: #17120f;
+  --board: #6b4423;
+  --board-raised: #4d2f16;
+  --board-line: #865d3c;
+  --board-ink: #faf6f3;
+  --board-muted: #eadace;
+  --accent: #e1aa7f;
+  --accent-hover: #eec09c;
+  --trace: rgb(225 170 127 / 0.15);
+  --board-trash: #f3b9ac;
+  --on-board-trash: #4a140c;
+}
+
+:root[data-color="gray"] {
+  --canvas: #f4f5f6;
+  --surface: #fafbfb;
+  --sunken: #edeeef;
+  --line: #e0e1e3;
+  --line-strong: #8a8c8e;
+  --rule: #c4c6c8;
+  --cross: #d7dadd;
+  --accent-soft: #e5e7e9;
+  --ink: #202123;
+  --muted: #5c5e61;
+  --shade: #dee0e1;
+  --shade-hover: #cfd1d4;
+  --disabled: #e6e7e8;
+  --on-disabled: #6f7173;
+  --on-accent: #fafbfb;
+  --board: #3d4349;
+  --board-raised: #282c31;
+  --board-line: #555b62;
+  --board-ink: #f6f7f8;
+  --board-muted: #dbdde0;
+  --accent: #3d4349;
+  --accent-hover: #2d3236;
+  --trace: rgb(61 67 73 / 0.13);
+  --shade-near: rgb(39 43 46 / 0.07);
+  --shade-far: rgb(39 43 46 / 0.26);
+}
+
+:root.dark[data-color="gray"] {
+  --canvas: #131314;
+  --surface: #1c1e1f;
+  --sunken: #161718;
+  --line: #2f3133;
+  --line-strong: #707377;
+  --rule: #424447;
+  --cross: #33363a;
+  --accent-soft: #303335;
+  --ink: #ecedee;
+  --muted: #a0a2a5;
+  --shade: #353739;
+  --shade-hover: #45484a;
+  --disabled: #252628;
+  --on-disabled: #909395;
+  --on-accent: #131314;
+  --board: #3d4349;
+  --board-raised: #282c31;
+  --board-line: #555b62;
+  --board-ink: #f6f7f8;
+  --board-muted: #dbdde0;
+  --accent: #b0b8c0;
+  --accent-hover: #c4cbd2;
+  --trace: rgb(176 184 192 / 0.15);
+}

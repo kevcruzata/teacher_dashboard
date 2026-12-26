@@ -1,0 +1,164 @@
+"use client";
+
+import { Eye, EyeOff, GripVertical, ImagePlus, Plus, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { newId, type SchoolDetails } from "@/src/lib/db";
+import {
+  changeTemplate, COLORS, isBuiltIn, LINE_LABELS, lineDefault, MAX_LINES, MAX_LOGOS, readLogo,
+  type HeadLine, type Letterhead, type SchoolTemplate, type Side,
+} from "@/src/lib/letterhead";
+import type { ClassData } from "@/src/lib/metrics";
+import { useDragOrder } from "@/src/lib/use-drag-order";
+import { Button, Card, Field, Heading, IconButton, inputClass, SavedInput } from "../ui";
+import { ClassList } from "./print-sheets";
+import { SchoolSheet } from "./school-head";
+
+function moved<T>(list: T[], from: number, to: number) {
+  const next = [...list];
+  next.splice(to, 0, ...next.splice(from, 1));
+  return next;
+}
+const grip = "cursor-grab! touch-none active:cursor-grabbing!";
+
+/** The school's own look for the Excel copy and the printed pages, with a preview that follows every change. */
+export function TemplateCard({ template, head, data }: { template: SchoolTemplate; head: Letterhead; data: ClassData }) {
+  const sample = { ...data, students: data.students.slice(0, 3) };
+  return (
+    <Card>
+      <Heading title="Your template" note="How your own Excel file and the printed pages look. Set it once for all your classes. It stays on this device and is part of your backup. The official DepEd file keeps DepEd’s own look." />
+
+      <div role="img" aria-label={`Preview: ${head.title}, with ${head.left.length} logos on the left and ${head.right.length} on the right`} className="sheet-preview">
+        <SchoolSheet head={head} part="Class list" signed preview><ClassList data={sample} /></SchoolSheet>
+      </div>
+
+      <h3 className="mt-6 text-lg font-bold">Logos</h3>
+      <p className="text-muted">Up to {MAX_LOGOS} on each side. Use only logos your school may use.</p>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <LogoSide side="left" template={template} />
+        <LogoSide side="right" template={template} />
+      </div>
+
+      <HeadingLines template={template} details={data.cls.details} />
+
+      <div className="mt-6 grid items-start gap-5 sm:grid-cols-2">
+        <Field label="Document title">
+          {(p) => <SavedInput {...p} maxLength={80} value={template.title} onSave={(title) => changeTemplate((t) => ({ ...t, title }))} />}
+        </Field>
+        <fieldset>
+          <legend className="mb-1.5 font-semibold">Color: {COLORS.find((c) => c.id === template.color)?.name}</legend>
+          <div className="flex flex-wrap gap-1">
+            {COLORS.map((c) => (
+              <label key={c.id} className="template-color" title={c.name}>
+                <input type="radio" name="template-color" className="sr-only" aria-label={c.name} checked={template.color === c.id} onChange={() => changeTemplate((t) => ({ ...t, color: c.id }))} />
+                <span aria-hidden style={{ background: `#${c.hex}` }} />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3">
+        <input type="checkbox" className="size-5 accent-accent" checked={template.signatures} onChange={(e) => { const signatures = e.target.checked; changeTemplate((t) => ({ ...t, signatures })); }} />
+        <span>Add lines to sign: <strong>Prepared by</strong> the teacher, <strong>Checked by</strong> the school head</span>
+      </label>
+    </Card>
+  );
+}
+
+function LogoSide({ side, template }: { side: Side; template: SchoolTemplate }) {
+  const logos = template[side];
+  const input = useRef<HTMLInputElement>(null);
+  const [problem, setProblem] = useState("");
+  const full = logos.length >= MAX_LOGOS;
+  const handleProps = useDragOrder(logos.map((l) => l.id), (from, to) => changeTemplate((t) => ({ ...t, [side]: moved(t[side], from, to) })));
+
+  async function add(files: File[]) {
+    const room = MAX_LOGOS - logos.length;
+    const problems = files.length > room ? [`Only ${MAX_LOGOS} logos fit on each side, so the rest were left out.`] : [];
+    for (const file of files.slice(0, room)) {
+      try {
+        const logo = await readLogo(file);
+        await changeTemplate((t) => ({ ...t, [side]: [...t[side], logo].slice(0, MAX_LOGOS) }));
+      } catch (error) {
+        problems.push(error instanceof Error ? error.message : `“${file.name}” could not be saved.`);
+      }
+    }
+    setProblem(problems.join(" "));
+  }
+
+  return (
+    <div role="group" aria-label={`Logos on the ${side}`} className="min-w-0">
+      <h4 className="mb-1.5 font-semibold">{side === "left" ? "Left" : "Right"}</h4>
+      {logos.length > 0 && (
+        <ul className="mb-2 space-y-1">
+          {logos.map((logo, i) => (
+            <li key={logo.id} data-row className="drag-row flex items-center gap-1 rounded-md bg-sunken py-1">
+              <IconButton label={`Move ${logo.name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder" className={grip} {...handleProps(i, logo.id)}>
+                <GripVertical aria-hidden className="size-5" />
+              </IconButton>
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small picture kept in the browser */}
+              <img src={logo.src} alt="" draggable={false} className="size-10 shrink-0 rounded bg-white object-contain p-0.5" />
+              <span className="min-w-0 flex-1 truncate pl-1">{logo.name}</span>
+              <IconButton label={`Remove ${logo.name}`} text="Remove" onClick={() => { setProblem(""); changeTemplate((t) => ({ ...t, [side]: t[side].filter((l) => l.id !== logo.id) })); }}>
+                <X aria-hidden className="size-5" />
+              </IconButton>
+            </li>
+          ))}
+        </ul>
+      )}
+      <input
+        ref={input} type="file" accept="image/png,image/jpeg" multiple hidden aria-label={`Logo files for the ${side}`}
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])];
+          e.target.value = ""; // the same file can be chosen again
+          add(files);
+        }}
+      />
+      <Button className="w-full" aria-label={full ? undefined : `Add logo on the ${side}`} disabled={full} onClick={() => input.current?.click()}>
+        <ImagePlus aria-hidden className="size-5" /> {full ? "All 3 added" : "Add logo"}
+      </Button>
+      <p role="status" className="mt-1.5 text-sm text-coral empty:hidden">{problem}</p>
+    </div>
+  );
+}
+
+function HeadingLines({ template, details }: { template: SchoolTemplate; details: SchoolDetails }) {
+  const { lines } = template;
+  const change = (id: string, next: Partial<HeadLine>) =>
+    changeTemplate((t) => ({ ...t, lines: t.lines.map((l) => (l.id === id ? { ...l, ...next } : l)) }));
+  const handleProps = useDragOrder(lines.map((l) => l.id), (from, to) => changeTemplate((t) => ({ ...t, lines: moved(t.lines, from, to) })));
+  return (
+    <>
+      <h3 className="mt-6 text-lg font-bold">Heading</h3>
+      <p className="text-muted">The region, division and school follow the school details until you type something else.</p>
+      <ul className="mt-3">
+        {lines.map((l, i) => {
+          const name = LINE_LABELS[l.id] ?? "Your line";
+          const usual = lineDefault(l, details);
+          return (
+            <li key={l.id} data-row className="drag-row flex items-center gap-1 rounded-md bg-surface py-1">
+              <IconButton label={`Move ${name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder" className={grip} {...handleProps(i, l.id)}>
+                <GripVertical aria-hidden className="size-5" />
+              </IconButton>
+              <SavedInput
+                aria-label={`Heading line: ${name}`} placeholder={name} maxLength={120} disabled={Boolean(l.hidden)} className={`${inputClass} min-w-0 flex-1 ${l.bold ? "font-bold" : ""}`}
+                value={l.text || usual} onSave={(text) => change(l.id, { text: text === usual ? "" : text })}
+              />
+              {isBuiltIn(l) ? (
+                <IconButton label={`${l.hidden ? "Show" : "Hide"} ${name}`} text={l.hidden ? "Show" : "Hide"} onClick={() => change(l.id, { hidden: !l.hidden })}>
+                  {l.hidden ? <EyeOff aria-hidden className="size-5" /> : <Eye aria-hidden className="size-5" />}
+                </IconButton>
+              ) : (
+                <IconButton label={`Remove ${l.text || name}`} text="Remove" onClick={() => changeTemplate((t) => ({ ...t, lines: t.lines.filter((x) => x.id !== l.id) }))}>
+                  <X aria-hidden className="size-5" />
+                </IconButton>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Button className="mt-2" disabled={lines.length >= MAX_LINES} onClick={() => changeTemplate((t) => ({ ...t, lines: [...t.lines, { id: newId(), text: "" }] }))}>
+        <Plus aria-hidden className="size-5" /> {lines.length >= MAX_LINES ? `${MAX_LINES} lines at most` : "Add line"}
+      </Button>
+    </>
+  );
+}

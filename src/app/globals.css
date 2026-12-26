@@ -592,9 +592,143 @@ button, a.pressable {
   margin-bottom: 3mm;
 }
 
-.print-sheet h1 {
-  font-size: 14pt;
+.print-sheet header {
+  container-type: inline-size;
+}
+
+.sheet-heading {
+  --logo-height: min(6em, 27cqw / var(--logo-span));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(40%) minmax(0, 1fr);
+  align-items: center;
+  gap: 2cqw;
+  text-align: center;
+}
+
+.sheet-bold {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.sheet-logos {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--logo-height) * 0.12);
+}
+
+.sheet-logos:first-child {
+  justify-content: flex-end;
+}
+
+.sheet-logos img {
+  width: auto;
+  max-width: calc(var(--logo-height) * 1.5);
+  height: auto;
+  max-height: var(--logo-height);
+  object-fit: contain;
+}
+
+.sheet-title {
+  margin-top: 0.4em;
+  color: var(--sheet-color);
+  font-size: 1.7em;
   font-weight: 800;
+  text-align: center;
+}
+
+.sheet-part {
+  font-size: 1.2em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.print-sheet dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.8em;
+  border: solid #777;
+  border-width: 0.25mm 0 0 0.25mm;
+}
+
+.print-sheet dl > div {
+  padding: 0.3em 0.6em;
+  border: solid #777;
+  border-width: 0 0.25mm 0.25mm 0;
+  overflow-wrap: anywhere;
+}
+
+.print-sheet dl > div:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
+.print-sheet dt {
+  color: #444;
+  font-size: 0.8em;
+}
+
+.print-sheet dd {
+  font-weight: 700;
+}
+
+.sheet-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, 30%);
+  justify-content: space-between;
+  margin-top: 2em;
+  break-inside: avoid;
+}
+
+.sheet-signer {
+  min-height: 3.6em;
+  padding-top: 2.2em;
+  border-bottom: 0.25mm solid #000;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sheet-role {
+  text-align: center;
+}
+
+/* A sheet of paper in the app, white in the dark theme too. */
+.sheet-preview {
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #000;
+  font-size: 0.6rem;
+  line-height: 1.25;
+}
+
+.template-color {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.template-color span {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.template-color:hover span {
+  box-shadow: 0 0 0 2px var(--line-strong);
+}
+
+.template-color:has(:checked) span {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.template-color:has(:focus-visible) {
+  outline: 3px solid var(--ink);
 }
 
 .print-sheet table {
@@ -618,10 +752,15 @@ button, a.pressable {
 }
 
 .print-sheet thead th, .print-sheet .print-group {
-  background: #e8e8e8;
+  background: color-mix(in srgb, var(--sheet-color) 20%, #fff);
   font-weight: 700;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
+}
+
+.print-sheet thead th[colspan] {
+  background: var(--sheet-color);
+  color: #fff;
 }
 
 .print-sheet .print-number {

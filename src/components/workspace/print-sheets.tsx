@@ -4,13 +4,14 @@ import { Printer } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
 import { createPortal, flushSync } from "react-dom";
 import type { Student, Term } from "@/src/lib/db";
-import { dateLabel, plural, schoolYearLabel } from "@/src/lib/format";
+import { dateLabel, monthLabel, plural } from "@/src/lib/format";
 import { columnName, columnShort, describe, hasColumn } from "@/src/lib/grading";
-import { gradeName } from "@/src/lib/plan";
+import type { Letterhead } from "@/src/lib/letterhead";
 import { ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn, type MapGrid, type TemplateMap } from "@/src/lib/template-map";
 import { Button, Card, Heading, SelectField } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
+import { SchoolSheet } from "./school-head";
 import type { TabProps } from "./workspace";
 
 type Props = Pick<TabProps, "data" | "metrics"> & { map: TemplateMap };
@@ -18,6 +19,8 @@ interface Sheet {
   id: string;
   label: string;
   empty?: boolean;
+  /** Not handed in, so there is nothing to sign. */
+  unsigned?: boolean;
   /** One entry per page heading. A long table runs on over more pages by itself. */
   pages: () => { title?: string; body: ReactNode }[];
 }
@@ -44,23 +47,23 @@ function sheetsFor({ data, metrics, map }: Props): Sheet[] {
   return [
     ...records,
     ...(plan.kind === "ratings"
-      ? [{ id: "notes", label: "Notes to parents", empty: notes.length === 0, pages: () => notes.map((g) => ({ title: `Term ${g.term}`, body: <NotesSheet data={data} grid={g} /> })) }]
+      ? [{ id: "notes", label: "Notes to parents", unsigned: true, empty: notes.length === 0, pages: () => notes.map((g) => ({ title: `Term ${g.term}`, body: <NotesSheet data={data} grid={g} /> })) }]
       : []),
-    { id: "attendance", label: "Attendance", empty: months.length === 0, pages: () => months.map((m) => ({ title: monthName(m), body: <MonthSheet data={data} month={m} /> })) },
-    { id: "list", label: "Class list", pages: () => [{ body: <ClassList data={data} /> }] },
+    { id: "attendance", label: "Attendance", empty: months.length === 0, pages: () => months.map((m) => ({ title: monthLabel(m), body: <MonthSheet data={data} month={m} /> })) },
+    { id: "list", label: "Class list", unsigned: true, pages: () => [{ body: <ClassList data={data} /> }] },
   ];
 }
 
 /** Prints from the browser, so it can also be saved as a PDF. */
-export function PrintSection({ filename, locked, ...props }: Props & { filename: string; /** The school details are not filled in yet. */ locked: boolean }) {
+export function PrintSection({ filename, locked, head, ...props }: Props & { head: Letterhead; filename: string; /** The school details are not filled in yet. */ locked: boolean }) {
   const sheets = sheetsFor(props);
   const usable = sheets.filter((s) => !s.empty);
   const [chosen, setChosen] = useState("all");
   const [printing, setPrinting] = useState(false);
   const picked = chosen === "all" ? usable : usable.filter((s) => s.id === chosen);
-  const { cls, students } = props.data;
+  const { students } = props.data;
 
-  function print() {
+  async function print() {
     const title = document.title;
     window.addEventListener("afterprint", () => {
       document.title = title;
@@ -72,13 +75,14 @@ export function PrintSection({ filename, locked, ...props }: Props & { filename:
       // Shrink a table with many columns so the last ones are not cut off.
       if (table.offsetWidth > root.clientWidth) table.style.zoom = String((root.clientWidth / table.offsetWidth) * 0.99);
     }
+    await Promise.all([...root.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))); // logos print only once they are drawn
     document.title = filename; // the name a PDF is saved with
     window.print();
   }
 
   return (
     <Card>
-      <Heading title="Print" note="Prints on wide pages, with only the learners and score columns in use. Choose 'Save as PDF' in the print window to keep a copy instead." />
+      <Heading title="Print" note="Prints on wide pages with your template’s heading, and only the learners and score columns in use. Choose 'Save as PDF' in the print window to keep a copy instead." />
       <div className="flex flex-wrap items-end gap-3">
         <SelectField
           label="What to print" className="w-full sm:w-72" value={picked.length ? chosen : "all"} onChange={setChosen} disabled={locked || students.length === 0}
@@ -92,16 +96,7 @@ export function PrintSection({ filename, locked, ...props }: Props & { filename:
       {printing && createPortal(
         <div className="print-root">
           {picked.flatMap((s) => s.pages().map((page, i) => (
-            <section key={`${s.id}${i}`} className="print-sheet">
-              <header>
-                <h1>{s.label}{page.title && `, ${page.title}`}</h1>
-                <p>
-                  <strong>{cls.subject}</strong>, {gradeName(cls.gradeLevel)} {cls.section}. SY&nbsp;{schoolYearLabel(cls.schoolYear)}. Teacher: {cls.teacher}
-                </p>
-                {cls.details.schoolName && <p>{[cls.details.schoolName, cls.details.division, cls.details.region].filter(Boolean).join(", ")}</p>}
-              </header>
-              {page.body}
-            </section>
+            <SchoolSheet key={`${s.id}${i}`} head={head} part={`${s.label}${page.title ? `, ${page.title}` : ""}`} signed={!s.unsigned}>{page.body}</SchoolSheet>
           )))}
         </div>,
         document.body,
@@ -248,11 +243,6 @@ function ratingPages(data: Props["data"], map: TemplateMap, term: Term) {
   });
 }
 
-const monthName = (month: string) => {
-  const [y, m] = month.split("-").map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString("en-PH", { month: "long", year: "numeric" });
-};
-
 function MonthSheet({ data, month }: { data: Props["data"]; month: string }) {
   const days = data.days.filter((d) => d.date.startsWith(month));
   return (
@@ -287,7 +277,7 @@ function NotesSheet({ data, grid }: { data: Props["data"]; grid: MapGrid }) {
   );
 }
 
-function ClassList({ data }: { data: Props["data"] }) {
+export function ClassList({ data }: { data: Props["data"] }) {
   const lrn = data.students.some((s) => s.lrn);
   const born = data.students.some((s) => s.birthdate);
   return (

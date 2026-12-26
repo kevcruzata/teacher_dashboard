@@ -7,7 +7,9 @@ import { cleanWorkbook } from "@/src/lib/clean-workbook";
 import { buildExport, type FixPlace } from "@/src/lib/export-payload";
 import { exportXlsx, type ExportResponse } from "@/src/lib/export-xlsx";
 import { downloadFile, slug, XLSX_TYPE } from "@/src/lib/format";
+import { letterheadOf } from "@/src/lib/letterhead";
 import { gradeName } from "@/src/lib/plan";
+import { useTemplate } from "@/src/lib/use-class-data";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { InfoTip } from "../info-tip";
 import { Badge, Button, Card, Field, Heading, SavedInput, Segmented, SelectField } from "../ui";
@@ -16,6 +18,7 @@ import { MapStatus } from "./map-status";
 import { notesHref } from "./notes";
 import { PrintSection } from "./print-sheets";
 import { Sf2Export } from "./sf2-export";
+import { TemplateCard } from "./template-card";
 import type { TabProps } from "./workspace";
 
 export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
@@ -23,9 +26,11 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const { map, failed, retry } = useTemplateMap(metrics.plan.template);
   const [job, setJob] = useState<"working" | "clean" | ExportResponse | null>(null);
   const [blankRows, setBlankRows] = useState<"cut" | "keep">("cut");
-  if (!map) return <MapStatus failed={failed} retry={retry} />;
+  const template = useTemplate();
+  if (!map || !template) return <MapStatus failed={failed} retry={retry} />;
 
   const { payload, checks, ready } = buildExport(data, map);
+  const head = letterheadOf(template, cls);
   const filename = slug(`${cls.subject}-${gradeName(cls.gradeLevel)}-${cls.section}`);
   const toFix = checks.filter((c) => c.problems.length > 0).length;
   // The school details go on every file and page, so they come first.
@@ -50,13 +55,12 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   }
 
   function exportClean() {
-    downloadFile(`${filename}-clean.xlsx`, new Blob([cleanWorkbook(data, metrics, map!)], { type: XLSX_TYPE }));
+    downloadFile(`${filename}-my-template.xlsx`, new Blob([cleanWorkbook(data, metrics, map!, head)], { type: XLSX_TYPE }));
     setJob("clean");
   }
 
   const save = (key: keyof typeof cls.details) => (value: string) => updateDetails(cls.id, { [key]: value });
   const regions = (map.fields.find((f) => f.id === "region")?.options ?? []).map(String);
-  const early = cls.gradeLevel <= 1;
   const hint = (key: keyof typeof cls.details) => (cls.details[key]?.trim() ? undefined : "Needed to export and print");
 
   return (
@@ -76,16 +80,13 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               <DetailField label="School ID" hint={hint("schoolId")} value={cls.details.schoolId} numeric onSave={save("schoolId")} />
               <DetailField label="School name" hint={hint("schoolName")} value={cls.details.schoolName} onSave={save("schoolName")} />
               <DetailField label="School head" value={cls.details.schoolHead} hint="Optional" onSave={save("schoolHead")} />
-              {early && (
-                <>
-                  <DetailField label="City or municipality" value={cls.details.municipality} hint={cls.gradeLevel === 1 ? hint("municipality") : "Optional"} onSave={save("municipality")} />
-                  <DetailField label="District" value={cls.details.district} hint={cls.gradeLevel === 1 ? hint("district") : "Optional"} onSave={save("district")} />
-                </>
-              )}
+              <DetailField label="City or municipality" value={cls.details.municipality} hint={cls.gradeLevel === 1 ? hint("municipality") : "Optional"} onSave={save("municipality")} />
+              <DetailField label="District" value={cls.details.district} hint={cls.gradeLevel === 1 ? hint("district") : "Optional"} onSave={save("district")} />
             </div>
           </div>
         </Card>
         {cls.gradeLevel === 1 && <TransferCertificate data={data} />}
+        <TemplateCard template={template} head={head} data={data} />
       </div>
 
       <div className="min-w-0 space-y-6">
@@ -147,12 +148,12 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
             </Button>
             <div className="flex items-center gap-1">
-              <Button className="min-h-13 px-6 text-lg" disabled={locked || data.students.length === 0 || job === "working"} onClick={exportClean}>
-                <FileSpreadsheet aria-hidden className="size-5" /> Export Clean .xlsx
+              <Button className="min-h-13 px-4 sm:px-6 sm:text-lg" disabled={locked || data.students.length === 0 || job === "working"} onClick={exportClean}>
+                <FileSpreadsheet aria-hidden className="size-5" /> Export My Template .xlsx
               </Button>
-              <InfoTip about="Clean Excel file">
-                A plain class record for your own use, not a DepEd form. It keeps the same sheets and formulas, with only the
-                learners, columns and terms you use. You can export it any time, even with parts still missing.
+              <InfoTip about="My Template Excel file">
+                Your school’s own class record, not a DepEd form. It follows DepEd’s order and formulas, with your logos and
+                heading and only the learners, columns and terms you use. You can export it any time, even with parts still missing.
               </InfoTip>
             </div>
           </div>
@@ -178,7 +179,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           </div>
           <Sf2Export data={data} filename={filename} keepBlankRows={blankRows === "keep"} locked={locked} onOpenAttendance={fixes.attendance.go} />
         </Card>
-        <PrintSection data={data} metrics={metrics} map={map} filename={filename} locked={locked} />
+        <PrintSection data={data} metrics={metrics} map={map} head={head} filename={filename} locked={locked} />
       </div>
     </div>
   );

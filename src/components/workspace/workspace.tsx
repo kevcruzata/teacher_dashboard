@@ -62,6 +62,7 @@ export function Workspace() {
 
   // On a phone the tabs scroll sideways: keep the open one in view.
   const tabStrip = useRef<HTMLDivElement>(null);
+  const titleRow = useRef<HTMLDivElement>(null);
   const ready = !!data;
   useEffect(() => {
     const strip = tabStrip.current;
@@ -95,7 +96,14 @@ export function Workspace() {
   const { cls } = data;
   const tabs = tabsFor(cls.gradeLevel);
   const tab = tabs.find((t) => t === requested) ?? "overview";
-  const openTab = (next: TabId) => window.history.replaceState(null, "", `/class/${id}?tab=${next}`);
+  const openTab = (next: TabId) => {
+    window.history.replaceState(null, "", `/class/${id}?tab=${next}`);
+    // Another section starts at its top: scroll back to where the tabs just reach the top of the window.
+    const [title, strip] = [titleRow.current, tabStrip.current];
+    if (!title || !strip) return;
+    const past = strip.getBoundingClientRect().top - title.getBoundingClientRect().bottom - 20;
+    if (past > 1) window.scrollBy(0, -past);
+  };
 
   function onTabKey(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
@@ -110,7 +118,7 @@ export function Workspace() {
   const props: TabProps = { data, metrics, openTab, editClass: () => setDialog("edit") };
   return (
     <>
-      <div className="flex items-center justify-between gap-4 max-sm:items-start">
+      <div ref={titleRow} className="flex items-center justify-between gap-4 max-sm:items-start">
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl font-extrabold">
             <span className="min-w-0 break-words">{cls.subject}</span>
@@ -131,8 +139,9 @@ export function Workspace() {
         </div>
       </div>
 
-      <div className="mb-6 mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
-        <div ref={tabStrip} className="-mx-4 min-w-0 flex-auto overflow-x-auto max-sm:basis-full sm:mx-0">
+      {/* On a phone only the section tabs stay in view, and what they hold scrolls away. */}
+      <div className="section-tabs mb-4 mt-3 flex flex-wrap items-end gap-x-6 gap-y-3 bg-canvas py-2 max-sm:contents sm:-mx-4 sm:px-4">
+        <div ref={tabStrip} className="min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-4 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
           <div
             role="tablist"
             aria-label="Class sections"
@@ -161,7 +170,7 @@ export function Workspace() {
           </div>
         </div>
         {/* The open section puts its own tabs here. They go below the section tabs where there is no room. */}
-        <div ref={setTools} className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-3 empty:hidden" />
+        <div ref={setTools} className="ml-auto flex max-w-full max-sm:mb-5 flex-wrap items-center justify-end gap-3 empty:hidden" />
       </div>
 
       <TabToolsPlace value={tools}>

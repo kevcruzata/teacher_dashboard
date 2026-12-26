@@ -187,9 +187,35 @@
 }
 
 @layer base {
-  /* Keeps a focused cell or a linked section clear of the toolbar. */
+  /*
+   * What stays at the top while the page scrolls: the toolbar, the open classes and the section tabs.
+   * Each is as tall as the bar it stands for. A focused cell or a linked section stays clear of all three.
+   */
   html {
-    scroll-padding-top: 5rem;
+    --toolbar: 3.6875rem;
+    --class-tabs: 0rem;
+    --section-tabs: 4.125rem;
+    --pinned: calc(var(--toolbar) + var(--class-tabs) + var(--section-tabs));
+    scroll-padding-top: calc(var(--pinned) + 1rem);
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      --toolbar: 0rem;
+      --class-tabs: 4.6875rem;
+    }
+
+    html.no-board {
+      --toolbar: 4.0625rem;
+    }
+  }
+
+  /* A phone on its side has no height to spare. */
+  @media (max-height: 30rem) {
+    html {
+      --class-tabs: 0rem;
+      --section-tabs: 0rem;
+    }
   }
 
   body {
@@ -536,6 +562,40 @@ html {
   to {
     --ripple-size: 240px;
     --ripple-ink: 0%;
+  }
+}
+
+@media (min-height: 30.01rem) {
+  .section-tabs, .section-tabs > :first-child {
+    position: sticky;
+    top: calc(var(--toolbar) + var(--class-tabs));
+    z-index: 25; /* above the headings inside the tables */
+  }
+
+  /* On a phone the box around the tabs is gone, so there the tabs stick by themselves. */
+  @media (min-width: 40rem) {
+    .section-tabs > :first-child {
+      position: static;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .class-tabs {
+      position: sticky;
+      top: var(--toolbar);
+    }
+  }
+}
+
+/* What scrolls below the section tabs fades out at their edge. */
+@media (min-width: 40rem) {
+  .section-tabs::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 0.75rem;
+    background: linear-gradient(var(--canvas), transparent);
+    pointer-events: none;
   }
 }
 

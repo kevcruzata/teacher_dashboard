@@ -116,7 +116,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
   return (
     <div className="@container">
       <div className={`grid items-start gap-6 ${beside ? "@4xl:grid-cols-[22rem_minmax(0,1fr)]" : ""}`}>
-        <div className={beside ? "@4xl:sticky @4xl:top-22 board:@4xl:top-6" : "@4xl:hidden"}>
+        <div className={beside ? "@4xl:sticky @4xl:top-[calc(var(--pinned)+1rem)]" : "@4xl:hidden"}>
           <Button aria-expanded={calendarOpen} onClick={() => setCalendarOpen(!calendarOpen)} className="w-full @4xl:hidden">
             <CalendarDays aria-hidden className="size-5" /> {calendarOpen ? "Hide calendar" : "Choose a date"}
           </Button>

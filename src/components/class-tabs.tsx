@@ -43,7 +43,7 @@ export function ClassTabs() {
 
   if (count === 0) return null;
   return (
-    <nav aria-label="Open classes" className="relative z-10 border-b border-line bg-surface shadow-below">
+    <nav aria-label="Open classes" className="class-tabs relative z-26 border-b border-line bg-surface shadow-below">
       <ul ref={strip} className="board-scroll flex gap-2 overflow-x-auto px-4 py-2 sm:px-8 sm:pointer-fine:pr-4">
         {shown.map(({ tab, cls }) => {
           const isOpen = tab.id === openId;

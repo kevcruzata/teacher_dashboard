@@ -59,7 +59,7 @@ export function WideTable({ label, children }: { label: string; children: ReactN
       )}
       <div
         ref={box} tabIndex={0} role="region" aria-label={label}
-        className="wide-table max-h-[80vh] overflow-auto overscroll-x-contain rounded-lg border border-rule bg-surface shadow-card"
+        className="wide-table max-h-[min(80vh,calc(100dvh-var(--pinned)-2rem))] overflow-auto overscroll-x-contain rounded-lg border border-rule bg-surface shadow-card"
       >
         {children}
       </div>

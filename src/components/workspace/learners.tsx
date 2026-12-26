@@ -120,7 +120,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
         >
         <div
           ref={list}
-          className={`rounded-lg border border-rule shadow-card bg-surface ${summary ? "sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto board:top-6 board:max-h-[calc(100dvh-3rem)]" : "overflow-hidden"}`}
+          className={`rounded-lg border border-rule shadow-card bg-surface ${summary ? "sticky top-[calc(var(--pinned)+1rem)] max-h-[calc(100dvh-var(--pinned)-2rem)] overflow-y-auto" : "overflow-hidden"}`}
         >
           <table ref={table} className="ruled w-full text-left">
             <thead className="bg-shade">

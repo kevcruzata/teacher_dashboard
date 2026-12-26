@@ -1,0 +1,47 @@
+{
+ "template": "SF2_monthly_attendance.xlsx",
+ "form": "SF2",
+ "sheet": "School Form 2 (SF2)",
+ "fields": {
+  "schoolId": "C6",
+  "schoolYear": "K6",
+  "month": "X6",
+  "schoolName": "C8",
+  "gradeLevel": "X8",
+  "section": "AC8"
+ },
+ "days": {
+  "columns": ["D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB"],
+  "daysPerWeek": 5,
+  "dateRow": 11,
+  "dayRow": 12
+ },
+ "learnerRows": {
+  "male": { "startRow": 14, "endRow": 34, "totalRow": 35 },
+  "female": { "startRow": 36, "endRow": 60, "totalRow": 61 }
+ },
+ "combinedTotalRow": 62,
+ "learnerColumns": { "number": "A", "name": "B", "absent": "AC", "tardy": "AD", "remarks": "AE" },
+ "codes": { "absent": "x", "tardy": "▀", "cutting": "▄", "unmarked": "–" },
+ "summary": {
+  "month": "AD64",
+  "classDays": "AG64",
+  "columns": { "male": "AH", "female": "AI", "total": "AJ" },
+  "rows": {
+   "enrolment": 66,
+   "lateEnrolment": 68,
+   "registered": 70,
+   "enrolmentRate": 72,
+   "averageDailyAttendance": 74,
+   "attendanceRate": 75,
+   "fiveConsecutiveAbsences": 77,
+   "dropOut": 79,
+   "transferredOut": 81,
+   "transferredIn": 83
+  }
+ },
+ "signatures": {
+  "teacher": ["AD88", "AE88", "AF88", "AG88", "AH88"],
+  "schoolHead": ["AD92", "AE92", "AF92", "AG92", "AH92", "AI92"]
+ }
+}

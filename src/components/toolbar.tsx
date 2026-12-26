@@ -149,9 +149,9 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
           >
             <PanelLeftOpen aria-hidden className="size-5" />
           </button>
-          <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
-            <LogoMark />
-            <span translate="no" className="whitespace-nowrap text-xl font-extrabold tracking-tight max-sm:sr-only">{APP_NAME}</span>
+          <Link href="/" className="flex min-h-11 min-w-11 items-center rounded-md">
+            <LogoMark className="size-10" />
+            <span translate="no" className="sr-only">{APP_NAME}</span>
             <span className="sr-only">, all classes</span>
           </Link>
         </div>

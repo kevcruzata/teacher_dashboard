@@ -40,9 +40,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col bg-surface text-ink shadow-beside board:flex">
         <div className="flex h-20 shrink-0 items-center justify-between pl-4 pr-1.5">
-          <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
-            <LogoMark />
-            <span translate="no" className="whitespace-nowrap text-xl font-extrabold tracking-tight">{APP_NAME}</span>
+          <Link href="/" className="flex min-h-11 min-w-11 items-center rounded-md">
+            <LogoMark className="size-12" />
+            <span translate="no" className="sr-only">{APP_NAME}</span>
             <span className="sr-only">, all classes</span>
           </Link>
           <button id="hide-sidebar" type="button" aria-label="Hide sidebar" data-label="Hide sidebar" onClick={() => showSidebar(false)} className={boardButton}>

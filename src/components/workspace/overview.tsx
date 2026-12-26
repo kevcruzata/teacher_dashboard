@@ -43,9 +43,10 @@ export function Overview(props: TabProps) {
 
   return (
     <div className="space-y-6">
-      <Facts facts={facts} />
-
-      <Attention list={needsAttention} scored={scored} />
+      <div className="grid gap-6 xl:grid-cols-[14rem_minmax(0,1fr)]">
+        <Facts side facts={facts} />
+        <Attention list={needsAttention} scored={scored} />
+      </div>
 
       {scored ? (
         <Card>
@@ -151,10 +152,10 @@ function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }
       ) : (
         <div className="@container">
           {/* Always room for three, so one or two tables keep the same size. */}
-          <div className="grid items-start gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+          <div className="grid items-start gap-4 @xl:grid-cols-2 @3xl:grid-cols-3">
             {groups.map((g) => (
               <section key={g.level} aria-label={g.name} className="min-w-0 overflow-hidden rounded-md border border-rule">
-                <h3 className={`flex items-center gap-2 px-4 py-2.5 ${g.tone}`}>
+                <h3 className={`flex items-center gap-2 px-4 py-2.5 @3xl:min-h-15 @4xl:min-h-0 ${g.tone}`}>
                   <span className="font-bold">{g.name}</span>
                   <span className="min-w-0 flex-1 text-sm">{g.why}</span>
                   <Count n={g.rows.length} />

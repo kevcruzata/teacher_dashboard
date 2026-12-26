@@ -291,18 +291,21 @@ export interface Fact {
   tone?: string;
 }
 
-/** The figures of a page or a learner. The first is the one that matters most, so it is wider and larger, and the others stay quiet beside it. */
-export function Facts({ facts: [main, ...others] }: { facts: Fact[] }) {
+/**
+ * The figures of a page or a learner. The first is the one that matters most, so it is wider and larger, and the others
+ * stay quiet beside it. With 'side' they stand in one narrow column on a wide screen, as tall as what is beside them.
+ */
+export function Facts({ facts: [main, ...others], side }: { facts: Fact[]; side?: boolean }) {
   return (
     <div className="@container">
-      <dl className={`grid grid-cols-2 gap-3 ${others.length === 3 ? "@2xl:grid-cols-[1.75fr_1fr_1fr_1fr]" : "@2xl:grid-cols-[1.75fr_1fr_1fr]"}`}>
+      <dl className={`${side ? "xl:flex xl:h-full xl:flex-col" : ""} grid grid-cols-2 gap-3 ${others.length === 3 ? "@2xl:grid-cols-[1.75fr_1fr_1fr_1fr]" : "@2xl:grid-cols-[1.75fr_1fr_1fr]"}`}>
         <div className={`col-span-2 rounded-lg px-4 py-4 shadow-card sm:px-6 @2xl:col-span-1 ${main.tone ?? "bg-surface"}`}>
           <dt className="font-semibold">{main.label}</dt>
           <dd className="mt-1 text-5xl font-extrabold tabular-nums">{main.value}</dd>
           <dd className={`mt-1.5 text-sm ${main.tone ? "" : "text-muted"}`}>{main.note}</dd>
         </div>
         {others.map(({ label, value, note }) => (
-          <div key={label} className={`flex flex-col justify-center rounded-lg bg-sunken px-4 py-3 ${others.length === 3 ? "last:col-span-2 @2xl:last:col-span-1" : ""}`}>
+          <div key={label} className={`${side ? "xl:max-h-32 xl:flex-1" : ""} flex flex-col justify-center rounded-lg bg-sunken px-4 py-3 ${others.length === 3 ? "last:col-span-2 @2xl:last:col-span-1" : ""}`}>
             <dt className="text-sm font-semibold text-muted">{label}</dt>
             <dd className="mt-0.5 text-2xl font-bold tabular-nums">{value}</dd>
             <dd className="mt-0.5 text-sm text-muted">{note}</dd>

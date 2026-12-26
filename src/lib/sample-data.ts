@@ -1,3 +1,4 @@
+import { inClass } from "./enrollment";
 import {
   db, newId, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type Mark, type ScoreRow, type Sex, type Student,
 } from "./db";
@@ -18,6 +19,13 @@ const LEARNERS: [name: string, sex: Sex, skill: number, absent: number][] = [
   ["Lopez, Diana Cruz", "F", 0.76, 0.005], ["Mendoza, Kyla", "F", 0.84, 0], ["Navarro, Trisha", "F", 0.71, 0.01],
   ["Peña, Faith Ramos", "F", 0.89, 0], ["Quizon, Mara", "F", 0.3, 0.05],
 ];
+
+/** In every demo class, one learner enrolled late, one came from another school and one dropped out. */
+const MOVES: Record<string, Pick<Student, "joined" | "left">> = {
+  "Corpuz, Hannah": { joined: { how: "late", date: "2026-06-22" } },
+  "Javier, Carlo": { joined: { how: "transfer", date: "2026-07-06", school: "Sample South School" } },
+  "Ilagan, Enzo": { left: { how: "dropped", date: "2027-03-19", reason: "b.1 Illness" } },
+};
 
 /** One class for every grade, and an elective that is not in DepEd's list. Together they use all 7 official files. */
 export const SAMPLES: Pick<ClassRecord, "subject" | "gradeLevel" | "section" | "shs">[] = [
@@ -135,7 +143,7 @@ export async function loadSampleClasses({ replaceAll = false, only }: { replaceA
     const learners = LEARNERS.map(([name, sex, skill, absent], n) => ({
       skill, absent,
       student: {
-        id: newId(), classId, name, sex, lrn: String(900000000001 + n),
+        id: newId(), classId, name, sex, lrn: String(900000000001 + n), ...MOVES[name],
         ...(plan.needsBirthdate && { birthdate: `${2021 - sample.gradeLevel}-${String((n % 12) + 1).padStart(2, "0")}-15` }),
       } satisfies Student,
     }));
@@ -210,7 +218,10 @@ export async function loadSampleClasses({ replaceAll = false, only }: { replaceA
       ...schoolDays().map((date) => ({
         id: `${classId}:${date}`, classId, date,
         marks: Object.fromEntries(
-          learners.map((l): [string, Mark] => [l.student.id, random() < l.absent ? "A" : random() < 0.02 ? "L" : "P"]),
+          learners
+            .map((l) => ({ student: l.student as Student, mark: random() < l.absent ? "A" : random() < 0.02 ? "L" : "P" }) as const)
+            .filter(({ student }) => inClass(student, date))
+            .map(({ student, mark }): [string, Mark] => [student.id, mark]),
         ),
       })),
     );

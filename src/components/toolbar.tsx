@@ -4,6 +4,7 @@ import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun,
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent } from "react";
+import { paintBrowserBar } from "@/src/lib/app-color";
 import { createBackup } from "@/src/lib/backup";
 import { downloadJson, isoDate } from "@/src/lib/format";
 import { saveDraft, travel, useDraft } from "@/src/lib/draft";
@@ -13,9 +14,12 @@ import { useClassList, useTrashCount } from "@/src/lib/use-class-data";
 import { askToLeave } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 
-function toggleTheme(button: Element) {
+export function toggleTheme(button: Element) {
   const dark = !document.documentElement.classList.contains("dark");
-  spreadFrom(button, () => document.documentElement.classList.toggle("dark", dark));
+  spreadFrom(button, () => {
+    document.documentElement.classList.toggle("dark", dark);
+    paintBrowserBar();
+  });
   try {
     localStorage.setItem("theme", dark ? "dark" : "light");
   } catch {
@@ -37,7 +41,7 @@ export function showSidebar(show: boolean) {
 }
 
 export const boardButton =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-board-muted transition-colors duration-150 hover:bg-board-raised hover:text-board-ink";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-shade hover:text-ink";
 const solid = "pressable inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md px-3.5 font-semibold shadow-raised";
 
 type Note = { text: string; kind: "saved" | "done" | "problem" };
@@ -46,7 +50,7 @@ type Note = { text: string; kind: "saved" | "done" | "problem" };
 export type NoteState = [(Note & { on: string }) | null, (note: (Note & { on: string }) | null) => void];
 
 /** Saving, backing up and what they reported. Shared by the toolbar and the sidebar. */
-function useTools([note, setNote]: NoteState) {
+export function useTools([note, setNote]: NoteState) {
   const pathname = usePathname();
   const classes = useClassList();
   const shown = note?.on === pathname ? note : null;
@@ -92,7 +96,7 @@ function useTools([note, setNote]: NoteState) {
     }
   }
 
-  return { pathname, classes, inClass, openId, known, shown, save, step, backUp, dismiss: () => setNote(null) };
+  return { pathname, classes, inClass, openId, known, shown, say, save, step, backUp, dismiss: () => setNote(null) };
 }
 type Tools = ReturnType<typeof useTools>;
 
@@ -136,7 +140,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
   }
 
   return (
-    <header className="shell-bar on-board sticky -top-12.5 z-30 bg-board text-board-ink has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
+    <header className="shell-bar sticky -top-12.5 z-30 border-b border-line bg-surface text-ink has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
       <div className="flex flex-wrap items-center gap-x-2 px-4 max-[26rem]:gap-x-0 max-[26rem]:px-2.5 sm:px-8 lg:h-16 lg:flex-nowrap">
         <div data-first-row className="mr-auto flex h-14 items-center lg:mr-2">
           <button
@@ -157,7 +161,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
             aria-label="Open a class"
             value={pathname === "/" ? "" : known ? openId : "none"}
             onChange={(event) => open(event.target.value)}
-            className="min-h-11 min-w-0 flex-1 rounded-md bg-board-raised px-3 font-semibold text-board-ink lg:max-w-sm"
+            className="min-h-11 min-w-0 flex-1 rounded-md bg-shade px-3 font-semibold text-ink lg:max-w-sm"
           >
             <option value="none" hidden>Choose a class</option>
             <option value="">All classes</option>
@@ -191,10 +195,10 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
 export function SidebarTools({ onSettings, noteState }: { onSettings: () => void; noteState: NoteState }) {
   const tools = useTools(noteState);
   return (
-    <div className="shrink-0 space-y-2 border-t border-board-line p-3">
+    <div className="shrink-0 space-y-2 border-t border-line p-4">
       {tools.known && <div className="flex gap-2 *:flex-1"><UndoRedo tools={tools} words /></div>}
       {tools.pathname !== "/" && <div className="flex gap-2 *:flex-1"><SaveAndClose tools={tools} words /></div>}
-      <div className="flex items-center justify-between"><Utilities tools={tools} onSettings={onSettings} /></div>
+      <div className="-ml-3 flex items-center justify-between"><Utilities tools={tools} onSettings={onSettings} /></div>
       <SavedLine className="text-center" />
       <Status tools={tools} className="fixed left-64 right-0 top-3 px-4" />
     </div>
@@ -204,7 +208,7 @@ export function SidebarTools({ onSettings, noteState }: { onSettings: () => void
 /** Says whether there is something to save. */
 function SavedLine({ className }: { className: string }) {
   const { dirty } = useDraft();
-  return <p className={`text-sm ${dirty ? "font-semibold text-board-ink" : "text-board-muted"} ${className}`}>{dirty ? "Changes not saved yet" : "Offline Ready · Saved Locally"}</p>;
+  return <p className={`text-sm ${dirty ? "font-semibold text-ink" : "text-muted"} ${className}`}>{dirty ? "Changes not saved yet" : "Offline Ready · Saved Locally"}</p>;
 }
 
 function UndoRedo({ tools: { step }, words }: { tools: Tools; words?: boolean }) {
@@ -213,7 +217,7 @@ function UndoRedo({ tools: { step }, words }: { tools: Tools; words?: boolean })
     <button
       key={way} type="button" disabled={!can} onClick={() => step(way)} aria-label={label} data-label={words ? undefined : label}
       title={words ? (way === "undo" ? "Undo (Ctrl or Cmd + Z)" : "Redo (Ctrl or Cmd + Shift + Z)") : undefined}
-      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold text-board-ink disabled:cursor-not-allowed disabled:text-board-line enabled:hover:bg-board-raised ${words ? "border border-board-line" : ""}`}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold text-ink disabled:cursor-not-allowed disabled:text-line-strong enabled:hover:bg-shade ${words ? "border border-line" : ""}`}
     >
       <Icon aria-hidden className={words ? "size-4" : "size-5"} /> {words && label}
     </button>
@@ -229,14 +233,14 @@ function SaveAndClose({ tools: { known, save, pathname }, words }: { tools: Tool
       {known && (
         <button
           type="button" onClick={save} title="Save (Ctrl or Cmd + S)"
-          className={`${solid} ${words ? "min-w-22" : "sm:min-w-22"} ${saved ? "bg-board-raised text-board-ink hover:bg-board-line" : "bg-board-ink text-board hover:bg-board-muted"}`}
+          className={`${solid} ${words ? "min-w-22" : "sm:min-w-22"} ${saved ? "bg-shade text-ink hover:bg-shade-hover" : "bg-accent text-on-accent hover:bg-accent-hover"}`}
         >
           {saved ? <Check aria-hidden className="size-4" strokeWidth={3} /> : <Save aria-hidden className="size-4" />}
           <span className={word}>{saved ? "Saved" : "Save"}</span>
         </button>
       )}
       {pathname !== "/" && (
-        <Link href="/" title="Close and go to all classes" className={`${solid} bg-board-raised text-board-ink hover:bg-board-line`}>
+        <Link href="/" title="Close and go to all classes" className={`${solid} bg-shade text-ink hover:bg-shade-hover`}>
           <X aria-hidden className="size-4" /> <span className={word}>Close</span>
         </Link>
       )}
@@ -260,7 +264,7 @@ function Utilities({ tools: { backUp, pathname }, onSettings }: { tools: Tools; 
       </button>
       <Link
         href="/trash" aria-current={pathname === "/trash" ? "page" : undefined}
-        className={`${solid} ml-1 min-w-11 bg-board-trash text-on-board-trash hover:brightness-90`} data-label="Trash"
+        className={`${solid} ml-1 min-w-11 bg-solid-coral text-on-coral hover:brightness-90`} data-label="Trash"
       >
         <Trash2 aria-hidden className="size-5" /><span className="sr-only">Trash</span>
         {trashed > 0 && (

@@ -55,7 +55,7 @@ export function Calendar({ selected, today, recorded, onSelect, onHide }: {
   }
 
   return (
-    <section aria-label="Calendar" className="rounded-lg border border-line bg-surface p-4 shadow-card">
+    <section aria-label="Calendar" className="rounded-lg bg-surface p-4 shadow-card">
       <div className="mb-2 flex items-center justify-between">
         <h2 aria-live="polite" className="pl-2 text-lg font-bold">{first.toLocaleDateString("en-PH", { month: "long", year: "numeric" })}</h2>
         <div className="flex">

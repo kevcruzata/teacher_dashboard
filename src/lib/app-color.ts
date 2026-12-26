@@ -9,8 +9,8 @@ const current = (): ColorId => COLORS.find((c) => c.id === document.documentElem
 
 /** The browser's own bar, on phones, takes the color of the toolbar. */
 export function paintBrowserBar() {
-  const hex = COLORS.find((c) => c.id === current())!.hex;
-  for (const meta of document.querySelectorAll("meta[name=theme-color]")) meta.setAttribute("content", `#${hex}`);
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--surface").trim();
+  for (const meta of document.querySelectorAll("meta[name=theme-color]")) meta.setAttribute("content", color);
 }
 
 export function setAppColor(id: ColorId) {

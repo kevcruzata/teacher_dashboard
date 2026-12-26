@@ -29,7 +29,7 @@ export interface LegendGroup {
 export function LegendGroups({ groups, className = "" }: { groups: LegendGroup[]; className?: string }) {
   if (groups.length === 0) return null;
   return (
-    <div data-legend className={`divide-y divide-line rounded-lg border border-line bg-surface px-4 shadow-card xl:px-5 ${className}`}>
+    <div data-legend className={`divide-y divide-line rounded-lg bg-surface px-4 shadow-card xl:px-5 ${className}`}>
       {groups.map(({ title, items }) => (
         <div key={title} className="py-4 lg:grid lg:grid-cols-[7.5rem_minmax(0,1fr)] lg:items-center lg:gap-x-4">
           <h3 className="font-bold max-lg:mb-3">{title}</h3>

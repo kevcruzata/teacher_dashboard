@@ -36,11 +36,6 @@
   --amber-soft: #f8ebcb;
   --coral: #a93a2a;
   --coral-soft: #f8e2dc;
-  --board: #355e3b;
-  --board-raised: #254429;
-  --board-line: #4d7854;
-  --board-ink: #f5f8f4;
-  --board-muted: #d3e2d5;
   --shade: #d8e3d9;
   --shade-hover: #c7d6c9;
   --disabled: #e3e9e2;
@@ -49,8 +44,6 @@
   --on-amber: #2a1d00;
   --solid-coral: #b53a28;
   --on-coral: #ffffff;
-  --board-trash: var(--solid-coral);
-  --on-board-trash: var(--on-coral);
   --part-w: #2a5f8f;
   --part-w2: #1b4468;
   --part-p: #a4540c;
@@ -68,6 +61,10 @@
   --chart-3: #3695a4;
   --chart-4: #c37d0c;
   --chart-5: #c4452f;
+  --mark-blue: #0038a8;
+  --mark-red: #ce1126;
+  --mark-rows: var(--accent);
+  --mark-check: #b87a00;
 }
 
 /* Dark: Evening Chalkboard. The accent is a light tint of hunter green, so it stays readable */
@@ -95,11 +92,6 @@
   --amber-soft: #38301a;
   --coral: #f59a86;
   --coral-soft: #3d231e;
-  --board: #355e3b;
-  --board-raised: #254429;
-  --board-line: #4d7854;
-  --board-ink: #f5f8f4;
-  --board-muted: #d3e2d5;
   --shade: #2b3b33;
   --shade-hover: #394d43;
   --disabled: #1f2924;
@@ -125,13 +117,17 @@
   --chart-3: #5fc4d1;
   --chart-4: #e9b44c;
   --chart-5: #ee7f69;
+  --mark-blue: #8ab4ff;
+  --mark-red: #ff8a80;
+  --mark-rows: #ffffff;
+  --mark-check: #fcd116;
 }
 
 @theme inline {
-  --color-flag-white: #ffffff;
-  --color-mark-blue: #8ab4ff;
-  --color-mark-red: #ff8a80;
-  --color-flag-yellow: #fcd116;
+  --color-mark-blue: var(--mark-blue);
+  --color-mark-red: var(--mark-red);
+  --color-mark-rows: var(--mark-rows);
+  --color-mark-check: var(--mark-check);
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
@@ -147,13 +143,6 @@
   --color-amber-soft: var(--amber-soft);
   --color-coral: var(--coral);
   --color-coral-soft: var(--coral-soft);
-  --color-board: var(--board);
-  --color-board-raised: var(--board-raised);
-  --color-board-line: var(--board-line);
-  --color-board-ink: var(--board-ink);
-  --color-board-muted: var(--board-muted);
-  --color-board-trash: var(--board-trash);
-  --color-on-board-trash: var(--on-board-trash);
   --color-shade: var(--shade);
   --color-shade-hover: var(--shade-hover);
   --color-disabled: var(--disabled);
@@ -242,14 +231,6 @@
     outline-offset: 2px;
   }
 
-  .on-board :focus-visible {
-    outline-color: var(--board-ink);
-  }
-
-  .on-board dialog :focus-visible {
-    outline-color: var(--accent);
-  }
-
   /* Tables with a line between every column. */
   .ruled :is(th, td) + :is(th, td) {
     border-left: 1px solid var(--rule);
@@ -332,6 +313,7 @@
   align-items: center;
   justify-content: center;
   height: 2rem;
+  margin-block: -0.25rem; /* no taller than a line of text, so rows keep their height */
   padding-inline: 0.625rem;
   border-radius: var(--radius);
   font-size: 0.875rem;
@@ -343,6 +325,10 @@
 
 @media (hover: hover) and (min-width: 640px) {
   .learner-link:not(:focus-visible, :is(tr, li):is(:hover, :focus-within) *) {
+    position: absolute;
+    width: 1px;
+    padding: 0;
+    overflow: hidden;
     opacity: 0;
   }
 }
@@ -475,10 +461,10 @@ button, a.pressable {
   }
 }
 
+/* Quieter in the sidebar, so the page keeps the attention. */
 .board-scroll {
-  --bar-track: var(--board-raised);
-  --bar-fill: var(--board-muted);
-  --bar-grip: var(--board-ink);
+  --bar-fill: var(--line-strong);
+  --bar-grip: var(--line-strong);
 }
 
 html {

@@ -20,7 +20,7 @@ import { Ripple } from "./ripple";
 import { SettingsDialog } from "./settings-dialog";
 import { boardButton, showSidebar, SidebarTools, Toolbar, type NoteState } from "./toolbar";
 
-/** The chalkboard sidebar is for wide screens. When it is hidden, or there is no room for it, the toolbar has the same controls. */
+/** The sidebar is for wide screens. When it is hidden, or there is no room for it, the toolbar has the same controls. */
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [dialog, setDialog] = useState<"settings" | "add" | null>(null);
@@ -36,8 +36,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <aside aria-label="Sidebar" className="shell-board on-board sticky top-0 z-30 hidden h-dvh flex-col bg-board text-board-ink board:flex">
-        <div className="flex h-20 shrink-0 items-center justify-between pl-5 pr-2">
+      <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col border-r border-line bg-surface text-ink board:flex">
+        <div className="flex h-20 shrink-0 items-center justify-between pl-4 pr-1.5">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md">
             <LogoMark />
             <span translate="no" className="whitespace-nowrap text-xl font-extrabold tracking-tight">{APP_NAME}</span>
@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Suspense>
       </aside>
       <div className="shell-page min-w-0">
-        <Suspense fallback={<div className="h-28 bg-board lg:h-16 board:hidden" />}>
+        <Suspense fallback={<div className="h-28 bg-surface lg:h-16 board:hidden" />}>
           <Toolbar onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
         <main id="main" className="mx-auto w-full min-w-0 max-w-[86rem] lg:max-w-[110rem] board:max-w-[86rem] px-4 pb-24 pt-6 sm:px-8 sm:pointer-fine:pr-4 board:pt-8">
@@ -95,31 +95,33 @@ function ClassNav({ onAdd }: { onAdd: () => void }) {
     else if (inner.bottom > outer.bottom) box.scrollTop += inner.bottom - outer.bottom + 8;
   }, [pathname, ready]);
   const link = (active: boolean) =>
-    `block rounded-md px-3 py-2 transition-colors duration-150 ${active ? "bg-board-raised text-board-ink" : "text-board-muted hover:bg-board-raised hover:text-board-ink"}`;
+    `block rounded-md px-3 py-2 transition-colors duration-150 ${active ? "bg-shade text-ink" : "text-muted hover:bg-shade hover:text-ink"}`;
 
   return (
-    <nav aria-label="Classes" className="flex min-h-0 flex-1 flex-col px-2 pb-2">
+    <nav aria-label="Classes" className="flex min-h-0 flex-1 flex-col px-4">
       <button
         type="button"
         onClick={onAdd}
-        className="mx-1 mb-5 flex min-h-12 items-center justify-center gap-2 rounded-md bg-board-ink px-3 text-lg font-bold text-board shadow-raised hover:bg-board-muted"
+        className="mb-6 flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-accent px-3 text-lg font-bold text-on-accent shadow-raised hover:bg-accent-hover"
       >
         <Plus aria-hidden className="size-5" strokeWidth={2.75} /> Add class
       </button>
-      <div className="mb-3 px-1">
-        <LevelSelect id="level-board" labelClass="text-board-muted" className="bg-board-raised text-board-ink" />
+      <div className="mb-4">
+        <LevelSelect id="level-board" labelClass="text-muted" className="border border-line-strong bg-canvas text-ink hover:border-ink" />
       </div>
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${link(pathname === "/")} flex min-h-11 items-center font-semibold`}>
         All classes
       </Link>
-      <ul ref={list} className="board-scroll relative -mr-2 mt-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain border-t border-board-line p-0.5 pt-2">
-        <LiquidMark as="li" active="[aria-current=page]" watch={`${pathname}:${classes?.map((c) => c.id)}`} className="rounded-md bg-board-raised" />
+      <div className="mt-2 border-t border-line" />
+      {/* The scrollbar stands in the side margin, so the rows have a width of their own: with or without it, they end where the buttons do. */}
+      <ul ref={list} className="board-scroll relative -ml-1 -mr-4 min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain py-2 pl-1">
+        <LiquidMark as="li" active="[aria-current=page]" watch={`${pathname}:${classes?.map((c) => c.id)}`} className="rounded-md bg-shade" />
         {classes?.map((c) => {
           const active = pathname === `/class/${c.id}`;
           return (
-            <li key={c.id}>
+            <li key={c.id} className="w-[13.9375rem]">
               <Link href={`/class/${c.id}`} aria-current={active ? "page" : undefined} className={`relative ${link(active)} ${active ? "bg-transparent!" : ""}`}>
-                <span className="block truncate font-semibold text-board-ink">{c.subject}</span>
+                <span className="block truncate font-semibold text-ink">{c.subject}</span>
                 <span className="block truncate text-sm">{gradeName(c.gradeLevel)}, {c.section}</span>
               </Link>
             </li>

@@ -54,7 +54,7 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
         {LEVELS.map(({ id, label, samples }) => {
           const left = without(samples);
           return (
-            <section key={id} aria-label={label} className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
+            <section key={id} aria-label={label} className="overflow-hidden rounded-lg bg-surface shadow-card">
               <div className={`flex min-h-14 items-center justify-between gap-x-4 px-4 py-1.5 ${LEVEL_TINT[id]}`}>
                 <div className="min-w-0">
                   <h3 className="text-lg font-bold leading-snug">{label}</h3>

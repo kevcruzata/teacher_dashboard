@@ -160,12 +160,13 @@ function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }
                 </h3>
                 <ol className="divide-y divide-line">
                   {(all ? g.rows : g.rows.slice(0, FIRST)).map((s) => (
-                    <li key={s.student.id} className="trace-row relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pb-3.5 pt-2">
-                      <div className="flex basis-full"><LearnerLink student={s.student} className="font-semibold" /></div>
-                      <span className="flex flex-wrap gap-1.5">
-                        {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
-                        {s.isOftenAbsent && <Badge tone="amber">{plural(s.absences, "absence")}</Badge>}
-                      </span>
+                    <li key={s.student.id} className="trace-row relative flex px-4 py-3">
+                      <LearnerLink student={s.student} className="font-semibold">
+                        <span className="flex gap-1.5 overflow-hidden *:shrink-0">
+                          {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
+                          {s.isOftenAbsent && <Badge tone="amber">{plural(s.absences, "absence")}</Badge>}
+                        </span>
+                      </LearnerLink>
                     </li>
                   ))}
                 </ol>

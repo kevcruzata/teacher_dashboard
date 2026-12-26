@@ -52,7 +52,7 @@ export function Sf2Export({ data, filename, keepBlankRows, locked, onOpenAttenda
           </Button>
         )}
       </div>
-      <div role="status" className="mt-3">
+      <div role="status" className="mt-3 empty:mt-0">
         {job === "working" ? (
           <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
         ) : job?.ok ? (

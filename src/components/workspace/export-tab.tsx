@@ -69,7 +69,8 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const hint = (key: keyof typeof cls.details) => (cls.details[key]?.trim() ? undefined : "Needed to export");
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-2">
+    // The page has less room below it here, so the card on the right can stay put until the very end.
+    <div className="grid items-start gap-6 xl:-mb-20 xl:grid-cols-2">
       <div className="min-w-0 space-y-6">
         <Card>
           <div id="details-region">
@@ -94,8 +95,8 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
         <TemplateCard template={template} head={head} data={data} sheets={choices} />
       </div>
 
-      <div className="min-w-0 space-y-6">
-        <Card>
+      <div className="min-w-0 xl:sticky xl:top-[calc(var(--pinned)+1rem)]">
+        <Card className="xl:max-h-[calc(100dvh-var(--pinned)-2rem)] xl:overflow-y-auto">
           <Heading
             title={ready ? "Ready to export" : locked ? "Export" : `${toFix} of ${checks.length} parts still need something`}
             note={`Everything the official ${gradeName(cls.gradeLevel)} file asks for.`}
@@ -106,7 +107,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               const fix = fixes[c.place];
               const blocked = c.problems.length > 0;
               return (
-                <li key={c.place} className="flex flex-wrap items-start gap-x-4 gap-y-2 py-4">
+                <li key={c.place} className="flex flex-wrap items-start gap-x-4 gap-y-2 py-4 xl:py-3">
                   <div className="min-w-0 flex-1 basis-60">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="text-lg font-bold">{c.title}</h3>
@@ -163,7 +164,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
             </div>
           </div>
           {noSheets && <p className="mt-3 text-muted">Choose at least one sheet in Your template to export it.</p>}
-          <div role="status" className="mt-3">
+          <div role="status" className="mt-3 empty:mt-0">
             {job === "working" ? (
               <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
             ) : job === "clean" ? (

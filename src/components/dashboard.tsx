@@ -81,9 +81,9 @@ export function Dashboard() {
 
   return (
     <>
-      {/* A watermark behind the page. It stays in the corner while the classes scroll over it. */}
-      <div aria-hidden className="pointer-events-none fixed -bottom-[6vmin] -right-[6vmin] -z-1 opacity-12">
-        <LogoMark className="size-[70vmin]" />
+      {/* The logo behind the page, over the very corner of the window. */}
+      <div aria-hidden className="watermark pointer-events-none fixed -bottom-[17vmin] -right-[17vmin] -z-1 -rotate-14 opacity-12">
+        <LogoMark className="size-[84vmin]" />
       </div>
       {profiles?.current && profiles.all.length > 1 && (
         <p className="mb-4 flex min-w-0 items-center gap-3 font-semibold board:hidden">

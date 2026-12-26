@@ -2,7 +2,7 @@ import { db, newId, type ClassRecord, type SchoolDetails } from "./db";
 import { schoolYearLabel } from "./format";
 import { gradeName } from "./plan";
 
-/** The school's own look for the Excel copy and the printed pages: logos, heading, title and color. One for all classes. */
+/** The school's own look for the Excel copy: logos, heading, title and color. One for all classes. */
 
 export interface Logo {
   id: string;
@@ -28,6 +28,8 @@ export interface SchoolTemplate {
   title: string;
   color: ColorId;
   signatures: boolean;
+  /** Sheets left out of the file, by the names from 'sheetChoices'. */
+  skip?: string[];
 }
 export type Side = "left" | "right";
 

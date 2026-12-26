@@ -605,57 +605,10 @@ html {
   }
 }
 
-/* Paper: black on white whatever the theme is, only while 'print-sheets.tsx' has something to print. */
-/* Only on the page while printing. Laid out unseen first, narrower than A4 and Letter, to measure wide tables. */
-.print-root {
-  position: fixed;
-  inset: 0 auto auto 0;
-  width: 250mm;
-  visibility: hidden;
-  color: #000;
-  font-size: 9pt;
-  line-height: 1.25;
-}
-
-@page {
-  margin: 12mm;
-}
-
-@page wide {
-  size: landscape;
-}
-
-@media print {
-  html, body {
-    background: #fff !important;
-    scrollbar-gutter: auto;
-  }
-
-  .shell-board, .shell-bar, .hover-label, body:has(> .print-root) > :not(.print-root) {
-    display: none !important;
-  }
-
-  .print-root {
-    position: static;
-    width: auto;
-    visibility: visible;
-  }
-}
-
-.print-sheet {
-  page: wide;
-}
-
-.print-sheet + .print-sheet {
-  break-before: page;
-}
-
-.print-sheet header {
-  margin-bottom: 3mm;
-}
-
-.print-sheet header {
+/* The preview of the school's template: black on white whatever the theme is. Sizes follow its font size. */
+.sheet header {
   container-type: inline-size;
+  margin-bottom: 0.8em;
 }
 
 .sheet-heading {
@@ -704,31 +657,31 @@ html {
   text-align: center;
 }
 
-.print-sheet dl {
+.sheet dl {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin-top: 0.8em;
   border: solid #777;
-  border-width: 0.25mm 0 0 0.25mm;
+  border-width: 1px 0 0 1px;
 }
 
-.print-sheet dl > div {
+.sheet dl > div {
   padding: 0.3em 0.6em;
   border: solid #777;
-  border-width: 0 0.25mm 0.25mm 0;
+  border-width: 0 1px 1px 0;
   overflow-wrap: anywhere;
 }
 
-.print-sheet dl > div:last-child:nth-child(3n + 1) {
+.sheet dl > div:last-child:nth-child(3n + 1) {
   grid-column: 1 / -1;
 }
 
-.print-sheet dt {
+.sheet dt {
   color: #444;
   font-size: 0.8em;
 }
 
-.print-sheet dd {
+.sheet dd {
   font-weight: 700;
 }
 
@@ -737,13 +690,12 @@ html {
   grid-template-columns: repeat(2, 30%);
   justify-content: space-between;
   margin-top: 2em;
-  break-inside: avoid;
 }
 
 .sheet-signer {
   min-height: 3.6em;
   padding-top: 2.2em;
-  border-bottom: 0.25mm solid #000;
+  border-bottom: 1px solid #000;
   font-weight: 700;
   text-align: center;
 }
@@ -793,62 +745,27 @@ html {
   outline: 3px solid var(--ink);
 }
 
-.print-sheet table {
+.sheet table {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
-.print-sheet thead {
-  display: table-header-group; /* repeats on every page */
-}
-
-.print-sheet tr {
-  break-inside: avoid;
-}
-
-.print-sheet :is(th, td) {
-  padding: 0.8mm 1.2mm;
-  border: 0.25mm solid #777;
+.sheet :is(th, td) {
+  padding: 0.25em 0.4em;
+  border: 1px solid #777;
   text-align: center;
 }
 
-.print-sheet thead th, .print-sheet .print-group {
+.sheet :is(thead th, .sheet-group) {
   background: color-mix(in srgb, var(--sheet-color) 20%, #fff);
   font-weight: 700;
-  print-color-adjust: exact;
-  -webkit-print-color-adjust: exact;
 }
 
-.print-sheet thead th[colspan] {
-  background: var(--sheet-color);
-  color: #fff;
-}
-
-.print-sheet .print-number {
-  width: 9mm;
-}
-
-.print-sheet :is(tbody th, .print-name) {
+.sheet :is(tbody th, .sheet-name) {
   text-align: left;
-  white-space: nowrap;
 }
 
-.print-sheet .print-text {
-  width: 40%;
-  text-align: left;
-  white-space: pre-line;
-}
-
-.print-sheet tbody th[scope="row"] {
+.sheet tbody th[scope="row"] {
   font-weight: 500;
-}
-
-.print-sheet .print-group {
-  break-after: avoid;
-}
-
-.print-note {
-  margin-top: 2mm;
-  font-size: 7.5pt;
 }

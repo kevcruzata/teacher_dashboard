@@ -1,13 +1,13 @@
 "use client";
 
 import { Check, CircleAlert, FileSpreadsheet } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { updateDetails } from "@/src/lib/actions";
-import { cleanWorkbook } from "@/src/lib/clean-workbook";
+import { cleanWorkbook, sheetChoices, templateSheets } from "@/src/lib/clean-workbook";
 import { buildExport, type FixPlace } from "@/src/lib/export-payload";
 import { exportXlsx, type ExportResponse } from "@/src/lib/export-xlsx";
 import { downloadFile, slug, XLSX_TYPE } from "@/src/lib/format";
-import { letterheadOf } from "@/src/lib/letterhead";
+import { DEFAULT_TEMPLATE, letterheadOf } from "@/src/lib/letterhead";
 import { gradeName } from "@/src/lib/plan";
 import { useTemplate } from "@/src/lib/use-class-data";
 import { useTemplateMap } from "@/src/lib/use-template-map";
@@ -16,7 +16,6 @@ import { Badge, Button, Card, Field, Heading, SavedInput, Segmented, SelectField
 import { TransferCertificate } from "./certificate";
 import { MapStatus } from "./map-status";
 import { notesHref } from "./notes";
-import { PrintSection } from "./print-sheets";
 import { Sf2Export } from "./sf2-export";
 import { TemplateCard } from "./template-card";
 import type { TabProps } from "./workspace";
@@ -27,6 +26,11 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const [job, setJob] = useState<"working" | "clean" | ExportResponse | null>(null);
   const [blankRows, setBlankRows] = useState<"cut" | "keep">("cut");
   const template = useTemplate();
+  // Which sheets there are depends on the class, not on how they look.
+  const choices = useMemo(
+    () => (map && data.students.length ? sheetChoices(templateSheets(data, metrics, map, letterheadOf(DEFAULT_TEMPLATE, data.cls))) : []),
+    [data, metrics, map],
+  );
   if (!map || !template) return <MapStatus failed={failed} retry={retry} />;
 
   const { payload, checks, ready } = buildExport(data, map);
@@ -36,6 +40,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   // The school details go on every file and page, so they come first.
   const details = checks.find((c) => c.place === "details")!;
   const locked = details.problems.length > 0;
+  const noSheets = choices.length > 0 && choices.every((name) => template.skip?.includes(name));
   const scored = metrics.plan.kind === "scores";
 
   const fixes: Record<FixPlace, { label: string; go: () => void }> = {
@@ -55,13 +60,13 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   }
 
   function exportClean() {
-    downloadFile(`${filename}-my-template.xlsx`, new Blob([cleanWorkbook(data, metrics, map!, head)], { type: XLSX_TYPE }));
+    downloadFile(`${filename}-my-template.xlsx`, new Blob([cleanWorkbook(templateSheets(data, metrics, map!, head), template!.skip)], { type: XLSX_TYPE }));
     setJob("clean");
   }
 
   const save = (key: keyof typeof cls.details) => (value: string) => updateDetails(cls.id, { [key]: value });
   const regions = (map.fields.find((f) => f.id === "region")?.options ?? []).map(String);
-  const hint = (key: keyof typeof cls.details) => (cls.details[key]?.trim() ? undefined : "Needed to export and print");
+  const hint = (key: keyof typeof cls.details) => (cls.details[key]?.trim() ? undefined : "Needed to export");
 
   return (
     <div className="grid items-start gap-6 xl:grid-cols-2">
@@ -86,7 +91,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           </div>
         </Card>
         {cls.gradeLevel === 1 && <TransferCertificate data={data} />}
-        <TemplateCard template={template} head={head} data={data} />
+        <TemplateCard template={template} head={head} data={data} sheets={choices} />
       </div>
 
       <div className="min-w-0 space-y-6">
@@ -148,7 +153,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
             </Button>
             <div className="flex items-center gap-1">
-              <Button className="min-h-13 px-4 sm:px-6 sm:text-lg" disabled={locked || data.students.length === 0 || job === "working"} onClick={exportClean}>
+              <Button className="min-h-13 px-4 sm:px-6 sm:text-lg" disabled={locked || data.students.length === 0 || noSheets || job === "working"} onClick={exportClean}>
                 <FileSpreadsheet aria-hidden className="size-5" /> Export My Template .xlsx
               </Button>
               <InfoTip about="My Template Excel file">
@@ -157,6 +162,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
               </InfoTip>
             </div>
           </div>
+          {noSheets && <p className="mt-3 text-muted">Choose at least one sheet in Your template to export it.</p>}
           <div role="status" className="mt-3">
             {job === "working" ? (
               <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
@@ -179,7 +185,6 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
           </div>
           <Sf2Export data={data} filename={filename} keepBlankRows={blankRows === "keep"} locked={locked} onOpenAttendance={fixes.attendance.go} />
         </Card>
-        <PrintSection data={data} metrics={metrics} map={map} head={head} filename={filename} locked={locked} />
       </div>
     </div>
   );

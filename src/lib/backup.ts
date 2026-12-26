@@ -64,6 +64,7 @@ const logo = (v: unknown) =>
   [v.width, v.height].every((n) => Number.isFinite(n) && (n as number) > 0);
 const template = (r: Loose) =>
   r.id === "template" && strings(r, "title", "color") && typeof r.signatures === "boolean" &&
+  (r.skip === undefined || (Array.isArray(r.skip) && r.skip.every((name) => typeof name === "string"))) &&
   [r.left, r.right].every((side) => Array.isArray(side) && side.length <= MAX_LOGOS && side.every(logo)) &&
   Array.isArray(r.lines) && r.lines.every((l) => isObject(l) && strings(l, "id", "text"));
 

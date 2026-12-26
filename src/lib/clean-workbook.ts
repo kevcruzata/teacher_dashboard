@@ -15,6 +15,7 @@ import { buildXlsx, COLUMN_PIXELS, columnLetter, type Cell, type Picture, type S
 
 const DETAILS = "Class list";
 const SCALE = "Grade scale";
+const ATTENDANCE = "Attendance";
 /** The names on DepEd's form. */
 const DEPED_GROUPS: Record<string, string> = {
   writtenWorks: "Written / oral works (WWs)", performanceTasks: "Product / performance tasks (PTs)", examinations: "Examinations (EXs)",
@@ -181,7 +182,26 @@ function signatureRows(head: Letterhead, S: Styles, widths: number[], from: numb
 
 const quote = (sheet: string) => `'${sheet}'!`;
 
-export function cleanWorkbook(data: ClassData, metrics: ClassMetrics, map: TemplateMap, head: Letterhead): Uint8Array<ArrayBuffer> {
+/** The months are one choice, together with the sheet that adds them up. */
+const choiceOf = (sheet: SheetSpec) => (sheet.name.startsWith(ATTENDANCE) ? ATTENDANCE : sheet.name);
+
+/** The sheets a teacher can leave out. The grade scale comes along when a formula needs it. */
+export const sheetChoices = (sheets: SheetSpec[]) => [...new Set(sheets.map(choiceOf))].filter((name) => name !== SCALE);
+
+/** The file without the sheets in 'skip'. A formula that read one of those keeps its result as a plain value. */
+export function cleanWorkbook(sheets: SheetSpec[], skip: string[] = []): Uint8Array<ArrayBuffer> {
+  const chosen = sheets.filter((s) => !skip.includes(choiceOf(s)));
+  const gone = sheets.filter((s) => !chosen.includes(s)).map((s) => quote(s.name));
+  const kept = gone.length === 0 ? chosen : chosen.map((sheet) => ({
+    ...sheet,
+    rows: sheet.rows.map((row) => row.map((cell) => (cell?.f && gone.some((name) => cell.f!.includes(name)) ? { ...cell, f: undefined } : cell))),
+  }));
+  const scaled = kept.some((s) => s.rows.some((row) => row.some((cell) => cell?.f?.includes(quote(SCALE)))));
+  return buildXlsx(scaled ? kept : kept.filter((s) => s.name !== SCALE));
+}
+
+/** Every sheet this class can have, in the order of the file. */
+export function templateSheets(data: ClassData, metrics: ClassMetrics, map: TemplateMap, head: Letterhead): SheetSpec[] {
   const { cls, students, days } = data;
   const { plan } = metrics;
   const S = stylesOf(head.color);
@@ -473,7 +493,7 @@ export function cleanWorkbook(data: ClassData, metrics: ClassMetrics, map: Templ
       group: "Total", head: label, width: 9,
       cell: (s, row) => ({ v: countOf(mine, s, code), f: `COUNTIF(${at(2, row)}:${at(mine.length + 1, row)},"${code}")`, s: S.grade }),
     });
-    const name = `Attendance ${monthLabel(month, "short")} ${month.slice(0, 4)}`;
+    const name = `${ATTENDANCE} ${monthLabel(month, "short")} ${month.slice(0, 4)}`;
     const made = learnerSheet(name, `Attendance, ${monthLabel(month)}`, [
       ...mine.map((day): Column => ({
         group: monthLabel(month), head: String(Number(day.date.slice(8))), width: 5,
@@ -485,7 +505,7 @@ export function cleanWorkbook(data: ClassData, metrics: ClassMetrics, map: Templ
   });
   if (months.length > 1) {
     const codes = ["P", "L", "A"] as const;
-    sheets.push(learnerSheet("Attendance", "Attendance, all months", [
+    sheets.push(learnerSheet(ATTENDANCE, "Attendance, all months", [
       ...months.flatMap(({ month, mine, name, made }) => codes.map((code, i): Column => ({
         group: monthLabel(month), head: code, width: 6,
         cell: (s) => ({ v: countOf(mine, s, code), f: `${quote(name)}${at(mine.length + 2 + i, made.rowOf.get(s.id)!)}`, s: S.cell }),
@@ -499,7 +519,7 @@ export function cleanWorkbook(data: ClassData, metrics: ClassMetrics, map: Templ
   sheets.push(...months.map((m) => m.made.spec));
 
   if (gradeCells.size) sheets.push(scaleSheet(head, S));
-  return buildXlsx(sheets);
+  return sheets;
 }
 
 const countOf = (days: AttendanceDay[], s: Student, code: Mark) => days.filter((day) => day.marks[s.id] === code).length;

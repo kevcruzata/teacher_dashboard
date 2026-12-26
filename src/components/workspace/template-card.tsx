@@ -10,7 +10,6 @@ import {
 import type { ClassData } from "@/src/lib/metrics";
 import { useDragOrder } from "@/src/lib/use-drag-order";
 import { Button, Card, Field, Heading, IconButton, inputClass, SavedInput } from "../ui";
-import { ClassList } from "./print-sheets";
 import { SchoolSheet } from "./school-head";
 
 function moved<T>(list: T[], from: number, to: number) {
@@ -20,15 +19,19 @@ function moved<T>(list: T[], from: number, to: number) {
 }
 const grip = "cursor-grab! touch-none active:cursor-grabbing!";
 
-/** The school's own look for the Excel copy and the printed pages, with a preview that follows every change. */
-export function TemplateCard({ template, head, data }: { template: SchoolTemplate; head: Letterhead; data: ClassData }) {
-  const sample = { ...data, students: data.students.slice(0, 3) };
+/** The school's own look for the Excel copy, with a preview that follows every change. */
+export function TemplateCard({ template, head, data, sheets }: {
+  template: SchoolTemplate; head: Letterhead; data: ClassData; /** What this class can have in the file. */ sheets: string[];
+}) {
+  const skip = template.skip ?? [];
+  const include = (name: string, on: boolean) =>
+    changeTemplate((t) => ({ ...t, skip: on ? t.skip?.filter((n) => n !== name) : [...new Set([...(t.skip ?? []), name])] }));
   return (
     <Card>
-      <Heading title="Your template" note="How your own Excel file and the printed pages look. Set it once for all your classes. It stays on this device and is part of your backup. The official DepEd file keeps DepEd’s own look." />
+      <Heading title="Your template" note="What your own Excel file looks like and which sheets it has. Set it once for all your classes. It stays on this device and is part of your backup. The official DepEd file keeps DepEd’s own look." />
 
       <div role="img" aria-label={`Preview: ${head.title}, with ${head.left.length} logos on the left and ${head.right.length} on the right`} className="sheet-preview">
-        <SchoolSheet head={head} part="Class list" signed preview><ClassList data={sample} /></SchoolSheet>
+        <SchoolSheet head={head} students={data.students} />
       </div>
 
       <h3 className="mt-6 text-lg font-bold">Logos</h3>
@@ -57,9 +60,24 @@ export function TemplateCard({ template, head, data }: { template: SchoolTemplat
         </fieldset>
       </div>
       <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3">
-        <input type="checkbox" className="size-5 accent-accent" checked={template.signatures} onChange={(e) => { const signatures = e.target.checked; changeTemplate((t) => ({ ...t, signatures })); }} />
+        <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={template.signatures} onChange={(e) => { const signatures = e.target.checked; changeTemplate((t) => ({ ...t, signatures })); }} />
         <span>Add lines to sign: <strong>Prepared by</strong> the teacher, <strong>Checked by</strong> the school head</span>
       </label>
+
+      {sheets.length > 0 && (
+        <fieldset className="mt-6">
+          <legend className="text-lg font-bold">Sheets in the file</legend>
+          <p className="text-muted">Grades that come from a sheet you leave out stay, as plain numbers instead of formulas.</p>
+          <div className="mt-2 grid gap-x-5 sm:grid-cols-2">
+            {sheets.map((name) => (
+              <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3">
+                <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={!skip.includes(name)} onChange={(e) => { include(name, e.target.checked); }} />
+                {name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
     </Card>
   );
 }

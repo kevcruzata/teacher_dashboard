@@ -604,6 +604,65 @@ html {
   }
 }
 
+/*
+ * Where a scrolling list or a row of tabs is cut off, the cut has round corners, like the things it cuts.
+ * The mask is a cross of two bands and four round corners. A last band keeps the scrollbar whole.
+ */
+.cut-y, .cut-x {
+  --r: var(--radius-md);
+  --tile: calc(var(--r) + 1px);
+  --corner: #000 calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px);
+  mask:
+    radial-gradient(circle at var(--r) var(--r), var(--corner)) var(--corner-tl),
+    radial-gradient(circle at 1px var(--r), var(--corner)) var(--corner-tr),
+    radial-gradient(circle at var(--r) 1px, var(--corner)) var(--corner-bl),
+    radial-gradient(circle at 1px 1px, var(--corner)) var(--corner-br),
+    linear-gradient(#000 0 0) var(--across),
+    linear-gradient(#000 0 0) var(--down),
+    var(--under),
+    linear-gradient(#000 0 0) var(--bar);
+  mask-repeat: no-repeat;
+}
+
+/* Scrolls down. With a mouse the scrollbar has a strip of its own at the right. */
+.cut-y {
+  --cut-left: 0rem;
+  --cut-right: 0rem;
+  --corner-tl: left var(--cut-left) top 0 / var(--tile) var(--tile);
+  --corner-tr: right var(--cut-right) top 0 / var(--tile) var(--tile);
+  --corner-bl: left var(--cut-left) bottom 0 / var(--tile) var(--tile);
+  --corner-br: right var(--cut-right) bottom 0 / var(--tile) var(--tile);
+  --across: 0 var(--r) / 100% calc(100% - 2 * var(--r));
+  --down: calc(var(--cut-left) + var(--r)) 0 / calc(100% - var(--cut-left) - var(--cut-right) - 2 * var(--r)) 100%;
+  --under: linear-gradient(transparent 0 0) 0 0 / 0 0;
+  --bar: right 0 top 0 / var(--cut-right) 100%;
+
+  @media (pointer: fine) {
+    --cut-right: var(--bar-size);
+    scrollbar-gutter: stable;
+  }
+}
+
+/* The scrollbar of a list shows while the list moves. See 'scroll-bars.tsx'. */
+.cut-y:not([data-scrolling]) {
+  --bar-fill: transparent;
+  --bar-grip: transparent;
+}
+
+/* Scrolls sideways. '--cut-top' and '--cut-height' say where the tabs stand in it, '--cut-side' how far from its ends they are cut, '--cut-gap' the room under them. */
+.cut-x {
+  --cut-end: calc(var(--cut-top) + var(--cut-height));
+  --corner-tl: left var(--cut-side) top var(--cut-top) / var(--tile) var(--tile);
+  --corner-tr: right var(--cut-side) top var(--cut-top) / var(--tile) var(--tile);
+  --corner-bl: left var(--cut-side) top calc(var(--cut-end) - var(--tile)) / var(--tile) var(--tile);
+  --corner-br: right var(--cut-side) top calc(var(--cut-end) - var(--tile)) / var(--tile) var(--tile);
+  --across: var(--cut-side) calc(var(--cut-top) + var(--r)) / calc(100% - 2 * var(--cut-side)) calc(var(--cut-height) - 2 * var(--r));
+  --down: calc(var(--cut-side) + var(--r)) 0 / calc(100% - 2 * var(--cut-side) - 2 * var(--r)) var(--cut-end);
+  /* The shadows of the tabs. They fade out at the ends, where a tab is cut. */
+  --under: linear-gradient(to right, transparent var(--r), #000 2.5rem calc(100% - 2.5rem), transparent calc(100% - var(--r))) 0 var(--cut-end) / 100% var(--cut-gap);
+  --bar: 0 calc(var(--cut-end) + var(--cut-gap)) / 100% 100%;
+}
+
 /* A learner's dot dropping onto the grade line. It waits unseen for its turn. */
 .dot-fall {
   animation: dot-fall 0.25s cubic-bezier(0.45, 0, 0.85, 0.6) backwards;

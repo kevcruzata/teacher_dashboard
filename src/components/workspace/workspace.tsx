@@ -157,7 +157,7 @@ export function Workspace() {
 
       {/* On a phone only the section tabs stay in view, and what they hold scrolls away. */}
       <div className="section-tabs mb-3 mt-3 flex flex-wrap items-start gap-x-6 gap-y-3 bg-canvas pb-1.5 pt-2 max-sm:contents sm:-mx-4 sm:px-4">
-        <div ref={tabStrip} className="min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-4 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
+        <div ref={tabStrip} className="cut-x [--cut-gap:0.25rem] [--cut-height:3rem] [--cut-side:0rem] [--cut-top:0rem] max-sm:[--cut-side:0.5rem] max-sm:[--cut-top:0.5rem] min-w-0 flex-auto overflow-x-auto max-sm:-mx-4 max-sm:mb-4 max-sm:mt-3 max-sm:bg-canvas max-sm:pt-2">
           <div
             role="tablist"
             aria-label="Class sections"

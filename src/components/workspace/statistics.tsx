@@ -285,7 +285,7 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
             {below.length === 0 ? (
               <p className="mt-1 text-muted">{allPassed}</p>
             ) : (
-              <ul className="mt-1 banded max-h-44 overflow-y-auto pr-1">
+              <ul className="mt-1 banded cut-y max-h-44 overflow-y-auto pointer-fine:-mr-4">
                 {below.map(({ summary, value }) => (
                   <li key={summary.student.id} className="trace-row relative flex items-center justify-between gap-3 py-0.5">
                     <LearnerLink student={summary.student} />

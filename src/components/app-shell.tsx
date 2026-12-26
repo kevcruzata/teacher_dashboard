@@ -14,6 +14,7 @@ import { ClassTabs } from "./class-tabs";
 import { ContextMenu } from "./context-menu";
 import { HoverLabel } from "./hover-label";
 import { HoverTrace } from "./hover-trace";
+import { ScrollBars } from "./scroll-bars";
 import { LevelSelect } from "./level-select";
 import { LeaveGuard } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
@@ -68,6 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Suspense><ContextMenu onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} /></Suspense>
       <HoverLabel />
       <HoverTrace />
+      <ScrollBars />
       <Ripple />
       {dialog === "settings" && <SettingsDialog onClose={() => setDialog(null)} onProfile={() => setDialog("profile")} />}
       {dialog === "profile" && <ProfilesDialog onClose={() => setDialog(null)} />}
@@ -119,7 +121,7 @@ function ClassNav({ onAdd }: { onAdd: () => void }) {
         All classes
       </Link>
       {/* The scrollbar stands in the side margin, so the rows have a width of their own: with or without it, they end where the buttons do. */}
-      <ul ref={list} className="board-scroll relative -ml-1 -mr-4 min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain py-2 pl-1">
+      <ul ref={list} className="board-scroll cut-y [--cut-left:0.25rem] relative -ml-1 -mr-4 min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain py-2 pl-1">
         <LiquidMark as="li" active="[aria-current=page]" watch={`${pathname}:${classes?.map((c) => c.id)}`} className="rounded-md bg-shade" />
         {classes?.map((c) => {
           const active = pathname === `/class/${c.id}`;

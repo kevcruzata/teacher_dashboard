@@ -85,6 +85,23 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
     };
   }
 
+  /** The whole column of a score or rating. The button for it is in the column's heading or in the card of the rated item. */
+  function columnGroup(cell: HTMLElement): Group {
+    const column = cell.closest<HTMLElement>("[data-c]")?.dataset.c;
+    const isRating = cell.matches("[data-cell]");
+    const find = () => isRating
+      ? document.querySelector<HTMLElement>("#tab-panel button[data-delete-column]")
+      : cell.closest("table")?.querySelector<HTMLElement>(`th[data-c="${column}"] button[data-delete-column]`);
+    const press = () => {
+      if (isRating) cell.focus({ preventScroll: true }); // the card follows the selected cell
+      requestAnimationFrame(() => find()?.click());
+    };
+    const filled = isRating
+      ? [...cell.closest("table")!.querySelectorAll(`td[data-c="${column}"] [data-cell]`)].some((c) => c.textContent !== "–")
+      : !!find();
+    return { items: [{ label: isRating ? "Delete ratings in this column" : "Delete column", icon: Trash2, danger: true, disabled: !filled, run: press }] };
+  }
+
   function learnerGroups(row: Element): Group[] {
     const link = row.querySelector<HTMLElement>(".learner-link");
     const button = row.querySelector<HTMLElement>("[data-learner]");
@@ -180,8 +197,8 @@ export function ContextMenu({ onAdd, onSettings, noteState }: { onAdd: () => voi
     const rating = target.closest<HTMLElement>("[data-cell]") ?? target.closest("td")?.querySelector<HTMLElement>("[data-cell]");
     const row = target.closest("tr, li");
     const learner = row ? learnerGroups(row) : [];
-    if (score) return [scoreGroup(score), ...learner, changeGroup()];
-    if (rating) return [ratingGroup(rating), ...learner, changeGroup()];
+    if (score) return [scoreGroup(score), columnGroup(score), ...learner, changeGroup()];
+    if (rating) return [ratingGroup(rating), columnGroup(rating), ...learner, changeGroup()];
     if (learner.length) return [...learner, changeGroup()];
     const [restore, remove] = target.closest("[data-trashed]")?.querySelectorAll<HTMLElement>("button") ?? [];
     if (restore) {

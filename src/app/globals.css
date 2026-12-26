@@ -532,6 +532,30 @@ button, a.pressable {
   height: var(--bar-size);
 }
 
+/* Deleting a column of scores: with a mouse the button covers the heading while the mouse is on it. On a touch screen it stands under the name. */
+.column-delete {
+  display: flex;
+  width: 100%;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .column-delete {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: var(--solid-coral);
+    color: var(--on-coral);
+    transition: opacity 0.15s;
+  }
+
+  .column-head:hover .column-delete, .column-delete:focus-visible {
+    opacity: 1;
+  }
+}
+
 /* The page has no scrollbar of its own: every browser gives that a strip that cuts the page off. This one lies over the page. */
 html {
   scrollbar-width: none;

@@ -1,13 +1,14 @@
 "use client";
 
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { Fragment, memo, useState } from "react";
-import { addColumn, removeLastColumn, setHps, setScore } from "@/src/lib/actions";
+import { addColumn, deleteColumn, removeLastColumn, setHps, setScore } from "@/src/lib/actions";
+import { plural } from "@/src/lib/format";
 import { emptySlots, type Student, type Term } from "@/src/lib/db";
 import {
   columnName, columnShort, describe, hasColumn, PASSING_GRADE, type ComponentDef, type SheetGrade, type SlotSet,
 } from "@/src/lib/grading";
-import { Count, Heading, Segmented } from "../ui";
+import { ConfirmDialog, Count, Heading, Segmented } from "../ui";
 import { useCross } from "./cross";
 import { FinalGrades } from "./final-grades";
 import { Legend, scoreItems, swatch, WEIGHTED } from "./key";
@@ -80,6 +81,7 @@ export function Gradebook(props: TabProps) {
 function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet: string; name: string; classId: string }) {
   const { plan } = metrics;
   const { crossProps, crossStyle } = useCross("scores");
+  const [deleting, setDeleting] = useState<{ part: ComponentDef; slot: number } | null>(null);
   const parts = plan.components;
   const hps: SlotSet = { ...emptySlots(parts), ...data.hps.find((row) => row.sheet === sheet)?.hps };
   const scoresById = new Map(data.scores.map((row) => [row.id, row.scores]));
@@ -91,9 +93,11 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
     if (!Number.isInteger(next) || next < 1 || next > 1000) return "Use a whole number from 1 to 1000.";
     return next < top ? `A learner already scored ${top}.` : null;
   };
+  const scoresIn = (c: ComponentDef, slot: number) => data.students.filter((s) => (scoresById.get(`${s.id}:${sheet}`)?.[c.key]?.[slot] ?? null) !== null).length;
   const totalColumns = parts.reduce((sum, c) => sum + slotsOf(c).length + 1, 4);
 
   return (
+    <>
       <WideTable label={`${name} scores`}>
         {crossStyle}
         <table {...crossProps} className="border-separate border-spacing-0">
@@ -140,9 +144,17 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
             <tr className="text-sm">
               {parts.map((c) => (
                 <Fragment key={c.key}>
-                  {slotsOf(c).map(({ slot }, i) => (
-                    <th key={slot} data-c={`${c.key}${slot}`} scope="col" className={`${cell} py-2 ${TINT[c.tone]} ${i === 0 ? groupStart : ""}`}>
+                  {slotsOf(c).map(({ max, slot }, i) => (
+                    <th key={slot} data-c={`${c.key}${slot}`} scope="col" className={`${cell} column-head relative py-2 ${TINT[c.tone]} ${i === 0 ? groupStart : ""}`}>
                       <abbr title={columnName(c, slot)} className="no-underline">{columnShort(c, slot)}</abbr>
+                      {max !== null && (
+                        <button
+                          type="button" data-delete-column aria-label={`Delete column ${columnName(c, slot)}`} data-label={`Delete ${columnShort(c, slot)}`}
+                          onClick={() => setDeleting({ part: c, slot })} className="column-delete"
+                        >
+                          <Trash2 aria-hidden className="size-4" />
+                        </button>
+                      )}
                     </th>
                   ))}
                   <th scope="col" className={`${cell} min-w-16 py-2 ${TINT[c.tone]}`}>
@@ -207,6 +219,21 @@ function ScoreTable({ data, metrics, sheet, name, classId }: TabProps & { sheet:
         {/* Room for a warning under the last row. */}
         <div className="h-16" />
       </WideTable>
+      {deleting && (
+        <ConfirmDialog
+          title={`Delete ${columnName(deleting.part, deleting.slot)}?`} confirmLabel="Delete column"
+          onClose={() => setDeleting(null)}
+          onConfirm={async () => {
+            await deleteColumn(classId, sheet, plan, deleting.part, deleting.slot);
+            setDeleting(null);
+          }}
+        >
+          This deletes its highest possible score and {plural(scoresIn(deleting.part, deleting.slot), "score")} in {name}.
+          {!deleting.part.shares && hps[deleting.part.key].slice(deleting.slot + 1).some((max) => max !== null) && " The columns after it move one place to the left."}
+          {" "}Undo brings it back.
+        </ConfirmDialog>
+      )}
+    </>
   );
 }
 

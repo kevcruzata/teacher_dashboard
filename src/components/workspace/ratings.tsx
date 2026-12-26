@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { memo, useRef, useState, type KeyboardEvent } from "react";
 import { setEntries, setEntry } from "@/src/lib/actions";
@@ -8,7 +9,7 @@ import { plural } from "@/src/lib/format";
 import { ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Button, Count, Heading, inputClass, Segmented } from "../ui";
+import { Button, ConfirmDialog, Count, Heading, inputClass, Segmented } from "../ui";
 import { useCross } from "./cross";
 import { SEX_GROUPS, nameCell } from "./gradebook";
 import { Legend, ratingItems } from "./key";
@@ -30,6 +31,7 @@ export function Ratings(props: TabProps) {
   const [chosenDomain, setDomain] = useState<string | null>(null);
   const [active, setActive] = useState({ row: 0, column: 0 });
   const [undo, setUndo] = useState<{ grid: string; key: string; ids: string[] } | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const { crossProps, crossStyle } = useCross("ratings");
   const table = useRef<HTMLTableElement>(null);
 
@@ -47,6 +49,7 @@ export function Ratings(props: TabProps) {
   const item = columns[at.column];
   const values = new Map(data.entries.filter((e) => e.grid === section.grid).map((e) => [e.studentId, e.values]));
   const blanks = data.students.filter((s) => !values.get(s.id)?.[item.key]);
+  const rated = data.students.filter((s) => values.get(s.id)?.[item.key]);
   const done = columns.reduce((sum, c) => sum + data.students.filter((s) => values.get(s.id)?.[c.key]).length, 0);
   const all = columns.length * data.students.length;
 
@@ -201,8 +204,26 @@ export function Ratings(props: TabProps) {
           ) : (
             <span>Every learner is rated in this item.</span>
           )}
+          {rated.length > 0 && (
+            <Button data-delete-column className="ml-auto" onClick={() => setDeleting(true)}>
+              <Trash2 aria-hidden className="size-4" /> Delete {plural(rated.length, "rating")}
+            </Button>
+          )}
         </div>
       </div>
+      {deleting && (
+        <ConfirmDialog
+          title={`Delete the ratings of item ${itemName(item)}?`} confirmLabel="Delete ratings"
+          onClose={() => setDeleting(false)}
+          onConfirm={async () => {
+            await setEntries(data.cls.id, section.grid, rated.map((s) => ({ studentId: s.id, key: item.key, value: null })));
+            setUndo(null);
+            setDeleting(false);
+          }}
+        >
+          This clears the item for {plural(rated.length, "learner")} in Term {term}. The item itself stays, as it is part of the DepEd form. Undo brings the ratings back.
+        </ConfirmDialog>
+      )}
     </div>
   );
 }

@@ -168,6 +168,27 @@ export const removeLastColumn = (classId: string, sheet: string, plan: Plan, com
     if (slots.length > 1 && slots.at(-1) === null) slots.pop();
   });
 
+/**
+ * Deletes a column with its highest possible score and everyone's scores. The columns after it move one place to the left.
+ * An exam keeps its place, as each exam has a share of its own.
+ */
+export const deleteColumn = (classId: string, sheet: string, plan: Plan, component: ComponentDef, slot: number) =>
+  db.transaction("rw", db.terms, db.scores, async () => {
+    const drop = (slots: (number | null)[]) => {
+      if (component.shares) slots[slot] = null;
+      else slots.splice(slot, 1);
+    };
+    await editHps(classId, sheet, plan, (hps) => {
+      const slots = hps[component.key];
+      drop(slots);
+      while (slots.length < component.columns) slots.push(null);
+    });
+    await db.scores.where("classId").equals(classId).modify((row) => {
+      const slots = row.scores[component.key];
+      if (row.sheet === sheet && slots && slot < slots.length) drop(slots);
+    });
+  });
+
 // Ratings, report card notes, days present and remarks
 
 export const setEntry = (student: Student, grid: string, key: string, value: string | number | null) =>

@@ -61,10 +61,9 @@
   --chart-3: #3695a4;
   --chart-4: #c37d0c;
   --chart-5: #c4452f;
-  --mark-blue: #0038a8;
-  --mark-red: #ce1126;
-  --mark-rows: var(--accent);
-  --mark-check: #b87a00;
+  --mark-seal: #24492f;
+  --mark-pages: #fbf8ee;
+  --mark-sun: #f0b63c;
 }
 
 /* Dark: Evening Chalkboard. The accent is a light tint of hunter green, so it stays readable */
@@ -117,17 +116,13 @@
   --chart-3: #5fc4d1;
   --chart-4: #e9b44c;
   --chart-5: #ee7f69;
-  --mark-blue: #8ab4ff;
-  --mark-red: #ff8a80;
-  --mark-rows: #ffffff;
-  --mark-check: #fcd116;
+  --mark-seal: #3a7048;
 }
 
 @theme inline {
-  --color-mark-blue: var(--mark-blue);
-  --color-mark-red: var(--mark-red);
-  --color-mark-rows: var(--mark-rows);
-  --color-mark-check: var(--mark-check);
+  --color-mark-seal: var(--mark-seal);
+  --color-mark-pages: var(--mark-pages);
+  --color-mark-sun: var(--mark-sun);
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);

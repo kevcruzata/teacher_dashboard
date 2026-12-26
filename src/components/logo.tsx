@@ -2,16 +2,15 @@
 export const APP_NAME = "Track N Teach";
 
 /**
- * A round class record: two rows and a check inside a ring. The colors are those of the Philippine flag,
- * lighter in the dark theme. There is no background. src/app/icon.svg is the same drawing.
+ * A round seal with one drawing that reads three ways: an open book, a check mark, and a learner with a hand raised.
+ * It keeps its own colors in every app theme. src/app/icon.svg is the same drawing.
  */
 export function LogoMark({ className = "size-9" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`shrink-0 ${className}`}>
-      <path d="M3.2 14.2a13 13 0 0 1 25.6 0" strokeWidth="3.2" className="stroke-mark-blue" />
-      <path d="M28.8 17.8a13 13 0 0 1-25.6 0" strokeWidth="3.2" className="stroke-mark-red" />
-      <path d="M10.2 12h11.6M10.2 18.6h3.2" strokeWidth="3" className="stroke-mark-rows" />
-      <path d="m16.4 18.8 2.6 2.8 4.4-5.2" strokeWidth="3" className="stroke-mark-check" />
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={`shrink-0 ${className}`}>
+      <circle cx="32" cy="32" r="30" className="fill-mark-seal" />
+      <path d="M28 56.5C25.6 49.8 19.5 45.9 9.2 44.5A26 26 0 0 1 6.3 28.3C18.5 29.5 25.9 34.2 28 41.5ZM31.5 56.5C34.2 44.5 42.8 35.7 58 30.7A26 26 0 0 0 50.6 13.8C39.8 19.7 33.3 29.4 31.5 41.5Z" className="fill-mark-pages" />
+      <circle cx="24" cy="19" r="7.6" className="fill-mark-sun" />
     </svg>
   );
 }

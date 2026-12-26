@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Track N Teach</title>
   <style>
-    .b { stroke: #0038a8 } .r { stroke: #ce1126 } .w { stroke: #355e3b } .y { stroke: #e0a100 }
-    @media (prefers-color-scheme: dark) { .b { stroke: #8ab4ff } .r { stroke: #ff8a80 } .w { stroke: #fff } .y { stroke: #fcd116 } }
+    .s { fill: #24492f }
+    @media (prefers-color-scheme: dark) { .s { fill: #3a7048 } }
   </style>
-  <path class="b" stroke-width="3.2" d="M3.2 14.2a13 13 0 0 1 25.6 0"/>
-  <path class="r" stroke-width="3.2" d="M28.8 17.8a13 13 0 0 1-25.6 0"/>
-  <path class="w" d="M10.2 12h11.6M10.2 18.6h3.2"/>
-  <path class="y" d="m16.4 18.8 2.6 2.8 4.4-5.2"/>
+  <circle class="s" cx="32" cy="32" r="30"/>
+  <path fill="#fbf8ee" d="M28 56.5C25.6 49.8 19.5 45.9 9.2 44.5A26 26 0 0 1 6.3 28.3C18.5 29.5 25.9 34.2 28 41.5ZM31.5 56.5C34.2 44.5 42.8 35.7 58 30.7A26 26 0 0 0 50.6 13.8C39.8 19.7 33.3 29.4 31.5 41.5Z"/>
+  <circle fill="#f0b63c" cx="24" cy="19" r="7.6"/>
 </svg>

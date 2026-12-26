@@ -3,7 +3,7 @@ import type { ClassRecord } from "./db";
 import type { ClassData } from "./metrics";
 import { gradeName, planFor, SUBJECTS, TERM_BLOCKS } from "./plan";
 import { OTHER_ELECTIVE, ratingSections, type TemplateMap } from "./template-map";
-import { plural } from "./format";
+import { dateLabel, plural } from "./format";
 import { monthlyDays } from "./monthly-days";
 
 /**
@@ -39,6 +39,20 @@ function cardFields(cls: ClassRecord, firstLearner: string): Record<string, stri
     sf9AdviserName: cls.teacher,
     sf9SchoolHeadName: text(d.schoolHead),
   };
+}
+
+/** Where the answers for the SF9's transfer certificate are kept in 'extras'. */
+export const CERTIFICATE = { admittedTo: "admittedTo", eligibleFor: "eligibleFor" };
+export const transferKey = (studentId: string, part: "school" | "date" | "schoolHead") => `transfer:${studentId}:${part}`;
+
+/** The grades are for the whole class. A transfer is for one learner. */
+function certificateOf({ cls, students }: ClassData, keys: Map<string, string>) {
+  const answer = (id: string) => text(cls.extras?.[id]?.toString());
+  const transfers = students.flatMap((s) => {
+    const [school, date, schoolHead] = (["school", "date", "schoolHead"] as const).map((part) => answer(transferKey(s.id, part)));
+    return school || date || schoolHead ? [{ learner: keys.get(s.id)!, school, date: date && dateLabel(date, "full"), schoolHead }] : [];
+  });
+  return { admittedTo: answer(CERTIFICATE.admittedTo), eligibleFor: answer(CERTIFICATE.eligibleFor), transfers };
 }
 
 function classMeta(cls: ClassRecord) {
@@ -196,7 +210,7 @@ export function buildExport(data: ClassData, map: TemplateMap) {
   for (const key of Object.keys(meta)) if (meta[key] === "") delete meta[key];
 
   return {
-    payload: { template: plan.template, meta, learners, sheets },
+    payload: { template: plan.template, meta, learners, sheets, ...(isGrade1 && { certificate: certificateOf(data, keys) }) },
     checks,
     ready: checks.every((c) => c.problems.length === 0),
     title: `${gradeName(cls.gradeLevel)} ${cls.section}`,

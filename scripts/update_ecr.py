@@ -487,6 +487,49 @@ def repair_lookups(xml, corrections):
     return CELL.sub(repair, xml)
 
 
+def quoted(text):
+    """Text inside a formula. Excel allows 255 characters."""
+    return '"' + CONTROL_CHARS.sub("", str(text))[:250].replace('"', '""') + '"'
+
+
+def fill_certificate(xml, cells, certificate, names):
+    """The transfer certificate on the SF9. The two grades are the same for the class. A transfer belongs to
+    one learner, so those lines are formulas that follow the learner chosen on the sheet."""
+    new = {}
+    for part, label in (("admittedTo", "Admitted to Grade: "), ("eligibleFor", "Eligible for Admission to Grade: ")):
+        if not is_blank(certificate.get(part)):
+            font = '<rPr><rFont val="Bookman Old Style"/><color rgb="FF000000"/><sz val="10"/>'
+            value = escape(CONTROL_CHARS.sub("", str(certificate[part])))
+            new[cells[part]] = ' t="inlineStr"', (
+                f'<is><r>{font}</rPr><t xml:space="preserve">{label}</t></r>'
+                f'<r>{font}<u/></rPr><t xml:space="preserve">  {value}  </t></r></is>'
+            )
+    transfers = [t for t in certificate.get("transfers", []) if t["learner"] in names]
+    if len(transfers) > 60:  # Excel nests 64 IFs at most
+        raise PayloadError(["The report card holds at most 60 transfers"])
+    if transfers:
+        admitted = quoted("Admitted in: _____________ Date: __________")
+        head = quoted("_" * 28)
+        for t in reversed(transfers):
+            chosen = f"{cells['learnerCell']}={quoted(names[t['learner']])}"
+            line = f"Admitted in: {t.get('school') or '_____________'}   Date: {t.get('date') or '__________'}"
+            admitted = f"IF({chosen},{quoted(line)},{admitted})"
+            head = f"IF({chosen},{quoted(t.get('schoolHead') or '_' * 28)},{head})"
+        new[cells["admittedIn"]] = "", f"<f>{escape(admitted)}</f>"
+        new[cells["schoolHead"]] = "", f"<f>{escape(head)}</f>"
+
+    def write(match):
+        opening = match[0].split(">")[0].rstrip("/")
+        ref = re.search(r'\br="([A-Z]+\d+)"', opening)[1]
+        if ref not in new:
+            return match[0]
+        kind, content = new[ref]
+        opening = re.sub(r'\st="[^"]*"', "", opening)
+        return f"{opening}{kind}>{content}</c>"
+
+    return CELL.sub(write, xml)
+
+
 # --- Cells to workbook --------------------------------------------------------
 
 
@@ -576,7 +619,8 @@ def fill(template_bytes, template_map, payload):
         styles = Styles(source.read("xl/styles.xml").decode("utf-8"))
         patched = {}
         unused = unused_rows(template_map, filler.positions)
-        cards = {card["sheet"]: card["corrections"] for card in template_map.get("cards", [])}
+        cards = {card["sheet"]: card for card in template_map.get("cards", [])}
+        names = {learner.get("key"): filler.full_name(learner) for learner in payload.get("learners", [])}
         for path, name in sheets.items():
             if name in cells or name in alignment or name in unused or name in cards:
                 xml = source.read(path).decode("utf-8")
@@ -585,7 +629,9 @@ def fill(template_bytes, template_map, payload):
                     rows = unused_roster_rows(xml, template_map, filler.positions)
                 xml = patch_sheet(xml, cells.get(name, {}), alignment.get(name, {}), styles, name)
                 if name in cards:
-                    xml = repair_lookups(xml, cards[name])
+                    xml = repair_lookups(xml, cards[name]["corrections"])
+                    if "certificate" in cards[name]:
+                        xml = fill_certificate(xml, cards[name]["certificate"], payload.get("certificate", {}), names)
                 patched[path] = xml if payload.get("keepBlankRows") else hide_rows(xml, rows)
         patched["xl/styles.xml"] = styles.to_xml()
         patched["xl/workbook.xml"] = recalculate_on_open(source.read("xl/workbook.xml").decode("utf-8"))

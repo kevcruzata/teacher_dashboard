@@ -6018,6 +6018,13 @@
     "R36": "IF(Q36=\"\",\"\",O36-Q36)",
     "Q37": "IF(COUNT(Q25:Q36)=0,\"\",SUM(Q25:Q36))",
     "R37": "IF(COUNT(Q25:Q36)=0,\"\",SUM(R25:R36))"
+   },
+   "certificate": {
+    "learnerCell": "D15",
+    "admittedTo": "L68",
+    "eligibleFor": "L69",
+    "admittedIn": "L80",
+    "schoolHead": "L82"
    }
   },
   {

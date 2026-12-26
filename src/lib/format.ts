@@ -8,13 +8,13 @@ export function isoDate(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export function dateLabel(iso: string, style: "short" | "long" = "short"): string {
+export function dateLabel(iso: string, style: "short" | "long" | "full" = "short"): string {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(
     "en-PH",
     style === "short"
       ? { month: "short", day: "numeric" }
-      : { weekday: "long", month: "long", day: "numeric", year: "numeric" },
+      : { ...(style === "long" && { weekday: "long" as const }), month: "long", day: "numeric", year: "numeric" },
   );
 }
 

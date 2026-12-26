@@ -55,13 +55,13 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
           const left = without(samples);
           return (
             <section key={id} aria-label={label} className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
-              <div className={`flex min-h-14 flex-wrap items-center justify-between gap-x-4 px-4 py-1.5 ${LEVEL_TINT[id]}`}>
-                <div>
+              <div className={`flex min-h-14 items-center justify-between gap-x-4 px-4 py-1.5 ${LEVEL_TINT[id]}`}>
+                <div className="min-w-0">
                   <h3 className="text-lg font-bold leading-snug">{label}</h3>
                   <p className="text-sm tabular-nums">{samples.length - left.length} of {samples.length} added</p>
                 </div>
                 {samples.length > 1 && left.length > 0 && (
-                  <Button variant="quiet" className="bg-surface" aria-disabled={!!adding} aria-label={`Add all ${label} demo classes`} onClick={() => add(id, left, `${label}: ${demos(left.length)} added.`)}>
+                  <Button variant="quiet" className="shrink-0 bg-surface" aria-disabled={!!adding} aria-label={`Add all ${label} demo classes`} onClick={() => add(id, left, `${label}: ${demos(left.length)} added.`)}>
                     {adding === id ? "Adding…" : left.length === samples.length ? `Add all ${left.length}` : `Add the other ${left.length}`}
                   </Button>
                 )}

@@ -187,7 +187,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
 
   return (
     <>
-      <div className="rounded-lg bg-tint-g px-5 py-4 text-lg">
+      <div className="rounded-lg bg-tint-g px-6 py-4 text-lg">
         {ranked.length === 1 ? (
           <>Averages {best.value}% of the points so far.</>
         ) : best.value - weakest.value < 5 ? (
@@ -213,7 +213,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
 
       <Card>
         <Heading title="Progress from score to score" note="Percent of the highest possible score, in the order of the class record" />
-        <div className="mb-5">
+        <div className="mb-4">
           <Segmented label="Component" options={plan.components.map((c) => ({ value: c.key, label: c.label }))} value={part.key} onChange={setChosen} />
         </div>
         {line.length === 0 ? (
@@ -234,7 +234,7 @@ function Progress({ data, metrics, summary }: TabProps & { summary: StudentSumma
       </Card>
 
       <Card>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <Heading flush title="All scores" note="Beside the class average for the same quiz, task or exam" />
           <Segmented label="Term" options={plan.terms.map((t) => ({ value: t, label: `Term ${t}` }))} value={term} onChange={setTerm} />
         </div>

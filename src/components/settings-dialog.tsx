@@ -98,7 +98,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="Settings and backup" onClose={onClose}>
       <ColorChoice
-        label="App color" value={color} className="mb-5"
+        label="App color" value={color} className="mb-6"
         onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
       />
       <ul className="banded">

@@ -65,7 +65,7 @@ export function Field({
   const note = error ?? hint;
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 block font-semibold">
+      <label htmlFor={id} className="mb-2 block font-semibold">
         {label}
       </label>
       {children({ id, "aria-describedby": note ? `${id}-note` : undefined, "aria-invalid": error ? true : undefined })}
@@ -94,8 +94,18 @@ export function Dialog({
   const id = useId();
   useEffect(() => {
     const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-    return () => dialog?.close();
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    // A scrollbar takes its room from the right side only while there is one, and not every browser can reserve it.
+    const measure = () => dialog.style.setProperty("--bar", `${dialog.offsetWidth - dialog.clientWidth}px`);
+    measure();
+    const resized = new ResizeObserver(measure);
+    resized.observe(dialog);
+    for (const child of dialog.children) resized.observe(child);
+    return () => {
+      resized.disconnect();
+      dialog.close();
+    };
   }, []);
   return (
     <dialog
@@ -105,7 +115,7 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] scroll-pt-20 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] rounded-lg bg-surface p-0 text-ink shadow-float ${className}`}
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] scroll-pt-20 overflow-y-auto overscroll-contain rounded-lg bg-surface p-0 text-ink shadow-float ${className}`}
     >
       {/* Stays in view, so a long dialog can be closed from anywhere. */}
       <div className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-surface py-3 shadow-edge pl-6 pr-3">
@@ -116,7 +126,7 @@ export function Dialog({
           <X aria-hidden className="size-5" />
         </IconButton>
       </div>
-      <div className="p-6 pointer-fine:pr-2">{children}</div>
+      <div className="px-6 pb-6 pt-4 pr-[calc(1.5rem-var(--bar,0px))]">{children}</div>
     </dialog>
   );
 }
@@ -137,7 +147,7 @@ export function ConfirmDialog({
   return (
     <Dialog title={title} onClose={onClose} className="max-w-md">
       <div className="text-muted">{children}</div>
-      <div className="mt-6 flex flex-wrap justify-end gap-3">
+      <div className="mt-8 flex flex-wrap justify-end gap-3">
         <Button onClick={onClose}>Cancel</Button>
         <Button variant="danger" onClick={onConfirm}>
           {confirmLabel}
@@ -270,13 +280,13 @@ export function Segmented<T extends string | number>({
 
 /** A panel that groups one topic. */
 export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <section className={`min-w-0 rounded-lg bg-surface p-4 shadow-card sm:p-6 ${className}`}>{children}</section>
+  <section className={`min-w-0 rounded-lg bg-surface px-4 pb-4 pt-2 shadow-card sm:px-6 sm:pb-6 sm:pt-4 ${className}`}>{children}</section>
 );
 
 /** One figure in a 'dl'. 'main' is the most important one on the page. */
 export function Kpi({ label, value, note, main }: { label: string; value: string; note: string; main?: boolean }) {
   return (
-    <div className={`rounded-lg px-4 py-4 shadow-card sm:px-5 ${main ? "bg-accent text-on-accent" : "bg-surface"}`}>
+    <div className={`rounded-lg px-4 py-4 shadow-card sm:px-6 ${main ? "bg-accent text-on-accent" : "bg-surface"}`}>
       <dt className="font-semibold">{label}</dt>
       <dd className="mt-1 text-4xl font-extrabold tabular-nums">{value}</dd>
       <dd className={`mt-1 text-sm ${main ? "" : "text-muted"}`}>{note}</dd>
@@ -287,16 +297,17 @@ export function Kpi({ label, value, note, main }: { label: string; value: string
 /** A section title. The note explains it and sits behind an 'i'. Children are facts that stay in view. */
 export function Heading({ title, note, flush, children }: { title: string; note: ReactNode; flush?: boolean; children?: ReactNode }) {
   return (
-    <div className={flush ? "" : "mb-5"}>
-      <div className="flex items-center gap-0.5">
+    <div className={flush ? "" : "mb-4"}>
+      {/* As tall as a button, so a title lines up with one beside it and with the title of the next card. */}
+      <div className="flex min-h-11 items-center gap-0.5">
         <h2 className="text-xl font-bold">{title}</h2>
         <InfoTip about={title}>{note}</InfoTip>
       </div>
-      {children && <p className="mt-0.5 text-muted">{children}</p>}
+      {children && <p className="-mt-1 text-muted">{children}</p>}
     </div>
   );
 }
 
 export const Empty = ({ children }: { children: ReactNode }) => (
-  <p className="rounded-md bg-sunken px-5 py-8 text-muted">{children}</p>
+  <p className="rounded-md bg-sunken px-6 py-8 text-muted">{children}</p>
 );

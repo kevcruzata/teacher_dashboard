@@ -9,7 +9,7 @@ export type KeyItem = [code: ReactNode, meaning: string];
 export function Legend({ items, className = "mt-6" }: { items: KeyItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (
-    <dl data-legend className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-sm ${className}`}>
+    <dl data-legend className={`flex flex-wrap items-center gap-x-6 gap-y-2 text-sm ${className}`}>
       {items.map(([code, meaning], i) => (
         <div key={i} className="flex items-center gap-2">
           <dt>{code}</dt>
@@ -29,7 +29,7 @@ export interface LegendGroup {
 export function LegendGroups({ groups, className = "" }: { groups: LegendGroup[]; className?: string }) {
   if (groups.length === 0) return null;
   return (
-    <div data-legend className={`rounded-lg bg-surface px-4 py-2 shadow-card xl:px-5 ${className}`}>
+    <div data-legend className={`rounded-lg bg-surface px-4 py-2 shadow-card sm:px-6 ${className}`}>
       {groups.map(({ title, items }) => (
         <div key={title} className="py-3 lg:grid lg:grid-cols-[7.5rem_minmax(0,1fr)] lg:items-center lg:gap-x-4">
           <h3 className="font-bold max-lg:mb-3">{title}</h3>

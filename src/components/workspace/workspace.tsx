@@ -169,7 +169,7 @@ export function Workspace() {
           </div>
         </div>
         {/* The open section puts its own tabs here. They go below the section tabs where there is no room. */}
-        <div ref={setTools} className="ml-auto flex max-w-full max-sm:mb-5 flex-wrap items-center justify-end gap-3 empty:hidden" />
+        <div ref={setTools} className="ml-auto flex max-w-full max-sm:mb-4 flex-wrap items-center justify-end gap-3 empty:hidden" />
       </div>
 
       <TabToolsPlace value={tools}>

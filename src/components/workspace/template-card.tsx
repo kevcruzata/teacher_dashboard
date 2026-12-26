@@ -51,7 +51,7 @@ export function TemplateCard({ template, head, data, sheets }: {
 
       <HeadingLines template={template} details={data.cls.details} />
 
-      <div className="mt-6 grid items-start gap-5 sm:grid-cols-2">
+      <div className="mt-6 grid items-start gap-x-4 gap-y-6 sm:grid-cols-2">
         <Field label="Document title">
           {(p) => <SavedInput {...p} maxLength={80} value={template.title} onSave={(title) => changeTemplate((t) => ({ ...t, title }))} />}
         </Field>
@@ -67,7 +67,7 @@ export function TemplateCard({ template, head, data, sheets }: {
           <legend className="text-lg font-bold">Sheets in the file</legend>
           <p className="text-muted">Grades that come from a sheet you leave out stay, as plain numbers instead of formulas.</p>
           <Button className="mt-3" onClick={() => includeAll(!everySheet)}>{everySheet ? "Unselect all" : "Select all"}</Button>
-          <div className="mt-2 grid gap-x-5 sm:grid-cols-2">
+          <div className="mt-2 grid gap-x-4 sm:grid-cols-2">
             {sheets.map((name) => (
               <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3">
                 <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={!skip.includes(name)} onChange={(e) => { include(name, e.target.checked); }} />

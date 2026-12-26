@@ -197,6 +197,7 @@
    * Each is as tall as the bar it stands for. A focused cell or a linked section stays clear of all three.
    */
   html {
+    overflow-y: scroll; /* always the same room for the scrollbar, on short pages too */
     --sheet: color-mix(in srgb, var(--shade) 75%, var(--canvas));
     --toolbar: 3.625rem;
     --class-tabs: 0rem;
@@ -601,7 +602,7 @@ html {
  */
 .blanket {
   --canvas: var(--sheet);
-  padding-top: 2rem;
+  padding-top: 1.5rem;
 }
 
 .blanket::before {
@@ -610,7 +611,7 @@ html {
   inset-inline: 0;
   z-index: -1;
   height: 100%;
-  margin-top: -2rem;
+  margin-top: -1.5rem;
   border-radius: 2.25rem 2.25rem 0 0;
   background: var(--sheet);
   box-shadow: 0 -1px 4px var(--shade-near);

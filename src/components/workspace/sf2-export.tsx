@@ -28,7 +28,7 @@ export function Sf2Export({ data, filename, keepBlankRows, locked, onOpenAttenda
   }
 
   return (
-    <section aria-labelledby="sf2-heading" className="mt-10">
+    <section aria-labelledby="sf2-heading" className="mt-8">
       <div className="flex items-center gap-1">
         <h3 id="sf2-heading" className="text-lg font-bold">Monthly attendance, School Form 2 (SF2)</h3>
         <InfoTip about="School Form 2">

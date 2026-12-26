@@ -87,7 +87,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
 
   return (
     <section>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <Heading
             flush title={plural(students.length, "learner")}
@@ -107,13 +107,13 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
       </div>
 
       {students.length === 0 ? (
-        <p className="rounded-md bg-sunken px-5 py-10 text-lg text-muted">
+        <p className="rounded-md bg-sunken px-6 py-12 text-lg text-muted">
           Paste your class list to add everyone at once{plan.needsBirthdate ? ", with LRNs and birthdates on the same lines" : plan.needsLrn ? ", with LRNs on the same lines" : ""}.
         </p>
       ) : (
         <div
           data-panel={summary ? "" : undefined}
-          className={`group/list grid items-start gap-5 ${summary ? "grid-cols-[21rem_minmax(0,1fr)]" : "max-w-[56rem]"}`}
+          className={`group/list grid items-start gap-6 ${summary ? "grid-cols-[21rem_minmax(0,1fr)]" : "max-w-[56rem]"}`}
           onKeyDown={(event) => {
             if (event.key === "Escape" && summary && !open) closePanel();
           }}
@@ -265,7 +265,7 @@ function LearnerDialog({
 
   return (
     <Dialog title={student ? "Edit learner" : "Add learner"} onClose={onClose}>
-      <form onSubmit={submit} noValidate className="space-y-5">
+      <form onSubmit={submit} noValidate className="space-y-6">
         <Field label="Full name" hint="Last name first, like Dela Cruz, Juan Santos" error={tried ? nameError : undefined}>
           {(p) => <input {...p} autoFocus autoComplete="off" className={inputClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
         </Field>
@@ -281,7 +281,7 @@ function LearnerDialog({
           <p className="mb-1.5 font-semibold">Sex</p>
           <Segmented label="Sex" options={SEXES} value={form.sex} onChange={(sex) => setForm({ ...form, sex })} />
         </div>
-        <fieldset className="grid gap-5 pt-3 sm:grid-cols-2">
+        <fieldset className="grid gap-x-4 gap-y-6 pt-2 sm:grid-cols-2">
           <legend className="sr-only">Enrollment</legend>
           <SelectField
             label="Joined the class" className={joined.how ? "" : "sm:col-span-2"} value={joined.how || "start"}
@@ -412,7 +412,7 @@ function PasteDialog({ classId, plan, students, onClose }: { classId: string; pl
   ].filter(Boolean).join(", ");
   return (
     <Dialog title="Paste a class list" onClose={onClose}>
-      <form onSubmit={submit} className="space-y-5">
+      <form onSubmit={submit} className="space-y-6">
         <div>
           <p className="mb-1.5 font-semibold">These learners are</p>
           <Segmented label="Sex of these learners" options={SEXES} value={sex} onChange={setSex} />

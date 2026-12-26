@@ -28,7 +28,7 @@ export function TransferCertificate({ data: { cls, students } }: { data: ClassDa
       >
         Optional
       </Heading>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
         {input(CERTIFICATE.admittedTo, "Admitted to grade", "On every learner’s card")}
         {input(CERTIFICATE.eligibleFor, "Eligible for admission to grade", "On every learner’s card")}
       </div>
@@ -37,7 +37,7 @@ export function TransferCertificate({ data: { cls, students } }: { data: ClassDa
         Only for a learner who was admitted in another school. It shows on that learner’s card alone.
         {moved.length > 0 && ` Filled in for ${plural(moved.length, "learner")}: ${moved.map((s) => s.name).join("; ")}.`}
       </p>
-      <div className="mt-4 grid gap-5 sm:grid-cols-2">
+      <div className="mt-4 grid gap-x-4 gap-y-6 sm:grid-cols-2">
         <SelectField
           label="Learner" className="sm:col-span-2" value={learner?.id ?? ""} onChange={setChosen} disabled={students.length === 0}
           options={students.map((s) => ({ value: s.id, label: s.name }))}

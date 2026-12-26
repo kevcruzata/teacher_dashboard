@@ -29,7 +29,7 @@ export function Statistics(props: TabProps) {
   );
   if (view === "final") {
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
         <TabTools>{terms}</TabTools>
         <FinalDetail {...props} />
         <GradeStatistics {...props} />
@@ -77,7 +77,7 @@ export function Statistics(props: TabProps) {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <section>
         <TabTools>
           {terms}
@@ -230,7 +230,7 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
 }) {
   const tallest = Math.max(...bars.map((b) => b.n));
   return (
-    <Card>
+    <Card className={picker ? "sm:pt-6" : ""}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
         {picker ? (
           <div className="flex items-center gap-0.5 max-sm:w-full">
@@ -252,7 +252,7 @@ function Spread({ title, picker, note, reading, figures, bars, barsLabel, color,
         ))}
       </dl>
 
-      <div className="mt-4 grid gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-4 grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
           <p className="sr-only">{barsLabel}: {bars.map((b) => `${b.range}: ${b.n}`).join("; ")}</p>
           <div aria-hidden="true">

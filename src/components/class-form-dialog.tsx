@@ -176,7 +176,7 @@ export function ClassFormDialog({
   return (
     <Dialog title={initial ? "Edit class" : "Add subject / class"} onClose={onClose}>
       <form ref={formRef} onSubmit={submit} noValidate>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
           <SelectField
             label="School level"
             value={school ?? ""}
@@ -275,7 +275,7 @@ export function ClassFormDialog({
             {(p) => <input {...p} {...text("teacher")} placeholder="Dela Cruz, Maria Santos…" />}
           </Field>
         </div>
-        {refused && <p role="alert" className="mt-5 rounded-md bg-amber-soft px-4 py-3 text-amber">{refused}</p>}
+        {refused && <p role="alert" className="mt-6 rounded-md bg-amber-soft px-4 py-3 text-amber">{refused}</p>}
         <div className="mt-8 flex justify-end gap-3">
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" variant="primary">{saving ? "Saving…" : initial ? "Save changes" : "Add class"}</Button>

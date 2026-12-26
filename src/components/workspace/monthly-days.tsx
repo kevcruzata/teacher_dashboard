@@ -31,7 +31,7 @@ export function MonthlyDays({ data, metrics }: TabProps) {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
         <Heading
           flush title="Days present per month"
           note="The Grade 1 file needs the number of days each learner was present. Months with daily marks are counted for you: class days less absences, and late counts as present. Type a number to replace a count. Class days come from the official file, so change them only if your calendar differs."

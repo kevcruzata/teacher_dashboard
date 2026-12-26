@@ -12,7 +12,7 @@ import type { TabProps } from "./workspace";
 
 export const notesHref = (classId: string) => `/class/${classId}?tab=ratings&view=notes`;
 
-const COLUMNS = "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-5";
+const COLUMNS = "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-6";
 const NOTES = [
   { key: "canDo", label: "What your child can do", filipino: "Mga nagagawa" },
   { key: "toImprove", label: "What your child is learning to improve", filipino: "Dapat linangin" },

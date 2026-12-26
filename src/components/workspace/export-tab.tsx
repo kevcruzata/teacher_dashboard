@@ -73,13 +73,13 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
       <div className="min-w-0 space-y-6">
         <Card>
           <div id="details-region">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <Heading flush title="School details" note="For the front page. They carry over to your next class." />
               {locked
                 ? <Badge tone="coral"><CircleAlert aria-hidden className="size-4" /> Fill in first</Badge>
                 : <Badge tone="green"><Check aria-hidden className="size-4" /> Complete</Badge>}
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
               <SelectField label="Region" hint={hint("region")} value={cls.details.region} options={regions} onChange={save("region")} />
               <DetailField label="Division" hint={hint("division")} value={cls.details.division} onSave={save("division")} />
               <DetailField label="School ID" hint={hint("schoolId")} value={cls.details.schoolId} numeric onSave={save("schoolId")} />
@@ -192,7 +192,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
 
 function DetailsFirst({ missing, onGo }: { missing: string; onGo: () => void }) {
   return (
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md bg-sunken px-4 py-3">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md bg-sunken px-4 py-3">
       <p><span className="font-bold">Fill in the school details first.</span> {missing}</p>
       <Button variant="primary" onClick={onGo}>Go to school details</Button>
     </div>

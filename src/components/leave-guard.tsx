@@ -100,7 +100,7 @@ export function LeaveGuard() {
           changes are saved.
         </p>
         {problem && <p role="alert" className="mt-3 text-coral">{problem}</p>}
-        <div className="mt-6 flex flex-wrap justify-end gap-3">
+        <div className="mt-8 flex flex-wrap justify-end gap-3">
           <Button variant="danger" disabled={working} onClick={() => finish(false)}>Don’t save</Button>
           <Button variant="primary" disabled={working} onClick={() => finish(true)}>Save changes</Button>
         </div>
@@ -121,7 +121,7 @@ export function LeaveGuard() {
     <Dialog title="Save your changes?" onClose={stay} className="max-w-md">
       <p><strong>{leaving.name}</strong> has changes that are not saved. If you don’t save them, they are lost.</p>
       {problem && <p role="alert" className="mt-3 text-coral">{problem}</p>}
-      <div className="mt-6 flex flex-wrap justify-end gap-3">
+      <div className="mt-8 flex flex-wrap justify-end gap-3">
         <Button className="sm:mr-auto" disabled={working} onClick={stay}>Keep editing</Button>
         <Button variant="danger" disabled={working} onClick={() => run(() => discardDraft(leaving.id), go)}>Don’t save</Button>
         <Button variant="primary" disabled={working} onClick={() => run(() => saveDraft(leaving.id), go)}>Save</Button>

@@ -117,7 +117,7 @@ export function Dashboard() {
             })}
           </div>
           <LegendGroups className="mt-6" groups={scalesOf(shown)} />
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 text-muted">
             {demos > 0 && <span>Classes marked Demo use made-up learners.</span>}
             {demos > 0 && (
               <button type="button" onClick={() => toTrash(demoClasses)} className={textButton}>
@@ -152,7 +152,7 @@ export function Dashboard() {
       <p role="status" className="sr-only">{moved}</p>
       <div role="status" className="fixed inset-x-4 bottom-4 z-40 mx-auto w-fit max-w-[calc(100%-2rem)]">
         {trashed && (
-          <div className="flex items-center gap-2 rounded-lg bg-ink py-2 pl-5 pr-2 text-canvas shadow-float">
+          <div className="flex items-center gap-2 rounded-lg bg-ink py-2 pl-4 pr-2 text-canvas shadow-float">
             <span className="min-w-0 font-semibold">{trashed.text}</span>
             <Button
               variant="primary" className="ml-3"
@@ -188,7 +188,7 @@ function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
   return (
     <section aria-label={label} className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
       <div className="bg-shade font-semibold xl:flex">
-        <div className={`px-4 py-2.5 xl:grid xl:flex-1 xl:items-center xl:px-5 ${COLUMNS}`}>
+        <div className={`px-4 py-2.5 xl:grid xl:flex-1 xl:items-center xl:px-6 ${COLUMNS}`}>
           <h2 className="flex items-center gap-2.5 text-lg font-bold">
             {label} <Count n={classes.length} /><span className="sr-only">{classes.length === 1 ? "class" : "classes"}</span>
           </h2>
@@ -230,7 +230,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
   return (
     <Link
       href={`/class/${cls.id}`}
-      className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-5 xl:px-5 ${COLUMNS}`}
+      className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-4 xl:px-6 ${COLUMNS}`}
     >
       <div className="col-span-2 min-w-0 xl:col-span-1">
         <h3 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">

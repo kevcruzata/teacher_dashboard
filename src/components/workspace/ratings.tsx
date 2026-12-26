@@ -99,7 +99,7 @@ export function Ratings(props: TabProps) {
           onChange={(t) => { setTerm(t); reset(); }}
         />
       </TabTools>
-      <div className="on-sheet mb-5 flex flex-wrap items-end gap-x-5 gap-y-4">
+      <div className="on-sheet mb-6 flex flex-wrap items-end gap-x-4 gap-y-4">
         <SelectField
           label="Learning area" className="w-full sm:w-96" value={section.area} options={sections.map((s) => s.area)}
           onChange={(a) => { setArea(a); setDomain(null); reset(); }}
@@ -112,7 +112,7 @@ export function Ratings(props: TabProps) {
         )}
       </div>
 
-      <div className="mb-4 rounded-md bg-surface px-4 py-3 shadow-card sm:px-5" aria-live="polite">
+      <div className="mb-4 rounded-md bg-surface px-4 py-3 shadow-card sm:px-6" aria-live="polite">
         <p className="text-lg font-bold">
           {itemName(item)}. {item.label}
           {item.subLabel && <span className="font-medium">{" "}{item.subLabel}</span>}

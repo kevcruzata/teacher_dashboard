@@ -50,7 +50,7 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
         </Button>
       </div>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-6 space-y-4">
         {LEVELS.map(({ id, label, samples }) => {
           const left = without(samples);
           return (

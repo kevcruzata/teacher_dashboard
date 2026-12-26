@@ -38,11 +38,11 @@ export function Trash() {
       <p role="status" className={message ? "mb-4 rounded-md bg-tint-g px-4 py-3" : ""}>{message}</p>
 
       {trash.length === 0 ? (
-        <p className="rounded-lg bg-sunken px-5 py-10 text-lg text-muted">The trash is empty. Classes you move here can be restored.</p>
+        <p className="rounded-lg bg-sunken px-6 py-12 text-lg text-muted">The trash is empty. Classes you move here can be restored.</p>
       ) : (
         <ul className="banded rounded-lg bg-surface p-2 shadow-card">
           {trash.map(({ cls, learners }) => (
-            <li key={cls.id} data-trashed className="trace-row flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-4 sm:px-5">
+            <li key={cls.id} data-trashed className="trace-row flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-4">
               <div className="min-w-0">
                 <h2 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">
                   <span className="min-w-0 break-words">{cls.subject}</span>

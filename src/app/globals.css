@@ -604,6 +604,27 @@ html {
   }
 }
 
+/* A learner's dot dropping onto the grade line. It waits unseen for its turn. */
+.dot-fall {
+  animation: dot-fall 0.25s cubic-bezier(0.45, 0, 0.85, 0.6) backwards;
+}
+
+@keyframes dot-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-6rem);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-fall {
+    animation: none;
+  }
+}
+
 /* Rounds the page's corner between the sidebar and the class tabs. The shadow of the sidebar falls on both. */
 .inner-corner {
   position: absolute;

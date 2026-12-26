@@ -14,9 +14,12 @@ const FILL: Record<string, string> = {
 };
 const bandOf = (grade: number) => DESCRIPTORS.find((d) => grade >= d.min)?.name ?? "Emerging";
 
-function Dots({ students, size, gap, dim }: { students: StudentSummary[]; size: string; gap: number; dim?: string | null }) {
+/** With 'falling' the dots drop into place one by one, lowest grade first. However many there are, the last one starts within a second. */
+function Dots({ students, size, gap, dim, falling }: { students: StudentSummary[]; size: string; gap: number; dim?: string | null; falling?: boolean }) {
   const stack: Record<number, number> = {};
-  return students.flatMap((s) => {
+  const shown = falling ? [...students].sort((a, b) => (a.grade ?? 0) - (b.grade ?? 0)) : students;
+  const step = Math.min(50, 1000 / Math.max(1, students.length));
+  return shown.flatMap((s, i) => {
     if (s.grade === null) return [];
     const level = (stack[s.grade] = (stack[s.grade] ?? -1) + 1);
     const band = bandOf(s.grade);
@@ -24,9 +27,9 @@ function Dots({ students, size, gap, dim }: { students: StudentSummary[]; size: 
       <span
         key={s.student.id}
         title={`${s.student.name}: ${s.grade}`}
-        className={`absolute rounded-full transition-colors duration-150 ${dim && dim !== band ? "bg-shade" : FILL[band]}`}
+        className={`absolute rounded-full ${falling ? "dot-fall" : ""} transition-colors duration-150 ${dim && dim !== band ? "bg-shade" : FILL[band]}`}
         style={{
-          width: size, height: size, left: `calc(${left(s.grade + 0.5)} - ${size} / 2)`,
+          width: size, height: size, left: `calc(${left(s.grade + 0.5)} - ${size} / 2)`, animationDelay: falling ? `${Math.round(i * step)}ms` : undefined,
           bottom: `calc(${level} * (${size} + ${gap}px))`,
         }}
       />,
@@ -68,7 +71,7 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
       <div className="@container" aria-hidden="true">
         <div className="relative pt-7" style={{ height: `calc(${tallest(metrics.students)} * (${size} + 2px) + 44px)` }}>
           <div className="absolute inset-x-0 bottom-0 top-7">
-            <Dots students={metrics.students} size={size} gap={2} dim={open} />
+            <Dots students={metrics.students} size={size} gap={2} dim={open} falling />
           </div>
           <span className="absolute bottom-0 top-0 w-0.5 bg-ink" style={{ left: left(PASSING_GRADE) }} />
           <span className="absolute top-0 whitespace-nowrap pl-2 text-sm font-semibold leading-none" style={{ left: left(PASSING_GRADE) }}>
@@ -86,8 +89,8 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
         </div>
       </div>
 
-      <div className="@container mt-3">
-        <div className="grid gap-x-3 @xs:grid-cols-2 @2xl:grid-cols-5">
+      <div className="@container mt-6">
+        <div className="grid gap-x-3 gap-y-1 @xs:grid-cols-2 @2xl:grid-cols-5">
           {BANDS.map((b) => {
             const count = metrics.distribution.find((d) => d.name === b.name)!.learners.length;
             return (
@@ -103,7 +106,8 @@ export function GradeLine({ metrics }: { metrics: ClassMetrics }) {
                 <span className="flex flex-1 items-baseline justify-between gap-2 @xs:block">
                   <span className="block font-semibold">{b.name}</span>
                   <span className="block text-sm tabular-nums">
-                    {plural(count, "learner")}, {b.range.toLowerCase()}
+                    {plural(count, "learner")}<span className="@2xl:hidden">, </span>
+                    <span className="whitespace-nowrap @2xl:block">{b.range.toLowerCase()}</span>
                   </span>
                 </span>
               </button>

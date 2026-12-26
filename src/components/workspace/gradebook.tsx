@@ -227,7 +227,7 @@ const LearnerRow = memo(function LearnerRow({ student, sheet, parts, hps, scores
   return (
     <tr>
       <th scope="row" className={`${nameCell} font-medium`}>
-        <LearnerLink student={student} className="line-clamp-2" />
+        <LearnerLink student={student} />
       </th>
       {parts.map((c) => (
         <Fragment key={c.key}>

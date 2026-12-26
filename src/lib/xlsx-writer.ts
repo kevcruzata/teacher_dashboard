@@ -54,6 +54,7 @@ export interface SheetSpec {
 /** The default font is 7 pixels per digit, and a point is 4/3 of a pixel. */
 export const COLUMN_PIXELS = 7;
 const DEFAULT_HEIGHT = 18;
+const PREVIEW_STRETCH = 1.17; // measured in macOS Quick Look
 
 export function columnLetter(index: number): string {
   let name = "";
@@ -124,7 +125,10 @@ function cellXml(ref: string, cell: Cell, style: number) {
   return `<c r="${ref}" s="${style}"/>`;
 }
 
-/** Pictures hang on the cell they start in, so they move and print with the sheet. */
+/**
+ * Pictures hang on the cell they start in, so they move and print with the sheet. Their size is their own:
+ * tied to a second cell, they would stretch wherever a program draws the columns wider or narrower.
+ */
 function drawingXml(sheet: SheetSpec, pictures: Picture[], idOf: (src: string) => number) {
   const EMU = 9525; // per pixel
   const place = (at: number, sizes: (i: number) => number) => {
@@ -132,18 +136,19 @@ function drawingXml(sheet: SheetSpec, pictures: Picture[], idOf: (src: string) =
     while (at >= sizes(i)) at -= sizes(i++);
     return [i, Math.round(at * EMU)];
   };
+  // Spreadsheet programs place a picture by its cell. Apple's file preview reads the 'a:off' position instead, and
+  // draws columns wider than that position assumes, so there the pictures move along with the middle of the sheet.
+  const middle = sheet.widths.reduce((sum, w) => sum + w * COLUMN_PIXELS, 0) / 2;
+  const previewX = (x: number) => Math.round((x + middle * (PREVIEW_STRETCH - 1)) * EMU);
   return `${HEAD}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">` +
     pictures.map((p, i) => {
       const size = `cx="${Math.round(p.width * EMU)}" cy="${Math.round(p.height * EMU)}"`;
-      const corner = (name: string, px: number, py: number) => {
-        const [col, x] = place(px, (c) => Math.round((sheet.widths[c] ?? 9) * COLUMN_PIXELS));
-        const [row, y] = place(py, (r) => (sheet.heights?.[r + 1] ?? DEFAULT_HEIGHT) * (4 / 3));
-        return `<xdr:${name}><xdr:col>${col}</xdr:col><xdr:colOff>${x}</xdr:colOff><xdr:row>${row}</xdr:row><xdr:rowOff>${y}</xdr:rowOff></xdr:${name}>`;
-      };
-      return `<xdr:twoCellAnchor editAs="oneCell">${corner("from", p.x, p.y)}${corner("to", p.x + p.width, p.y + p.height)}` +
+      const [col, x] = place(p.x, (c) => Math.round((sheet.widths[c] ?? 9) * COLUMN_PIXELS));
+      const [row, y] = place(p.y, (r) => (sheet.heights?.[r + 1] ?? DEFAULT_HEIGHT) * (4 / 3));
+      return `<xdr:oneCellAnchor><xdr:from><xdr:col>${col}</xdr:col><xdr:colOff>${x}</xdr:colOff><xdr:row>${row}</xdr:row><xdr:rowOff>${y}</xdr:rowOff></xdr:from><xdr:ext ${size}/>` +
         `<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${i + 2}" name="Logo ${i + 1}" descr="${escape(p.name)}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>` +
         `<xdr:blipFill><a:blip xmlns:r="${RELS}" r:embed="rId${idOf(p.src)}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>` +
-        `<xdr:spPr><a:xfrm><a:off x="${Math.round(p.x * EMU)}" y="${Math.round(p.y * EMU)}"/><a:ext ${size}/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>`;
+        `<xdr:spPr><a:xfrm><a:off x="${previewX(p.x)}" y="${Math.round(p.y * EMU)}"/><a:ext ${size}/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`;
     }).join("") + "</xdr:wsDr>";
 }
 

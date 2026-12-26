@@ -12,7 +12,7 @@ const Logos = ({ list }: { list: Logo[] }) => (
 /** How a sheet of the school's template looks: heading, class details, the first learners and room to sign. */
 export function SchoolSheet({ head, students }: { head: Letterhead; students: Student[] }) {
   // The widest side, counted in logo heights, decides how high the logos can be. Both sides match.
-  const span = Math.max(1, ...[head.left, head.right].map((side) => side.reduce((sum, l) => sum + fitLogo({ ...l, width: l.width * 100, height: l.height * 100 }, 100).width / 100 + 0.12, 0)));
+  const span = Math.max(1, ...[head.left, head.right].map((side) => side.reduce((sum, l) => sum + fitLogo(l, 1).width + 0.12, 0)));
   return (
     <section className="sheet" style={{ "--sheet-color": `#${head.color}`, "--logo-span": span } as CSSProperties}>
       <header>

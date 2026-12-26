@@ -120,7 +120,7 @@ export const tint = (hex: string, share: number) =>
 /** Fits a logo in a box of this height, and not wider than one and a half times that. */
 export function fitLogo({ width, height }: Logo, box: number) {
   const scale = Math.min(box / height, (box * 1.5) / width);
-  return { width: Math.round(width * scale), height: Math.round(height * scale) };
+  return { width: width * scale, height: height * scale }; // not rounded, so the proportions stay exact
 }
 
 const LARGEST = 360; // pixels. Sharp on paper, and small enough to keep in the browser.

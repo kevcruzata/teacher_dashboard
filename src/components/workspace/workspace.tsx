@@ -20,6 +20,7 @@ import { LearnerProfile } from "./learner-profile";
 import { Learners, useRoomForPanel } from "./learners";
 import { Overview } from "./overview";
 import { Ratings } from "./ratings";
+import { sheetEdge } from "./sheet-edge";
 import { Statistics } from "./statistics";
 import { TabToolsPlace } from "./tab-tools";
 
@@ -173,7 +174,7 @@ export function Workspace() {
       </div>
 
       <TabToolsPlace value={tools}>
-      <div id="tab-panel" className="blanket" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      <div id="tab-panel" ref={sheetEdge} className="blanket" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === "overview" && <Overview {...props} />}
         {tab === "gradebook" && <Gradebook {...props} />}
         {tab === "statistics" && <Statistics {...props} />}

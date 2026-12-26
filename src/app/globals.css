@@ -482,11 +482,11 @@ button, a.pressable {
   cursor: grab;
 }
 
-/* Every scrollbar is always in view and fills up like a progress bar: what is behind you is filled, what is left is not. */
+/* Every scrollbar is always in view and fills up like a progress bar: what is behind you is filled, what is left shows the page. */
 :root {
   --bar-size: 1rem;
   --bar-line: 0.25rem; /* empty room on both sides of the bar */
-  --bar-track: var(--shade);
+  --bar-track: transparent;
   --bar-fill: var(--accent);
   --bar-grip: var(--accent-hover);
 }
@@ -511,6 +511,12 @@ html {
 ::-webkit-scrollbar {
   width: var(--bar-size);
   height: var(--bar-size);
+}
+
+/* Nothing of the page lies behind its own scrollbar, so the strip continues the colors beside it: the bar with the tabs, the page, then the sheet. */
+:is(html, body)::-webkit-scrollbar { /* Chrome asks the body for it */
+  --bars: calc(var(--toolbar) + var(--class-tabs));
+  background: linear-gradient(var(--surface) var(--bars), var(--canvas) 0 var(--sheet-top, 100vh), var(--sheet) 0);
 }
 
 ::-webkit-scrollbar-corner {

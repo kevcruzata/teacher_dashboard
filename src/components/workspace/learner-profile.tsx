@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Pencil, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Mark, Term } from "@/src/lib/db";
+import { enrollmentNotes } from "@/src/lib/enrollment";
 import { dateLabel, plural } from "@/src/lib/format";
 import { describe, PASSING_GRADE } from "@/src/lib/grading";
 import { learnerComponents, scoreHistory } from "@/src/lib/learner-report";
@@ -74,6 +75,7 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
         <p className="mt-1 text-muted">
           {student.sex === "M" ? "Male" : "Female"}{student.lrn && <>, LRN <span className="tabular-nums">{student.lrn}</span></>}
         </p>
+        {enrollmentNotes(student).map((note) => <p key={note} className="mt-1 font-semibold">{note}</p>)}
         </div>
         {panel && (
           <div className="flex shrink-0">

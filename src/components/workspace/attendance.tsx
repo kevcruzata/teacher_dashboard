@@ -4,7 +4,8 @@ import { CalendarDays, Check, CheckCheck, ChevronLeft, ChevronRight, Clock, Tras
 import { Fragment, useState, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { changeMarks, removeAttendanceDay, toggleMark } from "@/src/lib/actions";
-import type { Mark } from "@/src/lib/db";
+import type { Mark, Student } from "@/src/lib/db";
+import { inClass, joinedLabel, leftLabel } from "@/src/lib/enrollment";
 import { dateLabel, isoDate, plural } from "@/src/lib/format";
 import { ABSENCE_LIMIT } from "@/src/lib/metrics";
 import { Button, ConfirmDialog, Count, IconButton, Segmented, trashTone } from "../ui";
@@ -30,7 +31,13 @@ function moveBetweenBoxes(event: KeyboardEvent<HTMLTableSectionElement>) {
   const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key];
   if (!step || Number.isNaN(column)) return;
   event.preventDefault();
-  event.currentTarget.querySelector<HTMLElement>(`[data-box="${row + step[0]}:${column + step[1]}"]`)?.focus();
+  // Learners who were not in class that day have no boxes, so go past them.
+  const next = (n: number) => event.currentTarget.querySelector<HTMLElement>(`[data-box="${row + step[0] * n}:${column + step[1] * n}"]`);
+  for (let n = 1; n <= event.currentTarget.rows.length; n++) {
+    const box = next(n);
+    if (box) return box.focus();
+    if (step[1]) return;
+  }
 }
 
 /** Grade 1 also records days present per month, on its own official sheet. */
@@ -73,9 +80,12 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
   const date = chosen ?? (isWeekend(today) ? (days.findLast((d) => d.date <= today)?.date ?? today) : today);
   const day = days.find((d) => d.date === date);
   const marks = day?.marks ?? {};
-  const total = data.students.length;
-  const count = (mark: Mark) => data.students.filter((s) => marks[s.id] === mark).length;
-  const unmarked = data.students.filter((s) => !marks[s.id]).length;
+  // Not yet enrolled or already gone. A mark made anyway stays in view, so it can be corrected.
+  const isHere = (s: Student) => inClass(s, date) || Boolean(marks[s.id]);
+  const here = data.students.filter(isHere);
+  const total = here.length;
+  const count = (mark: Mark) => here.filter((s) => marks[s.id] === mark).length;
+  const unmarked = here.filter((s) => !marks[s.id]).length;
   const fillRest = unmarked > 0 && unmarked < total;
 
   function choose(next: string) {
@@ -147,10 +157,10 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                 </Button>
               ) : (
                 <Button
-                  variant="primary" className="max-sm:flex-1"
+                  variant="primary" className="max-sm:flex-1" disabled={total === 0}
                   onClick={async () => {
                     setUndo({ date, marks });
-                    const present = Object.fromEntries(data.students.map((s) => [s.id, "P" as const]));
+                    const present = Object.fromEntries(here.map((s) => [s.id, "P" as const]));
                     await changeMarks(cls.id, date, (now) => (fillRest ? { ...present, ...now } : present));
                   }}
                 >
@@ -200,7 +210,15 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                         </span>
                       )}
                     </th>
-                    {MARKS.map((m, column) => {
+                    {!isHere(student) ? (
+                      <td colSpan={3} className="px-2 py-1.5 text-center text-sm text-muted">
+                        <span className="flex min-h-11 items-center justify-center">
+                          {student.joined && date < student.joined.date
+                            ? `${joinedLabel(student)} on ${dateLabel(student.joined.date)}`
+                            : `${leftLabel(student)}, last day ${dateLabel(student.left!.date)}`}
+                        </span>
+                      </td>
+                    ) : MARKS.map((m, column) => {
                       const isOn = marks[student.id] === m.mark;
                       return (
                         <td key={m.mark} className="py-1.5 text-center">

@@ -4,10 +4,11 @@ import { ClipboardPaste, Pencil, Plus, Trash2 } from "lucide-react";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { addStudents, removeStudent, updateStudent, type StudentInput } from "@/src/lib/actions";
 import type { Sex, Student } from "@/src/lib/db";
+import { DROP_REASONS, joinedLabel, leftLabel } from "@/src/lib/enrollment";
 import { plural } from "@/src/lib/format";
 import type { StudentSummary } from "@/src/lib/metrics";
 import type { Plan } from "@/src/lib/plan";
-import { Badge, Button, ConfirmDialog, Count, Dialog, Field, Heading, IconButton, inputClass, Segmented } from "../ui";
+import { Badge, Button, ConfirmDialog, Count, Dialog, Field, Heading, IconButton, inputClass, Segmented, SelectField } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
 import { learnerHref } from "./learner-link";
 import { LearnerProfile } from "./learner-profile";
@@ -159,6 +160,12 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
                           >
                             {s.name}
                           </button>
+                          {(s.joined || s.left) && (
+                            <span className="mb-1 flex flex-wrap gap-1.5">
+                              {s.joined && <Badge tone="green">{joinedLabel(s)}</Badge>}
+                              {s.left && <Badge tone="amber">{leftLabel(s)}</Badge>}
+                            </span>
+                          )}
                           <span className="mt-0.5 flex flex-col items-start gap-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
                         </th>
                         <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{lrn}</td>
@@ -222,7 +229,15 @@ function LearnerDialog({
 }) {
   const [form, setForm] = useState({
     name: student?.name ?? "", lrn: student?.lrn ?? "", sex: student?.sex ?? ("M" as Sex), birthdate: student?.birthdate ?? "",
+    joined: { how: student?.joined?.how ?? ("" as const), date: student?.joined?.date ?? "", school: student?.joined?.school ?? "" },
+    left: { how: student?.left?.how ?? ("" as const), date: student?.left?.date ?? "", school: student?.left?.school ?? "", reason: student?.left?.reason ?? "" },
   });
+  const { joined, left } = form;
+  const setJoined = (change: Partial<typeof joined>) => setForm({ ...form, joined: { ...joined, ...change } });
+  const setLeft = (change: Partial<typeof left>) => setForm({ ...form, left: { ...left, ...change } });
+  const joinedError = joined.how && !joined.date ? "Enter the first day in class." : undefined;
+  const leftError = !left.how ? undefined : !left.date ? "Enter the last day in class."
+    : joined.how && joined.date > left.date ? "This is before the first day in class." : undefined;
   const [tried, setTried] = useState(false);
 
   const lrn = form.lrn.replace(/[\s-]/g, "");
@@ -233,8 +248,16 @@ function LearnerDialog({
   async function submit(event: FormEvent) {
     event.preventDefault();
     setTried(true);
-    if (nameError || lrnError) return;
-    const input: StudentInput = { name: form.name.trim(), lrn, sex: form.sex, birthdate: form.birthdate || undefined };
+    if (nameError || lrnError || joinedError || leftError) return;
+    const input: StudentInput = {
+      name: form.name.trim(), lrn, sex: form.sex, birthdate: form.birthdate || undefined,
+      joined: joined.how ? { how: joined.how, date: joined.date, ...(joined.how === "transfer" && joined.school.trim() && { school: joined.school.trim() }) } : undefined,
+      left: !left.how ? undefined : {
+        how: left.how, date: left.date,
+        ...(left.how === "transfer" && left.school.trim() && { school: left.school.trim() }),
+        ...(left.how === "dropped" && left.reason && { reason: left.reason }),
+      },
+    };
     if (student) await updateStudent(student.id, input);
     else await addStudents(classId, [input]);
     onClose();
@@ -258,6 +281,46 @@ function LearnerDialog({
           <p className="mb-1.5 font-semibold">Sex</p>
           <Segmented label="Sex" options={SEXES} value={form.sex} onChange={(sex) => setForm({ ...form, sex })} />
         </div>
+        <fieldset className="grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+          <legend className="sr-only">Enrollment</legend>
+          <SelectField
+            label="Joined the class" className={joined.how ? "" : "sm:col-span-2"} value={joined.how || "start"}
+            hint={joined.how ? undefined : "For the monthly attendance form (SF2)"}
+            options={[{ value: "start", label: "From the start" }, { value: "late", label: "Late enrollment" }, { value: "transfer", label: "Transferred in" }]}
+            onChange={(how) => setJoined({ how: how === "start" ? "" : (how as "late" | "transfer") })}
+          />
+          {joined.how && (
+            <Field label="First day in class" error={tried ? joinedError : undefined}>
+              {(p) => <input {...p} type="date" className={inputClass} value={joined.date} onChange={(e) => setJoined({ date: e.target.value })} />}
+            </Field>
+          )}
+          {joined.how === "transfer" && (
+            <Field label="School they came from" hint="Optional" className="sm:col-span-2">
+              {(p) => <input {...p} autoComplete="off" className={inputClass} value={joined.school} onChange={(e) => setJoined({ school: e.target.value })} />}
+            </Field>
+          )}
+          <SelectField
+            label="Left the class" className={left.how ? "" : "sm:col-span-2"} value={left.how || "here"}
+            options={[{ value: "here", label: "Still in class" }, { value: "dropped", label: "Dropped out" }, { value: "transfer", label: "Transferred out" }]}
+            onChange={(how) => setLeft({ how: how === "here" ? "" : (how as "dropped" | "transfer") })}
+          />
+          {left.how && (
+            <Field label="Last day in class" error={tried ? leftError : undefined}>
+              {(p) => <input {...p} type="date" className={inputClass} value={left.date} onChange={(e) => setLeft({ date: e.target.value })} />}
+            </Field>
+          )}
+          {left.how === "dropped" && (
+            <SelectField
+              label="Reason" hint="Numbered as on the SF2" className="sm:col-span-2" value={left.reason} options={DROP_REASONS}
+              onChange={(reason) => setLeft({ reason })}
+            />
+          )}
+          {left.how === "transfer" && (
+            <Field label="School they moved to" hint="Optional" className="sm:col-span-2">
+              {(p) => <input {...p} autoComplete="off" className={inputClass} value={left.school} onChange={(e) => setLeft({ school: e.target.value })} />}
+            </Field>
+          )}
+        </fieldset>
         <div className="flex justify-end gap-3 pt-3">
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" variant="primary">{student ? "Save changes" : "Add learner"}</Button>

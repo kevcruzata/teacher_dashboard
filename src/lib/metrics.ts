@@ -96,8 +96,8 @@ export function summarize(data: ClassData, plan: Plan = planFor(data.cls)) {
     passingRate: grades.length ? (grades.filter((g) => g >= PASSING_GRADE).length / grades.length) * 100 : null,
     /** Late learners still attended. Unmarked learners are left out. */
     attendanceRate: marked ? (trend.reduce((sum, d) => sum + d.attended, 0) / marked) * 100 : null,
-    /** The most urgent first. */
-    needsAttention: summaries.filter((s) => s.isFailing || s.isOftenAbsent).sort(byUrgency),
+    /** The most urgent first. Learners who left the class are not listed. */
+    needsAttention: summaries.filter((s) => (s.isFailing || s.isOftenAbsent) && !s.student.left).sort(byUrgency),
     distribution: DESCRIPTORS.map((d) => ({
       ...d,
       learners: summaries.filter((s) => s.grade !== null && describe(s.grade) === d.name),

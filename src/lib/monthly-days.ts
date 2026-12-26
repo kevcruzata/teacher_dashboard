@@ -1,4 +1,5 @@
 import type { EntryRow } from "./db";
+import { inClass } from "./enrollment";
 import type { ClassData } from "./metrics";
 import type { EntryColumn, TemplateMap } from "./template-map";
 
@@ -14,7 +15,7 @@ export function columnFor(date: string, keys: string[]) {
 
 /**
  * Days present per month, for the Grade 1 file. A month without a typed number is worked out from the
- * daily marks: class days less the absences marked. Late counts as present. A learner without a single
+ * daily marks: class days less the absences marked and the days before enrolling or after leaving. Late counts as present. A learner without a single
  * mark that month stays blank.
  */
 export function monthlyDays({ cls, students, entries, days }: ClassData, map: TemplateMap) {
@@ -37,7 +38,8 @@ export function monthlyDays({ cls, students, entries, days }: ClassData, map: Te
       if (values[c.key] !== undefined) return;
       const marks = months[i].map((d) => d.marks[s.id]).filter(Boolean);
       if (!marks.length) return;
-      values[c.key] = Math.max(0, classDays[i].value - marks.filter((m) => m === "A").length);
+      const away = months[i].filter((d) => !d.marks[s.id] && !inClass(s, d.date)).length;
+      values[c.key] = Math.max(0, classDays[i].value - marks.filter((m) => m === "A").length - away);
       counted.add(c.key);
     });
     return { id: `${s.id}:${grid.id}`, classId: cls.id, studentId: s.id, grid: grid.id, values };
@@ -50,6 +52,9 @@ export function monthlyDays({ cls, students, entries, days }: ClassData, map: Te
     entries: [...entries.filter((e) => e.grid !== grid?.id), ...rows.filter((r) => Object.keys(r.values).length)],
     /** Months counted from daily marks, and how much of each was marked. */
     counted: columns.flatMap((c, i) => (counted.has(c.key) ? [{ ...c, marked: months[i].length, of: classDays[i].value }] : [])),
+    /** Totals that stay blank because the learner had not joined yet, or had left. */
+    away: rows.reduce((sum, r, n) => sum + columns.filter((c, i) =>
+      r.values[c.key] === undefined && months[i].length > 0 && months[i].every((d) => !inClass(students[n], d.date))).length, 0),
     /** Months that have daily marks. */
     recorded: columns.filter((_, i) => months[i].length > 0),
   };

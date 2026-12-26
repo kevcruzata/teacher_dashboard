@@ -40,7 +40,13 @@ const isShs = (v: unknown) =>
   isObject(v) && strings(v, "category", "cluster") && [1, 2, 3].includes(v.terms as number) &&
   [v.weights, v.examSplit].every((list) => Array.isArray(list) && list.length === 3 && list.every((n) => Number.isFinite(n)));
 
-const student = (r: Loose) => strings(r, "id", "classId", "name", "lrn") && (r.sex === "M" || r.sex === "F");
+const move = (v: unknown, ...how: string[]) =>
+  v === undefined ||
+  (isObject(v) && how.includes(v.how as string) && /^\d{4}-\d{2}-\d{2}$/.test(String(v.date)) &&
+    [v.school, v.reason].every((text) => text === undefined || typeof text === "string"));
+const student = (r: Loose) =>
+  strings(r, "id", "classId", "name", "lrn") && (r.sex === "M" || r.sex === "F") &&
+  move(r.joined, "late", "transfer") && move(r.left, "dropped", "transfer");
 const attendance = (r: Loose) =>
   strings(r, "id", "classId", "date") &&
   /^\d{4}-\d{2}-\d{2}$/.test(r.date as string) &&

@@ -105,7 +105,7 @@ export const deleteForever = (ids: string[]) =>
 
 // Learners
 
-export type StudentInput = { name: string; lrn: string; sex: Sex; birthdate?: string };
+export type StudentInput = { name: string; lrn: string; sex: Sex; birthdate?: string } & Pick<Student, "joined" | "left">;
 
 export const addStudents = (classId: string, students: StudentInput[]) =>
   db.students.bulkAdd(students.map((s) => ({ ...s, id: newId(), classId })));

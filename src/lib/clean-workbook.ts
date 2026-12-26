@@ -58,6 +58,8 @@ interface Column {
   /** The row under the headings, like the highest possible scores. */
   top?: Cell;
   cell: (s: Student, row: number) => Cell;
+  /** Set on tables that may be split across printed pages. Neighbors with the same name stay on one page. */
+  keep?: string;
 }
 
 const at = (column: number, row: number | string) => `${columnLetter(column)}${row}`;
@@ -67,6 +69,40 @@ const MIN_COLUMNS = 4;
 const FACTS_PER_ROW = 3;
 const LOGO_SIZE = 76;
 const GAP = 8;
+
+/** Smaller than this, in percent, text is hard to read on paper. */
+const SMALLEST_SCALE = 65;
+/** What fits across a wide A4 page at that size, in digits. A little room is left, as printers differ. */
+const PAGE_WIDTH = 210;
+
+/** The first and last column of each printed page, counted from the first column after the names. One page when all of it fits. */
+function pagesOf(columns: Column[], widths: number[]): [first: number, last: number][] {
+  const names = widths[0] + widths[1];
+  const width = (from: number, to: number) => widths.slice(from + 2, to + 3).reduce((sum, w) => sum + w, names);
+  if (!columns[0]?.keep || width(0, columns.length - 1) <= PAGE_WIDTH) return [[0, columns.length - 1]];
+  const split = (room: number) => {
+    const pages: [number, number][] = [];
+    let first = 0;
+    for (let i = 0; i < columns.length; ) {
+      let end = i;
+      while (end + 1 < columns.length && columns[end + 1].keep === columns[i].keep) end++;
+      if (i > first && width(first, end) > room) {
+        pages.push([first, i - 1]);
+        first = i;
+      }
+      i = end + 1;
+    }
+    return [...pages, [first, columns.length - 1] as [number, number]];
+  };
+  // As narrow as the same number of pages allows, so the last one is not left with a few columns.
+  let pages = split(PAGE_WIDTH);
+  for (let room = PAGE_WIDTH - 5; room > names; room -= 5) {
+    const next = split(room);
+    if (next.length > pages.length) break;
+    pages = next;
+  }
+  return pages;
+}
 
 /** The columns split in three parts about as wide as each other: [first, last] of each. */
 function thirds(widths: number[]): [number, number][] {
@@ -221,13 +257,17 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
   function learnerSheet(name: string, title: string, columns: Column[], topLabel?: string, below: Cell[][] = [], signed = true) {
     const isList = name === DETAILS;
     const widths = fillWidth([6, 32, ...columns.map((c) => c.width ?? 8)]);
-    const { rows, merges, heights, pictures } = headingOf(head, S, widths, title);
+    const pages = pagesOf(columns, widths);
+    const starts = new Set(pages.map(([first]) => first));
+    // The heading and the signatures stay on the first printed page.
+    const headWidths = pages.length > 1 ? widths.slice(0, pages[0][1] + 3) : widths;
+    const { rows, merges, heights, pictures } = headingOf(head, S, headWidths, title);
     const headRow = rows.length + 1;
     const grouped = columns.some((c) => c.group);
     const wraps = columns.some((c) => (c.width ?? 0) >= 40);
 
     if (grouped) {
-      rows.push([{ v: "No.", s: S.head }, { v: "Learners’ names", s: S.headLeft }, ...columns.map((c, i) => ({ v: c.group === columns[i - 1]?.group && c.group ? null : c.group ?? c.head, s: c.group ? S.group : S.head }))]);
+      rows.push([{ v: "No.", s: S.head }, { v: "Learners’ names", s: S.headLeft }, ...columns.map((c, i) => ({ v: c.group === columns[i - 1]?.group && c.group && !starts.has(i) ? null : c.group ?? c.head, s: c.group ? S.group : S.head }))]);
       rows.push([{ s: S.head }, { s: S.headLeft }, ...columns.map((c) => ({ v: c.group ? c.head : null, s: S.head }))]);
       merges.push(`A${headRow}:A${headRow + 1}`, `B${headRow}:B${headRow + 1}`);
       for (let i = 0; i < columns.length; i++) {
@@ -236,7 +276,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
           continue;
         }
         let end = i;
-        while (columns[end + 1]?.group === columns[i].group) end++;
+        while (columns[end + 1]?.group === columns[i].group && !starts.has(end + 1)) end++; // each page repeats the name
         if (end > i) merges.push(`${at(i + 2, headRow)}:${at(end + 2, headRow)}`);
         i = end;
       }
@@ -267,15 +307,20 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
         ]);
       });
     }
+    const lastRow = rows.length;
     if (below.length) rows.push([], ...below);
     if (signed && head.signatures.length) {
-      const signatures = signatureRows(head, S, widths, rows.length + 1);
+      const signatures = signatureRows(head, S, headWidths, rows.length + 1);
       rows.push(...signatures.rows);
       merges.push(...signatures.merges);
       Object.assign(heights, signatures.heights);
     }
     const spec: SheetSpec = {
-      name, rows, merges, heights, widths, pictures, titleRows: [headRow, firstRow - 1], footer: FOOTER,
+      name, rows, merges, heights, widths, pictures, headingColumns: headWidths.length, titleRows: [headRow, firstRow - 1], footer: FOOTER,
+      pages: pages.length > 1 ? {
+        scale: SMALLEST_SCALE, columns: "A:B",
+        areas: pages.map(([first, last], i) => (i === 0 ? `A1:${at(last + 2, rows.length)}` : `${at(first + 2, headRow)}:${at(last + 2, lastRow)}`)),
+      } : undefined,
       portrait: widths.reduce((sum, w) => sum + w, 0) <= MIN_WIDTH + 12,
       // Only the names stay in view. With the heading above them, the column titles would fill a small screen.
       freeze: isList ? undefined : "C1",
@@ -441,7 +486,7 @@ export function templateSheets(data: ClassData, metrics: ClassMetrics, map: Temp
       const yearly = map.grids.find((g) => g.id === grid)?.term == null;
       const title = kinder ? `Term ${mine[0].term}` : yearly ? mine[0].area : `Term ${mine[0].term} ${mine[0].area}`;
       const columns = mine.flatMap((s) => s.columns.map((c): Column => ({
-        group: yearly ? `Term ${s.term}` : s.area, head: `${c.item}${c.skill ? ` ${c.skill}` : ""}`, width: c.skill ? 11 : 9,
+        group: yearly ? `Term ${s.term}` : s.area, head: `${c.item}${c.skill ? ` ${c.skill}` : ""}`, width: c.skill ? 11 : 9, keep: `${s.term} ${s.area} ${c.item}`,
         cell: (st) => ({ v: entry(st, grid, c.key), s: S.cell }),
       })));
       sheets.push(learnerSheet(title, `${title} ratings`, columns, undefined, [

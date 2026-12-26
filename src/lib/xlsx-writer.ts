@@ -46,7 +46,11 @@ export interface SheetSpec {
   /** Numbers kept as text on purpose, like LRNs, so Excel does not flag them. */
   textNumbers?: string;
   pictures?: Picture[];
+  /** How many columns the heading with the pictures spans. All of them when left out. */
+  headingColumns?: number;
   portrait?: boolean;
+  /** Splits a sheet that is too wide for one page. Every area is a page, or more when it is long, with 'columns' repeated at the left. */
+  pages?: { areas: string[]; columns: string; scale: number };
   /** Printed at the bottom left of every page. The page number is on the right. */
   footer?: string;
 }
@@ -140,8 +144,8 @@ function drawingXml(sheet: SheetSpec, pictures: Picture[], idOf: (src: string) =
     return [i, Math.round(at * EMU)];
   };
   // Spreadsheet programs place a picture by its cell. Apple's file preview reads the 'a:off' position instead, and
-  // draws columns wider than that position assumes, so there the pictures move along with the middle of the sheet.
-  const middle = sheet.widths.reduce((sum, w) => sum + w * COLUMN_PIXELS, 0) / 2;
+  // draws columns wider than that position assumes, so there the pictures move along with the middle of the heading.
+  const middle = sheet.widths.slice(0, sheet.headingColumns).reduce((sum, w) => sum + w * COLUMN_PIXELS, 0) / 2;
   const previewX = (x: number) => Math.round((x + middle * (PREVIEW_STRETCH - 1)) * EMU);
   return `${HEAD}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">` +
     pictures.map((p, i) => {
@@ -171,15 +175,15 @@ function sheetXml(sheet: SheetSpec, first: boolean, styleOf: (s?: Style) => numb
   }
   const merges = sheet.merges ?? [];
   // The order of these parts is fixed by the file format.
-  return `${HEAD}<worksheet xmlns="${MAIN}" xmlns:r="${RELS}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>` +
+  return `${HEAD}<worksheet xmlns="${MAIN}" xmlns:r="${RELS}">${sheet.pages ? "" : '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'}` +
     `<sheetViews><sheetView showGridLines="0"${first ? ' tabSelected="1"' : ""} workbookViewId="0">${pane}</sheetView></sheetViews>` +
     `<sheetFormatPr defaultRowHeight="${DEFAULT_HEIGHT}" customHeight="1"/>` +
     `<cols>${sheet.widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols>` +
     `<sheetData>${rows.join("")}</sheetData>` +
     (merges.length ? `<mergeCells count="${merges.length}">${merges.map((m) => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : "") +
     '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
-    `<pageSetup paperSize="9" orientation="${sheet.portrait ? "portrait" : "landscape"}" fitToWidth="1" fitToHeight="0"/>` +
-    (sheet.footer ? `<headerFooter><oddFooter>${escape(`&L&"${FONT},Regular"&8${sheet.footer.replace(/&/g, "&&")}&R&"${FONT},Regular"&8Page &P of &N`)}</oddFooter></headerFooter>` : "") +
+    `<pageSetup paperSize="9" orientation="${sheet.portrait ? "portrait" : "landscape"}" ${sheet.pages ? `scale="${sheet.pages.scale}"` : 'fitToWidth="1" fitToHeight="0"'}/>` +
+    (sheet.footer ? `<headerFooter><oddFooter>${escape(`&L&"${FONT},Regular"&8${sheet.footer.replace(/&/g, "&&")}${sheet.pages ? `&C&"${FONT},Bold"&8&A` : ""}&R&"${FONT},Regular"&8Page &P of &N`)}</oddFooter></headerFooter>` : "") +
     (sheet.textNumbers ? `<ignoredErrors><ignoredError sqref="${sheet.textNumbers}" numberStoredAsText="1"/></ignoredErrors>` : "") +
     (sheet.pictures?.length ? '<drawing r:id="rId1"/>' : "") +
     "</worksheet>";
@@ -188,11 +192,15 @@ function sheetXml(sheet: SheetSpec, first: boolean, styleOf: (s?: Style) => numb
 export function buildXlsx(sheets: SheetSpec[]): Uint8Array<ArrayBuffer> {
   const styles = styleBook();
   const pages = sheets.map((s, i) => sheetXml(s, i === 0, styles.idOf));
-  const names = sheets.flatMap((s, i) =>
-    s.titleRows
-      ? [`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">${escape(`'${s.name.replace(/'/g, "''")}'!$${s.titleRows[0]}:$${s.titleRows[1]}`)}</definedName>`]
-      : [],
-  );
+  const names = sheets.flatMap((s, i) => {
+    const define = (name: string, refs: string[]) =>
+      refs.length ? [`<definedName name="_xlnm.${name}" localSheetId="${i}">${escape(refs.map((ref) => `'${s.name.replace(/'/g, "''")}'!${ref}`).join(","))}</definedName>`] : [];
+    const fixed = (ref: string) => ref.replace(/[A-Z]+|\d+/g, "$$$&"); // 'A1:B2' to '$A$1:$B$2'
+    return [
+      ...define("Print_Area", s.pages?.areas.map(fixed) ?? []),
+      ...define("Print_Titles", [...(s.pages ? [fixed(s.pages.columns)] : []), ...(s.titleRows ? [fixed(s.titleRows.join(":"))] : [])]),
+    ];
+  });
   // Each picture is in the file once, however many sheets show it.
   const media = [...new Set(sheets.flatMap((s) => s.pictures?.map((p) => p.src) ?? []))];
   const drawn = sheets.flatMap((s, i) => (s.pictures?.length ? [{ sheet: s, pictures: s.pictures, n: i + 1 }] : []));

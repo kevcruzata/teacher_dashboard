@@ -1,6 +1,6 @@
 "use client";
 
-import { GripVertical, Layers, ListChecks, Pencil, Plus, Trash2, TriangleAlert, X } from "lucide-react";
+import { GripVertical, Layers, Pencil, Plus, Trash2, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -11,7 +11,7 @@ import { DESCRIPTORS } from "@/src/lib/grading";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { gradeName, KINDER, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { describeCommon, ratingColor, ratingName, type RatingMix } from "@/src/lib/ratings";
-import { loadSampleClasses, sampleKey, SAMPLES } from "@/src/lib/sample-data";
+import { sampleKey, SAMPLES } from "@/src/lib/sample-data";
 import { useAllClasses } from "@/src/lib/use-class-data";
 import { useDragOrder } from "@/src/lib/use-drag-order";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
@@ -49,7 +49,6 @@ export function Dashboard() {
   const [dialog, setDialog] = useState<"add" | "demo" | ClassRecord | null>(null);
   const [trashed, setTrashed] = useState<{ ids: string[]; text: string } | null>(null);
   const [moved, setMoved] = useState("");
-  const [sample, setSample] = useState<"idle" | "loading" | "failed">("idle");
 
   async function toTrash(list: ClassRecord[]) {
     const ids = list.map((c) => c.id);
@@ -57,20 +56,10 @@ export function Dashboard() {
     setTrashed({ ids, text: list.length === 1 ? `${list[0].subject}, ${list[0].section} moved to trash.` : `${plural(list.length, "class", "classes")} moved to trash.` });
   }
 
-  async function loadSamples() {
-    setSample("loading");
-    try {
-      await loadSampleClasses();
-      setSample("idle");
-    } catch {
-      setSample("failed");
-    }
-  }
-
   const demoClasses = (classes ?? []).flatMap((c) => (c.cls.isDemo ? [c.cls] : []));
   const demos = demoClasses.length;
   const haveDemos = new Set(demoClasses.map(sampleKey));
-  const demosLeft = SAMPLES.filter((s) => !haveDemos.has(sampleKey(s))).length;
+  const demosLeft = SAMPLES.some((s) => !haveDemos.has(sampleKey(s)));
 
   /** Adding a class comes first. The demo stays right below it until every demo class is there. */
   const addButtons = (
@@ -78,20 +67,11 @@ export function Dashboard() {
       <Button variant="primary" className="min-h-13 text-lg" onClick={() => setDialog("add")}>
         <Plus aria-hidden className="size-5" /> Add Subject / Class
       </Button>
-      {(demosLeft > 0 || sample === "loading") && (
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Button disabled={sample === "loading"} onClick={loadSamples}>
-            <Layers aria-hidden className="size-4" />
-            {sample === "loading" ? "Loading demo classes…" : demosLeft === SAMPLES.length ? "Load all demo classes" : `Load the other ${plural(demosLeft, "demo")}`}
-          </Button>
-          <Button onClick={() => setDialog("demo")}>
-            <ListChecks aria-hidden className="size-4" /> Choose one demo class
-          </Button>
-        </div>
+      {demosLeft && (
+        <Button onClick={() => setDialog("demo")}>
+          <Layers aria-hidden className="size-4" /> Add demo classes
+        </Button>
       )}
-      <p role="status" className="text-coral empty:hidden">
-        {sample === "failed" && "The demo classes did not load. Check your connection and try again."}
-      </p>
     </div>
   );
 

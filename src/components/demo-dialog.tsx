@@ -36,7 +36,7 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
   const demos = (n: number) => plural(n, "demo class", "demo classes");
 
   return (
-    <Dialog title="Choose demo classes" onClose={onClose} className="max-w-3xl">
+    <Dialog title="Add demo classes" onClose={onClose} className="max-w-3xl">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1 basis-64">
           <p>Each one has 20 made-up learners, with every score, rating and school day filled in.</p>

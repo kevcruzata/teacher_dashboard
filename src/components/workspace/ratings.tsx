@@ -9,7 +9,7 @@ import { plural } from "@/src/lib/format";
 import { ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Button, ConfirmDialog, Count, Heading, inputClass, Segmented } from "../ui";
+import { Button, ConfirmDialog, Count, Heading, IconButton, inputClass, Segmented, trashTone } from "../ui";
 import { useCross } from "./cross";
 import { SEX_GROUPS, nameCell } from "./gradebook";
 import { Legend, ratingItems } from "./key";
@@ -166,12 +166,22 @@ export function Ratings(props: TabProps) {
       </div>
       <Legend className="mt-4" items={ratingItems(section.options)} />
       {/* Stays in the corner, so the item that is being rated can be read from any row. */}
-      <div className="fixed inset-x-4 bottom-4 z-24 rounded-lg bg-surface p-4 shadow-float sm:left-auto sm:w-96" aria-live="polite">
-        <p className="font-bold">
-          {itemName(item)}. {item.label}
-          {item.subLabel && <span className="font-medium">{" "}{item.subLabel}</span>}
-        </p>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+      <div className="rated-item fixed inset-x-4 bottom-4 z-24 rounded-lg bg-surface p-4 shadow-float sm:left-auto sm:w-96" aria-live="polite">
+        <div className="flex items-start gap-2">
+          <p className="min-w-0 flex-1 font-bold">
+            {itemName(item)}. {item.label}
+            {item.subLabel && <span className="font-medium">{" "}{item.subLabel}</span>}
+          </p>
+          {rated.length > 0 && (
+            <IconButton
+              data-delete-column label={`Delete ${plural(rated.length, "rating")}`} className={`-my-2.5 -mr-2 ${trashTone}`}
+              onClick={() => setDeleting(true)}
+            >
+              <Trash2 aria-hidden className="size-5" />
+            </IconButton>
+          )}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 empty:hidden">
           {undo?.key === item.key ? (
             <Button
               onClick={async () => {
@@ -202,11 +212,6 @@ export function Ratings(props: TabProps) {
               ))}
             </>
           ) : null}
-          {rated.length > 0 && (
-            <Button data-delete-column className="ml-auto" onClick={() => setDeleting(true)}>
-              <Trash2 aria-hidden className="size-4" /> Delete {plural(rated.length, "rating")}
-            </Button>
-          )}
         </div>
       </div>
       {deleting && (

@@ -752,6 +752,11 @@ html[data-scrolling="held"] .page-bar {
   }
 }
 
+/* What the keyboard moves to is scrolled clear of the floating card. */
+html:has(.rated-item) {
+  scroll-padding-bottom: 8rem;
+}
+
 /* Rounds the page's corner between the sidebar and the class tabs. The shadow of the sidebar falls on both. */
 .inner-corner {
   position: absolute;

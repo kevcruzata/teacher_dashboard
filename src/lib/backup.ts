@@ -1,4 +1,5 @@
 import { db, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type ScoreRow, type Student } from "./db";
+import { MAX_LOGOS, type SchoolTemplate } from "./letterhead";
 import { migrateV1, type V1Data } from "./migrate";
 
 interface Tables {
@@ -8,6 +9,8 @@ interface Tables {
   scores: ScoreRow[];
   entries: EntryRow[];
   attendance: AttendanceDay[];
+  /** The school's template. Backups made before it existed do not have it. */
+  settings?: SchoolTemplate[];
 }
 export interface Backup {
   app: "teach";
@@ -16,7 +19,7 @@ export interface Backup {
   data: Tables;
 }
 
-const TABLES = ["classes", "students", "terms", "scores", "entries", "attendance"] as const;
+const TABLES = ["classes", "students", "terms", "scores", "entries", "attendance", "settings"] as const;
 
 export async function createBackup(): Promise<Backup> {
   const rows = await db.transaction("r", db.tables, () => Promise.all(TABLES.map((name) => db.table(name).toArray())));
@@ -56,6 +59,14 @@ const cls = (r: Loose) =>
   strings(r, "id", "subject", "section", "schoolYear", "teacher", "createdAt") && Number.isInteger(r.gradeLevel) && isObject(r.details) &&
   (r.order === undefined || Number.isFinite(r.order)) && (r.deletedAt === undefined || strings(r, "deletedAt"));
 
+const logo = (v: unknown) =>
+  isObject(v) && strings(v, "id", "name", "src") && /^data:image\/png;base64,[\w+/=]+$/.test(v.src as string) &&
+  [v.width, v.height].every((n) => Number.isFinite(n) && (n as number) > 0);
+const template = (r: Loose) =>
+  r.id === "template" && strings(r, "title", "color") && typeof r.signatures === "boolean" &&
+  [r.left, r.right].every((side) => Array.isArray(side) && side.length <= MAX_LOGOS && side.every(logo)) &&
+  Array.isArray(r.lines) && r.lines.every((l) => isObject(l) && strings(l, "id", "text"));
+
 const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
   1: {
     classes: (r) => cls(r) && isObject(r.weights) && ["ww", "pt", "ex"].every((k) => Number.isFinite((r.weights as Loose)[k])),
@@ -73,6 +84,7 @@ const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
       strings(r, "id", "classId", "studentId", "grid") && isObject(r.values) &&
       Object.values(r.values).every((v) => typeof v === "string" || Number.isFinite(v)),
     attendance,
+    settings: template,
   },
 };
 function hasOldSlots(v: unknown) {
@@ -93,6 +105,7 @@ export function parseBackup(text: string): Backup {
   if (file.version !== 1 && file.version !== 2) throw new Error("This backup was made by a newer version of Track N Teach. Update the app, then try again.");
   for (const [table, check] of Object.entries(CHECKS[file.version])) {
     const rows = file.data[table];
+    if (table === "settings" && rows === undefined) continue;
     if (!Array.isArray(rows) || !rows.every((row) => isObject(row) && check(row))) {
       throw new Error(`This backup is damaged: its ${table} could not be read. Nothing was changed.`);
     }
@@ -108,7 +121,9 @@ export function parseBackup(text: string): Backup {
 export const restoreBackup = ({ data }: Backup) =>
   db.transaction("rw", db.tables, async () => {
     for (const name of TABLES) {
+      const rows = data[name];
+      if (!rows) continue; // an older backup has no template, so the one on this device stays
       await db.table(name).clear();
-      await db.table(name).bulkAdd(data[name]);
+      await db.table(name).bulkAdd(rows);
     }
   });

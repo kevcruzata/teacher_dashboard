@@ -4,6 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo } from "react";
 import { byOrder } from "./actions";
 import { db } from "./db";
+import { DEFAULT_TEMPLATE } from "./letterhead";
 import { sortStudents, summarize, type ClassData } from "./metrics";
 
 const byDate = (a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date);
@@ -25,6 +26,9 @@ export function useClassData(id: string) {
   const metrics = useMemo(() => (data ? summarize(data) : null), [data]);
   return { data, metrics };
 }
+
+/** The school's template. undefined = loading. */
+export const useTemplate = () => useLiveQuery(async () => (await db.settings.get("template")) ?? DEFAULT_TEMPLATE, []);
 
 const activeClasses = async () => (await db.classes.toArray()).filter((c) => !c.deletedAt).sort(byOrder);
 

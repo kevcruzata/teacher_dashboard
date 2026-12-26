@@ -1,3 +1,4 @@
+import type { SchoolTemplate } from "./letterhead";
 import Dexie, { type EntityTable, type Table } from "dexie";
 import type { ComponentDef, SlotSet } from "./grading";
 import { migrateV1 } from "./migrate";
@@ -102,6 +103,7 @@ class TeachDatabase extends Dexie {
   scores!: Table<ScoreRow, string>;
   entries!: Table<EntryRow, string>;
   attendance!: Table<AttendanceDay, string>;
+  settings!: Table<SchoolTemplate, string>;
 
   constructor() {
     super("teach");
@@ -124,6 +126,7 @@ class TeachDatabase extends Dexie {
           await tx.table(name).bulkAdd(next[name]);
         }
       });
+    this.version(3).stores({ settings: "id" });
   }
 }
 

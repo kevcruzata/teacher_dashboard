@@ -123,11 +123,30 @@ export function fitLogo({ width, height }: Logo, box: number) {
 
 const LARGEST = 360; // pixels. Sharp on paper, and small enough to keep in the browser.
 
+export const LOGO_TYPES = ["image/svg+xml", "image/png", "image/jpeg"];
+
+/** An SVG may only say its proportions. Browsers need a size to draw it, so it gets one. */
+async function sizedSvg(file: File): Promise<Blob> {
+  const svg = new DOMParser().parseFromString(await file.text(), "image/svg+xml").documentElement;
+  if (svg.localName !== "svg") throw new Error("not an SVG");
+  const box = svg.getAttribute("viewBox")?.trim().split(/[\s,]+/).map(Number);
+  const [width, height] = box?.length === 4 && box[2] > 0 && box[3] > 0
+    ? [box[2], box[3]]
+    : [parseFloat(svg.getAttribute("width") ?? ""), parseFloat(svg.getAttribute("height") ?? "")];
+  if (!(width > 0 && height > 0)) throw new Error("no size");
+  if (box?.length !== 4) svg.setAttribute("viewBox", `0 0 ${width} ${height}`); // without it the drawing would not grow
+  const scale = LARGEST / Math.max(width, height);
+  svg.setAttribute("width", String(width * scale));
+  svg.setAttribute("height", String(height * scale));
+  return new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" });
+}
+
 /** Reads a picture and stores it as a small PNG. Throws a message a teacher can act on. */
 export async function readLogo(file: File): Promise<Logo> {
-  const url = URL.createObjectURL(file);
+  let url = "";
   try {
-    if (!/^image\/(png|jpeg)$/.test(file.type)) throw new Error("not a PNG or JPG");
+    if (!LOGO_TYPES.includes(file.type)) throw new Error("not a picture that works");
+    url = URL.createObjectURL(file.type === "image/svg+xml" ? await sizedSvg(file) : file);
     const image = new Image();
     image.src = url;
     await image.decode();
@@ -141,7 +160,7 @@ export async function readLogo(file: File): Promise<Logo> {
       src: canvas.toDataURL("image/png"), width: canvas.width, height: canvas.height,
     };
   } catch {
-    throw new Error(`“${file.name}” could not be opened. Use a PNG or JPG picture.`);
+    throw new Error(`“${file.name}” could not be opened. Use an SVG, PNG or JPG picture.`);
   } finally {
     URL.revokeObjectURL(url);
   }

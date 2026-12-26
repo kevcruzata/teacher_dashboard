@@ -4,7 +4,7 @@ import { Eye, EyeOff, GripVertical, ImagePlus, Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { newId, type SchoolDetails } from "@/src/lib/db";
 import {
-  changeTemplate, COLORS, isBuiltIn, LINE_LABELS, lineDefault, MAX_LINES, MAX_LOGOS, readLogo,
+  changeTemplate, COLORS, isBuiltIn, LINE_LABELS, lineDefault, LOGO_TYPES, MAX_LINES, MAX_LOGOS, readLogo,
   type HeadLine, type Letterhead, type SchoolTemplate, type Side,
 } from "@/src/lib/letterhead";
 import type { ClassData } from "@/src/lib/metrics";
@@ -32,7 +32,7 @@ export function TemplateCard({ template, head, data }: { template: SchoolTemplat
       </div>
 
       <h3 className="mt-6 text-lg font-bold">Logos</h3>
-      <p className="text-muted">Up to {MAX_LOGOS} on each side. Use only logos your school may use.</p>
+      <p className="text-muted">Up to {MAX_LOGOS} on each side, as SVG, PNG or JPG. Use only logos your school may use.</p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         <LogoSide side="left" template={template} />
         <LogoSide side="right" template={template} />
@@ -106,7 +106,7 @@ function LogoSide({ side, template }: { side: Side; template: SchoolTemplate }) 
         </ul>
       )}
       <input
-        ref={input} type="file" accept="image/png,image/jpeg" multiple hidden aria-label={`Logo files for the ${side}`}
+        ref={input} type="file" accept={LOGO_TYPES.join()} multiple hidden aria-label={`Logo files for the ${side}`}
         onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = ""; // the same file can be chosen again

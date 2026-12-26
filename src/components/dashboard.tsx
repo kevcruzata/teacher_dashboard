@@ -11,11 +11,12 @@ import { DESCRIPTORS } from "@/src/lib/grading";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { gradeName, KINDER, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { describeCommon, ratingColor, ratingName, type RatingMix } from "@/src/lib/ratings";
-import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
+import { loadSampleClasses, sampleKey, SAMPLES } from "@/src/lib/sample-data";
 import { useAllClasses } from "@/src/lib/use-class-data";
 import { useDragOrder } from "@/src/lib/use-drag-order";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
 import { ClassFormDialog } from "./class-form-dialog";
+import { DemoDialog } from "./demo-dialog";
 import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
 import { InfoTip } from "./info-tip";
@@ -45,7 +46,7 @@ export function Dashboard() {
   const levelName = SCHOOL_LEVELS.find((l) => l.id === level)?.label;
   const shown = classes?.filter((c) => !level || levelOf(c.cls.gradeLevel).id === level) ?? [];
   const router = useRouter();
-  const [dialog, setDialog] = useState<"add" | ClassRecord | null>(null);
+  const [dialog, setDialog] = useState<"add" | "demo" | ClassRecord | null>(null);
   const [trashed, setTrashed] = useState<{ ids: string[]; text: string } | null>(null);
   const [moved, setMoved] = useState("");
   const [sample, setSample] = useState<"idle" | "loading" | "failed">("idle");
@@ -73,6 +74,7 @@ export function Dashboard() {
   );
   const demoClasses = (classes ?? []).flatMap((c) => (c.cls.isDemo ? [c.cls] : []));
   const demos = demoClasses.length;
+  const haveDemos = new Set(demoClasses.map(sampleKey));
 
   return (
     <>
@@ -93,8 +95,9 @@ export function Dashboard() {
             <button type="button" disabled={sample === "loading"} onClick={loadSamples} className={textButton}>
               {sample === "loading" ? "Loading sample classes…" : "Load Sample Class (Demo)"}
             </button>
+            <button type="button" onClick={() => setDialog("demo")} className={textButton}>Choose one demo class</button>
           </div>
-          <p className="mt-3 text-muted">The demo has one made-up class for every grade, from Kinder to Grade 12.</p>
+          <p className="mt-3 text-muted">The demo has a made-up class for every grade, from Kinder to Grade 12. Load them all, or choose one.</p>
           <p role="status" className="mt-3 text-coral">
             {sample === "failed" && "The sample classes did not load. Check your connection and try again."}
           </p>
@@ -126,19 +129,14 @@ export function Dashboard() {
           <LegendGroups className="mt-6" groups={scalesOf(shown)} />
           <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
             {demos > 0 && <span>Classes marked Demo use made-up learners.</span>}
-            {demos < SAMPLE_COUNT && (
-              <button type="button" disabled={sample === "loading"} onClick={loadSamples} className={textButton}>
-                {sample === "loading" ? "Loading demo classes…" : demos ? "Add demo classes for the other grades" : "Load demo classes for every grade"}
-              </button>
+            {SAMPLES.some((s) => !haveDemos.has(sampleKey(s))) && (
+              <button type="button" onClick={() => setDialog("demo")} className={textButton}>Add demo classes</button>
             )}
             {demos > 0 && (
               <button type="button" onClick={() => toTrash(demoClasses)} className={textButton}>
                 Move demo classes to trash
               </button>
             )}
-            <span role="status" className="text-coral">
-              {sample === "failed" && "The demo classes did not load. Check your connection and try again."}
-            </span>
           </div>
         </>
       )}
@@ -152,7 +150,8 @@ export function Dashboard() {
           }}
         />
       )}
-      {dialog && dialog !== "add" && (
+      {dialog === "demo" && <DemoDialog have={haveDemos} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === "object" && (
         <ClassFormDialog
           initial={dialog}
           onClose={() => setDialog(null)}

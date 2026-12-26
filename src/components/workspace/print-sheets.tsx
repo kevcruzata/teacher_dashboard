@@ -9,7 +9,7 @@ import { columnName, columnShort, describe, hasColumn } from "@/src/lib/grading"
 import { gradeName } from "@/src/lib/plan";
 import { ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn, type MapGrid, type TemplateMap } from "@/src/lib/template-map";
-import { Button, Heading, SelectField } from "../ui";
+import { Button, Card, Heading, SelectField } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
 import type { TabProps } from "./workspace";
 
@@ -52,7 +52,7 @@ function sheetsFor({ data, metrics, map }: Props): Sheet[] {
 }
 
 /** Prints from the browser, so it can also be saved as a PDF. */
-export function PrintSection({ filename, ...props }: Props & { filename: string }) {
+export function PrintSection({ filename, locked, ...props }: Props & { filename: string; /** The school details are not filled in yet. */ locked: boolean }) {
   const sheets = sheetsFor(props);
   const usable = sheets.filter((s) => !s.empty);
   const [chosen, setChosen] = useState("all");
@@ -77,18 +77,18 @@ export function PrintSection({ filename, ...props }: Props & { filename: string 
   }
 
   return (
-    <section>
+    <Card>
       <Heading title="Print" note="Prints on wide pages, with only the learners and score columns in use. Choose 'Save as PDF' in the print window to keep a copy instead." />
       <div className="flex flex-wrap items-end gap-3">
         <SelectField
-          label="What to print" className="w-full sm:w-72" value={picked.length ? chosen : "all"} onChange={setChosen} disabled={students.length === 0}
+          label="What to print" className="w-full sm:w-72" value={picked.length ? chosen : "all"} onChange={setChosen} disabled={locked || students.length === 0}
           options={[{ value: "all", label: "Everything" }, ...usable.map((s) => ({ value: s.id, label: s.label }))]}
         />
-        <Button className="px-5" disabled={students.length === 0} onClick={print}>
+        <Button className="px-5" disabled={locked || students.length === 0} onClick={print}>
           <Printer aria-hidden className="size-5" /> Print
         </Button>
       </div>
-      {students.length === 0 && <p className="mt-2 text-muted">Add learners first.</p>}
+      {(locked || students.length === 0) && <p className="mt-3 text-muted">{locked ? "Fill in the school details first." : "Add learners first."}</p>}
       {printing && createPortal(
         <div className="print-root">
           {picked.flatMap((s) => s.pages().map((page, i) => (
@@ -106,7 +106,7 @@ export function PrintSection({ filename, ...props }: Props & { filename: string 
         </div>,
         document.body,
       )}
-    </section>
+    </Card>
   );
 }
 

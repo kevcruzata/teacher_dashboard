@@ -10,7 +10,8 @@ import { downloadFile, slug, XLSX_TYPE } from "@/src/lib/format";
 import { gradeName } from "@/src/lib/plan";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { InfoTip } from "../info-tip";
-import { Badge, Button, Field, Heading, SavedInput, Segmented, SelectField } from "../ui";
+import { Badge, Button, Card, Field, Heading, SavedInput, Segmented, SelectField } from "../ui";
+import { TransferCertificate } from "./certificate";
 import { MapStatus } from "./map-status";
 import { notesHref } from "./notes";
 import { PrintSection } from "./print-sheets";
@@ -26,11 +27,14 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const { payload, checks, ready } = buildExport(data, map);
   const filename = slug(`${cls.subject}-${gradeName(cls.gradeLevel)}-${cls.section}`);
   const toFix = checks.filter((c) => c.problems.length > 0).length;
+  // The school details go on every file and page, so they come first.
+  const details = checks.find((c) => c.place === "details")!;
+  const locked = details.problems.length > 0;
   const scored = metrics.plan.kind === "scores";
 
   const fixes: Record<FixPlace, { label: string; go: () => void }> = {
     class: { label: "Edit class", go: editClass },
-    details: { label: "Go to school details", go: () => document.getElementById("details-region")?.querySelector("select")?.focus() },
+    details: { label: "Go to school details", go: () => [...document.querySelectorAll<HTMLInputElement>("#details-region select, #details-region input")].find((e) => !e.value && e.checkVisibility())?.focus() },
     learners: { label: "Open Learners", go: () => openTab("learners") },
     records: { label: scored ? "Open Gradebook" : "Open Ratings", go: () => openTab(scored ? "gradebook" : "ratings") },
     attendance: { label: "Open Attendance", go: () => openTab("attendance") },
@@ -52,116 +56,137 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
   const save = (key: keyof typeof cls.details) => (value: string) => updateDetails(cls.id, { [key]: value });
   const regions = (map.fields.find((f) => f.id === "region")?.options ?? []).map(String);
   const early = cls.gradeLevel <= 1;
+  const hint = (key: keyof typeof cls.details) => (cls.details[key]?.trim() ? undefined : "Needed to export and print");
 
   return (
-    <div className="grid gap-x-14 gap-y-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <section>
-        <Heading
-          title={ready ? "Ready to export" : `${toFix} of ${checks.length} parts still need something`}
-          note={`Everything the official ${gradeName(cls.gradeLevel)} file asks for.`}
-        />
-        <ul className="divide-y divide-line border-y border-line">
-          {checks.map((c) => {
-            const fix = fixes[c.place];
-            const blocked = c.problems.length > 0;
-            return (
-              <li key={c.place} className="flex flex-wrap items-start gap-x-4 gap-y-2 py-4">
-                <div className="min-w-0 flex-1 basis-60">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-lg font-bold">{c.title}</h3>
-                    {blocked ? (
-                      <Badge tone="coral"><CircleAlert aria-hidden className="size-4" /> Needed</Badge>
-                    ) : c.notes.length > 0 ? (
-                      <Badge tone="amber">Has blanks</Badge>
-                    ) : (
-                      <Badge tone="green"><Check aria-hidden className="size-4" /> Complete</Badge>
-                    )}
-                  </div>
-                  {[...c.problems, ...c.notes].map((line, i) => (
-                    <p key={line} className={`mt-1 ${i < c.problems.length ? "font-semibold" : "text-muted"}`}>{line}</p>
-                  ))}
-                </div>
-                {(blocked || c.notes.length > 0) && (
-                  <Button variant={blocked ? "primary" : "secondary"} onClick={fix.go}>{fix.label}</Button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="flex items-center gap-1">
-            <h3 className="font-bold">Blank rows in the official file</h3>
-            <InfoTip about="Blank rows in the official file">
-              DepEd’s file has room for more learners than you have. Cut off hides the rows without a learner on every sheet, so
-              they do not print. Keep all leaves every row in place. Your data is the same in both.
-            </InfoTip>
-          </div>
-          <Segmented
-            label="Blank rows in the official file" value={blankRows}
-            options={[{ value: "cut", label: "Cut off" }, { value: "keep", label: "Keep all" }]}
-            onChange={(next) => {
-              setBlankRows(next);
-              if (job !== "working") setJob(null);
-            }}
-          />
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Button variant="primary" className="min-h-13 px-6 text-lg" disabled={!ready || job === "working"} onClick={exportOfficial}>
-            <FileSpreadsheet aria-hidden className="size-5" />
-            {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
-          </Button>
-          <div className="flex items-center gap-1">
-            <Button className="min-h-13 px-6 text-lg" disabled={data.students.length === 0 || job === "working"} onClick={exportClean}>
-              <FileSpreadsheet aria-hidden className="size-5" /> Export Clean .xlsx
-            </Button>
-            <InfoTip about="Clean Excel file">
-              A plain class record for your own use, not a DepEd form. It keeps the same sheets and formulas, with only the
-              learners, columns and terms you use. You can export it any time, even with parts still missing.
-            </InfoTip>
-          </div>
-        </div>
-        <div role="status" className="mt-3">
-          {job === "working" ? (
-            <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
-          ) : job === "clean" ? (
-            <p>Saved to your downloads. This is your own copy. Submit the official file to DepEd.</p>
-          ) : job?.ok ? (
-            <>
-              <p>Saved to your downloads. Open it in Excel to see the computed grades. {blankRows === "cut" ? "Rows without a learner are hidden. If someone joins later, export again." : "Every blank row is still there."}</p>
-              {cls.gradeLevel === 1 && <p className="mt-1">For each learner’s SF9 or PACE, choose the name on that sheet, then print it from Excel.</p>}
-              {job.warnings.map((w) => <p key={w} className="mt-1 text-sm text-muted">{w}</p>)}
-            </>
-          ) : job ? (
-            <div className="text-coral">
-              <p>{job.errors.length ? "The official file was not made. Fix these first:" : "The official file could not be made. Check your connection and try again."}</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5">
-                {job.errors.map((e) => <li key={e}>{e}</li>)}
-              </ul>
+    <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="min-w-0 space-y-6">
+        <Card>
+          <div id="details-region">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <Heading flush title="School details" note="For the front page. They save as you type and carry over to your next class." />
+              {locked
+                ? <Badge tone="coral"><CircleAlert aria-hidden className="size-4" /> Fill in first</Badge>
+                : <Badge tone="green"><Check aria-hidden className="size-4" /> Complete</Badge>}
             </div>
-          ) : null}
-        </div>
-      </section>
-
-      <div className="space-y-12">
-      <PrintSection data={data} metrics={metrics} map={map} filename={filename} />
-      <section id="details-region">
-        <Heading title="School details" note="For the front page. They save as you type and carry over to your next class." />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <SelectField label="Region" value={cls.details.region} options={regions} onChange={save("region")} />
-          <DetailField label="Division" value={cls.details.division} onSave={save("division")} />
-          <DetailField label="School ID" value={cls.details.schoolId} numeric onSave={save("schoolId")} />
-          <DetailField label="School name" value={cls.details.schoolName} onSave={save("schoolName")} />
-          {cls.gradeLevel <= 10 && <DetailField label="School head" value={cls.details.schoolHead} hint="Optional" onSave={save("schoolHead")} />}
-          {early && (
-            <>
-              <DetailField label="City or municipality" value={cls.details.municipality} hint={cls.gradeLevel === 1 ? "Needed for the SF9" : "Optional"} onSave={save("municipality")} />
-              <DetailField label="District" value={cls.details.district} hint={cls.gradeLevel === 1 ? "Needed for the SF9" : "Optional"} onSave={save("district")} />
-            </>
-          )}
-        </div>
-      </section>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <SelectField label="Region" hint={hint("region")} value={cls.details.region} options={regions} onChange={save("region")} />
+              <DetailField label="Division" hint={hint("division")} value={cls.details.division} onSave={save("division")} />
+              <DetailField label="School ID" hint={hint("schoolId")} value={cls.details.schoolId} numeric onSave={save("schoolId")} />
+              <DetailField label="School name" hint={hint("schoolName")} value={cls.details.schoolName} onSave={save("schoolName")} />
+              {cls.gradeLevel <= 10 && <DetailField label="School head" value={cls.details.schoolHead} hint="Optional" onSave={save("schoolHead")} />}
+              {early && (
+                <>
+                  <DetailField label="City or municipality" value={cls.details.municipality} hint={cls.gradeLevel === 1 ? hint("municipality") : "Optional"} onSave={save("municipality")} />
+                  <DetailField label="District" value={cls.details.district} hint={cls.gradeLevel === 1 ? hint("district") : "Optional"} onSave={save("district")} />
+                </>
+              )}
+            </div>
+          </div>
+        </Card>
+        {cls.gradeLevel === 1 && <TransferCertificate data={data} />}
       </div>
+
+      <div className="min-w-0 space-y-6">
+        <Card>
+          <Heading
+            title={ready ? "Ready to export" : locked ? "Export" : `${toFix} of ${checks.length} parts still need something`}
+            note={`Everything the official ${gradeName(cls.gradeLevel)} file asks for.`}
+          />
+          {locked && <DetailsFirst missing={details.problems[0]} onGo={fixes.details.go} />}
+          <ul className="divide-y divide-line border-y border-line">
+            {checks.filter((c) => c.place !== "details").map((c) => {
+              const fix = fixes[c.place];
+              const blocked = c.problems.length > 0;
+              return (
+                <li key={c.place} className="flex flex-wrap items-start gap-x-4 gap-y-2 py-4">
+                  <div className="min-w-0 flex-1 basis-60">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="text-lg font-bold">{c.title}</h3>
+                      {blocked ? (
+                        <Badge tone="coral"><CircleAlert aria-hidden className="size-4" /> Needed</Badge>
+                      ) : c.notes.length > 0 ? (
+                        <Badge tone="amber">Has blanks</Badge>
+                      ) : (
+                        <Badge tone="green"><Check aria-hidden className="size-4" /> Complete</Badge>
+                      )}
+                    </div>
+                    {[...c.problems, ...c.notes].map((line, i) => (
+                      <p key={line} className={`mt-1 ${i < c.problems.length ? "font-semibold" : "text-muted"}`}>{line}</p>
+                    ))}
+                  </div>
+                  {(blocked || c.notes.length > 0) && (
+                    <Button variant={blocked ? "primary" : "secondary"} onClick={fix.go}>{fix.label}</Button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex items-center gap-1">
+              <h3 className="font-bold">Blank rows in the official file</h3>
+              <InfoTip about="Blank rows in the official file">
+                DepEd’s file has room for more learners than you have. Cut off hides the rows without a learner on every sheet, so
+                they do not print. Keep all leaves every row in place. Your data is the same in both.
+              </InfoTip>
+            </div>
+            <Segmented
+              label="Blank rows in the official file" value={blankRows}
+              options={[{ value: "cut", label: "Cut off" }, { value: "keep", label: "Keep all" }]}
+              onChange={(next) => {
+                setBlankRows(next);
+                if (job !== "working") setJob(null);
+              }}
+            />
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Button variant="primary" className="min-h-13 px-6 text-lg" disabled={!ready || job === "working"} onClick={exportOfficial}>
+              <FileSpreadsheet aria-hidden className="size-5" />
+              {job === "working" ? "Filling the official file…" : "Export Official DepEd .xlsx"}
+            </Button>
+            <div className="flex items-center gap-1">
+              <Button className="min-h-13 px-6 text-lg" disabled={locked || data.students.length === 0 || job === "working"} onClick={exportClean}>
+                <FileSpreadsheet aria-hidden className="size-5" /> Export Clean .xlsx
+              </Button>
+              <InfoTip about="Clean Excel file">
+                A plain class record for your own use, not a DepEd form. It keeps the same sheets and formulas, with only the
+                learners, columns and terms you use. You can export it any time, even with parts still missing.
+              </InfoTip>
+            </div>
+          </div>
+          <div role="status" className="mt-3">
+            {job === "working" ? (
+              <p className="text-muted">The first export takes a little longer. Your data stays on this device.</p>
+            ) : job === "clean" ? (
+              <p>Saved to your downloads. This is your own copy. Submit the official file to DepEd.</p>
+            ) : job?.ok ? (
+              <>
+                <p>Saved to your downloads. Open it in Excel to see the computed grades. {blankRows === "cut" ? "Rows without a learner are hidden. If someone joins later, export again." : "Every blank row is still there."}</p>
+                {cls.gradeLevel === 1 && <p className="mt-1">For each learner’s SF9 or PACE, choose the name on that sheet, then print it from Excel.</p>}
+                {job.warnings.map((w) => <p key={w} className="mt-1 text-sm text-muted">{w}</p>)}
+              </>
+            ) : job ? (
+              <div className="text-coral">
+                <p>{job.errors.length ? "The official file was not made. Fix these first:" : "The official file could not be made. Check your connection and try again."}</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {job.errors.map((e) => <li key={e}>{e}</li>)}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </Card>
+        <PrintSection data={data} metrics={metrics} map={map} filename={filename} locked={locked} />
+      </div>
+    </div>
+  );
+}
+
+function DetailsFirst({ missing, onGo }: { missing: string; onGo: () => void }) {
+  return (
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md bg-sunken px-4 py-3">
+      <p><span className="font-bold">Fill in the school details first.</span> {missing}</p>
+      <Button variant="primary" onClick={onGo}>Go to school details</Button>
     </div>
   );
 }

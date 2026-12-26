@@ -59,6 +59,7 @@ export interface Student {
   lrn: string;
   sex: Sex;
   birthdate?: string; // "YYYY-MM-DD"
+  photo?: string; // a small square JPG as a data address
   /** Only for a learner who was not there from the start. 'date' is the first day in class. */
   joined?: { how: "late" | "transfer"; date: string; school?: string };
   /** Only for a learner who left. 'date' is the last day in class. */

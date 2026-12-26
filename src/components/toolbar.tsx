@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, UserRound, X } from "lucide-react";
+import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent } from "react";
@@ -12,6 +12,7 @@ import { slideSidebar, spreadFrom } from "@/src/lib/liquid";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { useProfile } from "@/src/lib/profile";
 import { useClassList, useTrashCount } from "@/src/lib/use-class-data";
+import { Avatar } from "./photo";
 import { closeClass } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 
@@ -204,7 +205,7 @@ export function SidebarTools({ onProfile, onSettings, noteState }: { onProfile: 
         type="button" onClick={onProfile}
         className="-mx-2 flex min-h-14 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 text-left transition-colors duration-150 hover:bg-shade"
       >
-        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-sunken"><UserRound className="size-5" /></span>
+        <Avatar name={profile?.teacher ?? ""} photo={profile?.photo} />
         <span className="min-w-0">
           <span className="block truncate font-semibold text-ink">{profile?.teacher || "Your profile"}</span>
           <span className="block truncate text-sm text-muted">

@@ -2,6 +2,7 @@ import { db, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, t
 import { immediately, resetDrafts } from "./draft";
 import { MAX_LOGOS, type SchoolTemplate } from "./letterhead";
 import { migrateV1, type V1Data } from "./migrate";
+import { isPhoto } from "./photo";
 import { SCHOOL_FIELDS, type TeacherProfile } from "./profile";
 
 interface Tables {
@@ -50,7 +51,7 @@ const move = (v: unknown, ...how: string[]) =>
   (isObject(v) && how.includes(v.how as string) && /^\d{4}-\d{2}-\d{2}$/.test(String(v.date)) &&
     [v.school, v.reason].every((text) => text === undefined || typeof text === "string"));
 const student = (r: Loose) =>
-  strings(r, "id", "classId", "name", "lrn") && (r.sex === "M" || r.sex === "F") &&
+  strings(r, "id", "classId", "name", "lrn") && (r.sex === "M" || r.sex === "F") && isPhoto(r.photo) &&
   move(r.joined, "late", "transfer") && move(r.left, "dropped", "transfer");
 const attendance = (r: Loose) =>
   strings(r, "id", "classId", "date") &&
@@ -70,7 +71,7 @@ const template = (r: Loose) =>
   [r.left, r.right].every((side) => Array.isArray(side) && side.length <= MAX_LOGOS && side.every(logo)) &&
   Array.isArray(r.lines) && r.lines.every((l) => isObject(l) && strings(l, "id", "text"));
 const profile = (r: Loose) =>
-  r.id === "profile" && strings(r, "teacher") && SCHOOL_FIELDS.every((key) => r[key] === undefined || typeof r[key] === "string");
+  r.id === "profile" && strings(r, "teacher") && isPhoto(r.photo) && SCHOOL_FIELDS.every((key) => r[key] === undefined || typeof r[key] === "string");
 
 const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
   1: {

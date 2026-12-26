@@ -8,6 +8,7 @@ import { DROP_REASONS, joinedLabel, leftLabel } from "@/src/lib/enrollment";
 import { plural } from "@/src/lib/format";
 import type { StudentSummary } from "@/src/lib/metrics";
 import type { Plan } from "@/src/lib/plan";
+import { Avatar, PhotoField } from "../photo";
 import { Badge, Button, ConfirmDialog, Count, Dialog, Field, Heading, IconButton, inputClass, Segmented, SelectField } from "../ui";
 import { SEX_GROUPS } from "./gradebook";
 import { learnerHref } from "./learner-link";
@@ -128,7 +129,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
               <thead className="bg-shade">
                 <tr>
                   <th scope="col" className="px-4 py-2.5">Full name</th>
-                  <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></th>
+                  <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><span className={plan.needsBirthdate ? "" : "block min-w-76"}><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></span></th>
                   {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><span className="block min-w-76">Birthdate</span></th>}
                 </tr>
               </thead>
@@ -154,20 +155,25 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
                           }}
                         >
                           <th scope="row" className="px-4 py-1.5 font-semibold max-md:touch-room group-data-panel/list:touch-room">
-                            {/* The click goes up to the row. */}
-                            <button
-                              type="button" data-learner={s.id} aria-expanded={s.id === chosen} aria-controls={s.id === chosen ? "learner-panel" : undefined}
-                              className="min-h-11 text-left font-semibold"
-                            >
-                              {s.name}
-                            </button>
-                            {(s.joined || s.left) && (
-                              <span className="mb-1 flex flex-wrap gap-1.5">
-                                {s.joined && <Badge tone="green">{joinedLabel(s)}</Badge>}
-                                {s.left && <Badge tone="amber">{leftLabel(s)}</Badge>}
-                              </span>
-                            )}
-                            <span className="mt-0.5 flex flex-col items-start gap-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
+                            <div className="flex items-center gap-3">
+                              <Avatar name={s.name} photo={s.photo} />
+                              <div className="min-w-0">
+                                {/* The click goes up to the row. */}
+                                <button
+                                  type="button" data-learner={s.id} aria-expanded={s.id === chosen} aria-controls={s.id === chosen ? "learner-panel" : undefined}
+                                  className="min-h-11 text-left font-semibold"
+                                >
+                                  {s.name}
+                                </button>
+                                {(s.joined || s.left) && (
+                                  <span className="mb-1 flex flex-wrap gap-1.5">
+                                    {s.joined && <Badge tone="green">{joinedLabel(s)}</Badge>}
+                                    {s.left && <Badge tone="amber">{leftLabel(s)}</Badge>}
+                                  </span>
+                                )}
+                                <span className="mt-0.5 flex flex-col items-start gap-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
+                              </div>
+                            </div>
                             <div className="row-tools row-cover absolute inset-y-0 right-0 flex items-center gap-1 pl-10 pr-2">
                               {/* For the mouse only: the name is the same button, and the click goes up to the row. */}
                               <span aria-hidden className="mr-1 hidden h-8 items-center whitespace-nowrap rounded-md bg-accent px-2.5 text-sm text-on-accent sm:pointer-fine:flex group-data-panel/list:hidden!">
@@ -236,7 +242,7 @@ function LearnerDialog({
   onClose: () => void;
 }) {
   const [form, setForm] = useState({
-    name: student?.name ?? "", lrn: student?.lrn ?? "", sex: student?.sex ?? ("M" as Sex), birthdate: student?.birthdate ?? "",
+    name: student?.name ?? "", lrn: student?.lrn ?? "", sex: student?.sex ?? ("M" as Sex), birthdate: student?.birthdate ?? "", photo: student?.photo,
     joined: { how: student?.joined?.how ?? ("" as const), date: student?.joined?.date ?? "", school: student?.joined?.school ?? "" },
     left: { how: student?.left?.how ?? ("" as const), date: student?.left?.date ?? "", school: student?.left?.school ?? "", reason: student?.left?.reason ?? "" },
   });
@@ -258,7 +264,7 @@ function LearnerDialog({
     setTried(true);
     if (nameError || lrnError || joinedError || leftError) return;
     const input: StudentInput = {
-      name: form.name.trim(), lrn, sex: form.sex, birthdate: form.birthdate || undefined,
+      name: form.name.trim(), lrn, sex: form.sex, birthdate: form.birthdate || undefined, photo: form.photo,
       joined: joined.how ? { how: joined.how, date: joined.date, ...(joined.how === "transfer" && joined.school.trim() && { school: joined.school.trim() }) } : undefined,
       left: !left.how ? undefined : {
         how: left.how, date: left.date,
@@ -274,6 +280,7 @@ function LearnerDialog({
   return (
     <Dialog title={student ? "Edit learner" : "Add learner"} onClose={onClose}>
       <form onSubmit={submit} noValidate className="space-y-6">
+        <PhotoField name={form.name} photo={form.photo} onChange={(photo) => setForm((now) => ({ ...now, photo }))} />
         <Field label="Full name" hint="Last name first, like Dela Cruz, Juan Santos" error={tried ? nameError : undefined}>
           {(p) => <input {...p} autoFocus autoComplete="off" className={inputClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
         </Field>

@@ -12,6 +12,7 @@ import { ABSENCE_LIMIT, type StudentSummary } from "@/src/lib/metrics";
 import { describeCommon, ratingColor, ratingMix, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
+import { Avatar } from "../photo";
 import { Badge, Button, Card, Empty, Heading, IconButton, Kpi, Segmented, SelectField } from "../ui";
 import { Legend, ratingItems, scoreItems, swatch } from "./key";
 import { learnerHref } from "./learner-link";
@@ -65,8 +66,9 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
         </div>
       </div>}
 
-      <div data-hover className={panel && "flex items-start justify-between gap-3 pl-1"}>
-        <div>
+      <div data-hover className={`flex items-start gap-4 ${panel ? "pl-1" : ""}`}>
+        <Avatar name={student.name} photo={student.photo} className="size-16 text-xl" />
+        <div className="min-w-0 flex-1">
         <h2 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-2xl font-extrabold">
           {student.name}
           {summary.isFailing && <Badge tone="coral">Below 75</Badge>}

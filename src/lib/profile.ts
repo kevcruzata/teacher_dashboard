@@ -8,6 +8,7 @@ export const SCHOOL_FIELDS = ["region", "division", "schoolId", "schoolName", "s
 export interface TeacherProfile extends SchoolDetails {
   id: "profile";
   teacher: string;
+  photo?: string;
 }
 
 /** The profile is a row of the settings, beside the school's template. */

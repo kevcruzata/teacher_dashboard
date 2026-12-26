@@ -4,6 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useState, type FormEvent } from "react";
 import { getProfile, latestClass, saveProfile, SCHOOL_FIELDS, startingDetails, type TeacherProfile } from "@/src/lib/profile";
 import { useTemplateMap } from "@/src/lib/use-template-map";
+import { PhotoField } from "./photo";
 import { Button, Dialog, Field, inputClass, SelectField } from "./ui";
 
 type Values = Omit<TeacherProfile, "id">;
@@ -36,7 +37,7 @@ function ProfileForm({ start, onClose }: { start: Values; onClose: () => void })
     event.preventDefault();
     if (saving) return;
     setSaving(true);
-    const values: Values = { teacher: form.teacher.trim() };
+    const values: Values = { teacher: form.teacher.trim(), ...(form.photo && { photo: form.photo }) };
     for (const key of SCHOOL_FIELDS) if (form[key]?.trim()) values[key] = form[key].trim();
     try {
       await saveProfile(values);
@@ -55,6 +56,9 @@ function ProfileForm({ start, onClose }: { start: Values; onClose: () => void })
   return (
     <form onSubmit={save} noValidate>
       <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <PhotoField name={form.teacher} photo={form.photo} onChange={(photo) => setForm((now) => ({ ...now, photo }))} />
+        </div>
         <Field label="Teacher’s name" className="sm:col-span-2" hint="As it should appear on the class record">
           {(p) => <input {...p} {...text("teacher")} placeholder="Dela Cruz, Maria Santos…" />}
         </Field>

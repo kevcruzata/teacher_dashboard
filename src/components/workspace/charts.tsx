@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import {
   Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { dateLabel } from "@/src/lib/format";
+import { dateLabel, monthLabel } from "@/src/lib/format";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { Legend, swatch } from "./key";
 import { COLOR } from "./tones";
@@ -39,15 +39,17 @@ const DAY_MARKS = [
   { key: "absent", name: "Absent", color: "var(--chart-5)" },
 ];
 
-export function TrendChart({ data }: { data: ClassMetrics["trend"] }) {
+/** One bar per day, or per month when the dates are months like '2026-06'. */
+export function TrendChart({ data }: { data: Omit<ClassMetrics["trend"][number], "attended" | "marked">[] }) {
+  const label = (d: string, style: "short" | "long") => (d.length === 7 ? monthLabel(d, style) : dateLabel(d, style));
   return (
     <>
       <Frame>
         <BarChart accessibilityLayer={false} data={data} margin={{ left: -24, right: 0, top: 8, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--line)" />
-          <XAxis dataKey="date" tickFormatter={(d: string) => dateLabel(d)} minTickGap={24} {...axis} />
+          <XAxis dataKey="date" tickFormatter={(d: string) => label(d, "short")} minTickGap={24} {...axis} />
           <YAxis allowDecimals={false} {...axis} axisLine={false} />
-          <Tooltip {...tooltip} labelFormatter={(d) => dateLabel(String(d), "long")} />
+          <Tooltip {...tooltip} labelFormatter={(d) => label(String(d), "long")} />
           {DAY_MARKS.map((m) => (
             <Bar key={m.key} dataKey={m.key} name={m.name} stackId="day" fill={m.color} stroke="var(--canvas)" strokeWidth={1} maxBarSize={40} {...MOTION} />
           ))}

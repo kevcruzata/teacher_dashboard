@@ -3,13 +3,13 @@
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 import type { Term } from "@/src/lib/db";
-import { plural } from "@/src/lib/format";
+import { monthLabel, plural } from "@/src/lib/format";
 import { ABSENCE_LIMIT, priorityOf, type StudentSummary } from "@/src/lib/metrics";
 import { describeCommon, ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
 import { GradeLine } from "../grade-line";
-import { Badge, Button, Card, Count, Empty, Heading, Kpi, Segmented } from "../ui";
+import { Badge, Button, Card, Count, Empty, Heading, inputClass, Kpi, Segmented } from "../ui";
 import { Legend, ratingItems } from "./key";
 import { LearnerLink } from "./learner-link";
 import { MapStatus } from "./map-status";
@@ -37,7 +37,6 @@ export function Overview(props: TabProps) {
     { label: "Attendance", value: percent(metrics.attendanceRate), note: `${plural(trend.length, "day")} recorded` },
     { label: "Need attention", value: String(needsAttention.length), note: `${scored ? "below 75 or " : ""}${ABSENCE_LIMIT}+ absences` },
   ];
-  const recent = trend.slice(-20);
 
   return (
     <div className="space-y-6">
@@ -61,16 +60,7 @@ export function Overview(props: TabProps) {
       )}
 
       <div className={`grid gap-6 ${scored ? "xl:grid-cols-2" : ""}`}>
-        <Card>
-          <Heading title="Attendance by day" note={trend.length > 20 ? "Last 20 recorded days" : "Learners on each recorded day"} />
-          {trend.length === 0 ? (
-            <Empty>Mark attendance for a date to start this graph.</Empty>
-          ) : (
-            <Chart summary={recent.map((d) => `${d.date}: ${d.present} present, ${d.late} late, ${d.absent} absent`).join("; ")}>
-              <TrendChart data={recent} />
-            </Chart>
-          )}
-        </Card>
+        <AttendanceRecord trend={trend} />
 
         {scored && (
           <Card>
@@ -90,6 +80,45 @@ export function Overview(props: TabProps) {
         )}
       </div>
     </div>
+  );
+}
+
+/** The days of one month, or every month side by side. Starts at the latest month. */
+function AttendanceRecord({ trend }: { trend: TabProps["metrics"]["trend"] }) {
+  const months = [...new Set(trend.map((d) => d.date.slice(0, 7)))];
+  const [chosen, setChosen] = useState("");
+  const month = chosen === "all" || months.includes(chosen) ? chosen : months.at(-1) ?? "";
+  const total = (days: typeof trend, key: "present" | "late" | "absent") => days.reduce((sum, d) => sum + d[key], 0);
+  const sums = (days: typeof trend) => ({ present: total(days, "present"), late: total(days, "late"), absent: total(days, "absent") });
+
+  const days = month === "all" ? trend : trend.filter((d) => d.date.startsWith(month));
+  const bars = month === "all" ? months.map((m) => ({ date: m, ...sums(trend.filter((d) => d.date.startsWith(m))) })) : days;
+  const { present, late, absent } = sums(days);
+  return (
+    <Card>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <Heading flush title="Attendance record" note="Learners present, late and absent on each recorded day of the month. All months adds up the days of each month." />
+        {months.length > 0 && (
+          <select aria-label="Month" className={`${inputClass} sm:w-48`} value={month} onChange={(e) => setChosen(e.target.value)}>
+            {months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
+            <option value="all">All months</option>
+          </select>
+        )}
+      </div>
+      {trend.length === 0 ? (
+        <Empty>Mark attendance for a date to start this graph.</Empty>
+      ) : (
+        <>
+          <p className="mb-4 tabular-nums">
+            <strong>{percent(((present + late) / (present + late + absent)) * 100)} attendance</strong>{" "}
+            <span className="text-muted">over {plural(days.length, "day")}: {present} present, {late} late, {absent} absent</span>
+          </p>
+          <Chart summary={bars.map((d) => `${month === "all" ? monthLabel(d.date) : d.date}: ${d.present} present, ${d.late} late, ${d.absent} absent`).join("; ")}>
+            <TrendChart data={bars} />
+          </Chart>
+        </>
+      )}
+    </Card>
   );
 }
 

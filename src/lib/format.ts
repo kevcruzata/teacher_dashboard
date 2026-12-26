@@ -18,6 +18,12 @@ export function dateLabel(iso: string, style: "short" | "long" | "full" = "short
   );
 }
 
+/** 'June 2026' from '2026-06'. */
+export function monthLabel(month: string, style: "short" | "long" = "long"): string {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString("en-PH", { month: style, ...(style === "long" && { year: "numeric" as const }) });
+}
+
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export const downloadJson = (filename: string, data: unknown) =>

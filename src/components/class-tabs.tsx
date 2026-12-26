@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useDraft } from "@/src/lib/draft";
 import { gradeName } from "@/src/lib/plan";
-import { openTab, tabHref, useTabs } from "@/src/lib/tabs";
+import { newTabs, openTab, tabHref, useTabs } from "@/src/lib/tabs";
 import { useClassList } from "@/src/lib/use-class-data";
 import { closeClass } from "./leave-guard";
 
@@ -51,7 +51,7 @@ export function ClassTabs() {
           const isUnsaved = unsaved.includes(tab.id);
           return (
             <li
-              key={tab.id} data-tab data-open={isOpen || undefined}
+              key={tab.id} data-tab={tab.id} data-new={newTabs.has(tab.id) || undefined} data-open={isOpen || undefined}
               onAuxClick={(event) => {
                 if (event.button !== 1) return;
                 event.preventDefault(); // the middle button closes a tab, as in a browser

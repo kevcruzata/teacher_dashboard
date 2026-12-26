@@ -599,6 +599,17 @@ html {
   }
 }
 
+/* A class that was just opened slides up into the strip. 'slideTabOut' plays the way back. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-tab][data-new] {
+    animation: tab-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes tab-in {
+  from { translate: 0 120%; }
+}
+
 /* A row of the class list. It lifts while it is dragged, and the others step aside. */
 .drag-row {
   position: relative;

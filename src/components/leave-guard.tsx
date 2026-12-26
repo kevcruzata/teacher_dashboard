@@ -7,7 +7,7 @@ import {
   anyDirty, closeDraft, discardDraft, findLeftovers, isDirty, saveDraft, settleLeftovers, tell, type UnsavedRow,
 } from "@/src/lib/draft";
 import { plural } from "@/src/lib/format";
-import { openTabs, removeTabs, tabHref } from "@/src/lib/tabs";
+import { openTabs, slideTabOut, tabHref } from "@/src/lib/tabs";
 import { Button, Dialog } from "./ui";
 
 interface Leaving { id: string; name: string; answer: (closed: boolean) => void }
@@ -39,7 +39,7 @@ export function LeaveGuard() {
     const at = tabs.findIndex((t) => t.id === id);
     const next = tabs[at + 1] ?? tabs[at - 1];
     closeDraft(id);
-    removeTabs([id]);
+    void slideTabOut(id);
     if (pathname === `/class/${id}`) router.push(next ? tabHref(next) : "/");
   }
   const start = useEffectEvent(async (id: string) => {

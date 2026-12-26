@@ -43,7 +43,7 @@ export function showSidebar(show: boolean) {
 }
 
 export const boardButton =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-shade hover:text-ink";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-150 hover:bg-shade hover:text-ink";
 const solid = "pressable inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md px-3.5 font-semibold shadow-raised";
 
 type Note = { text: string; kind: "saved" | "done" | "problem" };
@@ -142,8 +142,8 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
   }
 
   return (
-    <header className="shell-bar sticky -top-12.5 z-30 bg-surface text-ink shadow-below has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
-      <div className="flex flex-wrap items-center gap-x-2 px-4 max-[26rem]:gap-x-0 max-[26rem]:px-2.5 sm:px-8 lg:h-16 lg:flex-nowrap">
+    <header className="shell-bar sticky -top-12.5 z-30 bg-surface text-ink max-lg:shadow-below has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
+      <div className="flex flex-wrap items-center gap-x-2 px-4 max-[26rem]:gap-x-0 max-[26rem]:px-2.5 sm:px-8 lg:h-13 lg:flex-nowrap">
         <div data-first-row className="mr-auto flex h-14 items-center lg:mr-2">
           <button
             id="show-sidebar" type="button" aria-label="Show sidebar" data-label="Show sidebar" onClick={() => showSidebar(true)}
@@ -151,7 +151,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
           >
             <PanelLeftOpen aria-hidden className="size-5" />
           </button>
-          <Link href="/" className="flex min-h-11 min-w-11 items-center rounded-md">
+          <Link href="/" className="flex min-h-11 min-w-11 items-center rounded-full">
             <LogoMark className="size-10" />
             <span translate="no" className="sr-only">{APP_NAME}</span>
             <span className="sr-only">, all classes</span>
@@ -234,7 +234,7 @@ function UndoRedo({ tools: { step }, words }: { tools: Tools; words?: boolean })
     <button
       key={way} type="button" disabled={!can} onClick={() => step(way)} aria-label={label} data-label={words ? undefined : label}
       title={words ? (way === "undo" ? "Undo (Ctrl or Cmd + Z)" : "Redo (Ctrl or Cmd + Shift + Z)") : undefined}
-      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold text-ink disabled:cursor-not-allowed disabled:text-line-strong enabled:hover:bg-shade ${words ? "bg-sunken" : ""}`}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 font-semibold text-ink disabled:cursor-not-allowed disabled:text-line-strong enabled:hover:bg-shade ${words ? "rounded-md bg-sunken" : "rounded-full"}`}
     >
       <Icon aria-hidden className={words ? "size-4" : "size-5"} /> {words && label}
     </button>
@@ -285,7 +285,7 @@ function Utilities({ tools: { backUp, pathname }, onSettings }: { tools: Tools; 
       </button>
       <Link
         href="/trash" aria-current={pathname === "/trash" ? "page" : undefined}
-        className={`${solid} ml-1 min-w-11 bg-solid-coral text-on-coral hover:brightness-90`} data-label="Trash"
+        className={`${solid} ml-1 min-w-11 rounded-full! ${trashed > 0 ? "" : "px-0!"} bg-solid-coral text-on-coral hover:brightness-90`} data-label="Trash"
       >
         <Trash2 aria-hidden className="size-5" /><span className="sr-only">Trash</span>
         {trashed > 0 && (
@@ -305,7 +305,7 @@ function Status({ tools: { shown, dismiss }, className }: { tools: Tools; classN
         <p className={`pointer-events-auto flex items-center gap-2 rounded-md py-1 pl-4 font-semibold shadow-float ${shown.kind === "problem" ? "bg-solid-coral pr-1 text-on-coral" : "min-h-11 bg-ink pr-4 text-canvas"}`}>
           {shown.text}
           {shown.kind === "problem" && (
-            <button type="button" aria-label="Dismiss" onClick={dismiss} className="inline-flex size-11 shrink-0 items-center justify-center rounded-md hover:brightness-90">
+            <button type="button" aria-label="Dismiss" onClick={dismiss} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-solid-coral hover:brightness-90">
               <X aria-hidden className="size-5" />
             </button>
           )}

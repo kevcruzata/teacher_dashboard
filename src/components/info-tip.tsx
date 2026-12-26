@@ -58,7 +58,7 @@ export function InfoTip({ about, children }: { about: string; children: ReactNod
       <button
         ref={button} type="button" aria-label={`About: ${about}`} aria-expanded={isOpen} aria-describedby={isOpen ? id : undefined}
         onClick={() => setOpen(open === "pinned" ? null : "pinned")} {...hover}
-        className={`-my-2.5 inline-flex size-11 shrink-0 items-center justify-center rounded-md align-middle hover:text-accent ${isOpen ? "text-accent" : "text-muted"}`}
+        className={`-my-2.5 inline-flex size-11 shrink-0 items-center justify-center rounded-full align-middle transition-colors duration-150 hover:bg-shade hover:text-accent ${isOpen ? "text-accent" : "text-muted"}`}
       >
         <Info aria-hidden className="size-4.5" />
       </button>

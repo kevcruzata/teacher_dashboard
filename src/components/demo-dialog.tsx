@@ -84,7 +84,7 @@ export function DemoDialog({ have, onClose }: { have: Set<string>; onClose: () =
                       <Button
                         aria-label={added ? `${name}: added` : `Add ${name}`} aria-disabled={added || !!adding}
                         data-label={added ? "Added" : "Add"}
-                        className={`size-11 shrink-0 px-0! ${added ? "cursor-default bg-transparent! text-accent!" : ""}`}
+                        className={`size-11 shrink-0 rounded-full! px-0! ${added ? "cursor-default bg-transparent! text-accent!" : ""}`}
                         onClick={() => !added && add(key, [s], `${name} added.`)}
                       >
                         {added ? <Check aria-hidden className="size-5" /> : <Plus aria-hidden className={`size-5 ${adding === key ? "motion-safe:animate-pulse" : ""}`} />}

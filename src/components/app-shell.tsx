@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <aside aria-label="Sidebar" className="shell-board sticky top-0 z-30 hidden h-dvh flex-col bg-surface text-ink shadow-beside board:flex">
         <div className="flex h-20 shrink-0 items-center justify-between pl-4 pr-1.5">
-          <Link href="/" className="flex min-h-11 min-w-11 items-center rounded-md">
+          <Link href="/" className="flex min-h-11 min-w-11 items-center rounded-full">
             <LogoMark className="size-12" />
             <span translate="no" className="sr-only">{APP_NAME}</span>
             <span className="sr-only">, all classes</span>
@@ -57,7 +57,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Suspense>
       </aside>
       <div className="shell-page relative min-h-dvh min-w-0 overflow-clip">
-        <Suspense fallback={<div className="h-28 bg-surface lg:h-16 board:hidden" />}>
+        <Suspense fallback={<div className="h-28 bg-surface lg:h-13 board:hidden" />}>
           <Toolbar onAdd={add} onSettings={() => setDialog("settings")} noteState={noteState} />
         </Suspense>
         <Suspense><ClassTabs /></Suspense>

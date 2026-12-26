@@ -211,11 +211,11 @@
   @media (min-width: 64rem) {
     html {
       --toolbar: 0rem;
-      --class-tabs: 4.5rem;
+      --class-tabs: 3.25rem;
     }
 
     html.no-board {
-      --toolbar: 4rem;
+      --toolbar: 3.25rem;
     }
   }
 

@@ -45,7 +45,7 @@ export function ClassTabs() {
   return (
     <nav aria-label="Open classes" className="class-tabs relative z-26 bg-surface shadow-below">
       <span aria-hidden className="inner-corner hidden board:block" />
-      <ul ref={strip} className="board-scroll cut-x h-18 overflow-y-hidden [--cut-height:3.5rem] [--cut-side:0.5rem] [--cut-top:0.5rem] flex items-start gap-2 overflow-x-auto px-4 pt-2 sm:px-8">
+      <ul ref={strip} className="board-scroll cut-x h-14 overflow-y-hidden [--cut-height:2.75rem] [--cut-side:0.5rem] [--cut-top:0.25rem] lg:h-13 lg:[--cut-height:2.5rem] flex items-start gap-2 overflow-x-auto px-4 pt-1 sm:px-8">
         {shown.map(({ tab, cls }) => {
           const isOpen = tab.id === openId;
           const name = `${cls.subject}, ${gradeName(cls.gradeLevel)} ${cls.section}`;
@@ -58,25 +58,25 @@ export function ClassTabs() {
                 event.preventDefault(); // the middle button closes a tab, as in a browser
                 closeClass(tab.id);
               }}
-              className={`relative flex min-w-40 max-w-60 flex-1 items-center rounded-md transition-colors duration-150 ${
+              className={`relative flex h-11 min-w-48 max-w-72 flex-1 items-center rounded-md lg:h-10 transition-colors duration-150 ${
                 isOpen ? "bg-shade text-ink shadow-raised" : "bg-sunken text-muted hover:bg-field hover:text-ink"
               }`}
             >
               <Link
                 href={tabHref(tab)} prefetch={false} aria-current={isOpen ? "page" : undefined}
-                className="min-w-0 flex-1 rounded-md py-1.5 pl-3 focus-visible:-outline-offset-2"
+                className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-md pl-3 focus-visible:-outline-offset-2"
               >
-                <span className="flex items-center gap-2 font-semibold">
-                  <span className="truncate">{cls.subject}</span>
-                  {isUnsaved && <span title="Changes not saved yet" className="size-2 shrink-0 rounded-full bg-solid-amber"><span className="sr-only">, not saved</span></span>}
-                </span>
-                <span className="block truncate text-sm">{gradeName(cls.gradeLevel)}, {cls.section}</span>
+                <span className="max-w-[65%] shrink-0 truncate font-semibold">{cls.subject}</span>
+                <span className="min-w-0 truncate text-sm">{gradeName(cls.gradeLevel)}, {cls.section}</span>
+                {isUnsaved && <span title="Changes not saved yet" className="size-2 shrink-0 rounded-full bg-solid-amber"><span className="sr-only">, not saved</span></span>}
               </Link>
               <button
                 type="button" aria-label={`Close ${name}`} data-label="Close tab" onClick={() => closeClass(tab.id)}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md hover:text-coral focus-visible:-outline-offset-2"
+                className="group/close inline-flex h-full w-10 shrink-0 items-center justify-center rounded-full hover:text-coral focus-visible:-outline-offset-2"
               >
-                <X aria-hidden className="size-4" />
+                <span className="inline-flex size-7 items-center justify-center rounded-full transition-colors duration-150 group-hover/close:bg-shade-hover">
+                  <X aria-hidden className="size-4" />
+                </span>
               </button>
             </li>
           );

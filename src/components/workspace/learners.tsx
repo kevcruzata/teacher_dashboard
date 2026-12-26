@@ -211,7 +211,7 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
             close();
           }}
         >
-          Their records and attendance in this class will be deleted too. This cannot be undone.
+          Their records and attendance in this class will be deleted too. You can undo this until you close the class.
         </ConfirmDialog>
       )}
     </section>

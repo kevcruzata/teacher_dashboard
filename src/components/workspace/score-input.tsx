@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useReverts } from "@/src/lib/draft";
 
 /** Enter and the up/down arrows move through a column, like a spreadsheet. */
 function moveInColumn(event: KeyboardEvent<HTMLInputElement>) {
@@ -17,7 +18,7 @@ function moveInColumn(event: KeyboardEvent<HTMLInputElement>) {
 }
 
 /**
- * Saves on every valid keystroke. An invalid entry stays visible with a warning and is never
+ * Takes over every valid keystroke. An invalid entry stays visible with a warning and is never
  * saved: the cell keeps the value it had before, so typing '55' over 50 does not leave a '5' behind.
  */
 export function ScoreInput({
@@ -44,6 +45,12 @@ export function ScoreInput({
   const [fresh, setFresh] = useState(false);
   const before = useRef(value);
   const id = useId();
+  const reverts = useReverts();
+  const [seen, setSeen] = useState(reverts);
+  if (seen !== reverts) {
+    setSeen(reverts);
+    setDraft(null);
+  }
 
   const parse = (text: string) => (text.trim() === "" ? null : Number(text));
   const warn = (text: string) => {
@@ -84,8 +91,10 @@ export function ScoreInput({
         onClick={(event) => {
           // The browser moves the cursor after this event, which would drop the mark. The left and right keys place the cursor.
           const input = event.currentTarget;
+          const text = input.value;
           setFresh(true);
-          setTimeout(() => document.activeElement === input && input.select());
+          // Not when a key was faster: the next digit would replace the first.
+          setTimeout(() => document.activeElement === input && input.value === text && input.select());
         }}
         onKeyDown={(event) => {
           if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) setFresh(false);
@@ -94,11 +103,12 @@ export function ScoreInput({
         data-fresh={fresh || undefined}
         onChange={(event) => {
           const text = event.target.value;
+          if (draft === null) before.current = value;
           setDraft(text);
           setFresh(false);
           onSave(warn(text) ? before.current : parse(text));
         }}
-        className={`block h-11 w-full min-w-14 scroll-mb-20 scroll-ml-40 bg-transparent text-center text-base tabular-nums sm:scroll-mx-64 focus-visible:outline-none disabled:cursor-not-allowed ${
+        className={`block h-11 w-full min-w-14 scroll-mb-20 scroll-ml-40 bg-transparent text-center text-base tabular-nums sm:scroll-mx-76 focus-visible:outline-none disabled:cursor-not-allowed ${
           strong ? "font-bold" : ""
         } ${warning ? "bg-coral-soft! text-coral" : disabled ? "bg-sunken" : value === null && draft === null ? (strong ? "bg-surface" : "bg-amber-soft hover:bg-shade") : "hover:bg-shade"}`}
       />

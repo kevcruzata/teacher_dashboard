@@ -37,7 +37,7 @@ export function Notes({ data, metrics, map, view, term, onTerm }: TabProps & {
       <div className="mb-4">
         <Heading
           flush title={`${written} of ${data.students.length} learners have both notes`}
-          note="These go to the Term Summary sheets and to each learner’s SF9. They save as you type."
+          note="These go to the Term Summary sheets and to each learner’s SF9."
         />
       </div>
       <div key={term} className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card">

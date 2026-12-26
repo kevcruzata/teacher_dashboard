@@ -1,6 +1,7 @@
 import {
   db, emptySlots, newId, type ClassRecord, type Mark, type SchoolDetails, type Sex, type Student,
 } from "./db";
+import { immediately, resetDraft, saveDraft } from "./draft";
 import type { ComponentDef, SlotSet } from "./grading";
 import { planFor, type Plan } from "./plan";
 
@@ -14,13 +15,13 @@ export async function addClass(input: ClassInput): Promise<string> {
   const id = newId();
   // Ask the browser not to clear this data when storage runs low. Fine if it says no.
   navigator.storage?.persist?.().catch(() => {});
-  await db.transaction("rw", db.classes, async () => {
+  await immediately(() => db.transaction("rw", db.classes, async () => {
     // Reuse the school details from the teacher's latest class, so they are typed only once.
     const latest = (await db.classes.orderBy("createdAt").reverse().toArray()).find((c) => !c.isDemo);
     const details: SchoolDetails = {};
     for (const key of SCHOOL_FIELDS) if (latest?.details[key]) details[key] = latest.details[key];
     await db.classes.add({ ...input, id, details, createdAt: new Date().toISOString() });
-  });
+  }));
   return id;
 }
 
@@ -76,7 +77,7 @@ export const byOrder = (a: ClassRecord, b: ClassRecord) =>
 
 /** Puts a class right before or after another one. The two need not be neighbours: a filter may hide some between them. */
 export const moveClass = (id: string, side: "before" | "after", otherId: string) =>
-  db.transaction("rw", db.classes, async () => {
+  immediately(() => db.transaction("rw", db.classes, async () => {
     const all = (await db.classes.toArray()).sort(byOrder);
     const moving = all.find((c) => c.id === id);
     const rest = all.filter((c) => c.id !== id);
@@ -84,24 +85,26 @@ export const moveClass = (id: string, side: "before" | "after", otherId: string)
     if (!moving || at < 0) return;
     rest.splice(side === "before" ? at : at + 1, 0, moving);
     await db.classes.bulkPut(rest.map((c, order) => ({ ...c, order })));
-  });
+  }));
 
 /** The class disappears from the lists but keeps every record. */
-export const trashClasses = (ids: string[]) =>
-  db.classes.where("id").anyOf(ids).modify({ deletedAt: new Date().toISOString() });
+export async function trashClasses(ids: string[]) {
+  await saveDraft(); // the class keeps what was typed in it
+  await immediately(() => db.classes.where("id").anyOf(ids).modify({ deletedAt: new Date().toISOString() }));
+}
 
 export const restoreClasses = (ids: string[]) =>
-  db.classes.where("id").anyOf(ids).modify((c) => {
+  immediately(() => db.classes.where("id").anyOf(ids).modify((c) => {
     delete c.deletedAt;
-  });
+  }));
 
 export const deleteForever = (ids: string[]) =>
-  db.transaction("rw", db.tables, async () => {
+  immediately(() => db.transaction("rw", db.tables, async () => {
     await db.classes.bulkDelete(ids);
     for (const table of [db.students, db.terms, db.scores, db.entries, db.attendance]) {
       await table.where("classId").anyOf(ids).delete();
     }
-  });
+  }));
 
 // Learners
 
@@ -197,10 +200,9 @@ export const changeMarks = (classId: string, date: string, change: (marks: Recor
 export const toggleMark = (classId: string, date: string, studentId: string, mark: Mark) =>
   changeMarks(classId, date, ({ [studentId]: current, ...others }) => (current === mark ? others : { ...others, [studentId]: mark }));
 
-export const clearAllData = () =>
-  db.transaction("rw", db.tables, async () => {
+export async function clearAllData() {
+  await immediately(() => db.transaction("rw", db.tables, async () => {
     for (const table of db.tables) await table.clear();
-  });
-
-/** Waits for every write that is still in progress. Fails if the browser cannot write to its storage. */
-export const confirmSaved = () => db.transaction("rw", db.tables, () => db.classes.count());
+  }));
+  await resetDraft();
+}

@@ -1,3 +1,4 @@
+import type { UnsavedRow } from "./draft";
 import type { SchoolTemplate } from "./letterhead";
 import Dexie, { type EntityTable, type Table } from "dexie";
 import type { ComponentDef, SlotSet } from "./grading";
@@ -104,6 +105,8 @@ class TeachDatabase extends Dexie {
   entries!: Table<EntryRow, string>;
   attendance!: Table<AttendanceDay, string>;
   settings!: Table<SchoolTemplate, string>;
+  /** How rows looked before edits that are not saved yet. See draft.ts. */
+  unsaved!: Table<UnsavedRow, string>;
 
   constructor() {
     super("teach");
@@ -127,6 +130,7 @@ class TeachDatabase extends Dexie {
         }
       });
     this.version(3).stores({ settings: "id" });
+    this.version(4).stores({ unsaved: "id, session" });
   }
 }
 

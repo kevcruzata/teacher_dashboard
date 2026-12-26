@@ -74,7 +74,7 @@ export function ExportTab({ data, metrics, openTab, editClass }: TabProps) {
         <Card>
           <div id="details-region">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <Heading flush title="School details" note="For the front page. They save as you type and carry over to your next class." />
+              <Heading flush title="School details" note="For the front page. They carry over to your next class." />
               {locked
                 ? <Badge tone="coral"><CircleAlert aria-hidden className="size-4" /> Fill in first</Badge>
                 : <Badge tone="green"><Check aria-hidden className="size-4" /> Complete</Badge>}

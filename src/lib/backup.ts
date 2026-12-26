@@ -1,4 +1,5 @@
 import { db, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type ScoreRow, type Student } from "./db";
+import { immediately, resetDraft } from "./draft";
 import { MAX_LOGOS, type SchoolTemplate } from "./letterhead";
 import { migrateV1, type V1Data } from "./migrate";
 
@@ -119,12 +120,14 @@ export function parseBackup(text: string): Backup {
 }
 
 /** Replaces everything on this device. All or nothing. */
-export const restoreBackup = ({ data }: Backup) =>
-  db.transaction("rw", db.tables, async () => {
+export async function restoreBackup({ data }: Backup) {
+  await immediately(() => db.transaction("rw", db.tables, async () => {
     for (const name of TABLES) {
       const rows = data[name];
       if (!rows) continue; // an older backup has no template, so the one on this device stays
       await db.table(name).clear();
       await db.table(name).bulkAdd(rows);
     }
-  });
+  }));
+  await resetDraft();
+}

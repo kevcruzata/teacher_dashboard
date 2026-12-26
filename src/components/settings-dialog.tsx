@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { clearAllData } from "@/src/lib/actions";
 import { setAppColor, useAppColor } from "@/src/lib/app-color";
+import { setAutosave, useDraft } from "@/src/lib/draft";
 import { createBackup, parseBackup, restoreBackup } from "@/src/lib/backup";
 import { downloadJson, isoDate, plural } from "@/src/lib/format";
 import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
@@ -28,6 +29,7 @@ function resetDisplay() {
   root.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
   root.remove("no-board");
   setAppColor("green");
+  setAutosave(false);
 }
 
 function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
@@ -48,6 +50,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const [pending, setPending] = useState<Pending | null>(null);
   const [working, setWorking] = useState(false);
   const color = useAppColor();
+  const { autosave } = useDraft();
   const [, setLevel] = useSchoolLevel();
   const [message, setMessage] = useState<{ text: string; isError?: boolean } | null>(null);
 
@@ -99,6 +102,17 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
       />
       <ul className="divide-y divide-line">
+        <Row title="Autosave" text="On: every change is saved at once. Off: you press Save, and closing a class asks what to do with the changes.">
+          <button
+            type="button" role="switch" aria-checked={autosave} aria-label="Autosave" onClick={() => setAutosave(!autosave)}
+            className="group inline-flex min-h-11 items-center gap-3 rounded-md px-1 font-semibold"
+          >
+            <span aria-hidden className="relative h-7 w-12 rounded-full bg-line-strong transition-colors duration-150 group-aria-checked:bg-accent">
+              <span className="absolute left-1 top-1 size-5 rounded-full bg-surface shadow-raised transition-transform duration-150 group-aria-checked:translate-x-5" />
+            </span>
+            <span aria-hidden className="w-7 text-left">{autosave ? "On" : "Off"}</span>
+          </button>
+        </Row>
         <Row title="Export all data" text="Saves every class, learner, score and attendance record as one .json file.">
           <Button
             onClick={async () => {

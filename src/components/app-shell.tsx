@@ -13,6 +13,7 @@ import { ClassFormDialog } from "./class-form-dialog";
 import { HoverLabel } from "./hover-label";
 import { HoverTrace } from "./hover-trace";
 import { LevelSelect } from "./level-select";
+import { askToLeave, LeaveGuard } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 import { LiquidMark } from "./liquid";
 import { Ripple } from "./ripple";
@@ -24,7 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [dialog, setDialog] = useState<"settings" | "add" | null>(null);
   const noteState: NoteState = useState<NoteState[0]>(null);
-  const add = () => setDialog("add");
+  const add = () => askToLeave(() => setDialog("add"));
   useEffect(paintBrowserBar, []);
 
   return (
@@ -59,6 +60,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
+      <Suspense><LeaveGuard /></Suspense>
       <HoverLabel />
       <HoverTrace />
       <Ripple />

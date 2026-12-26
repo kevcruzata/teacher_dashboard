@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useReverts } from "@/src/lib/draft";
 import { InfoTip } from "./info-tip";
 import { LiquidMark } from "./liquid";
 
@@ -198,7 +199,7 @@ export function SelectField({
   );
 }
 
-/** Saves on every keystroke. Keeps what is typed locally, so a slow save never moves the cursor. */
+/** Passes on every keystroke. Keeps what is typed locally, so a slow save never moves the cursor. */
 export function SavedInput({
   value, onSave, multiline, className = inputClass, ...props
 }: {
@@ -208,6 +209,12 @@ export function SavedInput({
   className?: string;
 } & Omit<ComponentProps<"input">, "value" | "onChange" | "onBlur" | "className">) {
   const [draft, setDraft] = useState<string | null>(null);
+  const reverts = useReverts();
+  const [seen, setSeen] = useState(reverts);
+  if (seen !== reverts) {
+    setSeen(reverts);
+    setDraft(null);
+  }
   const shared = {
     autoComplete: "off",
     className,

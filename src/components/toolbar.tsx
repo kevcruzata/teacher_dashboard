@@ -1,15 +1,16 @@
 "use client";
 
-import { Check, Download, Moon, PanelLeftOpen, Plus, Save, Settings, Sun, Trash2, X } from "lucide-react";
+import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent } from "react";
-import { confirmSaved } from "@/src/lib/actions";
 import { createBackup } from "@/src/lib/backup";
 import { downloadJson, isoDate } from "@/src/lib/format";
+import { saveDraft, travel, useDraft } from "@/src/lib/draft";
 import { slideSidebar, spreadFrom } from "@/src/lib/liquid";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { useClassList, useTrashCount } from "@/src/lib/use-class-data";
+import { askToLeave } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 
 function toggleTheme(button: Element) {
@@ -65,11 +66,20 @@ function useTools([note, setNote]: NoteState) {
       return;
     }
     try {
-      await confirmSaved();
+      await saveDraft();
       const time = new Date().toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" });
       say({ kind: "saved", text: `All changes saved, ${time}` });
     } catch {
       say({ kind: "problem", text: "Your browser could not save. Free up some storage, then try again." });
+    }
+  }
+
+  async function step(way: "undo" | "redo") {
+    try {
+      const what = await travel(way);
+      if (what) say({ kind: "done", text: `${way === "undo" ? "Undone" : "Redone"}: ${what}` });
+    } catch {
+      say({ kind: "problem", text: `Your browser could not ${way} that. Try again.` });
     }
   }
 
@@ -82,7 +92,7 @@ function useTools([note, setNote]: NoteState) {
     }
   }
 
-  return { pathname, classes, inClass, openId, known, shown, save, backUp, dismiss: () => setNote(null) };
+  return { pathname, classes, inClass, openId, known, shown, save, step, backUp, dismiss: () => setNote(null) };
 }
 type Tools = ReturnType<typeof useTools>;
 
@@ -90,14 +100,22 @@ type Tools = ReturnType<typeof useTools>;
 export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; onSettings: () => void; noteState: NoteState }) {
   const router = useRouter();
   const tools = useTools(noteState);
-  const { pathname, classes, inClass, openId, known, save } = tools;
+  const { pathname, classes, inClass, openId, known, save, step } = tools;
   const [note, setNote] = noteState;
 
   // This component stays mounted while the sidebar shows, so the shortcut always works.
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (!(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== "s") return;
+    if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+    const key = event.key.toLowerCase();
+    const run =
+      key === "s" && !event.shiftKey ? save
+      : key === "z" ? () => step(event.shiftKey ? "redo" : "undo")
+      : key === "y" && !event.shiftKey ? () => step("redo")
+      : null;
+    // A dialog has fields of its own, where the browser undoes typing.
+    if (!run || (key !== "s" && (!inClass || document.querySelector("dialog[open]")))) return;
     event.preventDefault();
-    if (inClass && !document.querySelector("dialog[open]")) save();
+    if (inClass && !document.querySelector("dialog[open]")) run();
   });
   useEffect(() => {
     const listener = (event: KeyboardEvent) => onKey(event);
@@ -114,7 +132,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
   function open(id: string) {
     // Stay on the same tab. A class without that tab opens its overview.
     const tab = inClass && new URLSearchParams(window.location.search).get("tab");
-    router.push(id ? `/class/${id}${tab ? `?tab=${tab}` : ""}` : "/");
+    askToLeave(() => router.push(id ? `/class/${id}${tab ? `?tab=${tab}` : ""}` : "/"));
   }
 
   return (
@@ -152,8 +170,9 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
               );
             })}
           </select>
+          {known && <div className="flex shrink-0"><UndoRedo tools={tools} /></div>}
           <SaveAndClose tools={tools} />
-          <p className="ml-1 hidden min-w-0 truncate text-sm text-board-muted 2xl:block">Offline Ready · Saved Locally</p>
+          <SavedLine className="ml-1 hidden min-w-0 truncate 2xl:block" />
         </div>
 
         <div data-first-row className="flex h-14 items-center gap-1 max-[26rem]:gap-0">
@@ -173,26 +192,52 @@ export function SidebarTools({ onSettings, noteState }: { onSettings: () => void
   const tools = useTools(noteState);
   return (
     <div className="shrink-0 space-y-2 border-t border-board-line p-3">
-      {tools.pathname !== "/" && <div className="flex gap-2 *:flex-1"><SaveAndClose tools={tools} /></div>}
+      {tools.known && <div className="flex gap-2 *:flex-1"><UndoRedo tools={tools} words /></div>}
+      {tools.pathname !== "/" && <div className="flex gap-2 *:flex-1"><SaveAndClose tools={tools} words /></div>}
       <div className="flex items-center justify-between"><Utilities tools={tools} onSettings={onSettings} /></div>
-      <p className="text-center text-sm text-board-muted">Offline Ready · Saved Locally</p>
+      <SavedLine className="text-center" />
       <Status tools={tools} className="fixed left-64 right-0 top-3 px-4" />
     </div>
   );
 }
 
-function SaveAndClose({ tools: { known, shown, save, pathname } }: { tools: Tools }) {
+/** Says whether there is something to save. */
+function SavedLine({ className }: { className: string }) {
+  const { dirty } = useDraft();
+  return <p className={`text-sm ${dirty ? "font-semibold text-board-ink" : "text-board-muted"} ${className}`}>{dirty ? "Changes not saved yet" : "Offline Ready · Saved Locally"}</p>;
+}
+
+function UndoRedo({ tools: { step }, words }: { tools: Tools; words?: boolean }) {
+  const { canUndo, canRedo } = useDraft();
+  return ([["undo", "Undo", Undo2, canUndo], ["redo", "Redo", Redo2, canRedo]] as const).map(([way, label, Icon, can]) => (
+    <button
+      key={way} type="button" disabled={!can} onClick={() => step(way)} aria-label={label} data-label={words ? undefined : label}
+      title={words ? (way === "undo" ? "Undo (Ctrl or Cmd + Z)" : "Redo (Ctrl or Cmd + Shift + Z)") : undefined}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold text-board-ink disabled:cursor-not-allowed disabled:text-board-line enabled:hover:bg-board-raised ${words ? "border border-board-line" : ""}`}
+    >
+      <Icon aria-hidden className={words ? "size-4" : "size-5"} /> {words && label}
+    </button>
+  ));
+}
+
+function SaveAndClose({ tools: { known, save, pathname }, words }: { tools: Tools; words?: boolean }) {
+  const { dirty } = useDraft();
+  const saved = !dirty;
+  const word = words ? "" : "max-sm:sr-only"; // a phone has room for the icons only
   return (
     <>
       {known && (
-        <button type="button" onClick={save} title="Save (Ctrl or Cmd + S)" className={`${solid} min-w-22 bg-board-ink text-board hover:bg-board-muted`}>
-          {shown?.kind === "saved" ? <Check aria-hidden className="size-4" strokeWidth={3} /> : <Save aria-hidden className="size-4" />}
-          {shown?.kind === "saved" ? "Saved" : "Save"}
+        <button
+          type="button" onClick={save} title="Save (Ctrl or Cmd + S)"
+          className={`${solid} ${words ? "min-w-22" : "sm:min-w-22"} ${saved ? "bg-board-raised text-board-ink hover:bg-board-line" : "bg-board-ink text-board hover:bg-board-muted"}`}
+        >
+          {saved ? <Check aria-hidden className="size-4" strokeWidth={3} /> : <Save aria-hidden className="size-4" />}
+          <span className={word}>{saved ? "Saved" : "Save"}</span>
         </button>
       )}
       {pathname !== "/" && (
         <Link href="/" title="Close and go to all classes" className={`${solid} bg-board-raised text-board-ink hover:bg-board-line`}>
-          <X aria-hidden className="size-4" /> <span className="max-sm:sr-only">Close</span>
+          <X aria-hidden className="size-4" /> <span className={word}>Close</span>
         </Link>
       )}
     </>

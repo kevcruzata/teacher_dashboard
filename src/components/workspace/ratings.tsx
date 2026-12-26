@@ -8,7 +8,7 @@ import { plural } from "@/src/lib/format";
 import { ratingColor, ratingName } from "@/src/lib/ratings";
 import { ratingSections, type EntryColumn } from "@/src/lib/template-map";
 import { useTemplateMap } from "@/src/lib/use-template-map";
-import { Button, Count, Heading, Segmented, SelectField } from "../ui";
+import { Button, Count, Heading, inputClass, Segmented } from "../ui";
 import { useCross } from "./cross";
 import { SEX_GROUPS, nameCell } from "./gradebook";
 import { Legend, ratingItems } from "./key";
@@ -100,23 +100,20 @@ export function Ratings(props: TabProps) {
           onChange={(t) => { setTerm(t); reset(); }}
         />
       </TabTools>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <TabTools below>
+        <Picker
+          label="Learning area" className="sm:w-72" value={section.area} options={sections.map((s) => s.area)}
+          onChange={(a) => { setArea(a); setDomain(null); reset(); }}
+        />
+        {split && (
+          <Picker label="Skill group" className="sm:w-72 xl:w-96" value={domain} options={domains} onChange={(d) => { setDomain(d); reset(); }} />
+        )}
+      </TabTools>
+      <div className="mb-4">
         <Heading
           flush title={`${done} of ${all} rated here`}
           note={`Click a cell to select it, then click again to step through ${section.options.join(", ")}, or type the letter. Arrow keys move, Backspace clears.`}
         />
-        <div className="on-sheet flex flex-wrap items-end gap-4 max-sm:w-full sm:ml-auto">
-          <SelectField
-            label="Learning area" className="w-full sm:w-72" value={section.area} options={sections.map((s) => s.area)}
-            onChange={(a) => { setArea(a); setDomain(null); reset(); }}
-          />
-          {split && (
-            <SelectField
-              label="Skill group" className="w-full sm:w-72 xl:w-96" value={domain} options={domains}
-              onChange={(d) => { setDomain(d); reset(); }}
-            />
-          )}
-        </div>
       </div>
 
       <div tabIndex={-1} role="region" aria-label={`${section.area}, Term ${term} ratings`} className="max-h-[75vh] w-fit max-w-full overflow-auto rounded-lg border border-rule bg-surface shadow-card">
@@ -207,6 +204,20 @@ export function Ratings(props: TabProps) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** A dropdown with its label in front, so the fixed bar stays low. */
+function Picker({ label, className, value, options, onChange }: {
+  label: string; className: string; value: string; options: string[]; onChange: (value: string) => void;
+}) {
+  return (
+    <label className="flex min-w-0 items-center gap-3 font-semibold max-sm:w-full max-sm:flex-col max-sm:items-stretch max-sm:gap-2">
+      <span className="whitespace-nowrap">{label}</span>
+      <select className={`${inputClass} min-w-0 truncate font-normal ${className}`} value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => <option key={o}>{o}</option>)}
+      </select>
+    </label>
   );
 }
 

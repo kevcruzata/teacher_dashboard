@@ -3,7 +3,7 @@
 import { Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { editClass, restoreClasses, trashClasses } from "@/src/lib/actions";
 import { schoolYearLabel } from "@/src/lib/format";
 import type { ClassData, ClassMetrics } from "@/src/lib/metrics";
@@ -54,9 +54,11 @@ export function Workspace() {
   const requested = params.get("tab");
   const { data, metrics } = useClassData(id);
   const profiles = useProfiles();
-  const beside = useRoomForPanel();
+  const hasRoom = useRoomForPanel();
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
-  const [tools, setTools] = useState<HTMLElement | null>(null);
+  const [beside, setBeside] = useState<HTMLElement | null>(null);
+  const [below, setBelow] = useState<HTMLElement | null>(null);
+  const places = useMemo(() => ({ beside, below }), [beside, below]);
 
   const title = data ? `${data.cls.subject}, ${data.cls.section} | ${APP_NAME}` : null;
   useEffect(() => {
@@ -183,18 +185,19 @@ export function Workspace() {
           </div>
         </div>
         {/* The open section puts its own tabs here. They go below the section tabs where there is no room. */}
-        <div ref={setTools} className="ml-auto flex max-w-full max-sm:mb-4 flex-wrap items-center justify-end gap-3 empty:hidden" />
+        <div ref={setBeside} className="ml-auto flex max-w-full max-sm:mb-4 flex-wrap items-center justify-end gap-3 empty:hidden" />
+        <div ref={setBelow} className="flex min-w-0 basis-full justify-end gap-x-6 gap-y-3 max-sm:mb-4 max-sm:flex-wrap empty:hidden" />
       </div>
 
-      <TabToolsPlace value={tools}>
+      <TabToolsPlace value={places}>
       <div id="tab-panel" ref={sheetEdge} className="blanket" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === "overview" && <Overview {...props} />}
         {tab === "gradebook" && <Gradebook {...props} />}
         {tab === "statistics" && <Statistics {...props} />}
         {tab === "ratings" && <Ratings {...props} />}
         {tab === "attendance" && <Attendance {...props} />}
-        {learner && !beside && <LearnerProfile key={learner.student.id} summary={learner} {...props} />}
-        {tab === "learners" && (beside || !learner) && <Learners {...props} summary={learner || undefined} />}
+        {learner && !hasRoom && <LearnerProfile key={learner.student.id} summary={learner} {...props} />}
+        {tab === "learners" && (hasRoom || !learner) && <Learners {...props} summary={learner || undefined} />}
         {tab === "export" && <ExportTab {...props} />}
       </div>
       </TabToolsPlace>

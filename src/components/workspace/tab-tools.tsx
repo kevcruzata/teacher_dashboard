@@ -3,11 +3,12 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-/** The place to the right of the section tabs. The workspace provides it. */
-export const TabToolsPlace = createContext<HTMLElement | null>(null);
+/** The places to the right of the section tabs and in a row under them. The workspace provides both. */
+export const TabToolsPlace = createContext<{ beside: HTMLElement | null; below: HTMLElement | null }>({ beside: null, below: null });
 
-/** Shows a section's own tabs, such as its terms, on the right of the section tabs. The section keeps their state. */
-export function TabTools({ children }: { children: ReactNode }) {
-  const place = useContext(TabToolsPlace);
+/** Shows a section's own tabs, such as its terms, on the right of the section tabs, or 'below' them. The section keeps their state. */
+export function TabTools({ below, children }: { below?: boolean; children: ReactNode }) {
+  const places = useContext(TabToolsPlace);
+  const place = below ? places.below : places.beside;
   return place && createPortal(children, place);
 }

@@ -23,8 +23,8 @@ import { InfoTip } from "./info-tip";
 import { Badge, Button, Count, IconButton, Loading, trashTone } from "./ui";
 import { LegendGroups, ratingItems, swatch, type LegendGroup } from "./workspace/key";
 
-/** One grid for the header and every row. The last column holds the row's buttons. */
-const COLUMNS = "xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1.5fr)_minmax(6rem,0.75fr)_minmax(6rem,0.75fr)_minmax(8rem,1fr)] xl:gap-x-8";
+/** One grid for the header and every row. The last column has room for the buttons that slide in, so they cover nothing. */
+const COLUMNS = "xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1.5fr)_minmax(6rem,0.75fr)_minmax(6rem,0.75fr)_minmax(15.5rem,1fr)] xl:gap-x-8";
 
 const textButton =
   "min-h-11 text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink";
@@ -186,33 +186,32 @@ function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
   });
 
   return (
-    <section aria-label={label} className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
-      <div className="bg-shade font-semibold xl:flex">
-        <div className={`px-4 py-2.5 xl:grid xl:flex-1 xl:items-center xl:px-6 ${COLUMNS}`}>
+    <section aria-label={label} className="overflow-clip rounded-lg border border-line bg-surface shadow-card">
+      <div className="bg-shade font-semibold">
+        <div className={`px-4 py-2.5 xl:grid xl:items-center xl:px-6 ${COLUMNS}`}>
           <h2 className="flex items-center gap-2.5 text-lg font-bold">
             {label} <Count n={classes.length} /><span className="sr-only">{classes.length === 1 ? "class" : "classes"}</span>
           </h2>
           {["Grades so far", "Average", "Attendance", "Needs attention"].map((name) => <span key={name} aria-hidden className="hidden xl:block">{name}</span>)}
         </div>
-        <span aria-hidden className="hidden w-38 self-center text-center xl:block">Manage</span>
       </div>
       <ul className="divide-y divide-line">
         {classes.map(({ cls, metrics }, i) => {
           const name = `${cls.subject}, ${cls.section}`;
           return (
-            <li key={cls.id} data-row className="drag-row trace-row bg-surface xl:flex">
+            <li key={cls.id} data-row className="drag-row trace-row relative bg-surface">
               <ClassRow cls={cls} metrics={metrics} />
-              <div className="flex shrink-0 gap-1 px-2 pb-3 xl:w-38 xl:items-center xl:justify-center xl:gap-0 xl:border-l xl:border-line xl:px-0 xl:py-2">
+              <div className="row-tools absolute bottom-2 right-2 flex xl:inset-y-0 xl:right-4 xl:items-center">
                 <IconButton
                   label={`Move ${name}. Drag, or press the up and down arrow keys.`} text="Drag to reorder"
                   className="cursor-grab! touch-none active:cursor-grabbing!" {...handleProps(i, cls.id)}
                 >
                   <GripVertical aria-hidden className="size-5" />
                 </IconButton>
-                <IconButton label={`Edit ${name}`} text="Edit" className="on-hover" onClick={() => onEdit(cls)}>
+                <IconButton label={`Edit ${name}`} text="Edit" onClick={() => onEdit(cls)}>
                   <Pencil aria-hidden className="size-4" />
                 </IconButton>
-                <IconButton label={`Move ${name} to trash`} text="Move to trash" className={`on-hover ${trashTone}`} onClick={() => onTrash(cls)}>
+                <IconButton label={`Move ${name} to trash`} text="Move to trash" className={trashTone} onClick={() => onTrash(cls)}>
                   <Trash2 aria-hidden className="size-4" />
                 </IconButton>
               </div>
@@ -230,7 +229,7 @@ function ClassRow({ cls, metrics }: { cls: ClassRecord; metrics: ClassMetrics })
   return (
     <Link
       href={`/class/${cls.id}`}
-      className={`grid min-w-0 flex-1 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-4 xl:px-6 ${COLUMNS}`}
+      className={`grid min-w-0 grid-cols-2 items-center gap-x-6 gap-y-4 px-4 py-4 xl:px-6 ${COLUMNS}`}
     >
       <div className="col-span-2 min-w-0 xl:col-span-1">
         <h3 className="flex flex-wrap items-center gap-x-2 text-xl font-bold">

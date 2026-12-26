@@ -113,78 +113,86 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
       ) : (
         <div
           data-panel={summary ? "" : undefined}
-          className={`group/list grid items-start gap-6 ${summary ? "grid-cols-[21rem_minmax(0,1fr)]" : "max-w-[56rem]"}`}
+          className={`group/list grid items-start gap-6 ${summary ? "grid-cols-[21rem_minmax(0,1fr)]" : "max-w-[64rem]"}`}
           onKeyDown={(event) => {
             if (event.key === "Escape" && summary && !open) closePanel();
           }}
         >
         <div
           ref={list}
-          className={`rounded-lg border border-rule shadow-card bg-surface ${summary ? "sticky top-[calc(var(--pinned)+1rem)] max-h-[calc(100dvh-var(--pinned)-2rem)] overflow-y-auto" : "overflow-hidden"}`}
+          className={`rounded-lg border border-rule shadow-card bg-surface ${summary ? "sticky top-[calc(var(--pinned)+1rem)] max-h-[calc(100dvh-var(--pinned)-2rem)] overflow-y-auto" : "overflow-clip"}`}
         >
-          <table ref={table} className="ruled w-full text-left">
-            <thead className="bg-shade">
-              <tr>
-                <th scope="col" className="px-4 py-2.5">Full name</th>
-                <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></th>
-                {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden">Birthdate</th>}
-                <th scope="col" className="px-2 py-2.5"><span className="sr-only">Actions</span></th>
-              </tr>
-            </thead>
-            {SEX_GROUPS.map(({ label, sex, tone }) => {
-              const rows = students.filter((s) => s.sex === sex);
-              return rows.length === 0 ? null : (
-                <tbody key={sex}>
-                  <tr><th scope="colgroup" colSpan={4} className={`px-4 py-2 ${tone}`}>{label} <Count n={rows.length} /></th></tr>
-                  {rows.map((s) => {
-                    const lrn = missing(s.lrn, plan.needsLrn, "LRN");
-                    const born = plan.needsBirthdate && missing(s.birthdate && birthLabel(s.birthdate), true, "birthdate");
-                    return (
-                      <tr
-                        key={s.id} data-open={s.id === chosen || undefined}
-                        className="cursor-pointer border-t border-line data-open:bg-accent-soft"
-                        onClick={(event) => {
-                          // Not for the buttons at the end, or while copying an LRN.
-                          if ((event.target as HTMLElement).closest("[data-actions]") || getSelection()?.toString()) return;
-                          event.currentTarget.querySelector<HTMLElement>("[data-learner]")?.focus({ preventScroll: true });
-                          hold(s.id);
-                          if (s.id === chosen) openTab("learners");
-                          else window.history.replaceState(null, "", learnerHref(s));
-                        }}
-                      >
-                        <th scope="row" className="px-4 py-1.5 font-semibold">
-                          {/* The click goes up to the row. */}
-                          <button
-                            type="button" data-learner={s.id} aria-expanded={s.id === chosen} aria-controls={s.id === chosen ? "learner-panel" : undefined}
-                            className="min-h-11 text-left font-semibold"
-                          >
-                            {s.name}
-                          </button>
-                          {(s.joined || s.left) && (
-                            <span className="mb-1 flex flex-wrap gap-1.5">
-                              {s.joined && <Badge tone="green">{joinedLabel(s)}</Badge>}
-                              {s.left && <Badge tone="amber">{leftLabel(s)}</Badge>}
-                            </span>
-                          )}
-                          <span className="mt-0.5 flex flex-col items-start gap-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
-                        </th>
-                        <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{lrn}</td>
-                        {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{born}</td>}
-                        <td data-actions className="cursor-default whitespace-nowrap py-1.5 pr-2 text-right">
-                          <IconButton label={`Edit ${s.name}`} text="Edit" className="on-hover" onClick={() => setOpen({ kind: "edit", student: s })}>
-                            <Pencil aria-hidden className="size-4" />
-                          </IconButton>
-                          <IconButton label={`Remove ${s.name}`} text="Remove" className="on-hover" onClick={() => setOpen({ kind: "remove", student: s })}>
-                            <Trash2 aria-hidden className="size-4" />
-                          </IconButton>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              );
-            })}
-          </table>
+          {/* Cuts off the buttons that wait beside their row, so the list never scrolls sideways. */}
+          <div className="overflow-clip">
+            <table ref={table} className="ruled w-full text-left">
+              <thead className="bg-shade">
+                <tr>
+                  <th scope="col" className="px-4 py-2.5">Full name</th>
+                  <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><abbr title="Learner Reference Number" className="no-underline">LRN</abbr></th>
+                  {plan.needsBirthdate && <th scope="col" className="hidden px-4 py-2.5 md:table-cell group-data-panel/list:hidden"><span className="block min-w-76">Birthdate</span></th>}
+                </tr>
+              </thead>
+              {SEX_GROUPS.map(({ label, sex, tone }) => {
+                const rows = students.filter((s) => s.sex === sex);
+                return rows.length === 0 ? null : (
+                  <tbody key={sex}>
+                    <tr><th scope="colgroup" colSpan={3} className={`px-4 py-2 ${tone}`}>{label} <Count n={rows.length} /></th></tr>
+                    {rows.map((s) => {
+                      const lrn = missing(s.lrn, plan.needsLrn, "LRN");
+                      const born = plan.needsBirthdate && missing(s.birthdate && birthLabel(s.birthdate), true, "birthdate");
+                      return (
+                        <tr
+                          key={s.id} data-open={s.id === chosen || undefined}
+                          className="relative cursor-pointer border-t border-line [--row:var(--surface)] data-open:bg-accent-soft data-open:[--row:var(--accent-soft)]"
+                          onClick={(event) => {
+                            // Not for the edit and remove buttons, or while copying an LRN.
+                            if ((event.target as HTMLElement).closest("[data-actions]") || getSelection()?.toString()) return;
+                            event.currentTarget.querySelector<HTMLElement>("[data-learner]")?.focus({ preventScroll: true });
+                            hold(s.id);
+                            if (s.id === chosen) openTab("learners");
+                            else window.history.replaceState(null, "", learnerHref(s));
+                          }}
+                        >
+                          <th scope="row" className="px-4 py-1.5 font-semibold max-md:touch-room group-data-panel/list:touch-room">
+                            {/* The click goes up to the row. */}
+                            <button
+                              type="button" data-learner={s.id} aria-expanded={s.id === chosen} aria-controls={s.id === chosen ? "learner-panel" : undefined}
+                              className="min-h-11 text-left font-semibold"
+                            >
+                              {s.name}
+                            </button>
+                            {(s.joined || s.left) && (
+                              <span className="mb-1 flex flex-wrap gap-1.5">
+                                {s.joined && <Badge tone="green">{joinedLabel(s)}</Badge>}
+                                {s.left && <Badge tone="amber">{leftLabel(s)}</Badge>}
+                              </span>
+                            )}
+                            <span className="mt-0.5 flex flex-col items-start gap-1 text-sm font-normal tabular-nums text-muted md:hidden group-data-panel/list:flex">{lrn}{born && <span>{born}</span>}</span>
+                            <div className="row-tools row-cover absolute inset-y-0 right-0 flex items-center gap-1 pl-10 pr-2">
+                              {/* For the mouse only: the name is the same button, and the click goes up to the row. */}
+                              <span aria-hidden className="mr-1 hidden h-8 items-center whitespace-nowrap rounded-md bg-accent px-2.5 text-sm text-on-accent sm:pointer-fine:flex group-data-panel/list:hidden!">
+                                See progress
+                              </span>
+                              <span data-actions className="flex cursor-default">
+                                <IconButton label={`Edit ${s.name}`} text="Edit" onClick={() => setOpen({ kind: "edit", student: s })}>
+                                  <Pencil aria-hidden className="size-4" />
+                                </IconButton>
+                                <IconButton label={`Remove ${s.name}`} text="Remove" onClick={() => setOpen({ kind: "remove", student: s })}>
+                                  <Trash2 aria-hidden className="size-4" />
+                                </IconButton>
+                              </span>
+                            </div>
+                          </th>
+                          <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{lrn}</td>
+                          {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{born}</td>}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                );
+              })}
+            </table>
+          </div>
         </div>
         {summary && (
           <aside

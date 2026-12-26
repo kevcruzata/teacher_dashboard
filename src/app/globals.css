@@ -626,6 +626,19 @@ html {
   background-color: var(--sunken);
 }
 
+/* On a touch screen the row's two buttons are always there, so the name ends before them. */
+@utility touch-room {
+  @media (hover: none) {
+    padding-right: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-tools {
+    --slide: 0rem !important;
+  }
+}
+
 /* Edit and delete wait for the mouse or the keyboard to reach their row or heading. A touch screen always shows them. */
 @media (hover: hover) {
   .on-hover {
@@ -634,6 +647,28 @@ html {
 
   :is(tr, li, [data-hover]):is(:hover, :focus-within) .on-hover {
     opacity: 1;
+  }
+
+  /* The buttons of a class or a learner come in from the right edge of their row. */
+  .row-tools {
+    opacity: 0;
+    translate: var(--slide, 2rem) 0;
+    transition: opacity 180ms ease-out, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :is(tr, li):is(:hover, :focus-within, [data-dragging]) .row-tools {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* Buttons that may lie over text have the color of their row behind them, and the text fades out before them. */
+  .row-cover {
+    background: linear-gradient(var(--trace), var(--trace)), var(--row);
+    mask-image: linear-gradient(to right, transparent, black 2rem);
+  }
+
+  tr:not(:hover) .row-cover {
+    background: var(--row);
   }
 }
 

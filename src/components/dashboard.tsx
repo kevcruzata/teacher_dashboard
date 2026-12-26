@@ -9,7 +9,7 @@ import type { ClassRecord } from "@/src/lib/db";
 import { plural, schoolYearLabel } from "@/src/lib/format";
 import { DESCRIPTORS } from "@/src/lib/grading";
 import type { ClassMetrics } from "@/src/lib/metrics";
-import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
+import { gradeName, KINDER, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { describeCommon, ratingColor, ratingName, type RatingMix } from "@/src/lib/ratings";
 import { loadSampleClasses, SAMPLE_COUNT } from "@/src/lib/sample-data";
 import { useAllClasses } from "@/src/lib/use-class-data";
@@ -20,13 +20,24 @@ import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
 import { InfoTip } from "./info-tip";
 import { Badge, Button, Count, IconButton, Loading, trashTone } from "./ui";
-import { Legend, ratingItems, swatch } from "./workspace/key";
+import { LegendGroups, ratingItems, swatch, type LegendGroup } from "./workspace/key";
 
 /** One grid for the header and every row. The last column holds the row's buttons. */
 const COLUMNS = "xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1.5fr)_minmax(6rem,0.75fr)_minmax(6rem,0.75fr)_minmax(8rem,1fr)] xl:gap-x-8";
 
 const textButton =
   "min-h-11 text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink";
+
+/** The scales the classes on screen use: Kinder and Grade 1 have ratings, the others have grades. */
+function scalesOf(classes: { cls: ClassRecord; metrics: ClassMetrics }[]): LegendGroup[] {
+  const ratings = [KINDER, 1].flatMap((grade): LegendGroup[] => {
+    const options = classes.find((c) => c.cls.gradeLevel === grade && c.metrics.ratings?.total)?.metrics.ratings?.options;
+    return options ? [{ title: gradeName(grade), items: ratingItems(options).map(([code, name]) => ({ code, name })) }] : [];
+  });
+  if (!classes.some((c) => c.metrics.gradedCount > 0)) return ratings;
+  const bands = DESCRIPTORS.map((d, i) => ({ code: swatch(`var(--chart-${i + 1})`, "", "dot")[0], name: d.name, detail: d.range }));
+  return [...ratings, { title: "Grades 2 to 12", items: [...bands, { code: swatch("var(--ink)", "", "line")[0], name: "Passing", detail: "75" }] }];
+}
 
 export function Dashboard() {
   const classes = useAllClasses();
@@ -101,7 +112,7 @@ export function Dashboard() {
           </div>
           {shown.length === 0 && (
             <p className="py-6 text-lg text-muted">
-              No {levelName?.toLowerCase()} classes yet. Add one, or choose another school level to see the rest.
+              No {levelName} classes yet. Add one, or choose another school level to see the rest.
             </p>
           )}
           <div className="space-y-6">
@@ -112,16 +123,7 @@ export function Dashboard() {
               );
             })}
           </div>
-          <Legend
-            className="mt-4"
-            items={[
-              ...(shown.some((c) => c.metrics.gradedCount > 0)
-                ? [...DESCRIPTORS.map((d, i) => swatch(`var(--chart-${i + 1})`, `${d.name}, ${d.range.toLowerCase()}`, "dot")), swatch("var(--ink)", "75, passing", "line")]
-                : []),
-              ...[...new Map(shown.flatMap((c) => (c.metrics.ratings?.total ? [[c.metrics.ratings.options.join(), c.metrics.ratings.options] as const] : []))).values()]
-                .flatMap(ratingItems),
-            ]}
-          />
+          <LegendGroups className="mt-6" groups={scalesOf(shown)} />
           <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
             {demos > 0 && <span>Classes marked Demo use made-up learners.</span>}
             {demos < SAMPLE_COUNT && (

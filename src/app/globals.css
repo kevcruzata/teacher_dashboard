@@ -325,20 +325,23 @@
   pointer-events: none;
 }
 
-/* The button beside a learner's name. With a mouse it waits for its row. On a touch screen the name itself is tapped. */
+/* The button beside a learner's name. With a mouse it waits for its row. On a touch screen, or where there is no room, the name itself is the link. */
 .learner-link {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  height: 2rem;
+  padding-inline: 0.625rem;
   border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
   background: var(--accent);
   color: var(--on-accent);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 640px) {
   .learner-link:not(:focus-visible, :is(tr, li):is(:hover, :focus-within) *) {
     opacity: 0;
   }
@@ -350,11 +353,31 @@
   color: var(--accent);
 }
 
-@media (hover: none) {
+@media (hover: none), (max-width: 639.98px) {
   .learner-link {
-    width: 1.125rem;
+    width: 1px;
+    padding: 0;
     background: none !important;
-    color: inherit !important;
+  }
+
+  /* The ring goes around everything that can be tapped. */
+  .learner-link:focus-visible {
+    outline: none;
+  }
+
+  .learner-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .learner-link span {
+    display: none;
+  }
+
+  :has(+ .learner-link) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 }
 

@@ -24,7 +24,7 @@ const scoreCell = "border-b border-r border-rule p-0 text-center";
 const groupStart = "border-l-8 border-l-canvas";
 /** Stays in view on wider screens while the score columns scroll under it. */
 const gradeCell = "border-b border-rule bg-tint-g px-1 text-center sm:sticky sm:right-0 sm:border-l-4 sm:border-l-canvas sm:z-10";
-export const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-rule bg-surface px-3 text-left sm:w-60 sm:min-w-60 sm:max-w-60 sm:px-4";
+export const nameCell = "sticky left-0 z-10 w-36 min-w-36 max-w-36 border-b border-r border-rule bg-surface px-3 text-left sm:w-72 sm:min-w-72 sm:max-w-72 sm:px-4";
 export const SEX_GROUPS = [
   { label: "Male", sex: "M", tone: "bg-male!" },
   { label: "Female", sex: "F", tone: "bg-female!" },
@@ -62,7 +62,7 @@ export function Gradebook(props: TabProps) {
           <div className="mb-4">
             <Heading
               flush title={`Term ${sheet.term} scores`}
-              note="Type the highest possible score to open a column. Scores save as you type. Yellow cells are blank and count as zero, the same as in the DepEd file."
+              note="Type the highest possible score to open a column. Yellow cells are blank and count as zero, the same as in the DepEd file."
             />
           </div>
           <ScoreTable key={sheet.id} {...props} sheet={sheet.id} name={`Term ${sheet.term}${sheet.area ? `, ${sheet.area}` : ""}`} classId={cls.id} />

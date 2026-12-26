@@ -1,6 +1,5 @@
 "use client";
 
-import { UserRound } from "lucide-react";
 import Link from "next/link";
 import type { Student } from "@/src/lib/db";
 
@@ -17,8 +16,7 @@ export function LearnerLink({ student, className = "" }: { student: Student; cla
       <Link
         href={learnerHref(student)}
         prefetch={false}
-        aria-label={`See ${student.name}’s progress`}
-        data-label="See progress"
+        aria-label={`See progress of ${student.name}`}
         onNavigate={(event) => {
           // Same page, new address: no server round trip, so it also works offline.
           event.preventDefault();
@@ -27,7 +25,7 @@ export function LearnerLink({ student, className = "" }: { student: Student; cla
         }}
         className="learner-link after:absolute after:inset-0"
       >
-        <UserRound aria-hidden className="size-4" />
+        <span>See progress</span>
       </Link>
     </span>
   );

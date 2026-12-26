@@ -1,6 +1,6 @@
 "use client";
 
-import { GripVertical, Pencil, Plus, Trash2, TriangleAlert, X } from "lucide-react";
+import { GripVertical, Layers, ListChecks, Pencil, Plus, Trash2, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -67,14 +67,33 @@ export function Dashboard() {
     }
   }
 
-  const addButton = (
-    <Button variant="primary" onClick={() => setDialog("add")}>
-      <Plus aria-hidden className="size-5" /> Add Subject / Class
-    </Button>
-  );
   const demoClasses = (classes ?? []).flatMap((c) => (c.cls.isDemo ? [c.cls] : []));
   const demos = demoClasses.length;
   const haveDemos = new Set(demoClasses.map(sampleKey));
+  const demosLeft = SAMPLES.filter((s) => !haveDemos.has(sampleKey(s))).length;
+
+  /** Adding a class comes first. The demo stays right below it until every demo class is there. */
+  const addButtons = (
+    <div className="grid w-full gap-2 sm:w-fit">
+      <Button variant="primary" className="min-h-13 text-lg" onClick={() => setDialog("add")}>
+        <Plus aria-hidden className="size-5" /> Add Subject / Class
+      </Button>
+      {(demosLeft > 0 || sample === "loading") && (
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Button disabled={sample === "loading"} onClick={loadSamples}>
+            <Layers aria-hidden className="size-4" />
+            {sample === "loading" ? "Loading demo classes…" : demosLeft === SAMPLES.length ? "Load all demo classes" : `Load the other ${plural(demosLeft, "demo")}`}
+          </Button>
+          <Button onClick={() => setDialog("demo")}>
+            <ListChecks aria-hidden className="size-4" /> Choose one demo class
+          </Button>
+        </div>
+      )}
+      <p role="status" className="text-coral empty:hidden">
+        {sample === "failed" && "The demo classes did not load. Check your connection and try again."}
+      </p>
+    </div>
+  );
 
   return (
     <>
@@ -90,28 +109,19 @@ export function Dashboard() {
             Pick a grade level and an official DepEd subject. Track N Teach sets up the right class record, and everything you
             enter stays on this device.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            {addButton}
-            <button type="button" disabled={sample === "loading"} onClick={loadSamples} className={textButton}>
-              {sample === "loading" ? "Loading sample classes…" : "Load Sample Class (Demo)"}
-            </button>
-            <button type="button" onClick={() => setDialog("demo")} className={textButton}>Choose one demo class</button>
-          </div>
-          <p className="mt-3 text-muted">The demo has a made-up class for every grade, from Kinder to Grade 12. Load them all, or choose one.</p>
-          <p role="status" className="mt-3 text-coral">
-            {sample === "failed" && "The sample classes did not load. Check your connection and try again."}
-          </p>
+          {addButtons}
+          <p className="mt-4 text-muted">The demo has a made-up class for every grade, from Kinder to Grade 12.</p>
         </section>
       ) : (
         <>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-1">
+          <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+            <div className="flex min-h-13 items-center gap-1">
               <h1 className="text-3xl font-extrabold">{levelName ? `${levelName} classes` : "Your classes"}</h1>
               <InfoTip about="Your classes">
                 Choose a class to open it. Drag the dots to change the order within a school level. A class you move to the trash can be restored.
               </InfoTip>
             </div>
-            {addButton}
+            {addButtons}
           </div>
           {shown.length === 0 && (
             <p className="py-6 text-lg text-muted">
@@ -129,9 +139,6 @@ export function Dashboard() {
           <LegendGroups className="mt-6" groups={scalesOf(shown)} />
           <div className="mt-6 flex flex-wrap items-center gap-x-5 text-muted">
             {demos > 0 && <span>Classes marked Demo use made-up learners.</span>}
-            {SAMPLES.some((s) => !haveDemos.has(sampleKey(s))) && (
-              <button type="button" onClick={() => setDialog("demo")} className={textButton}>Add demo classes</button>
-            )}
             {demos > 0 && (
               <button type="button" onClick={() => toTrash(demoClasses)} className={textButton}>
                 Move demo classes to trash

@@ -148,28 +148,31 @@ function Attention({ list, scored }: { list: StudentSummary[]; scored: boolean }
       {groups.length === 0 ? (
         <Empty>No learners are flagged right now.</Empty>
       ) : (
-        <div className={`grid items-start gap-4 ${["", "", "lg:grid-cols-2", "lg:grid-cols-3"][groups.length]}`}>
-          {groups.map((g) => (
-            <section key={g.level} aria-label={g.name} className="min-w-0 overflow-hidden rounded-md border border-rule">
-              <h3 className={`flex items-center gap-2 px-4 py-2.5 ${g.tone}`}>
-                <span className="font-bold">{g.name}</span>
-                <span className="min-w-0 flex-1 text-sm">{g.why}</span>
-                <Count n={g.rows.length} />
-              </h3>
-              <ol className="divide-y divide-line">
-                {(all ? g.rows : g.rows.slice(0, FIRST)).map((s) => (
-                  <li key={s.student.id} className="trace-row relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-1.5">
-                    <LearnerLink student={s.student} className="font-semibold" />
-                    <span className="flex flex-wrap gap-1.5">
-                      {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
-                      {s.isOftenAbsent && <Badge tone="amber">{plural(s.absences, "absence")}</Badge>}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              {!all && g.rows.length > FIRST && <p className="border-t border-line px-4 py-2 text-sm text-muted">{g.rows.length - FIRST} more</p>}
-            </section>
-          ))}
+        <div className="@container">
+          {/* Always room for three, so one or two tables keep the same size. */}
+          <div className="grid items-start gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+            {groups.map((g) => (
+              <section key={g.level} aria-label={g.name} className="min-w-0 overflow-hidden rounded-md border border-rule">
+                <h3 className={`flex items-center gap-2 px-4 py-2.5 ${g.tone}`}>
+                  <span className="font-bold">{g.name}</span>
+                  <span className="min-w-0 flex-1 text-sm">{g.why}</span>
+                  <Count n={g.rows.length} />
+                </h3>
+                <ol className="divide-y divide-line">
+                  {(all ? g.rows : g.rows.slice(0, FIRST)).map((s) => (
+                    <li key={s.student.id} className="trace-row relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-1.5">
+                      <LearnerLink student={s.student} className="font-semibold" />
+                      <span className="flex flex-wrap gap-1.5">
+                        {s.isFailing && <Badge tone="coral">Grade {s.grade}</Badge>}
+                        {s.isOftenAbsent && <Badge tone="amber">{plural(s.absences, "absence")}</Badge>}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                {!all && g.rows.length > FIRST && <p className="border-t border-line px-4 py-2 text-sm text-muted">{g.rows.length - FIRST} more</p>}
+              </section>
+            ))}
+          </div>
         </div>
       )}
     </Card>

@@ -118,7 +118,7 @@ export function Workspace() {
   const props: TabProps = { data, metrics, openTab, editClass: () => setDialog("edit") };
   return (
     <>
-      <div ref={titleRow} className="flex items-center justify-between gap-4 max-sm:items-start">
+      <div ref={titleRow} data-hover className="flex items-center justify-between gap-4 max-sm:items-start">
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl font-extrabold">
             <span className="min-w-0 break-words">{cls.subject}</span>
@@ -130,10 +130,10 @@ export function Workspace() {
           </p>
         </div>
         <div className="flex">
-          <IconButton label="Edit class" text="Edit class" onClick={() => setDialog("edit")}>
+          <IconButton label="Edit class" text="Edit class" className="on-hover" onClick={() => setDialog("edit")}>
             <Pencil aria-hidden className="size-5" />
           </IconButton>
-          <IconButton label="Move class to trash" text="Move to trash" className={trashTone} onClick={() => setDialog("delete")}>
+          <IconButton label="Move class to trash" text="Move to trash" className={`on-hover ${trashTone}`} onClick={() => setDialog("delete")}>
             <Trash2 aria-hidden className="size-5" />
           </IconButton>
         </div>

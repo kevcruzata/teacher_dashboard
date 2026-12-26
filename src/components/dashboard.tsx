@@ -209,10 +209,10 @@ function LevelGroup({ label, classes, onEdit, onTrash, onMoved }: {
                 >
                   <GripVertical aria-hidden className="size-5" />
                 </IconButton>
-                <IconButton label={`Edit ${name}`} text="Edit" onClick={() => onEdit(cls)}>
+                <IconButton label={`Edit ${name}`} text="Edit" className="on-hover" onClick={() => onEdit(cls)}>
                   <Pencil aria-hidden className="size-4" />
                 </IconButton>
-                <IconButton label={`Move ${name} to trash`} text="Move to trash" className={trashTone} onClick={() => onTrash(cls)}>
+                <IconButton label={`Move ${name} to trash`} text="Move to trash" className={`on-hover ${trashTone}`} onClick={() => onTrash(cls)}>
                   <Trash2 aria-hidden className="size-4" />
                 </IconButton>
               </div>

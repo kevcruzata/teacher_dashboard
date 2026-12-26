@@ -171,10 +171,10 @@ export function Learners({ summary, ...props }: TabProps & { summary?: StudentSu
                         <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{lrn}</td>
                         {plan.needsBirthdate && <td className="hidden px-4 py-1.5 tabular-nums md:table-cell group-data-panel/list:hidden">{born}</td>}
                         <td data-actions className="cursor-default whitespace-nowrap py-1.5 pr-2 text-right">
-                          <IconButton label={`Edit ${s.name}`} text="Edit" onClick={() => setOpen({ kind: "edit", student: s })}>
+                          <IconButton label={`Edit ${s.name}`} text="Edit" className="on-hover" onClick={() => setOpen({ kind: "edit", student: s })}>
                             <Pencil aria-hidden className="size-4" />
                           </IconButton>
-                          <IconButton label={`Remove ${s.name}`} text="Remove" onClick={() => setOpen({ kind: "remove", student: s })}>
+                          <IconButton label={`Remove ${s.name}`} text="Remove" className="on-hover" onClick={() => setOpen({ kind: "remove", student: s })}>
                             <Trash2 aria-hidden className="size-4" />
                           </IconButton>
                         </td>

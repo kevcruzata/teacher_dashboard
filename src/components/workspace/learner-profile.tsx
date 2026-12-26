@@ -65,7 +65,7 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
         </div>
       </div>}
 
-      <div className={panel && "flex items-start justify-between gap-3 pl-1"}>
+      <div data-hover className={panel && "flex items-start justify-between gap-3 pl-1"}>
         <div>
         <h2 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-2xl font-extrabold">
           {student.name}
@@ -79,7 +79,7 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
         </div>
         {panel && (
           <div className="flex shrink-0">
-            <IconButton label={`Edit ${student.name}`} text="Edit" className="text-ink! enabled:hover:bg-shade-hover!" onClick={panel.edit}><Pencil aria-hidden className="size-4" /></IconButton>
+            <IconButton label={`Edit ${student.name}`} text="Edit" className="on-hover text-ink! enabled:hover:bg-shade-hover!" onClick={panel.edit}><Pencil aria-hidden className="size-4" /></IconButton>
             <IconButton label="Close progress" text="Close" className="text-ink! enabled:hover:bg-shade-hover!" onClick={panel.close}><X aria-hidden className="size-5" /></IconButton>
           </div>
         )}

@@ -625,6 +625,17 @@ html {
   background-color: var(--sunken);
 }
 
+/* Edit and delete wait for the mouse or the keyboard to reach their row or heading. A touch screen always shows them. */
+@media (hover: hover) {
+  .on-hover {
+    opacity: 0;
+  }
+
+  :is(tr, li, [data-hover]):is(:hover, :focus-within) .on-hover {
+    opacity: 1;
+  }
+}
+
 /* What scrolls below the section tabs fades out at their edge, on the whole width of the page. */
 @media (min-width: 40rem) {
   .section-tabs::before {

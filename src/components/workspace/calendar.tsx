@@ -24,7 +24,7 @@ const shiftMonth = (month: string, by: number) => {
 };
 const KEYS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 
-/** One month at a time. A dot marks the days that have attendance. Days after today cannot be chosen. */
+/** One month at a time. A dot marks the days that have attendance. Days after today cannot be chosen, unless they have it. */
 export function Calendar({ selected, today, recorded, onSelect, onHide }: {
   selected: string;
   today: string;
@@ -39,6 +39,7 @@ export function Calendar({ selected, today, recorded, onSelect, onHide }: {
   const { month } = view;
   const turn = (by: number) => setView({ month: shiftMonth(month, by), of: selected });
 
+  const last = [...recorded].reduce((a, b) => (a > b ? a : b), today);
   const first = toDate(`${month}-01`);
   const length = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
   const days = Array.from({ length }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`);
@@ -59,7 +60,7 @@ export function Calendar({ selected, today, recorded, onSelect, onHide }: {
         <h2 aria-live="polite" className="pl-2 text-lg font-bold">{first.toLocaleDateString("en-PH", { month: "long", year: "numeric" })}</h2>
         <div className="flex">
           <IconButton label="Previous month" onClick={() => turn(-1)}><ChevronLeft aria-hidden className="size-5" /></IconButton>
-          <IconButton label="Next month" disabled={month >= today.slice(0, 7)} onClick={() => turn(1)}><ChevronRight aria-hidden className="size-5" /></IconButton>
+          <IconButton label="Next month" disabled={month >= last.slice(0, 7)} onClick={() => turn(1)}><ChevronRight aria-hidden className="size-5" /></IconButton>
           <IconButton id="hide-calendar" label="Hide calendar" className="hidden! @4xl:inline-flex!" onClick={onHide}><PanelLeftClose aria-hidden className="size-5" /></IconButton>
         </div>
       </div>
@@ -72,7 +73,7 @@ export function Calendar({ selected, today, recorded, onSelect, onHide }: {
           const isSelected = date === selected;
           return (
             <button
-              key={date} type="button" data-date={date} disabled={date > today}
+              key={date} type="button" data-date={date} disabled={date > today && !has}
               tabIndex={date === entry ? 0 : -1}
               aria-pressed={isSelected}
               aria-current={date === today ? "date" : undefined}

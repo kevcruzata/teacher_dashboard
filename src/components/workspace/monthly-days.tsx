@@ -41,8 +41,10 @@ export function MonthlyDays({ data, metrics }: TabProps) {
       <p role="status" className={message ? "mb-4 rounded-md bg-tint-g px-4 py-3" : ""}>{message}</p>
       {counted.length > 0 && (
         <p className="mb-4 text-muted">
+          {counted.length === columns.length && counted.every((c) => c.marked >= c.of) ? "Every month is counted from your daily marks." : <>
           Counted from daily marks: {counted.map((c) => (c.marked < c.of ? `${c.label} (${c.marked} of ${c.of} class days marked)` : c.label)).join(", ")}.
           {counted.some((c) => c.marked < c.of) && " Days without marks count as present."}
+          </>}
         </p>
       )}
       <div tabIndex={0} role="region" aria-label="Days present per month" className="max-h-[75vh] overflow-auto rounded-lg border border-rule bg-surface shadow-card">

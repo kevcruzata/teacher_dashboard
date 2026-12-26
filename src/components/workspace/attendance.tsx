@@ -70,7 +70,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
   if (data.students.length === 0) return <NoLearners openTab={openTab} purpose="mark who is present" />;
 
   // Opens on today. On a weekend, on the last day that was recorded.
-  const date = chosen ?? (isWeekend(today) ? (days.at(-1)?.date ?? today) : today);
+  const date = chosen ?? (isWeekend(today) ? (days.findLast((d) => d.date <= today)?.date ?? today) : today);
   const day = days.find((d) => d.date === date);
   const marks = day?.marks ?? {};
   const total = data.students.length;
@@ -125,7 +125,7 @@ function DailyMarks({ data, metrics, openTab }: TabProps) {
                   {unmarked === total ? "Nothing marked yet" : `${count("P")} present, ${count("L")} late, ${count("A")} absent${unmarked ? `, ${unmarked} not marked` : ""}`}
                 </p>
               </div>
-              <IconButton label="Next school day" className="max-sm:-mr-2" disabled={following > today} onClick={() => choose(following)}>
+              <IconButton label="Next school day" className="max-sm:-mr-2" disabled={following > today && !recorded.has(following)} onClick={() => choose(following)}>
                 <ChevronRight aria-hidden className="size-5" />
               </IconButton>
             </div>

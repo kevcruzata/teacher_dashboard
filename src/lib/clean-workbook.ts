@@ -57,7 +57,8 @@ export function cleanWorkbook(data: ClassData, metrics: ClassMetrics, map: Templ
   const { plan } = metrics;
   const about = `${cls.subject}, ${gradeName(cls.gradeLevel)} ${cls.section}. SY ${schoolYearLabel(cls.schoolYear)}. Teacher: ${cls.teacher}`;
   const summaries = new Map(metrics.students.map((s) => [s.student.id, s]));
-  const entries = new Map(monthlyDays(data, map).entries.map((e) => [e.id, e.values]));
+  const monthTotals = monthlyDays(data, map);
+  const entries = new Map(monthTotals.entries.map((e) => [e.id, e.values]));
   const entry = (s: Student, grid: string, key: string) => entries.get(`${s.id}:${grid}`)?.[key] ?? null;
   const used = (grid: string, key: string) => students.some((s) => entry(s, grid, key));
 
@@ -312,10 +313,7 @@ export function cleanWorkbook(data: ClassData, metrics: ClassMetrics, map: Templ
     const monthly = map.grids.find((g) => g.kind === "daysPresent");
     const months = (monthly?.columns ?? []).filter((c) => used(monthly!.id, c.key));
     if (monthly && months.length) {
-      const classDays = (c: EntryColumn) => {
-        const field = map.fields.find((f) => f.cell === c.classDaysCell);
-        return Number(cls.extras?.[field?.id ?? ""] ?? field?.prefilled ?? 0);
-      };
+      const classDays = (c: EntryColumn) => monthTotals.classDays[monthTotals.columns.indexOf(c)].value;
       const sum = (row: number) => `SUM(${at(2, row)}:${at(months.length + 1, row)})`;
       const topRow = 5;
       sheets.push(learnerSheet("Days present", "Days present per month", [

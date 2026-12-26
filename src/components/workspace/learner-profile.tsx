@@ -41,7 +41,8 @@ export function LearnerProfile({ summary, panel, ...props }: TabProps & { summar
 
   const days = data.days.flatMap((d) => (d.marks[student.id] ? [{ date: d.date, mark: d.marks[student.id] }] : []));
   const attended = days.filter((d) => d.mark !== "A").length;
-  const rate = days.length ? Math.round((attended / days.length) * 100) : null;
+  // One absence is never shown as 100%.
+  const rate = days.length ? Math.min(attended < days.length ? 99 : 100, Math.round((attended / days.length) * 100)) : null;
   const graded = metrics.plan.terms.filter((t) => summary.termGrades[t - 1] !== null);
   const last = graded.at(-1);
   const previous = graded.at(-2);

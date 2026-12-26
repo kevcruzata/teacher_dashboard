@@ -185,9 +185,7 @@ export function buildExport(data: ClassData, map: TemplateMap) {
       if (over.length) present.problems.push(`${c.label}: ${plural(over.length, "learner has", "learners have")} more days present than class days.`);
     }
     for (const c of monthly.counted) {
-      present.notes.push(
-        `${c.label}: counted from your daily marks.${c.marked < c.of ? ` Only ${c.marked} of ${c.of} class days are marked, and the others count as present.` : ""}`,
-      );
+      if (c.marked < c.of) present.notes.push(`${c.label}: only ${c.marked} of ${c.of} class days are marked. The others count as present.`);
     }
     const done = filled(months.id, months.columns!.map((c) => c.key));
     if (done < students.length * 12) present.notes.push(`${done} of ${students.length * 12} monthly totals filled in.`);

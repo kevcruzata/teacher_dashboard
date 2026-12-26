@@ -21,12 +21,14 @@ export function monthlyDays({ cls, students, entries, days }: ClassData, map: Te
   const grid = map.grids.find((g) => g.kind === "daysPresent");
   const columns: EntryColumn[] = grid?.columns ?? [];
   const keys = columns.map((c) => c.key);
-  const classDays = columns.map((c) => {
-    const field = map.fields.find((f) => f.cell === c.classDaysCell && f.prefilled !== undefined);
-    return { id: field?.id ?? c.key, value: Number(cls.extras?.[field?.id ?? ""] ?? field?.prefilled ?? 0) };
-  });
   const typed = new Map(entries.filter((e) => e.grid === grid?.id).map((e) => [e.studentId, e.values]));
   const months = columns.map((c) => days.filter((d) => columnFor(d.date, keys) === c.key && students.some((s) => d.marks[s.id])));
+  /** Typed by the teacher, or DepEd's own count, or more when more days than that were recorded. */
+  const classDays = columns.map((c, i) => {
+    const field = map.fields.find((f) => f.cell === c.classDaysCell && f.prefilled !== undefined);
+    const own = cls.extras?.[field?.id ?? ""];
+    return { id: field?.id ?? c.key, value: own === undefined ? Math.max(Number(field?.prefilled ?? 0), months[i].length) : Number(own) };
+  });
   const counted = new Set<string>();
 
   const rows = !grid ? [] : students.map((s): EntryRow => {

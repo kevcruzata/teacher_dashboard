@@ -119,7 +119,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
 
   return (
     <header className="shell-bar on-board sticky -top-12.5 z-30 bg-board text-board-ink has-[[data-first-row]_:focus-visible]:top-0 lg:top-0 board:hidden">
-      <div className="flex flex-wrap items-center gap-x-2 px-4 sm:px-8 lg:h-16 lg:flex-nowrap">
+      <div className="flex flex-wrap items-center gap-x-2 px-4 max-[26rem]:gap-x-0 max-[26rem]:px-2.5 sm:px-8 lg:h-16 lg:flex-nowrap">
         <div data-first-row className="mr-auto flex h-14 items-center lg:mr-2">
           <button
             id="show-sidebar" type="button" aria-label="Show sidebar" data-label="Show sidebar" onClick={() => showSidebar(true)}
@@ -156,7 +156,7 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
           <p className="ml-1 hidden min-w-0 truncate text-sm text-board-muted 2xl:block">Offline Ready · Saved Locally</p>
         </div>
 
-        <div data-first-row className="flex h-14 items-center gap-1">
+        <div data-first-row className="flex h-14 items-center gap-1 max-[26rem]:gap-0">
           <button type="button" onClick={onAdd} aria-label="Add class" data-label="Add class" className={boardButton}>
             <Plus aria-hidden className="size-6" strokeWidth={2.5} />
           </button>
@@ -217,7 +217,7 @@ function Utilities({ tools: { backUp, pathname }, onSettings }: { tools: Tools; 
         href="/trash" aria-current={pathname === "/trash" ? "page" : undefined}
         className={`${solid} relative ml-1 bg-solid-coral text-on-coral hover:brightness-90`}
       >
-        <Trash2 aria-hidden className="size-4" /> Trash
+        <Trash2 aria-hidden className="size-4" /> <span className="max-[21.5rem]:sr-only">Trash</span>
         {trashed > 0 && (
           // On the corner, so the button keeps its width whatever the count is.
           <span className="absolute -right-2 -top-2.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-board-ink px-1.5 text-xs font-bold tabular-nums text-board shadow-raised">

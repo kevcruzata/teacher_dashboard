@@ -18,7 +18,7 @@ import { LevelSelect } from "./level-select";
 import { LeaveGuard } from "./leave-guard";
 import { APP_NAME, LogoMark } from "./logo";
 import { LiquidMark } from "./liquid";
-import { ProfileDialog } from "./profile-dialog";
+import { ProfilesDialog } from "./profile-dialog";
 import { Ripple } from "./ripple";
 import { SettingsDialog } from "./settings-dialog";
 import { boardButton, showSidebar, SidebarTools, Toolbar, type NoteState } from "./toolbar";
@@ -70,7 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <HoverTrace />
       <Ripple />
       {dialog === "settings" && <SettingsDialog onClose={() => setDialog(null)} onProfile={() => setDialog("profile")} />}
-      {dialog === "profile" && <ProfileDialog onClose={() => setDialog(null)} />}
+      {dialog === "profile" && <ProfilesDialog onClose={() => setDialog(null)} />}
       {dialog === "add" && (
         <ClassFormDialog
           onClose={() => setDialog(null)}

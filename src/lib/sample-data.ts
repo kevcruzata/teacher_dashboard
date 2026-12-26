@@ -1,3 +1,4 @@
+import { getProfiles, myClasses } from "./profile";
 import { inClass } from "./enrollment";
 import {
   db, newId, type AttendanceDay, type ClassRecord, type EntryRow, type HpsRow, type Mark, type ScoreRow, type Sex, type Student,
@@ -120,7 +121,8 @@ function schoolDays(): string[] {
  * if anything fails, nothing is lost.
  */
 export async function loadSampleClasses({ replaceAll = false, only }: { replaceAll?: boolean; only?: string[] } = {}) {
-  const have = new Set(replaceAll ? [] : (await db.classes.toArray()).filter((c) => c.isDemo && !c.deletedAt).map(sampleKey));
+  const have = new Set(replaceAll ? [] : (await myClasses()).filter((c) => c.isDemo && !c.deletedAt).map(sampleKey));
+  const profile = replaceAll ? undefined : (await getProfiles()).current?.id;
   const all = {
     classes: [] as ClassRecord[], students: [] as Student[], terms: [] as HpsRow[], scores: [] as ScoreRow[],
     entries: [] as EntryRow[], attendance: [] as AttendanceDay[],
@@ -132,7 +134,7 @@ export async function loadSampleClasses({ replaceAll = false, only }: { replaceA
     const classId = newId();
     const plan = planFor(sample);
     const cls: ClassRecord = {
-      ...sample, id: classId, schoolYear: "2026-2027", teacher: "Sample Teacher", isDemo: true,
+      ...sample, id: classId, schoolYear: "2026-2027", teacher: "Sample Teacher", isDemo: true, ...(profile && { profile }),
       createdAt: new Date(Date.now() + i).toISOString(),
       details: {
         region: "Region V", division: "Sample Division", schoolId: "123456", schoolName: "Sample School",

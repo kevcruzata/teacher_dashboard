@@ -8,6 +8,7 @@ import { editClass, restoreClasses, trashClasses } from "@/src/lib/actions";
 import { schoolYearLabel } from "@/src/lib/format";
 import type { ClassData, ClassMetrics } from "@/src/lib/metrics";
 import { gradeName } from "@/src/lib/plan";
+import { ownerOf, switchProfile, useProfiles } from "@/src/lib/profile";
 import { useClassData } from "@/src/lib/use-class-data";
 import { ClassFormDialog } from "../class-form-dialog";
 import { APP_NAME } from "../logo";
@@ -52,6 +53,7 @@ export function Workspace() {
   const params = useSearchParams();
   const requested = params.get("tab");
   const { data, metrics } = useClassData(id);
+  const profiles = useProfiles();
   const beside = useRoomForPanel();
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
   const [tools, setTools] = useState<HTMLElement | null>(null);
@@ -71,7 +73,7 @@ export function Workspace() {
     if (open && strip) strip.scrollLeft = open.offsetLeft - strip.offsetLeft - (strip.clientWidth - open.offsetWidth) / 2;
   }, [requested, ready]);
 
-  if (data === undefined) return <Loading />;
+  if (data === undefined || !profiles) return <Loading />;
   if (data === null || !metrics) {
     return (
       <div className="max-w-xl pt-[12vh]">
@@ -90,6 +92,17 @@ export function Workspace() {
         <h1 className="text-3xl font-extrabold">{data.cls.subject}, {data.cls.section} is in the trash</h1>
         <p className="mb-6 mt-3 text-lg text-muted">Restore it to see its learners and records again.</p>
         <Button variant="primary" onClick={() => restoreClasses([id])}>Restore class</Button>
+      </div>
+    );
+  }
+
+  const owner = ownerOf(data.cls, profiles);
+  if (owner && owner.id !== profiles.current?.id) {
+    return (
+      <div className="max-w-xl pt-[12vh]">
+        <h1 className="text-3xl font-extrabold">{data.cls.subject}, {data.cls.section} is in another profile</h1>
+        <p className="mb-6 mt-3 text-lg text-muted">Switch to {owner.teacher || "that profile"} to open it.</p>
+        <Button variant="primary" onClick={() => switchProfile(owner.id)}>Switch profile</Button>
       </div>
     );
   }

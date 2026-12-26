@@ -38,7 +38,8 @@ export function LeaveGuard() {
 
   /** On to the tab beside it, or to all classes when it was the last one. */
   function finishClosing(id: string) {
-    const tabs = openTabs();
+    // Not the tabs of another profile, which are out of sight.
+    const tabs = openTabs().filter((t) => document.querySelector(`[data-tab="${t.id}"]`));
     const at = tabs.findIndex((t) => t.id === id);
     const next = tabs[at + 1] ?? tabs[at - 1];
     closeDraft(id);

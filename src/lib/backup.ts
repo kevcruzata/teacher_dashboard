@@ -12,7 +12,7 @@ interface Tables {
   scores: ScoreRow[];
   entries: EntryRow[];
   attendance: AttendanceDay[];
-  /** The school's template and the teacher's profile. Older backups do not have them. */
+  /** The school's template and the teacher profiles. Older backups do not have them. */
   settings?: (SchoolTemplate | TeacherProfile)[];
 }
 export interface Backup {
@@ -60,7 +60,7 @@ const attendance = (r: Loose) =>
   Object.values(r.marks).every((m) => m === "P" || m === "A" || m === "L");
 const cls = (r: Loose) =>
   strings(r, "id", "subject", "section", "schoolYear", "teacher", "createdAt") && Number.isInteger(r.gradeLevel) && isObject(r.details) &&
-  (r.order === undefined || Number.isFinite(r.order)) && (r.deletedAt === undefined || strings(r, "deletedAt"));
+  (r.profile === undefined || strings(r, "profile")) && (r.order === undefined || Number.isFinite(r.order)) && (r.deletedAt === undefined || strings(r, "deletedAt"));
 
 const logo = (v: unknown) =>
   isObject(v) && strings(v, "id", "name", "src") && /^data:image\/png;base64,[\w+/=]+$/.test(v.src as string) &&
@@ -71,7 +71,7 @@ const template = (r: Loose) =>
   [r.left, r.right].every((side) => Array.isArray(side) && side.length <= MAX_LOGOS && side.every(logo)) &&
   Array.isArray(r.lines) && r.lines.every((l) => isObject(l) && strings(l, "id", "text"));
 const profile = (r: Loose) =>
-  r.id === "profile" && strings(r, "teacher") && isPhoto(r.photo) && SCHOOL_FIELDS.every((key) => r[key] === undefined || typeof r[key] === "string");
+  /^profile(:|$)/.test(String(r.id)) && strings(r, "teacher") && [r.createdAt, r.usedAt].every((v) => v === undefined || typeof v === "string") && isPhoto(r.photo) && SCHOOL_FIELDS.every((key) => r[key] === undefined || typeof r[key] === "string");
 
 const CHECKS: Record<1 | 2, Record<string, (row: Loose) => boolean>> = {
   1: {

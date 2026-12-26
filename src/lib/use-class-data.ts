@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { byOrder } from "./actions";
 import { db } from "./db";
 import { DEFAULT_TEMPLATE } from "./letterhead";
+import { myClasses } from "./profile";
 import { sortStudents, summarize, type ClassData } from "./metrics";
 
 const byDate = (a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date);
@@ -30,7 +31,8 @@ export function useClassData(id: string) {
 /** The school's template. undefined = loading. */
 export const useTemplate = () => useLiveQuery(async () => (await db.settings.get("template")) ?? DEFAULT_TEMPLATE, []);
 
-const activeClasses = async () => (await db.classes.toArray()).filter((c) => !c.deletedAt).sort(byOrder);
+/** Only those of the profile in use, like every list here. */
+const activeClasses = async () => (await myClasses()).filter((c) => !c.deletedAt).sort(byOrder);
 
 /** Names only, for the sidebar. */
 export const useClassList = () => useLiveQuery(activeClasses);
@@ -38,11 +40,11 @@ export const useClassList = () => useLiveQuery(activeClasses);
 /** Latest first. */
 export const useTrash = () =>
   useLiveQuery(async () => {
-    const classes = (await db.classes.toArray()).filter((c) => c.deletedAt);
+    const classes = (await myClasses()).filter((c) => c.deletedAt);
     classes.sort((a, b) => b.deletedAt!.localeCompare(a.deletedAt!) || byOrder(a, b));
     return Promise.all(classes.map(async (cls) => ({ cls, learners: await db.students.where("classId").equals(cls.id).count() })));
   });
-export const useTrashCount = () => useLiveQuery(async () => (await db.classes.toArray()).filter((c) => c.deletedAt).length) ?? 0;
+export const useTrashCount = () => useLiveQuery(async () => (await myClasses()).filter((c) => c.deletedAt).length) ?? 0;
 
 export function useAllClasses() {
   return useLiveQuery(async () => {

@@ -102,9 +102,9 @@ export function SettingsDialog({ onClose, onProfile }: { onClose: () => void; on
         onChange={(id, circle) => spreadFrom(circle, () => setAppColor(id))}
       />
       <ul className="banded">
-        <Row title="Your profile" text="Your name and school. New classes are filled in with them.">
+        <Row title="Profiles" text="The teachers who use this device, each with a name, a school and classes of their own.">
           <Button onClick={onProfile}>
-            <UserRound aria-hidden className="size-4" /> Edit profile
+            <UserRound aria-hidden className="size-4" /> Open profiles
           </Button>
         </Row>
         <Row title="Autosave" text="On: every change is saved at once. Off: you press Save, and closing a class asks what to do with the changes.">

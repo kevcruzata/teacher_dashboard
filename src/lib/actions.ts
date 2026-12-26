@@ -5,7 +5,7 @@ import { closeDraft, immediately, resetDrafts, saveDraft } from "./draft";
 import { removeTabs } from "./tabs";
 import type { ComponentDef, SlotSet } from "./grading";
 import { planFor, type Plan } from "./plan";
-import { getProfile, latestClass, startingDetails } from "./profile";
+import { getProfiles, latestClass, startingDetails } from "./profile";
 
 /** Every write to the database goes through here. */
 
@@ -17,8 +17,9 @@ export async function addClass(input: ClassInput): Promise<string> {
   navigator.storage?.persist?.().catch(() => {});
   await immediately(() => db.transaction("rw", db.classes, db.settings, async () => {
     // The school details come from the profile or the latest class, so they are typed only once.
-    const details = startingDetails(await getProfile(), (await latestClass())?.details);
-    await db.classes.add({ ...input, id, details, createdAt: new Date().toISOString() });
+    const { current } = await getProfiles();
+    const details = startingDetails(current, (await latestClass())?.details);
+    await db.classes.add({ ...input, id, details, ...(current && { profile: current.id }), createdAt: new Date().toISOString() });
   }));
   return id;
 }

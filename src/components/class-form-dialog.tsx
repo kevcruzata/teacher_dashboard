@@ -5,7 +5,7 @@ import type { ClassInput } from "@/src/lib/actions";
 import type { ShsSubject } from "@/src/lib/db";
 import { SCHOOL_YEARS, schoolYearLabel } from "@/src/lib/format";
 import { EXAMS } from "@/src/lib/grading";
-import { useProfile } from "@/src/lib/profile";
+import { useProfiles } from "@/src/lib/profile";
 import { gradeName, levelOf, planFor, SCHOOL_LEVELS, SUBJECTS, TERM_BLOCKS } from "@/src/lib/plan";
 import { loadTemplateMap, OTHER_ELECTIVE, type CatalogSubject } from "@/src/lib/template-map";
 import { useSchoolLevel } from "@/src/lib/use-school-level";
@@ -48,7 +48,7 @@ export function ClassFormDialog({
     section: initial?.section ?? "", schoolYear: initial?.schoolYear ?? SCHOOL_YEARS[0], teacher: initial?.teacher,
   });
   // Until the teacher types here, a new class takes the name in the profile.
-  const profile = useProfile();
+  const profile = useProfiles()?.current;
   const fromProfile = form.teacher === undefined && !!profile?.teacher;
   const teacher = form.teacher ?? profile?.teacher ?? "";
   const [elective, setElective] = useState({

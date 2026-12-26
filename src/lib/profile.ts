@@ -1,30 +1,77 @@
 import { useLiveQuery } from "dexie-react-hooks";
-import { db, type SchoolDetails } from "./db";
+import { db, newId, type ClassRecord, type SchoolDetails } from "./db";
 import { immediately } from "./draft";
 
 export const SCHOOL_FIELDS = ["region", "division", "schoolId", "schoolName", "schoolHead", "municipality", "district"] as const;
 
-/** Who uses this app. New classes start with this name and school. */
+/** A teacher who uses this app on this device. New classes start with this name and school, and belong to the profile. */
 export interface TeacherProfile extends SchoolDetails {
-  id: "profile";
+  id: string; // "profile" for the first one, then "profile:…"
   teacher: string;
   photo?: string;
+  createdAt?: string;
+  /** The one used last is the one in use. */
+  usedAt?: string;
+}
+export type ProfileInput = Omit<TeacherProfile, "id" | "createdAt" | "usedAt">;
+
+/** Profiles are rows of the settings, beside the school's template. */
+const FIRST = "profile";
+const table = () => db.table<TeacherProfile, string>("settings");
+const now = () => new Date().toISOString();
+
+export interface Profiles {
+  /** Oldest first. */
+  all: TeacherProfile[];
+  /** Whose classes are on screen. Missing only while there are no profiles. */
+  current?: TeacherProfile;
 }
 
-/** The profile is a row of the settings, beside the school's template. */
-const table = () => db.table<TeacherProfile, string>("settings");
+export async function getProfiles(): Promise<Profiles> {
+  const all = await table().where("id").startsWith(FIRST).toArray();
+  all.sort((a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? ""));
+  return { all, current: all.reduce<TeacherProfile | undefined>((last, p) => (last && (last.usedAt ?? "") >= (p.usedAt ?? "") ? last : p), undefined) };
+}
 
-export const getProfile = () => table().get("profile");
+/** undefined = loading. */
+export const useProfiles = () => useLiveQuery(getProfiles, []);
 
-/** undefined = loading, null = none yet. */
-export const useProfile = () => useLiveQuery(async () => (await getProfile()) ?? null, []);
+/** Classes from before there were profiles, or of one that is gone, are the oldest profile's, so no class can get lost. */
+export const ownerOf = (cls: ClassRecord, { all }: Profiles) => all.find((p) => p.id === cls.profile) ?? all[0];
 
-/** Not a change to the open class, so it is saved at once and is not an undo step. */
-export const saveProfile = (profile: Omit<TeacherProfile, "id">) =>
-  immediately(() => table().put({ ...profile, id: "profile" }));
+/** The classes of the profile in use, with those in the trash. */
+export async function myClasses(): Promise<ClassRecord[]> {
+  const [classes, profiles] = await Promise.all([db.classes.toArray(), getProfiles()]);
+  return classes.filter((c) => ownerOf(c, profiles)?.id === profiles.current?.id);
+}
+
+// None of these are changes to the open class, so they are saved at once and are not undo steps.
+
+/** Changes a profile, or without 'id' adds one and switches to it. */
+export const saveProfile = (input: ProfileInput, id?: string) =>
+  immediately(() => db.transaction("rw", db.settings, async () => {
+    const old = id ? await table().get(id) : undefined;
+    const isFirst = (await getProfiles()).all.length === 0;
+    await table().put({
+      ...input, id: old?.id ?? (isFirst ? FIRST : `${FIRST}:${newId()}`), createdAt: old ? old.createdAt : now(), usedAt: old ? old.usedAt : now(),
+    });
+  }));
+
+export const switchProfile = (id: string) => immediately(() => table().update(id, { usedAt: now() }));
+
+/** Removes a profile. Its classes, also those in the trash, go to another one. */
+export const removeProfile = (id: string, heir: string) =>
+  immediately(() => db.transaction("rw", db.classes, db.settings, async () => {
+    const profiles = await getProfiles();
+    const classes = (await db.classes.toArray()).filter((c) => ownerOf(c, profiles)?.id === id);
+    await db.classes.bulkPut(classes.map((c) => ({ ...c, profile: heir })));
+    await table().delete(id);
+    if (profiles.current?.id === id) await table().update(heir, { usedAt: now() });
+  }));
 
 /** The class the teacher added last. Its name and school are the best guess for the next one. */
-export const latestClass = async () => (await db.classes.orderBy("createdAt").reverse().toArray()).find((c) => !c.isDemo);
+export const latestClass = async () =>
+  (await myClasses()).filter((c) => !c.isDemo).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).at(0);
 
 /** School details for a new class. The latest class fills what the profile leaves out, unless it is at another school. */
 export function startingDetails(profile: SchoolDetails = {}, latest: SchoolDetails = {}): SchoolDetails {

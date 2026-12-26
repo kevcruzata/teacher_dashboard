@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, X } from "lucide-react";
+import { Check, ChevronsUpDown, Download, Moon, PanelLeftOpen, Plus, Redo2, Save, Settings, Sun, Trash2, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent } from "react";
@@ -10,7 +10,7 @@ import { downloadJson, isoDate } from "@/src/lib/format";
 import { saveDraft, travel, useDraft } from "@/src/lib/draft";
 import { slideSidebar, spreadFrom } from "@/src/lib/liquid";
 import { gradeName, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
-import { useProfile } from "@/src/lib/profile";
+import { useProfiles } from "@/src/lib/profile";
 import { useClassList, useTrashCount } from "@/src/lib/use-class-data";
 import { Avatar } from "./photo";
 import { closeClass } from "./leave-guard";
@@ -196,7 +196,8 @@ export function Toolbar({ onAdd, onSettings, noteState }: { onAdd: () => void; o
 /** The same controls at the foot of the sidebar. */
 export function SidebarTools({ onProfile, onSettings, noteState }: { onProfile: () => void; onSettings: () => void; noteState: NoteState }) {
   const tools = useTools(noteState);
-  const profile = useProfile();
+  const profiles = useProfiles();
+  const profile = profiles?.current;
   return (
     <div className="relative z-10 shrink-0 space-y-2 p-4 shadow-above">
       {tools.known && <div className="flex gap-2 *:flex-1"><UndoRedo tools={tools} words /></div>}
@@ -206,12 +207,13 @@ export function SidebarTools({ onProfile, onSettings, noteState }: { onProfile: 
         className="-mx-2 flex min-h-14 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 text-left transition-colors duration-150 hover:bg-shade"
       >
         <Avatar name={profile?.teacher ?? ""} photo={profile?.photo} />
-        <span className="min-w-0">
+        <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold text-ink">{profile?.teacher || "Your profile"}</span>
           <span className="block truncate text-sm text-muted">
-            {profile === undefined ? "\u00a0" : profile?.teacher ? profile.schoolName || "Your profile" : "Add name and school"}
+            {!profiles ? "\u00a0" : profile?.teacher ? profile.schoolName || "Your profile" : "Add name and school"}
           </span>
         </span>
+        {profile && <><ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted" /><span className="sr-only">, switch or edit profile</span></>}
       </button>
       <div className="-ml-3 flex items-center justify-between"><Utilities tools={tools} onSettings={onSettings} /></div>
       <SavedLine className="text-center" />

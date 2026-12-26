@@ -11,6 +11,7 @@ import { DESCRIPTORS } from "@/src/lib/grading";
 import type { ClassMetrics } from "@/src/lib/metrics";
 import { gradeName, KINDER, levelOf, SCHOOL_LEVELS } from "@/src/lib/plan";
 import { describeCommon, ratingColor, ratingName, type RatingMix } from "@/src/lib/ratings";
+import { useProfiles } from "@/src/lib/profile";
 import { sampleKey, SAMPLES } from "@/src/lib/sample-data";
 import { useAllClasses } from "@/src/lib/use-class-data";
 import { useDragOrder } from "@/src/lib/use-drag-order";
@@ -20,6 +21,7 @@ import { DemoDialog } from "./demo-dialog";
 import { GradeLineMini } from "./grade-line";
 import { LevelSelect } from "./level-select";
 import { InfoTip } from "./info-tip";
+import { Avatar } from "./photo";
 import { Badge, Button, Count, IconButton, Loading, trashTone } from "./ui";
 import { LegendGroups, ratingItems, swatch, type LegendGroup } from "./workspace/key";
 
@@ -43,6 +45,7 @@ function scalesOf(classes: { cls: ClassRecord; metrics: ClassMetrics }[]): Legen
 export function Dashboard() {
   const classes = useAllClasses();
   const [level] = useSchoolLevel();
+  const profiles = useProfiles();
   const levelName = SCHOOL_LEVELS.find((l) => l.id === level)?.label;
   const shown = classes?.filter((c) => !level || levelOf(c.cls.gradeLevel).id === level) ?? [];
   const router = useRouter();
@@ -77,6 +80,12 @@ export function Dashboard() {
 
   return (
     <>
+      {profiles?.current && profiles.all.length > 1 && (
+        <p className="mb-4 flex min-w-0 items-center gap-3 font-semibold board:hidden">
+          <Avatar name={profiles.current.teacher} photo={profiles.current.photo} />
+          <span className="min-w-0 truncate"><span className="sr-only">Profile: </span>{profiles.current.teacher || "No name yet"}</span>
+        </p>
+      )}
       <div className="mb-6 board:hidden">
         <LevelSelect id="level-page" labelClass="text-muted" className="bg-shade! text-ink" />
       </div>

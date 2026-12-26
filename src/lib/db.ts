@@ -42,6 +42,8 @@ export interface ClassRecord {
   teacher: string; // the adviser for Kinder and Grade 1
   shs?: ShsSubject;
   details: SchoolDetails;
+  /** The teacher profile it belongs to. See ownerOf in profile.ts. */
+  profile?: string;
   /** Grade 1 only: class days per month, by field id in the template map. */
   extras?: Record<string, string | number>;
   isDemo?: boolean;
